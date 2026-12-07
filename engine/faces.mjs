@@ -11,7 +11,7 @@ const OUT = path.join(here, '..', 'stories', story, 'out'); fs.mkdirSync(OUT, { 
 const CHROME = findChrome();
 const ANGLE = process.platform === 'win32' ? ['--use-angle=d3d11'] : process.platform === 'darwin' ? ['--use-angle=metal'] : [];
 const { server, port } = await startServer();
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--ignore-gpu-blocklist', ...ANGLE, '--hide-scrollbars'] });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), '--ignore-gpu-blocklist', ...ANGLE, '--hide-scrollbars'] });
 const page = await browser.newPage();
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 await page.goto(`http://127.0.0.1:${port}/engine/faces.html?story=${story}${zoom ? '&zoom=1' : ''}`, { waitUntil: 'load' });

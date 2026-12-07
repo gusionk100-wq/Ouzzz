@@ -1,0 +1,795 @@
+{
+ "words": [
+  {
+   "word": "They",
+   "start": 0.0,
+   "end": 0.13
+  },
+  {
+   "word": "took",
+   "start": 0.13,
+   "end": 0.41
+  },
+  {
+   "word": "this",
+   "start": 0.41,
+   "end": 0.6
+  },
+  {
+   "word": "man's",
+   "start": 0.6,
+   "end": 0.87
+  },
+  {
+   "word": "memories,",
+   "start": 0.87,
+   "end": 1.5
+  },
+  {
+   "word": "erased",
+   "start": 1.59,
+   "end": 2.05
+  },
+  {
+   "word": "his",
+   "start": 2.05,
+   "end": 2.2
+  },
+  {
+   "word": "identity,",
+   "start": 2.2,
+   "end": 2.85
+  },
+  {
+   "word": "and",
+   "start": 2.85,
+   "end": 3.05
+  },
+  {
+   "word": "sent",
+   "start": 3.05,
+   "end": 3.32
+  },
+  {
+   "word": "him",
+   "start": 3.32,
+   "end": 3.43
+  },
+  {
+   "word": "500",
+   "start": 3.43,
+   "end": 4.19
+  },
+  {
+   "word": "years",
+   "start": 4.19,
+   "end": 4.68
+  },
+  {
+   "word": "into",
+   "start": 4.68,
+   "end": 4.84
+  },
+  {
+   "word": "the",
+   "start": 4.84,
+   "end": 4.92
+  },
+  {
+   "word": "future.",
+   "start": 4.92,
+   "end": 5.34
+  },
+  {
+   "word": "But",
+   "start": 5.59,
+   "end": 5.7
+  },
+  {
+   "word": "they",
+   "start": 5.7,
+   "end": 5.81
+  },
+  {
+   "word": "made",
+   "start": 5.81,
+   "end": 6.06
+  },
+  {
+   "word": "one",
+   "start": 6.06,
+   "end": 6.34
+  },
+  {
+   "word": "mistake.",
+   "start": 6.34,
+   "end": 6.95
+  },
+  {
+   "word": "When",
+   "start": 7.15,
+   "end": 7.26
+  },
+  {
+   "word": "he",
+   "start": 7.26,
+   "end": 7.37
+  },
+  {
+   "word": "woke",
+   "start": 7.37,
+   "end": 7.61
+  },
+  {
+   "word": "up,",
+   "start": 7.61,
+   "end": 7.91
+  },
+  {
+   "word": "humanity",
+   "start": 8.05,
+   "end": 8.76
+  },
+  {
+   "word": "was",
+   "start": 8.85,
+   "end": 8.99
+  },
+  {
+   "word": "gone.",
+   "start": 8.99,
+   "end": 9.43
+  },
+  {
+   "word": "Every",
+   "start": 9.6,
+   "end": 9.94
+  },
+  {
+   "word": "city",
+   "start": 9.94,
+   "end": 10.34
+  },
+  {
+   "word": "was",
+   "start": 10.34,
+   "end": 10.52
+  },
+  {
+   "word": "abandoned.",
+   "start": 10.52,
+   "end": 11.12
+  },
+  {
+   "word": "Every",
+   "start": 11.27,
+   "end": 11.5
+  },
+  {
+   "word": "building",
+   "start": 11.5,
+   "end": 12.02
+  },
+  {
+   "word": "was",
+   "start": 12.02,
+   "end": 12.17
+  },
+  {
+   "word": "covered",
+   "start": 12.17,
+   "end": 12.54
+  },
+  {
+   "word": "in",
+   "start": 12.54,
+   "end": 12.64
+  },
+  {
+   "word": "strange",
+   "start": 12.64,
+   "end": 13.25
+  },
+  {
+   "word": "black",
+   "start": 13.25,
+   "end": 13.54
+  },
+  {
+   "word": "creatures.",
+   "start": 13.54,
+   "end": 14.17
+  },
+  {
+   "word": "And",
+   "start": 14.35,
+   "end": 14.45
+  },
+  {
+   "word": "the",
+   "start": 14.45,
+   "end": 14.57
+  },
+  {
+   "word": "only",
+   "start": 14.57,
+   "end": 14.88
+  },
+  {
+   "word": "message",
+   "start": 14.88,
+   "end": 15.25
+  },
+  {
+   "word": "left",
+   "start": 15.25,
+   "end": 15.59
+  },
+  {
+   "word": "on",
+   "start": 15.59,
+   "end": 15.66
+  },
+  {
+   "word": "a",
+   "start": 15.66,
+   "end": 15.7
+  },
+  {
+   "word": "broken",
+   "start": 15.7,
+   "end": 16.13
+  },
+  {
+   "word": "screen",
+   "start": 16.13,
+   "end": 16.59
+  },
+  {
+   "word": "said:",
+   "start": 16.59,
+   "end": 16.97
+  },
+  {
+   "word": "\"DO",
+   "start": 17.12,
+   "end": 17.28
+  },
+  {
+   "word": "NOT",
+   "start": 17.28,
+   "end": 17.72
+  },
+  {
+   "word": "LET",
+   "start": 17.75,
+   "end": 18.04
+  },
+  {
+   "word": "HIM",
+   "start": 18.04,
+   "end": 18.2
+  },
+  {
+   "word": "REMEMBER.\"",
+   "start": 18.2,
+   "end": 18.65
+  },
+  {
+   "word": "He",
+   "start": 18.98,
+   "end": 19.06
+  },
+  {
+   "word": "didn't",
+   "start": 19.06,
+   "end": 19.3
+  },
+  {
+   "word": "understand.",
+   "start": 19.3,
+   "end": 20.04
+  },
+  {
+   "word": "Who",
+   "start": 20.16,
+   "end": 20.3
+  },
+  {
+   "word": "was",
+   "start": 20.3,
+   "end": 20.61
+  },
+  {
+   "word": "he?",
+   "start": 20.61,
+   "end": 20.85
+  },
+  {
+   "word": "Why",
+   "start": 21.01,
+   "end": 21.19
+  },
+  {
+   "word": "was",
+   "start": 21.19,
+   "end": 21.37
+  },
+  {
+   "word": "everyone",
+   "start": 21.37,
+   "end": 21.64
+  },
+  {
+   "word": "afraid",
+   "start": 21.64,
+   "end": 22.02
+  },
+  {
+   "word": "of",
+   "start": 22.02,
+   "end": 22.13
+  },
+  {
+   "word": "him?",
+   "start": 22.13,
+   "end": 22.4
+  },
+  {
+   "word": "Then",
+   "start": 22.58,
+   "end": 22.92
+  },
+  {
+   "word": "he",
+   "start": 22.92,
+   "end": 23.14
+  },
+  {
+   "word": "found",
+   "start": 23.14,
+   "end": 23.42
+  },
+  {
+   "word": "an",
+   "start": 23.42,
+   "end": 23.54
+  },
+  {
+   "word": "old",
+   "start": 23.54,
+   "end": 23.85
+  },
+  {
+   "word": "recording.",
+   "start": 23.85,
+   "end": 24.39
+  },
+  {
+   "word": "It",
+   "start": 24.55,
+   "end": 24.65
+  },
+  {
+   "word": "showed",
+   "start": 24.65,
+   "end": 24.94
+  },
+  {
+   "word": "him",
+   "start": 24.94,
+   "end": 25.04
+  },
+  {
+   "word": "standing",
+   "start": 25.04,
+   "end": 25.49
+  },
+  {
+   "word": "inside",
+   "start": 25.49,
+   "end": 25.82
+  },
+  {
+   "word": "a",
+   "start": 25.82,
+   "end": 25.85
+  },
+  {
+   "word": "laboratory,",
+   "start": 25.85,
+   "end": 26.58
+  },
+  {
+   "word": "surrounded",
+   "start": 26.65,
+   "end": 27.19
+  },
+  {
+   "word": "by",
+   "start": 27.19,
+   "end": 27.32
+  },
+  {
+   "word": "scientists.",
+   "start": 27.32,
+   "end": 28.08
+  },
+  {
+   "word": "One",
+   "start": 28.25,
+   "end": 28.41
+  },
+  {
+   "word": "of",
+   "start": 28.41,
+   "end": 28.49
+  },
+  {
+   "word": "them",
+   "start": 28.49,
+   "end": 28.61
+  },
+  {
+   "word": "screamed:",
+   "start": 28.61,
+   "end": 29.27
+  },
+  {
+   "word": "\"HE'S",
+   "start": 29.42,
+   "end": 29.62
+  },
+  {
+   "word": "NOT",
+   "start": 29.62,
+   "end": 29.89
+  },
+  {
+   "word": "THE",
+   "start": 29.89,
+   "end": 29.98
+  },
+  {
+   "word": "EXPERIMENT...",
+   "start": 29.98,
+   "end": 30.79
+  },
+  {
+   "word": "HE'S",
+   "start": 31.07,
+   "end": 31.27
+  },
+  {
+   "word": "THE",
+   "start": 31.27,
+   "end": 31.36
+  },
+  {
+   "word": "REASON",
+   "start": 31.36,
+   "end": 31.84
+  },
+  {
+   "word": "THE",
+   "start": 31.84,
+   "end": 31.97
+  },
+  {
+   "word": "WORLD",
+   "start": 31.97,
+   "end": 32.31
+  },
+  {
+   "word": "ENDED!\"",
+   "start": 32.31,
+   "end": 32.86
+  },
+  {
+   "word": "Suddenly,",
+   "start": 33.01,
+   "end": 33.62
+  },
+  {
+   "word": "his",
+   "start": 33.67,
+   "end": 33.82
+  },
+  {
+   "word": "memories",
+   "start": 33.82,
+   "end": 34.31
+  },
+  {
+   "word": "came",
+   "start": 34.31,
+   "end": 34.62
+  },
+  {
+   "word": "rushing",
+   "start": 34.62,
+   "end": 34.97
+  },
+  {
+   "word": "back.",
+   "start": 34.97,
+   "end": 35.36
+  },
+  {
+   "word": "He",
+   "start": 35.52,
+   "end": 35.62
+  },
+  {
+   "word": "remembered",
+   "start": 35.62,
+   "end": 36.05
+  },
+  {
+   "word": "everything.",
+   "start": 36.05,
+   "end": 36.74
+  },
+  {
+   "word": "He",
+   "start": 36.92,
+   "end": 37.0
+  },
+  {
+   "word": "wasn't",
+   "start": 37.0,
+   "end": 37.31
+  },
+  {
+   "word": "sent",
+   "start": 37.31,
+   "end": 37.62
+  },
+  {
+   "word": "into",
+   "start": 37.62,
+   "end": 37.77
+  },
+  {
+   "word": "the",
+   "start": 37.77,
+   "end": 37.86
+  },
+  {
+   "word": "future",
+   "start": 37.86,
+   "end": 38.25
+  },
+  {
+   "word": "to",
+   "start": 38.25,
+   "end": 38.36
+  },
+  {
+   "word": "save",
+   "start": 38.36,
+   "end": 38.79
+  },
+  {
+   "word": "humanity.",
+   "start": 38.79,
+   "end": 39.37
+  },
+  {
+   "word": "He",
+   "start": 39.54,
+   "end": 39.65
+  },
+  {
+   "word": "was",
+   "start": 39.65,
+   "end": 39.79
+  },
+  {
+   "word": "sent",
+   "start": 39.79,
+   "end": 40.12
+  },
+  {
+   "word": "there",
+   "start": 40.12,
+   "end": 40.32
+  },
+  {
+   "word": "because",
+   "start": 40.42,
+   "end": 40.71
+  },
+  {
+   "word": "he",
+   "start": 40.71,
+   "end": 40.78
+  },
+  {
+   "word": "had",
+   "start": 40.78,
+   "end": 40.9
+  },
+  {
+   "word": "already",
+   "start": 40.9,
+   "end": 41.38
+  },
+  {
+   "word": "destroyed",
+   "start": 41.38,
+   "end": 41.98
+  },
+  {
+   "word": "it.",
+   "start": 41.98,
+   "end": 42.23
+  },
+  {
+   "word": "And",
+   "start": 42.36,
+   "end": 42.5
+  },
+  {
+   "word": "now,",
+   "start": 42.5,
+   "end": 42.96
+  },
+  {
+   "word": "500",
+   "start": 43.02,
+   "end": 43.66
+  },
+  {
+   "word": "years",
+   "start": 43.66,
+   "end": 43.9
+  },
+  {
+   "word": "later,",
+   "start": 43.9,
+   "end": 44.28
+  },
+  {
+   "word": "they",
+   "start": 44.41,
+   "end": 44.5
+  },
+  {
+   "word": "were",
+   "start": 44.5,
+   "end": 44.64
+  },
+  {
+   "word": "about",
+   "start": 44.64,
+   "end": 44.92
+  },
+  {
+   "word": "to",
+   "start": 44.92,
+   "end": 45.05
+  },
+  {
+   "word": "make",
+   "start": 45.05,
+   "end": 45.23
+  },
+  {
+   "word": "the",
+   "start": 45.23,
+   "end": 45.32
+  },
+  {
+   "word": "same",
+   "start": 45.32,
+   "end": 45.68
+  },
+  {
+   "word": "mistake",
+   "start": 45.68,
+   "end": 46.21
+  },
+  {
+   "word": "again.",
+   "start": 46.21,
+   "end": 46.61
+  },
+  {
+   "word": "Because",
+   "start": 46.75,
+   "end": 47.0
+  },
+  {
+   "word": "the",
+   "start": 47.0,
+   "end": 47.09
+  },
+  {
+   "word": "creatures",
+   "start": 47.09,
+   "end": 47.56
+  },
+  {
+   "word": "weren't",
+   "start": 47.56,
+   "end": 47.84
+  },
+  {
+   "word": "hunting",
+   "start": 47.84,
+   "end": 48.23
+  },
+  {
+   "word": "him.",
+   "start": 48.23,
+   "end": 48.49
+  },
+  {
+   "word": "They",
+   "start": 48.66,
+   "end": 48.75
+  },
+  {
+   "word": "were",
+   "start": 48.75,
+   "end": 48.87
+  },
+  {
+   "word": "running",
+   "start": 48.87,
+   "end": 49.26
+  },
+  {
+   "word": "from",
+   "start": 49.26,
+   "end": 49.49
+  },
+  {
+   "word": "him.",
+   "start": 49.49,
+   "end": 49.75
+  },
+  {
+   "word": "And",
+   "start": 49.9,
+   "end": 50.09
+  },
+  {
+   "word": "that's",
+   "start": 50.09,
+   "end": 50.52
+  },
+  {
+   "word": "when",
+   "start": 50.52,
+   "end": 50.68
+  },
+  {
+   "word": "they",
+   "start": 50.68,
+   "end": 50.78
+  },
+  {
+   "word": "took",
+   "start": 50.78,
+   "end": 51.07
+  },
+  {
+   "word": "this",
+   "start": 51.07,
+   "end": 51.25
+  },
+  {
+   "word": "man's",
+   "start": 51.25,
+   "end": 51.52
+  },
+  {
+   "word": "memories...",
+   "start": 51.52,
+   "end": 52.11
+  }
+ ],
+ "duration": 52.246
+}

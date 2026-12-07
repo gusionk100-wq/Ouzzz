@@ -140,6 +140,21 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = PLUM; puff(); g.stroke();
     g.fillStyle = '#f6f3ee'; g.beginPath(); g.roundRect(-w * .33, o - h * .56, w * .66, h * .24, 10); g.fill(); g.stroke();
     g.strokeStyle = '#8f86a6'; g.lineWidth = 3.6; for (const x of [-.16, 0, .16]) { g.beginPath(); g.moveTo(w * x, o - h * .52); g.lineTo(w * x, o - h * .36); g.stroke(); }
+  } else if (kind === 'hair') {                        // a short messy crop: a cap of hair with a jagged fringe, sideburns to the ears
+    const col = look.hairColor || '#3a2630';
+    const cap = () => { g.beginPath(); g.moveTo(-w * .5, -h * .04);
+      g.bezierCurveTo(-w * .57, -h * .52, -w * .25, -h * .64, 0, -h * .62); g.bezierCurveTo(w * .3, -h * .64, w * .6, -h * .5, w * .5, -h * .06);
+      g.quadraticCurveTo(w * .44, -h * .3, w * .32, -h * .31); g.lineTo(w * .22, -h * .41); g.lineTo(w * .1, -h * .32); g.lineTo(-w * .04, -h * .43);
+      g.lineTo(-w * .17, -h * .32); g.lineTo(-w * .3, -h * .4); g.quadraticCurveTo(-w * .44, -h * .28, -w * .5, -h * .04); g.closePath(); };
+    shaded(g, cap, { cx: 0, cy: -h * .4, w: w * 1.04, h: h * .52 }, shade(col, 1.3), shade(col, .72), { lit, blur: 12, push: .14, lift: .12 });
+    g.strokeStyle = shade(col, 1.7); g.lineWidth = 3.4;                       // a few strands, lighter than the ink
+    for (const [x0, x1] of [[-.3, -.12], [-.08, .06], [.14, .28]]) { g.beginPath(); g.moveTo(w * x0, -h * .55); g.quadraticCurveTo(w * (x0 + x1) / 2, -h * .5, w * x1, -h * .42); g.stroke(); }
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; cap(); g.stroke();
+  } else if (kind === 'hood') {                        // a hood seen from the front: drawn BEHIND the head (look.hatBack = true)
+    const col = look.hatColor || '#2f5f6a';
+    const hood = () => { g.beginPath(); g.ellipse(0, -h * .02, w * .64, h * .66, 0, 0, 6.29); };
+    shaded(g, hood, { cx: 0, cy: -h * .02, w: w * 1.28, h: h * 1.32 }, shade(col, 1.15), shade(col, .62), { lit, blur: 14, push: .14, lift: .1 });
+    g.strokeStyle = PLUM; hood(); g.stroke();
   }
 }
 
@@ -197,6 +212,16 @@ function face(g, w, h, f, L) {
     } else {                                                                  // tall open ovals
       g.beginPath(); g.ellipse(x + gx, ey + gy, w * .046 * q, w * .074, 0, 0, 6.29); g.fill();
     }
+  }
+  if (L.glasses) {                                                            // round lenses with a pale glint, a bridge between them
+    const r = w * .088;
+    for (const s of [-1, 1]) {
+      const x = fx + s * w * .14 * (1 - .1 * Math.max(0, s * turn)), y = ey - w * .012;
+      g.fillStyle = 'rgba(200,225,255,.28)'; g.strokeStyle = PLUM; g.lineWidth = lw * .62;
+      g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill(); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = lw * .3; g.beginPath(); g.arc(x, y, r * .7, -2.4, -1.7); g.stroke();
+    }
+    g.strokeStyle = PLUM; g.lineWidth = lw * .55; g.beginPath(); g.moveTo(fx - w * .052, ey - w * .02); g.quadraticCurveTo(fx, ey - w * .04, fx + w * .052, ey - w * .02); g.stroke();
   }
   // mouth
   const mx = fx + turn * w * .03, my = fy + h * .2, m = clamp(f.mouth || 0, 0, 1), sg = turn < 0 ? -1 : 1;
