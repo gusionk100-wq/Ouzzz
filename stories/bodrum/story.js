@@ -328,7 +328,7 @@ function buildBasement(scene) {
 }
 
 // ---------------------------------------------------------------- OUTSIDE (x = 200)
-const OX = 200, CAR = V(203.0, 0, -.6), COP = V(201.1, 0, -2.2), COP2 = V(198.5, 0, -4.1), SHEET = V(197.0, 0, -5.4), MOONDIR = V(.35, -.45, .82).normalize();
+const OX = 200, CAR = V(203.6, 0, -.3), COP = V(201.1, 0, -2.2), COP2 = V(198.5, 0, -4.1), SHEET = V(197.0, 0, -5.4), MOONDIR = V(.35, -.45, .82).normalize();
 function buildOutside(scene) {
   const g = new THREE.Group(); scene.add(g);
   const lawn = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), painted(carpetTex({ base: '#3c5a6a', band: '#4a6a72', rows: 1, rep: [8, 4] }))); lawn.rotation.x = -Math.PI / 2; lawn.position.set(OX, 0, -8); g.add(lawn);
@@ -358,17 +358,35 @@ function buildOutside(scene) {
   for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.5 + R() * .3, 12, 8), flat(shade('#3a6a6a', .8 + R() * .3))); b.position.set(OX + (i < 5 ? -1 : 1) * (2 + (i % 5) * .9), .4, hz + .6); b.scale.y = .8; g.add(b); }
   cyl(.2, .28, 3, flat('#5a4048'), OX + 6, 1.5, -6, g, 10);
   for (const [dx, dy, r] of [[0, 3.6, 1.5], [-.8, 3.1, 1.1], [.9, 3.2, 1.1]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), flat('#2e5060')); b.position.set(OX + 6 + dx, dy, -6); g.add(b); }
-  // the police car: white body, navy doors, a light bar (red and blue, flashing)
-  const cg = new THREE.Group(); cg.position.copy(CAR); cg.rotation.y = .12; g.add(cg);
-  box(4.2, .62, 1.8, flat('#eef0f8'), 0, .58, 0, cg); box(2.1, .58, 1.62, flat('#eef0f8'), -.2, 1.15, 0, cg);
-  box(1.95, .45, 1.66, flat('#2a3460'), -.2, 1.16, 0, cg).scale.set(1.04, .85, 1.0);
-  box(1.6, .45, 1.84, flat('#2c3a6a'), -.1, .58, 0, cg);
-  for (const [a, b] of [[-1.35, .82], [1.35, .82], [-1.35, -.82], [1.35, -.82]]) { const w = cyl(.33, .33, .26, flat('#2c2a40'), a, .33, b, cg, 16); w.rotation.x = Math.PI / 2; }
+  // the police car: a sedan in profile (extruded side shape), dark windows, a navy stripe with POLICE, hubcaps,
+  // glowing headlights, a red / blue light bar on the roof
+  const cg = new THREE.Group(); cg.position.copy(CAR); cg.rotation.y = -.38; g.add(cg);
+  const prof = new THREE.Shape(); [[-2.2, .3], [2.2, .3], [2.25, .62], [2.15, .86], [1.25, .96], [.62, 1.46], [-.95, 1.48], [-1.5, 1.0], [-2.2, .92], [-2.28, .6]].forEach(([x, y], i) => i ? prof.lineTo(x, y) : prof.moveTo(x, y)); prof.closePath();
+  const bodyG = new THREE.ExtrudeGeometry(prof, { depth: 1.76, bevelEnabled: true, bevelSize: .04, bevelThickness: .04, bevelSegments: 2, curveSegments: 4 }); bodyG.translate(0, 0, -.88);
+  cg.add(new THREE.Mesh(bodyG, flat('#e8ecf8')));
+  const winS = new THREE.Shape(); [[1.12, 1.0], [.58, 1.4], [-.9, 1.42], [-1.36, 1.0]].forEach(([x, y], i) => i ? winS.lineTo(x, y) : winS.moveTo(x, y)); winS.closePath();
+  const winM2 = flat('#2a3462');
+  for (const s2 of [-1, 1]) {
+    const w = new THREE.Mesh(new THREE.ShapeGeometry(winS), winM2); w.position.z = s2 * .93; if (s2 < 0) w.rotation.y = Math.PI, w.scale.x = -1; w.userData.noShadow = true; cg.add(w);
+    box(.06, .44, .01, flat('#e8ecf8'), -.18, 1.2, s2 * .935, cg);                                   // the door pillar
+    box(4.3, .2, .02, flat('#24306a'), 0, .62, s2 * .93, cg);                                          // the stripe
+    const lab = screenCard(1.3, .2, 512, (c, w2, h2) => { c.clearRect(0, 0, w2, h2); c.fillStyle = D('#ffffff'); c.font = '900 64px "Arial Black", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('POLICE', w2 / 2, h2 / 2 + 3); }, { gain: 1.0 });
+    lab.material.transparent = true; lab.material.alphaTest = .1; lab.paint(1); lab.position.set(-.2, .62, s2 * .945); if (s2 < 0) lab.rotation.y = Math.PI; cg.add(lab);
+    for (const x of [-1.1, .75]) box(.16, .03, .02, flat('#8a90b0'), x, .86, s2 * .935, cg);         // door handles
+  }
+  for (const [a, b] of [[-1.42, .84], [1.42, .84], [-1.42, -.84], [1.42, -.84]]) {
+    const w = cyl(.34, .34, .24, flat('#2c2a40'), a, .34, b, cg, 20); w.rotation.x = Math.PI / 2;
+    const hc = cyl(.18, .18, .02, flat('#c8cce0'), a, .34, b + Math.sign(b) * .125, cg, 16); hc.rotation.x = Math.PI / 2; hc.userData.noShadow = true;
+  }
+  const headM = new THREE.MeshBasicMaterial({ color: HDR(2.6, 2.4, 1.8) }), tailM = new THREE.MeshBasicMaterial({ color: HDR(2.2, .3, .3) });
+  for (const z of [-.6, .6]) { box(.04, .14, .32, headM, 2.27, .72, z, cg).userData.noShadow = true; box(.04, .12, .28, tailM, -2.31, .76, z, cg).userData.noShadow = true; }
+  box(.1, .1, 1.7, flat('#3a3e58'), 2.3, .42, 0, cg); box(.1, .1, 1.7, flat('#3a3e58'), -2.33, .42, 0, cg);   // bumpers
+  box(1.0, .06, .5, flat('#2a2c40'), -.2, 1.53, 0, cg);
   dyn.bar = [new THREE.MeshBasicMaterial({ color: HDR(3, .3, .4) }), new THREE.MeshBasicMaterial({ color: HDR(.4, .8, 3.2) })];
-  dyn.barM = [box(.5, .14, .32, dyn.bar[0], -.45, 1.52, 0, cg), box(.5, .14, .32, dyn.bar[1], .05, 1.52, 0, cg)];
+  dyn.barM = [box(.46, .16, .44, dyn.bar[0], -.45, 1.64, 0, cg), box(.46, .16, .44, dyn.bar[1], .05, 1.64, 0, cg)];
   dyn.barM.forEach(m => m.userData.noShadow = true);
-  const cp = CAR.clone().add(V(-.2, 1.7, 0));
-  dyn.barGlow = [glow(scene, cp.clone().add(V(-.25, 0, 0)).toArray(), '#ff3a50', 1.4, .9), glow(scene, cp.clone().add(V(.25, 0, 0)).toArray(), '#4a7aff', 1.4, .9)];
+  const cp = CAR.clone().add(V(-.2, 1.75, 0));
+  dyn.barGlow = [glow(scene, cp.clone().add(V(-.25, 0, 0)).toArray(), '#ff3a50', 1.2, .8), glow(scene, cp.clone().add(V(.25, 0, 0)).toArray(), '#4a7aff', 1.2, .8)];
   // the sheet on the lawn, police tape on posts
   const sheet = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), flat('#e8e8f4')); sheet.scale.set(.95, .22, .42); sheet.position.copy(SHEET).add(V(0, .1, 0)); sheet.rotation.y = .3; g.add(sheet);
   const posts = [V(195.4, 0, -4.0), V(198.8, 0, -3.6), V(199.0, 0, -6.8), V(195.2, 0, -7.0)];
@@ -388,7 +406,7 @@ function buildOutside(scene) {
   const pl = new THREE.PointLight('#ffb060', 6, 7, 1.3); pl.position.set(OX + .95, 2.1, hz + .8); L.add(pl);
   const wl = new THREE.PointLight('#ffb060', 3, 5, 1.4); wl.position.set(OX - 3.5, 1.6, hz + 1.2); L.add(wl);
   dyn.carL = [new THREE.PointLight('#ff3040', 0, 10, 1.2), new THREE.PointLight('#3a60ff', 0, 10, 1.2)];
-  dyn.carL.forEach((l, i) => { l.position.copy(cp).add(V(i ? .3 : -.3, .2, -.8)); L.add(l); });
+  dyn.carL.forEach((l, i) => { l.position.copy(cp).add(V(i ? .3 : -.3, .6, -1.4)); L.add(l); });
   dyn.torch = new THREE.SpotLight('#fff0c8', 0, 9, .32, .5, 1.2); dyn.torch.castShadow = false; L.add(dyn.torch); L.add(dyn.torch.target);
   scene.add(L); sets.outside = { g, L };
   shadows(g);
@@ -436,21 +454,21 @@ function cameraPath() {
     { t: t('phone', 1) - .12, dur: .34, move: 'whip', pos: [-.15, 1.4, -1.05], look: [-.62, 1.32, -2.35], fov: 46, creep: .3 },
     { t: t('answered') - .05, dur: .6, pos: [-.25, 1.55, -1.45], look: [-.75, 1.5, -2.45], fov: 46, creep: .3 },
     // outside: the police car, the officer whispering into his phone
-    { t: t('A', 4) - .1, dur: .34, move: 'whip', pos: [198.4, 2.4, 4.6], look: [201.2, 1.3, -1.9], fov: 54, creep: .25 },
+    { t: t('A', 4) - .1, dur: .34, move: 'whip', pos: [199.6, 1.9, 6.0], look: [202.5, 1.2, -1.2], fov: 58, creep: .25 },
     { t: t('Whatever') - .05, dur: 1.0, pos: [200.5, 1.6, -.4], look: [201.1, 1.45, -2.2], fov: 46, creep: .32 },
     // back in: confused, the door behind him is open a crack
     { t: t('Confused') - .08, dur: .3, move: 'whip', pos: [.05, 1.5, -.9], look: [-1.05, 1.25, -3.2], fov: 50, creep: .3 },
     // outside: the sheet on the lawn
     { t: t('Because') - .1, dur: .3, move: 'whip', pos: [199.4, 1.9, -.6], look: [197.9, .7, -5.0], fov: 52, creep: .3 },
     // he drops the phone; the door; her voice; the reveal
-    { t: t('dropped') - .1, dur: .3, move: 'whip', pos: [.9, 1.25, .35], look: [-.65, .95, -2.4], fov: 46, creep: .3 },
-    { t: t('And', 2) - .05, dur: 1.1, pos: [-2.1, 1.4, -1.5], look: [-1.5, 1.1, -4.2], fov: 48, creep: .3, drift: .02 },
+    { t: t('dropped') - .1, dur: .3, move: 'whip', pos: [-.1, .32, -.6], look: [-.62, .68, -2.4], fov: 60, creep: .25 },
+    { t: t('And', 2) - .05, dur: .5, pos: [-2.1, 1.4, -1.5], look: [-1.5, 1.1, -4.2], fov: 48, creep: .3, drift: .02 },
     { t: t('Who') - .12, dur: .34, move: 'whip', pos: [.6, 1.55, .35], look: [-.75, 1.62, -2.6], fov: 48, creep: .35, drift: .03 },
   ];
   const cp = new CamPath(keys, { fps: FPS });
   cp.kick(t('dead') + .1, .6); cp.kick(t('froze') - .04, 1.0); cp.kick(t('found', 1) + .05, .6);
   for (const k of KNOCKS()) cp.kick(k, 1.1);
-  cp.kick(t('NOT') + .02, .6); cp.kick(t('body', 2) + .05, .8); cp.kick(t('dropped') + .3, .7); cp.kick(t('let') + .02, 1.0);
+  cp.kick(t('NOT') + .02, .6); cp.kick(t('body', 2) + .05, .8); cp.kick(t('dropped') + .5, .7); cp.kick(t('let') + .02, 1.0);
   return cp;
 }
 const KNOCKS = () => [W('knocks') + .02, W('hit') + .04, W('basement', 4) + .12];
@@ -498,7 +516,7 @@ export async function setup(ctx) {
   cue(T('grabbed') + .1, 'blade'); cue(T('rang'), 'ring', { dur: T('answered') - T('rang') + .1 });
   cue(T('A', 4), 'siren', { dur: T('Confused') - T('A', 4) + .3 }); cue(T('Because'), 'siren', { dur: T('dropped') - T('Because'), g: .6 });
   cue(T('Confused') - .1, 'creak', { dur: 1.2, g: .6 });
-  cue(T('body', 2) + .05, 'boom'); cue(T('dropped') + .55, 'thud');
+  cue(T('body', 2) + .05, 'boom'); cue(T('dropped') + .48, 'thud');
   cue(T('And', 2) - .1, 'heart', { dur: T('Who') - T('And', 2) + .2 }); cue(T('Who') - .05, 'rise', { dur: T('let') - T('Who') + .1 }); cue(T('let') + .02, 'boom', { g: 1.1 });
 }
 
@@ -569,6 +587,7 @@ export function frame(t, ctx) {
       if (t > A('body', 2)) { md.expr = 'surprised'; md.brow = 1; md.look = .2; }
       if (rang) { md.noArmR = true; md.armR = undefined; ph = KM().add(V(.18, 1.18, .3)); phMode = 'ring'; }
       if (t > A('answered')) { ear = true; ph = null; phMode = 'call'; }
+      if (t > T('dropped') + .1) { ear = false; ph = null; md.noArmR = false; md.armR = [40, 25]; md.expr = 'surprised'; md.brow = 1; md.look = -.1; md.lookY = .4; md.gazeY = .9; }
     } else {
       mp = KM();
       const who = t > A('Who');
@@ -587,12 +606,16 @@ export function frame(t, ctx) {
       dyn.arm.set(1, ph.clone().add(V(0, -.07, -.01)), { sag: .05, tint });
       dyn.phoneL.position.copy(ph).add(V(0, 0, .12)); dyn.phoneL.intensity = ear ? 0 : 1.6;
     }
-    // the dropped phone: falls from his hand to the floor, screen up and still lit
-    if (t > T('dropped') + .35) {
-      const k = lin(t, T('dropped') + .35, T('dropped') + .72), p0 = KM().add(V(.18, 1.2, .3)), p1 = KM().add(V(.25, .01, .45));
-      dyn.phone.visible = true; dyn.phone.position.set(lerpN(p0.x, p1.x, k), lerpN(p0.y, p1.y, k * k), lerpN(p0.z, p1.z, k));
-      dyn.phone.rotation.set(-Math.PI / 2 * k - .2 * (1 - k), k * 2.5, 0); dyn.phone.position.y += k >= 1 ? 0 : 0;
-      dyn.phone.scr.paint('drop', 'call', 9, 0);
+    // the dropped phone: slips from his ear, tumbles to the floor in front of the lens, bounces once, lies lit
+    if (t > T('dropped') + .1) {
+      const t0 = T('dropped') + .1, tl = t0 + .38, p0 = cast.man.toWorld(118, 175, .06), p1 = V(-.5, .012, -1.95);
+      const k = lin(t, t0, tl), hop = t > tl ? Math.max(0, Math.sin(Math.min(1, (t - tl) / .2) * Math.PI)) * .07 : 0;
+      dyn.phone.visible = true;
+      dyn.phone.position.set(lerpN(p0.x, p1.x, k), lerpN(p0.y, p1.y, k * k) + hop + (k >= 1 ? .006 : 0), lerpN(p0.z, p1.z, k));
+      const flatK = t > tl + .2 ? 1 : k;
+      dyn.phone.rotation.set(-Math.PI / 2 * flatK + (1 - flatK) * Math.sin(k * 9) * .8, .4 + (1 - flatK) * k * 4, (1 - flatK) * k * 2);
+      dyn.phone.scr.paint('drop', 'call', 14, 0);
+      dyn.phoneL.position.copy(dyn.phone.position).add(V(0, .15, 0)); dyn.phoneL.intensity = 2.2;
     }
     // the thing behind him, at the end
     if (t > A('Who') - .05) {
@@ -650,7 +673,7 @@ export function frame(t, ctx) {
   } else {
     // ---- outside: the light bar, the officer on the phone, the second one with a torch at the sheet
     dyn.bar[0].color.copy(flashA ? HDR(3.4, .35, .45) : HDR(.6, .1, .15)); dyn.bar[1].color.copy(flashA ? HDR(.15, .25, .7) : HDR(.45, .85, 3.6));
-    dyn.carL[0].intensity = flashA ? 9 : 0; dyn.carL[1].intensity = flashA ? 0 : 9;
+    dyn.carL[0].intensity = flashA ? 5 : 0; dyn.carL[1].intensity = flashA ? 0 : 6;
     dyn.barGlow[0].visible = flashA; dyn.barGlow[1].visible = !flashA;
     const talk = (t > T('Sir') - .1 && t < T.end('basement', 5) + .1) || (t > T('Because') - .1 && t < T.end('body', 2) + .1);
     cast.cop.show(); cast.cop.place(COP.x, 0, COP.z, cam, tint);
