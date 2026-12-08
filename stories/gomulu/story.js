@@ -412,7 +412,7 @@ function cameraPath() {
     { t: t('suddenly') - .05, dur: .8, pos: [.3, -1.1, 3.9], look: [.1, -1.4, -.35], fov: 52, creep: .3 },
     { t: t('Someone') - .1, dur: .32, move: 'whip', pos: [3.4, 1.25, 1.9], look: [1.4, 1.0, -.8], fov: 50, creep: .27 },
     { t: t('stopped', 1) - .1, dur: .32, move: 'whip', roll: 90, pos: [-.4, -1.68, .74], look: [-.4, -1.68, -.35], fov: 40, creep: .3, drift: .02 },
-    { t: t('few') - .08, dur: .32, move: 'whip', pos: [2.6, 1.35, 1.05], look: [1.5, 1.3, -1.05], fov: 46, creep: .3 },
+    { t: t('few') - .08, move: 'cut', pos: [2.6, 1.35, 1.05], look: [1.5, 1.3, -1.05], fov: 46, creep: .3 },
     { t: t('digging', 2) - .08, dur: .8, pos: [3.4, 1.3, 2.8], look: [1.5, .85, -1.0], fov: 48, creep: .28 },
     // three knocks, he freezes; the knocks come from beneath
     { t: t('Then', 2) - .08, dur: .3, move: 'whip', pos: [-.1, -1.62, 3.0], look: [-.1, -1.72, -.35], fov: 50, creep: .3 },
@@ -423,7 +423,7 @@ function cameraPath() {
     { t: t('found') - .08, dur: .3, move: 'whip', pos: [-.1, -2.1, 3.0], look: [-.1, -2.25, -.35], fov: 50, creep: .3 },
     { t: t('name') - .2, dur: .5, pos: [0, -2.05, 2.1], look: [0, -2.05, 0], fov: 38, creep: .35, drift: .02 },
     // the recording
-    { t: t('inside', 3) - .05, dur: .5, pos: [.35, -2.45, .95], look: [.35, -2.55, -.4], fov: 44, creep: .3, drift: .02 },
+    { t: t('inside', 3) - .05, move: 'cut', pos: [.35, -2.45, .95], look: [.35, -2.55, -.4], fov: 44, creep: .3, drift: .02 },
     { t: t('Whatever') - .06, move: 'cut', roll: 90, pos: [-.4, -1.68, .76], look: [-.4, -1.68, -.35], fov: 42, creep: .35, drift: .02 },
     // the loop: the hand out of his grave again
     { t: t('Because', 2) - .1, dur: .34, move: 'whip', pos: [.35, .8, 1.45], look: [-.3, .58, -.4], fov: 46, creep: .3, drift: 0 },
@@ -520,7 +520,7 @@ export function frame(t, ctx) {
     dyn.c1.boards.forEach((b, i) => { b.visible = !(broke && (i === 1 || i === 2)); b.position.y = .025 + knock * .03 * (i % 2 ? 1 : -1); b.rotation.z = (i === 1 || i === 2) && t > T('broke') - .3 && !broke ? Math.sin(t * 50) * .05 : 0; });
     // the lower coffin: hidden in the earth until "beneath", its front opened at "inside"
     dyn.patch.visible = t < T('beneath') + .02;
-    dyn.c2.front.visible = t < T('inside', 3) - .55; dyn.c2.plate.visible = t > T('found') - .1;
+    dyn.c2.front.visible = t < T('inside', 3) - .05; dyn.c2.plate.visible = t > T('found') - .1;
     dyn.c2L.intensity = t > T('beneath') ? 2.6 : 0;
     const playing = t > T('voice', 2) - .3;
     dyn.rec.reels.forEach((r, i) => r.rotation.z = playing ? -t * 6 - i : 0); dyn.rec.led.visible = playing || fi % 30 < 15;
@@ -614,7 +614,7 @@ export function frame(t, ctx) {
   for (const s of Object.values(smokes)) s.update(t);
   look.tint = GRADE[gk];
   look.blur = cp.moving > .15 ? 16 : 0;
-  look.flash = (t >= T('wasnt') - .02 && t < T('wasnt') - .02 + 2 / FPS) ? .35 : (t >= T('beneath') && t < T('beneath') + 2 / FPS) ? .3 : (t >= T('broke') + .25 && t < T('broke') + .25 + 2 / FPS) ? .3 : 0;
+  look.flash = 0;   // white flash frames read as glitches
   look.captions = false;
   dyn.gk = gk; dyn.t = t;
   return look;
