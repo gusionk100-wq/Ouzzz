@@ -249,7 +249,7 @@ function cameraPath() {
     { t: t('Şimdi') - .08, dur: .32, move: 'whip', ...med(-.15, .05, 2.3, 44), creep: .3 },
     { t: t('başkalarına') - .1, dur: 1.2, ...med(.25, .05, 2.0, 42), creep: .28 },
     { t: t('bilimden') - .12, dur: .3, move: 'whip', pos: [DESK.x - .25, 1.35, DESK.z + 1.45], look: [DESK.x - .05, 1.0, DESK.z - .05], fov: 46, creep: .35, drift: .03 },
-    { t: t('tarihten') - .12, dur: .3, move: 'whip', pos: [SHELF.x - .7, 1.48, SHELF.z + 1.0], look: [SHELF.x - .78, 1.48, SHELF.z], fov: 44, creep: .35, drift: .03 },
+    { t: t('tarihten') - .12, move: 'cut', pos: [SHELF.x - .7, 1.48, SHELF.z + 1.0], look: [SHELF.x - .78, 1.48, SHELF.z], fov: 44, creep: .35, drift: .03 },
     { t: t('uzaydan') - .12, dur: .3, move: 'whip', pos: [.7, 1.75, 1.25], look: [1.45, 2.2, -1.1], fov: 52, creep: .35, drift: .03 },
     { t: t('de') - .1, dur: .3, move: 'whip', ...med(0, .02, 2.4, 44), creep: .3 },
     { t: t('Yok') - .04, move: 'cut', pos: [HEAD.x + .05, HEAD.y + .0, HEAD.z + 1.35], look: [HEAD.x, HEAD.y - .12, HEAD.z], fov: 40, creep: .4, drift: .02 },
