@@ -1,0 +1,305 @@
+{
+ "DUR": 193.23333333333332,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 7.98,
+   "type": "section",
+   "name": "doc"
+  },
+  {
+   "t": 19.22,
+   "type": "section",
+   "name": "call"
+  },
+  {
+   "t": 28.43,
+   "type": "section",
+   "name": "warn"
+  },
+  {
+   "t": 37.03,
+   "type": "section",
+   "name": "drive"
+  },
+  {
+   "t": 43.39,
+   "type": "section",
+   "name": "station"
+  },
+  {
+   "t": 49.34,
+   "type": "section",
+   "name": "tape"
+  },
+  {
+   "t": 58.74,
+   "type": "section",
+   "name": "scream"
+  },
+  {
+   "t": 66.67,
+   "type": "section",
+   "name": "dark"
+  },
+  {
+   "t": 78.33,
+   "type": "section",
+   "name": "order"
+  },
+  {
+   "t": 86.75,
+   "type": "section",
+   "name": "door"
+  },
+  {
+   "t": 90.45,
+   "type": "section",
+   "name": "follow"
+  },
+  {
+   "t": 94.48,
+   "type": "section",
+   "name": "p2"
+  },
+  {
+   "t": 100.52,
+   "type": "section",
+   "name": "face"
+  },
+  {
+   "t": 106.89,
+   "type": "section",
+   "name": "cert2"
+  },
+  {
+   "t": 119.49,
+   "type": "section",
+   "name": "versions"
+  },
+  {
+   "t": 127.88,
+   "type": "section",
+   "name": "lab"
+  },
+  {
+   "t": 139.51,
+   "type": "section",
+   "name": "disaster"
+  },
+  {
+   "t": 146.09,
+   "type": "section",
+   "name": "subject"
+  },
+  {
+   "t": 156.95,
+   "type": "section",
+   "name": "smile"
+  },
+  {
+   "t": 162.02,
+   "type": "section",
+   "name": "live"
+  },
+  {
+   "t": 184.02,
+   "type": "section",
+   "name": "girl"
+  },
+  {
+   "t": 188.66,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 0.87,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.85,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.68,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.83,
+   "type": "whoosh"
+  },
+  {
+   "t": 47.87,
+   "type": "whoosh"
+  },
+  {
+   "t": 61.86,
+   "type": "whoosh"
+  },
+  {
+   "t": 1.12,
+   "type": "paper"
+  },
+  {
+   "t": 107.19,
+   "type": "paper"
+  },
+  {
+   "t": 4,
+   "type": "tick",
+   "dur": 3
+  },
+  {
+   "t": 16.96,
+   "type": "dial",
+   "dur": 1.2
+  },
+  {
+   "t": 18.92,
+   "type": "ring",
+   "dur": 0.6
+  },
+  {
+   "t": 37.23,
+   "type": "engine",
+   "dur": 3.5
+  },
+  {
+   "t": 40.51,
+   "type": "siren",
+   "dur": 6
+  },
+  {
+   "t": 41.02,
+   "type": "doorslam"
+  },
+  {
+   "t": 49.34,
+   "type": "tape",
+   "dur": 9.399999999999999
+  },
+  {
+   "t": 52.78,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 56.82,
+   "type": "boom",
+   "g": 0.7
+  },
+  {
+   "t": 57.93,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 58.89,
+   "type": "chair"
+  },
+  {
+   "t": 60.76,
+   "type": "boom"
+  },
+  {
+   "t": 68.8,
+   "type": "powerdown"
+  },
+  {
+   "t": 69.54,
+   "type": "ring",
+   "dur": 1.6
+  },
+  {
+   "t": 83.75,
+   "type": "boom"
+  },
+  {
+   "t": 89,
+   "type": "knock",
+   "g": 1.2
+  },
+  {
+   "t": 89.37,
+   "type": "knock",
+   "g": 1.2
+  },
+  {
+   "t": 89.83,
+   "type": "knock",
+   "g": 1.2
+  },
+  {
+   "t": 90.45,
+   "type": "rise",
+   "dur": 1
+  },
+  {
+   "t": 98.1,
+   "type": "creak",
+   "dur": 1.2
+  },
+  {
+   "t": 98.8,
+   "type": "steps",
+   "dur": 1.4
+  },
+  {
+   "t": 102.27,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 119.49,
+   "type": "boom",
+   "g": 0.7
+  },
+  {
+   "t": 119.69,
+   "type": "hum",
+   "dur": 3.910000000000011
+  },
+  {
+   "t": 127.88,
+   "type": "hum",
+   "dur": 15.370000000000005
+  },
+  {
+   "t": 140.88,
+   "type": "alarm",
+   "dur": 2.3700000000000045
+  },
+  {
+   "t": 155.14,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 163.69,
+   "type": "tvon"
+  },
+  {
+   "t": 164.62,
+   "type": "tape",
+   "dur": 12.939999999999998
+  },
+  {
+   "t": 184.02,
+   "type": "tape",
+   "dur": 4.639999999999986
+  },
+  {
+   "t": 187.95,
+   "type": "boom"
+  },
+  {
+   "t": 188.86,
+   "type": "rise",
+   "dur": 1.2
+  }
+ ]
+}

@@ -55,3 +55,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   Overlays: logo bubble, topic stickers, "?!", ABONE OL button + bell + cursor click, confetti.
 - **Turkish timings offline:** `python tools/hizala_tr.py voice.wav script.txt words.json` (no Whisper). It matches the
   pauses to word boundaries by comparing syllable counts with loudness peaks; check the printed "pause after" list.
+- `belge` (English thriller, 2 parts in ONE video, 193 s; the user cuts at "Follow for Part 2"): HOUSE (x 0), CALLER (x 100),
+  STREET (x 200), LOBBY (x 300, also the grey CCTV "REC"/"LIVE" view via an overlay), ROOM (x 400, interrogation, lights out
+  then a red emergency light that fades in), LAB (x 500, 48 pods). Cues use word INDICES (`T(i)`), not `W()`.
+  Lessons: `CamPath` glide keys END at `t` (`dur` before it); default drift .12 m/s slides long close-ups off frame
+  (use `drift: .04`); a card behind transparent glass must be on layer 0 (the character depth pass treats glass as solid);
+  `place()` does not reset `rotation.z`, so reset it after laying a card flat. Toon additions: `scar`, `p.back`, props `gun`, `paper`.

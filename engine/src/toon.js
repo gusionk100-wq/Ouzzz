@@ -116,6 +116,13 @@ const PROPS = {
     g.fillStyle = '#8a5a3a'; g.beginPath(); g.roundRect(-6, -120, 12, 190, 5); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(-18, -132, 36, 14, 6); g.fill(); g.stroke();
     g.fillStyle = '#a8aec8'; g.beginPath(); g.moveTo(-24, 66); g.lineTo(24, 66); g.lineTo(22, 130); g.quadraticCurveTo(0, 156, -22, 130); g.closePath(); g.fill(); g.stroke(); g.restore(); },
+  gun(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.1 * s); g.scale(s, 1); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // a plain dark pistol, muzzle outward
+    g.fillStyle = '#3a3c4a'; g.beginPath(); g.moveTo(-10, -26); g.lineTo(74, -26); g.lineTo(74, -6); g.lineTo(14, -6); g.lineTo(10, 30); g.lineTo(-12, 30); g.lineTo(-8, -6); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = '#6a6e84'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -18); g.lineTo(66, -18); g.stroke(); g.restore(); },
+  paper(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.12 * s); g.strokeStyle = PLUM; g.lineWidth = 5;            // a sheet held up: a form with lines
+    g.fillStyle = '#f4efe2'; g.beginPath(); g.roundRect(-46, -128, 92, 120, 4); g.fill(); g.stroke();
+    g.fillStyle = '#2a2a3a'; g.fillRect(-34, -116, 68, 8); g.fillStyle = '#9a96a8'; for (let k = 0; k < 6; k++) g.fillRect(-34, -98 + k * 13, k % 2 ? 50 : 68, 4);
+    g.fillStyle = '#c84a4a'; g.beginPath(); g.arc(26, -26, 10, 0, 6.29); g.fill(); g.restore(); },
   flashlight(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-1.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#3a3e58'; g.beginPath(); g.roundRect(-10, -20, 20, 60, 6); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(-15, -44, 30, 26, 6); g.fill(); g.stroke(); g.fillStyle = '#fff6d0'; g.fillRect(-11, -46, 22, 6); g.restore(); },
@@ -498,7 +505,16 @@ export class Toon {
     if (L.earrings) for (const s of [-1, 1]) {                                  // gold hoops hanging under the hair
       g.strokeStyle = PLUM; g.lineWidth = 9; g.beginPath(); g.arc(s * hw * .47, hh * .3, hw * .055, 0, 6.29); g.stroke();
       g.strokeStyle = L.earrings; g.lineWidth = 5; g.beginPath(); g.arc(s * hw * .47, hh * .3, hw * .055, 0, 6.29); g.stroke(); }
-    face(g, hw, hh, p, L);                                                     // after the hat: raised brows stay visible on its edge
+    if (p.back) {                                                              // seen from behind: hair over the whole head, no face
+      g.save(); hp(); g.clip(); g.fillStyle = L.hairColor || '#3a2630'; g.fillRect(-hw, -hh, hw * 2, hh * 2);
+      g.strokeStyle = shade(L.hairColor || '#3a2630', 1.6); g.lineWidth = 4; for (const x of [-.25, -.05, .15, .3]) { g.beginPath(); g.moveTo(hw * x, -hh * .5); g.quadraticCurveTo(hw * (x + .06), 0, hw * (x - .02), hh * .5); g.stroke(); }
+      g.restore(); ink(g, hp);
+    } else face(g, hw, hh, p, L);                                              // after the hat: raised brows stay visible on its edge
+    if (L.scar && !p.back) {                                                   // a scar across the left cheek, with stitch marks
+      const fx = clamp(p.look || 0, -1, 1) * hw * .1, x0 = fx - hw * .3, y0 = hh * .02;
+      g.strokeStyle = '#c86a7a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + hw * .12, y0 + hh * .2); g.stroke();
+      g.strokeStyle = PLUM; g.lineWidth = 3.5; for (let k = 0; k < 3; k++) { const u = .2 + k * .3, cx2 = x0 + hw * .12 * u, cy2 = y0 + hh * .2 * u; g.beginPath(); g.moveTo(cx2 - 10, cy2 + 5); g.lineTo(cx2 + 10, cy2 - 5); g.stroke(); }
+    }
     if (p.sweat) { g.globalAlpha = Math.min(1, p.sweat); g.fillStyle = '#9fd4ff'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(hw * .44, -hh * .3); g.quadraticCurveTo(hw * .58, -hh * .08, hw * .47, -hh * .04); g.quadraticCurveTo(hw * .35, -hh * .08, hw * .44, -hh * .3); g.fill(); g.stroke(); g.globalAlpha = 1; }
     if (p.laughMarks) { g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round'; g.globalAlpha = p.laughMarks; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const a = (-40 + k * 25) * D2R; g.beginPath(); g.moveTo(s * (hw * .62 + 6), -hh * .1 + Math.sin(a) * 60); g.lineTo(s * (hw * .62 + 36), -hh * .1 + Math.sin(a) * 80); g.stroke(); } g.globalAlpha = 1; }
     g.restore();
