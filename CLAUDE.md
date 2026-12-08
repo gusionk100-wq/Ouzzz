@@ -38,3 +38,8 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
 - `is-odasi` (Turkish, sample of the original repo)
 - `unutulan` (English sci-fi, 52.7 s): LAB set (x 0, also shown as an "old recording" with an overlay) and CITY set
   (x 200, night street with creature sprites). Reuse these sets for sequels; that is far cheaper than new sets.
+- `bodrum` (English horror, 56.8 s): HOUSE (x 0, night living room, basement door with a sconce, phone held by an Arm3D),
+  BASEMENT (x 100, stone cellar + stairs, also a sepia "3 YEARS AGO" memory) and OUTSIDE (x 200, house front, police car).
+  Toon additions: `hat: 'long'` (+ `hatBack: true`, `hairColor`) for long hair, `hat: 'police'`; props `phone`, `knife`, `flashlight`.
+- Word anchors: `W('His')`, `W('A')`, `W('And')`, `W('Her')` hit an EARLIER occurrence than you think; count every
+  match in words.json (a wrong one put the flashback 12 s early).

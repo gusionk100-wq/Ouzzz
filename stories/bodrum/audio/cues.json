@@ -1,0 +1,207 @@
+{
+ "DUR": 56.833333333333336,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 11.38,
+   "type": "section",
+   "name": "msg"
+  },
+  {
+   "t": 14.82,
+   "type": "section",
+   "name": "memory"
+  },
+  {
+   "t": 20.03,
+   "type": "section",
+   "name": "dread"
+  },
+  {
+   "t": 25.92,
+   "type": "section",
+   "name": "basement"
+  },
+  {
+   "t": 28.43,
+   "type": "section",
+   "name": "knock"
+  },
+  {
+   "t": 37.09,
+   "type": "section",
+   "name": "call"
+  },
+  {
+   "t": 40.02,
+   "type": "section",
+   "name": "outside"
+  },
+  {
+   "t": 47.91,
+   "type": "section",
+   "name": "reveal"
+  },
+  {
+   "t": 51.51,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 2.02,
+   "type": "whoosh"
+  },
+  {
+   "t": 5.21,
+   "type": "whoosh"
+  },
+  {
+   "t": 11.23,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.67,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.88,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.77,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.28,
+   "type": "whoosh"
+  },
+  {
+   "t": 36.94,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.87,
+   "type": "whoosh"
+  },
+  {
+   "t": 45.9,
+   "type": "whoosh"
+  },
+  {
+   "t": 47.76,
+   "type": "whoosh"
+  },
+  {
+   "t": 50.22,
+   "type": "whoosh"
+  },
+  {
+   "t": 54.17,
+   "type": "whoosh"
+  },
+  {
+   "t": 0.05,
+   "type": "buzz",
+   "dur": 0.9
+  },
+  {
+   "t": 22.76,
+   "type": "buzz",
+   "dur": 0.8
+  },
+  {
+   "t": 11.08,
+   "type": "tape",
+   "dur": 2.7399999999999993
+  },
+  {
+   "t": 25.72,
+   "type": "tape",
+   "dur": 2.2
+  },
+  {
+   "t": 13.88,
+   "type": "boom"
+  },
+  {
+   "t": 14.82,
+   "type": "drone",
+   "dur": 5.210000000000001
+  },
+  {
+   "t": 25.82,
+   "type": "creak",
+   "dur": 2.2
+  },
+  {
+   "t": 29.5,
+   "type": "steps",
+   "dur": 1.870000000000001
+  },
+  {
+   "t": 32.74,
+   "type": "knock"
+  },
+  {
+   "t": 33.17,
+   "type": "knock"
+  },
+  {
+   "t": 33.62,
+   "type": "knock"
+  },
+  {
+   "t": 34.67,
+   "type": "blade"
+  },
+  {
+   "t": 37.36,
+   "type": "ring",
+   "dur": 2.090000000000002
+  },
+  {
+   "t": 40.02,
+   "type": "siren",
+   "dur": 6.329999999999994
+  },
+  {
+   "t": 47.91,
+   "type": "siren",
+   "dur": 2.460000000000001,
+   "g": 0.6
+  },
+  {
+   "t": 45.95,
+   "type": "creak",
+   "dur": 1.2,
+   "g": 0.6
+  },
+  {
+   "t": 49.38,
+   "type": "boom"
+  },
+  {
+   "t": 50.92,
+   "type": "thud"
+  },
+  {
+   "t": 51.41,
+   "type": "heart",
+   "dur": 3.0100000000000025
+  },
+  {
+   "t": 54.27,
+   "type": "rise",
+   "dur": 0.7899999999999977
+  },
+  {
+   "t": 55.03,
+   "type": "boom",
+   "g": 1.1
+  }
+ ]
+}
