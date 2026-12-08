@@ -502,7 +502,7 @@ export function frame(t, ctx) {
     // the coffin: on its way down during the funeral, then in the ground
     const down = ramp(t, T('buried') - .1, T('coffin', 1) + .5);
     const cy = funeral ? lerpN(.12, C1Y, down) : C1Y;
-    dyn.c1.position.y = cy; dyn.c1.front.visible = funeral && down < .98;
+    dyn.c1.position.y = cy; dyn.c1.position.z = funeral && down < 1 ? -.07 : 0; dyn.c1.front.visible = funeral && down < .98;   // behind the cut face while it goes down (no z-fight)
     dyn.c1.lid.position.y = .58 + .03;
     // the pit is open for the funeral and the escape; filled and heaped otherwise; dug a little while digging
     const pitOpen = (funeral && down < 1) || escape;
