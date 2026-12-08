@@ -3,6 +3,15 @@
 This repo makes vertical story Shorts in the "egg-head" style (three.js world + Canvas 2D characters + puppeteer frame capture).
 Read `SKILL.md` first and follow it; `STIL_KITABI.md` and `analiz/` hold the measured targets. Reply to the user in Turkish.
 
+## The user's first rule: no glitches
+
+Nothing may pass through anything: no camera inside a wall or prop, no character sunk into furniture or another
+character, no hand or prop floating apart, no flicker. Before the full render:
+1. Run an automated per-frame check (camera inside a mesh's bounds; character cards intersecting world meshes or each
+   other; held props away from the hand) over the whole timeline and fix every listed second.
+2. Look at strips of 10 consecutive frames at every whip, glide and walk, and at the LAST second of every hold.
+3. Render a half-scale draft and scan it start to end. Stills alone are not enough.
+
 ## What the user sends
 
 Usually just a voice file (mp3/wav, often ElevenLabs) and the script text. From that, make the whole video:
