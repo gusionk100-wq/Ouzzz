@@ -15,6 +15,9 @@ export function findChrome() {
     local && path.join(local, 'Google/Chrome/Application/chrome.exe'),
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium',
+    // Claude Code cloud sessions ship Playwright's Chromium under /opt/pw-browsers/chromium-<build>/
+    ...(fs.existsSync('/opt/pw-browsers') ? fs.readdirSync('/opt/pw-browsers').filter(d => /^chromium-\d+$/.test(d)).sort().reverse()
+      .map(d => path.join('/opt/pw-browsers', d, 'chrome-linux64', 'chrome')) : []),
   ].filter(Boolean);
   const hit = list.find(p => fs.existsSync(p));
   if (!hit) {
