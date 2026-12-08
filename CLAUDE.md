@@ -49,3 +49,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   Coffin close-ups use camera `roll: 90`; reach a roll change with `move: 'whip'`, a glide looks crooked.
   Prop `shovel` added. The script's closing "SUBSCRIBE" is not spoken, so it is an overlay button at the end.
   JS: write `-((x) ** 2)`, not `-(x) ** 2` (that is a syntax error and the page renders nothing).
+- `tanitim` (Turkish channel intro "Tuğçe'nin Laf Salatası", 41 s): one STUDY set (bookshelf, wall sign, desk with globe /
+  flask / atom, window + telescope, planet mobile). Toon additions: `hat: 'wavy'` (long wavy hair drawn BEHIND the body,
+  front cap with a side parting), `earrings`, `boots`, `skirt` (+`skirtH`), `neckTrim`; expression `talk` (dot eyes + smile).
+  Overlays: logo bubble, topic stickers, "?!", ABONE OL button + bell + cursor click, confetti.
+- **Turkish timings offline:** `python tools/hizala_tr.py voice.wav script.txt words.json` (no Whisper). It matches the
+  pauses to word boundaries by comparing syllable counts with loudness peaks; check the printed "pause after" list.
