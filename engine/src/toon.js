@@ -112,6 +112,10 @@ const PROPS = {
     g.fillStyle = '#5a3a2a'; g.beginPath(); g.roundRect(-9, -14, 18, 50, 6); g.fill(); g.stroke();
     g.fillStyle = '#dfe4f2'; g.beginPath(); g.moveTo(-9, -14); g.lineTo(9, -14); g.lineTo(6, -96); g.quadraticCurveTo(-2, -112, -9, -100); g.closePath(); g.fill(); g.stroke();
     g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.beginPath(); g.moveTo(3, -22); g.lineTo(2, -88); g.stroke(); g.restore(); },
+  shovel(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.35 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
+    g.fillStyle = '#8a5a3a'; g.beginPath(); g.roundRect(-6, -120, 12, 190, 5); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(-18, -132, 36, 14, 6); g.fill(); g.stroke();
+    g.fillStyle = '#a8aec8'; g.beginPath(); g.moveTo(-24, 66); g.lineTo(24, 66); g.lineTo(22, 130); g.quadraticCurveTo(0, 156, -22, 130); g.closePath(); g.fill(); g.stroke(); g.restore(); },
   flashlight(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-1.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#3a3e58'; g.beginPath(); g.roundRect(-10, -20, 20, 60, 6); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(-15, -44, 30, 26, 6); g.fill(); g.stroke(); g.fillStyle = '#fff6d0'; g.fillRect(-11, -46, 22, 6); g.restore(); },

@@ -43,3 +43,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   Toon additions: `hat: 'long'` (+ `hatBack: true`, `hairColor`) for long hair, `hat: 'police'`; props `phone`, `knife`, `flashlight`.
 - Word anchors: `W('His')`, `W('A')`, `W('And')`, `W('Her')` hit an EARLIER occurrence than you think; count every
   match in words.json (a wrong one put the flashback 12 s early).
+- `gomulu` (English buried-alive, 65.1 s): CEMETERY (x 0, a diorama: grass top plus a cut earth face at z 0 with holes for
+  two coffins, `dyn.patch` hides the lower one) and HOSPITAL (x 200, bed, monitor, sheet, "3 DAYS EARLIER").
+  Lying characters: `lie()` sets `rotation.y = 0` and `rotation.z = PI/2` (otherwise the card turns to the camera); `stand()` undoes it.
+  Coffin close-ups use camera `roll: 90`; reach a roll change with `move: 'whip'`, a glide looks crooked.
+  Prop `shovel` added. The script's closing "SUBSCRIBE" is not spoken, so it is an overlay button at the end.
+  JS: write `-((x) ** 2)`, not `-(x) ** 2` (that is a syntax error and the page renders nothing).
