@@ -1,0 +1,945 @@
+{
+ "words": [
+  {
+   "word": "This",
+   "start": 0.0,
+   "end": 0.33
+  },
+  {
+   "word": "man",
+   "start": 0.33,
+   "end": 0.66
+  },
+  {
+   "word": "did",
+   "start": 0.66,
+   "end": 0.85
+  },
+  {
+   "word": "something",
+   "start": 0.85,
+   "end": 1.32
+  },
+  {
+   "word": "nobody",
+   "start": 1.32,
+   "end": 2.0
+  },
+  {
+   "word": "in",
+   "start": 2.0,
+   "end": 2.1
+  },
+  {
+   "word": "human",
+   "start": 2.1,
+   "end": 2.55
+  },
+  {
+   "word": "history",
+   "start": 2.55,
+   "end": 3.14
+  },
+  {
+   "word": "had",
+   "start": 3.14,
+   "end": 3.53
+  },
+  {
+   "word": "ever",
+   "start": 3.53,
+   "end": 3.82
+  },
+  {
+   "word": "done.",
+   "start": 3.82,
+   "end": 4.27
+  },
+  {
+   "word": "He",
+   "start": 4.84,
+   "end": 4.99
+  },
+  {
+   "word": "escaped",
+   "start": 4.99,
+   "end": 5.7
+  },
+  {
+   "word": "his",
+   "start": 5.7,
+   "end": 5.97
+  },
+  {
+   "word": "own",
+   "start": 5.97,
+   "end": 6.37
+  },
+  {
+   "word": "funeral.",
+   "start": 6.37,
+   "end": 7.14
+  },
+  {
+   "word": "Three",
+   "start": 7.84,
+   "end": 8.11
+  },
+  {
+   "word": "days",
+   "start": 8.11,
+   "end": 8.39
+  },
+  {
+   "word": "earlier,",
+   "start": 8.39,
+   "end": 8.71
+  },
+  {
+   "word": "doctors",
+   "start": 9.02,
+   "end": 9.48
+  },
+  {
+   "word": "had",
+   "start": 9.48,
+   "end": 9.59
+  },
+  {
+   "word": "declared",
+   "start": 9.59,
+   "end": 9.99
+  },
+  {
+   "word": "him",
+   "start": 9.99,
+   "end": 10.16
+  },
+  {
+   "word": "dead",
+   "start": 10.16,
+   "end": 10.68
+  },
+  {
+   "word": "after",
+   "start": 10.68,
+   "end": 11.05
+  },
+  {
+   "word": "a",
+   "start": 11.05,
+   "end": 11.08
+  },
+  {
+   "word": "terrible",
+   "start": 11.08,
+   "end": 11.69
+  },
+  {
+   "word": "accident.",
+   "start": 11.69,
+   "end": 12.29
+  },
+  {
+   "word": "His",
+   "start": 12.84,
+   "end": 13.03
+  },
+  {
+   "word": "family",
+   "start": 13.03,
+   "end": 13.45
+  },
+  {
+   "word": "buried",
+   "start": 13.45,
+   "end": 13.85
+  },
+  {
+   "word": "him",
+   "start": 13.85,
+   "end": 14.13
+  },
+  {
+   "word": "in",
+   "start": 14.13,
+   "end": 14.32
+  },
+  {
+   "word": "a",
+   "start": 14.32,
+   "end": 14.36
+  },
+  {
+   "word": "sealed",
+   "start": 14.36,
+   "end": 14.86
+  },
+  {
+   "word": "coffin.",
+   "start": 14.86,
+   "end": 15.42
+  },
+  {
+   "word": "But",
+   "start": 15.98,
+   "end": 16.1
+  },
+  {
+   "word": "there",
+   "start": 16.1,
+   "end": 16.22
+  },
+  {
+   "word": "was",
+   "start": 16.22,
+   "end": 16.39
+  },
+  {
+   "word": "one",
+   "start": 16.39,
+   "end": 16.7
+  },
+  {
+   "word": "problem.",
+   "start": 16.7,
+   "end": 17.23
+  },
+  {
+   "word": "He",
+   "start": 17.79,
+   "end": 17.93
+  },
+  {
+   "word": "wasn't",
+   "start": 17.93,
+   "end": 18.48
+  },
+  {
+   "word": "dead.",
+   "start": 18.48,
+   "end": 18.92
+  },
+  {
+   "word": "He",
+   "start": 19.48,
+   "end": 19.58
+  },
+  {
+   "word": "woke",
+   "start": 19.58,
+   "end": 19.91
+  },
+  {
+   "word": "up",
+   "start": 19.91,
+   "end": 20.28
+  },
+  {
+   "word": "underground,",
+   "start": 20.28,
+   "end": 21.15
+  },
+  {
+   "word": "trapped",
+   "start": 21.32,
+   "end": 21.82
+  },
+  {
+   "word": "inside",
+   "start": 21.82,
+   "end": 22.19
+  },
+  {
+   "word": "his",
+   "start": 22.19,
+   "end": 22.34
+  },
+  {
+   "word": "coffin,",
+   "start": 22.34,
+   "end": 22.81
+  },
+  {
+   "word": "with",
+   "start": 23.05,
+   "end": 23.22
+  },
+  {
+   "word": "barely",
+   "start": 23.22,
+   "end": 23.64
+  },
+  {
+   "word": "enough",
+   "start": 23.64,
+   "end": 23.9
+  },
+  {
+   "word": "air",
+   "start": 24.01,
+   "end": 24.25
+  },
+  {
+   "word": "to",
+   "start": 24.25,
+   "end": 24.37
+  },
+  {
+   "word": "breathe.",
+   "start": 24.37,
+   "end": 24.82
+  },
+  {
+   "word": "He",
+   "start": 25.52,
+   "end": 25.61
+  },
+  {
+   "word": "screamed,",
+   "start": 25.61,
+   "end": 26.4
+  },
+  {
+   "word": "kicked,",
+   "start": 26.59,
+   "end": 27.04
+  },
+  {
+   "word": "and",
+   "start": 27.04,
+   "end": 27.16
+  },
+  {
+   "word": "scratched",
+   "start": 27.16,
+   "end": 27.8
+  },
+  {
+   "word": "the",
+   "start": 27.8,
+   "end": 27.89
+  },
+  {
+   "word": "wooden",
+   "start": 27.89,
+   "end": 28.14
+  },
+  {
+   "word": "walls",
+   "start": 28.14,
+   "end": 28.64
+  },
+  {
+   "word": "until",
+   "start": 28.83,
+   "end": 29.08
+  },
+  {
+   "word": "his",
+   "start": 29.08,
+   "end": 29.24
+  },
+  {
+   "word": "hands",
+   "start": 29.24,
+   "end": 29.67
+  },
+  {
+   "word": "started",
+   "start": 29.67,
+   "end": 30.09
+  },
+  {
+   "word": "bleeding.",
+   "start": 30.09,
+   "end": 30.72
+  },
+  {
+   "word": "Nobody",
+   "start": 31.28,
+   "end": 31.84
+  },
+  {
+   "word": "could",
+   "start": 31.84,
+   "end": 32.03
+  },
+  {
+   "word": "hear",
+   "start": 32.03,
+   "end": 32.27
+  },
+  {
+   "word": "him.",
+   "start": 32.27,
+   "end": 32.62
+  },
+  {
+   "word": "Then,",
+   "start": 33.29,
+   "end": 33.74
+  },
+  {
+   "word": "suddenly,",
+   "start": 33.99,
+   "end": 34.6
+  },
+  {
+   "word": "he",
+   "start": 34.93,
+   "end": 35.03
+  },
+  {
+   "word": "heard",
+   "start": 35.03,
+   "end": 35.37
+  },
+  {
+   "word": "something",
+   "start": 35.37,
+   "end": 35.82
+  },
+  {
+   "word": "outside.",
+   "start": 35.82,
+   "end": 36.5
+  },
+  {
+   "word": "Someone",
+   "start": 37.04,
+   "end": 37.64
+  },
+  {
+   "word": "was",
+   "start": 37.81,
+   "end": 37.97
+  },
+  {
+   "word": "digging.",
+   "start": 37.97,
+   "end": 38.54
+  },
+  {
+   "word": "He",
+   "start": 39.17,
+   "end": 39.26
+  },
+  {
+   "word": "stopped",
+   "start": 39.26,
+   "end": 39.61
+  },
+  {
+   "word": "screaming",
+   "start": 39.61,
+   "end": 40.24
+  },
+  {
+   "word": "and",
+   "start": 40.48,
+   "end": 40.64
+  },
+  {
+   "word": "listened.",
+   "start": 40.64,
+   "end": 41.17
+  },
+  {
+   "word": "A",
+   "start": 41.73,
+   "end": 41.78
+  },
+  {
+   "word": "few",
+   "start": 41.78,
+   "end": 42.01
+  },
+  {
+   "word": "seconds",
+   "start": 42.01,
+   "end": 42.39
+  },
+  {
+   "word": "later,",
+   "start": 42.39,
+   "end": 42.79
+  },
+  {
+   "word": "a",
+   "start": 43.13,
+   "end": 43.22
+  },
+  {
+   "word": "voice",
+   "start": 43.22,
+   "end": 43.67
+  },
+  {
+   "word": "whispered:",
+   "start": 43.67,
+   "end": 44.24
+  },
+  {
+   "word": "\"You're",
+   "start": 44.59,
+   "end": 44.7
+  },
+  {
+   "word": "not",
+   "start": 44.7,
+   "end": 44.92
+  },
+  {
+   "word": "supposed",
+   "start": 44.92,
+   "end": 45.32
+  },
+  {
+   "word": "to",
+   "start": 45.32,
+   "end": 45.38
+  },
+  {
+   "word": "wake",
+   "start": 45.38,
+   "end": 45.64
+  },
+  {
+   "word": "up",
+   "start": 45.64,
+   "end": 45.82
+  },
+  {
+   "word": "yet.\"",
+   "start": 45.82,
+   "end": 46.19
+  },
+  {
+   "word": "The",
+   "start": 46.59,
+   "end": 46.7
+  },
+  {
+   "word": "digging",
+   "start": 46.7,
+   "end": 47.13
+  },
+  {
+   "word": "stopped.",
+   "start": 47.13,
+   "end": 47.71
+  },
+  {
+   "word": "Then",
+   "start": 48.35,
+   "end": 48.75
+  },
+  {
+   "word": "he",
+   "start": 48.93,
+   "end": 49.02
+  },
+  {
+   "word": "heard",
+   "start": 49.02,
+   "end": 49.27
+  },
+  {
+   "word": "three",
+   "start": 49.27,
+   "end": 49.7
+  },
+  {
+   "word": "knocks",
+   "start": 49.7,
+   "end": 50.16
+  },
+  {
+   "word": "from",
+   "start": 50.16,
+   "end": 50.34
+  },
+  {
+   "word": "inside",
+   "start": 50.34,
+   "end": 50.94
+  },
+  {
+   "word": "the",
+   "start": 50.94,
+   "end": 51.03
+  },
+  {
+   "word": "coffin.",
+   "start": 51.03,
+   "end": 51.56
+  },
+  {
+   "word": "He",
+   "start": 52.19,
+   "end": 52.28
+  },
+  {
+   "word": "froze.",
+   "start": 52.28,
+   "end": 52.93
+  },
+  {
+   "word": "Because",
+   "start": 53.44,
+   "end": 53.72
+  },
+  {
+   "word": "the",
+   "start": 53.72,
+   "end": 53.8
+  },
+  {
+   "word": "knocks",
+   "start": 53.8,
+   "end": 54.23
+  },
+  {
+   "word": "weren't",
+   "start": 54.23,
+   "end": 54.61
+  },
+  {
+   "word": "coming",
+   "start": 54.61,
+   "end": 54.99
+  },
+  {
+   "word": "from",
+   "start": 54.99,
+   "end": 55.23
+  },
+  {
+   "word": "outside.",
+   "start": 55.3,
+   "end": 55.99
+  },
+  {
+   "word": "They",
+   "start": 56.44,
+   "end": 56.51
+  },
+  {
+   "word": "were",
+   "start": 56.51,
+   "end": 56.62
+  },
+  {
+   "word": "coming",
+   "start": 56.62,
+   "end": 57.14
+  },
+  {
+   "word": "from",
+   "start": 57.26,
+   "end": 57.45
+  },
+  {
+   "word": "beneath",
+   "start": 57.45,
+   "end": 57.96
+  },
+  {
+   "word": "him.",
+   "start": 57.96,
+   "end": 58.23
+  },
+  {
+   "word": "He",
+   "start": 58.92,
+   "end": 59.03
+  },
+  {
+   "word": "desperately",
+   "start": 59.03,
+   "end": 59.71
+  },
+  {
+   "word": "started",
+   "start": 59.71,
+   "end": 60.19
+  },
+  {
+   "word": "digging",
+   "start": 60.19,
+   "end": 60.56
+  },
+  {
+   "word": "through",
+   "start": 60.56,
+   "end": 60.76
+  },
+  {
+   "word": "the",
+   "start": 60.76,
+   "end": 60.84
+  },
+  {
+   "word": "coffin",
+   "start": 60.84,
+   "end": 61.22
+  },
+  {
+   "word": "floor.",
+   "start": 61.22,
+   "end": 61.75
+  },
+  {
+   "word": "And",
+   "start": 62.17,
+   "end": 62.27
+  },
+  {
+   "word": "when",
+   "start": 62.27,
+   "end": 62.4
+  },
+  {
+   "word": "he",
+   "start": 62.4,
+   "end": 62.52
+  },
+  {
+   "word": "finally",
+   "start": 62.52,
+   "end": 63.12
+  },
+  {
+   "word": "broke",
+   "start": 63.12,
+   "end": 63.43
+  },
+  {
+   "word": "through...",
+   "start": 63.43,
+   "end": 63.9
+  },
+  {
+   "word": "He",
+   "start": 64.39,
+   "end": 64.53
+  },
+  {
+   "word": "found",
+   "start": 64.53,
+   "end": 64.93
+  },
+  {
+   "word": "another",
+   "start": 64.93,
+   "end": 65.43
+  },
+  {
+   "word": "coffin",
+   "start": 65.43,
+   "end": 65.96
+  },
+  {
+   "word": "directly",
+   "start": 66.01,
+   "end": 66.68
+  },
+  {
+   "word": "underneath",
+   "start": 66.68,
+   "end": 67.18
+  },
+  {
+   "word": "his.",
+   "start": 67.18,
+   "end": 67.64
+  },
+  {
+   "word": "It",
+   "start": 68.13,
+   "end": 68.25
+  },
+  {
+   "word": "had",
+   "start": 68.25,
+   "end": 68.49
+  },
+  {
+   "word": "his",
+   "start": 68.49,
+   "end": 68.7
+  },
+  {
+   "word": "name",
+   "start": 68.7,
+   "end": 69.08
+  },
+  {
+   "word": "on",
+   "start": 69.08,
+   "end": 69.19
+  },
+  {
+   "word": "it.",
+   "start": 69.19,
+   "end": 69.48
+  },
+  {
+   "word": "And",
+   "start": 70.0,
+   "end": 70.12
+  },
+  {
+   "word": "inside",
+   "start": 70.12,
+   "end": 70.8
+  },
+  {
+   "word": "was",
+   "start": 70.99,
+   "end": 71.13
+  },
+  {
+   "word": "a",
+   "start": 71.13,
+   "end": 71.16
+  },
+  {
+   "word": "recording",
+   "start": 71.16,
+   "end": 71.75
+  },
+  {
+   "word": "of",
+   "start": 71.75,
+   "end": 71.83
+  },
+  {
+   "word": "his",
+   "start": 71.83,
+   "end": 72.03
+  },
+  {
+   "word": "own",
+   "start": 72.03,
+   "end": 72.38
+  },
+  {
+   "word": "voice",
+   "start": 72.38,
+   "end": 72.88
+  },
+  {
+   "word": "saying:",
+   "start": 73.02,
+   "end": 73.49
+  },
+  {
+   "word": "\"Whatever",
+   "start": 73.9,
+   "end": 74.2
+  },
+  {
+   "word": "you",
+   "start": 74.2,
+   "end": 74.39
+  },
+  {
+   "word": "do,",
+   "start": 74.39,
+   "end": 74.72
+  },
+  {
+   "word": "don't",
+   "start": 75.18,
+   "end": 75.47
+  },
+  {
+   "word": "let",
+   "start": 75.47,
+   "end": 75.68
+  },
+  {
+   "word": "them",
+   "start": 75.68,
+   "end": 75.88
+  },
+  {
+   "word": "bury",
+   "start": 75.88,
+   "end": 76.22
+  },
+  {
+   "word": "you",
+   "start": 76.22,
+   "end": 76.39
+  },
+  {
+   "word": "twice.\"",
+   "start": 76.39,
+   "end": 77.04
+  },
+  {
+   "word": "Because",
+   "start": 77.65,
+   "end": 77.99
+  },
+  {
+   "word": "this",
+   "start": 77.99,
+   "end": 78.29
+  },
+  {
+   "word": "man",
+   "start": 78.29,
+   "end": 78.67
+  },
+  {
+   "word": "did",
+   "start": 78.67,
+   "end": 78.86
+  },
+  {
+   "word": "something",
+   "start": 78.86,
+   "end": 79.35
+  },
+  {
+   "word": "nobody",
+   "start": 79.35,
+   "end": 80.04
+  },
+  {
+   "word": "in",
+   "start": 80.04,
+   "end": 80.13
+  },
+  {
+   "word": "human",
+   "start": 80.13,
+   "end": 80.6
+  },
+  {
+   "word": "history",
+   "start": 80.6,
+   "end": 81.16
+  },
+  {
+   "word": "had",
+   "start": 81.16,
+   "end": 81.62
+  },
+  {
+   "word": "ever",
+   "start": 81.62,
+   "end": 81.91
+  },
+  {
+   "word": "done.",
+   "start": 81.91,
+   "end": 82.37
+  }
+ ],
+ "duration": 82.521
+}

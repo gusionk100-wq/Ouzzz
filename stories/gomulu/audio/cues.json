@@ -1,0 +1,205 @@
+{
+ "DUR": 65.66666666666667,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 6.17,
+   "type": "section",
+   "name": "hospital"
+  },
+  {
+   "t": 10.49,
+   "type": "section",
+   "name": "funeral"
+  },
+  {
+   "t": 14.24,
+   "type": "section",
+   "name": "wake"
+  },
+  {
+   "t": 20.42,
+   "type": "section",
+   "name": "panic"
+  },
+  {
+   "t": 25.16,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 29.27,
+   "type": "section",
+   "name": "dig"
+  },
+  {
+   "t": 37.48,
+   "type": "section",
+   "name": "knock"
+  },
+  {
+   "t": 41.35,
+   "type": "section",
+   "name": "beneath"
+  },
+  {
+   "t": 50.43,
+   "type": "section",
+   "name": "reveal"
+  },
+  {
+   "t": 58,
+   "type": "section",
+   "name": "voice"
+  },
+  {
+   "t": 60.74,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 3.94,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.02,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.34,
+   "type": "whoosh"
+  },
+  {
+   "t": 20.27,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.01,
+   "type": "whoosh"
+  },
+  {
+   "t": 29.12,
+   "type": "whoosh"
+  },
+  {
+   "t": 30.69,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.44,
+   "type": "whoosh"
+  },
+  {
+   "t": 37.33,
+   "type": "whoosh"
+  },
+  {
+   "t": 60.59,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.47,
+   "type": "beep",
+   "dur": 2.0600000000000005
+  },
+  {
+   "t": 8.23,
+   "type": "flat",
+   "dur": 2
+  },
+  {
+   "t": 11.94,
+   "type": "thud"
+  },
+  {
+   "t": 14.22,
+   "type": "boom"
+  },
+  {
+   "t": 15.38,
+   "type": "breath",
+   "dur": 5.040000000000001
+  },
+  {
+   "t": 20.44,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 21.28,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 21.79,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 21.97,
+   "type": "scratch",
+   "dur": 2.2
+  },
+  {
+   "t": 25.16,
+   "type": "wind",
+   "dur": 5.109999999999999
+  },
+  {
+   "t": 27.34,
+   "type": "dig",
+   "dur": 9.410000000000004
+  },
+  {
+   "t": 38.65,
+   "type": "knock",
+   "g": 1.2
+  },
+  {
+   "t": 38.99,
+   "type": "knock",
+   "g": 1.2
+  },
+  {
+   "t": 39.26,
+   "type": "knock",
+   "g": 1.2
+  },
+  {
+   "t": 40.6,
+   "type": "boom",
+   "g": 0.7
+  },
+  {
+   "t": 44.74,
+   "type": "boom"
+  },
+  {
+   "t": 45.7,
+   "type": "scratch",
+   "dur": 2.6
+  },
+  {
+   "t": 49.67,
+   "type": "crack"
+  },
+  {
+   "t": 55.2,
+   "type": "tape",
+   "dur": 5.540000000000004
+  },
+  {
+   "t": 60.07,
+   "type": "boom"
+  },
+  {
+   "t": 60.69,
+   "type": "rise",
+   "dur": 1.2
+  }
+ ]
+}

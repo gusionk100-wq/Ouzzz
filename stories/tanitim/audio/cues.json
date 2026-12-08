@@ -1,0 +1,147 @@
+{
+ "DUR": 40.96666666666667,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "intro"
+  },
+  {
+   "t": 1.69,
+   "type": "section",
+   "name": "name"
+  },
+  {
+   "t": 4.33,
+   "type": "section",
+   "name": "talk"
+  },
+  {
+   "t": 12.46,
+   "type": "section",
+   "name": "topics"
+  },
+  {
+   "t": 17.943,
+   "type": "section",
+   "name": "wow"
+  },
+  {
+   "t": 19.367,
+   "type": "section",
+   "name": "talk2"
+  },
+  {
+   "t": 22.58,
+   "type": "section",
+   "name": "open"
+  },
+  {
+   "t": 26.38,
+   "type": "section",
+   "name": "you"
+  },
+  {
+   "t": 31.97,
+   "type": "section",
+   "name": "first"
+  },
+  {
+   "t": 37.06,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 1.54,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.18,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.91,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.91,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.108,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.217,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.43,
+   "type": "whoosh"
+  },
+  {
+   "t": 26.23,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.82,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.663,
+   "type": "whoosh"
+  },
+  {
+   "t": 36.91,
+   "type": "whoosh"
+  },
+  {
+   "t": 0.07,
+   "type": "pop"
+  },
+  {
+   "t": 2.19,
+   "type": "sparkle"
+  },
+  {
+   "t": 14.11,
+   "type": "pop"
+  },
+  {
+   "t": 15.11,
+   "type": "pop"
+  },
+  {
+   "t": 16.308,
+   "type": "pop"
+  },
+  {
+   "t": 17.963,
+   "type": "boing"
+  },
+  {
+   "t": 24.53,
+   "type": "sparkle"
+  },
+  {
+   "t": 33.913,
+   "type": "pop"
+  },
+  {
+   "t": 34.507,
+   "type": "click"
+  },
+  {
+   "t": 34.707,
+   "type": "bell"
+  },
+  {
+   "t": 39.125,
+   "type": "confetti"
+  },
+  {
+   "t": 39.125,
+   "type": "sparkle"
+  }
+ ]
+}

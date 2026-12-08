@@ -38,3 +38,26 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
 - `is-odasi` (Turkish, sample of the original repo)
 - `unutulan` (English sci-fi, 52.7 s): LAB set (x 0, also shown as an "old recording" with an overlay) and CITY set
   (x 200, night street with creature sprites). Reuse these sets for sequels; that is far cheaper than new sets.
+- `bodrum` (English horror, 56.8 s): HOUSE (x 0, night living room, basement door with a sconce, phone held by an Arm3D),
+  BASEMENT (x 100, stone cellar + stairs, also a sepia "3 YEARS AGO" memory) and OUTSIDE (x 200, house front, police car).
+  Toon additions: `hat: 'long'` (+ `hatBack: true`, `hairColor`) for long hair, `hat: 'police'`; props `phone`, `knife`, `flashlight`.
+- Word anchors: `W('His')`, `W('A')`, `W('And')`, `W('Her')` hit an EARLIER occurrence than you think; count every
+  match in words.json (a wrong one put the flashback 12 s early).
+- `gomulu` (English buried-alive, 65.1 s): CEMETERY (x 0, a diorama: grass top plus a cut earth face at z 0 with holes for
+  two coffins, `dyn.patch` hides the lower one) and HOSPITAL (x 200, bed, monitor, sheet, "3 DAYS EARLIER").
+  Lying characters: `lie()` sets `rotation.y = 0` and `rotation.z = PI/2` (otherwise the card turns to the camera); `stand()` undoes it.
+  Coffin close-ups use camera `roll: 90`; reach a roll change with `move: 'whip'`, a glide looks crooked.
+  Prop `shovel` added. The script's closing "SUBSCRIBE" is not spoken, so it is an overlay button at the end.
+  JS: write `-((x) ** 2)`, not `-(x) ** 2` (that is a syntax error and the page renders nothing).
+- `tanitim` (Turkish channel intro "Tuğçe'nin Laf Salatası", 41 s): one STUDY set (bookshelf, wall sign, desk with globe /
+  flask / atom, window + telescope, planet mobile). Toon additions: `hat: 'wavy'` (long wavy hair drawn BEHIND the body,
+  front cap with a side parting), `earrings`, `boots`, `skirt` (+`skirtH`), `neckTrim`; expression `talk` (dot eyes + smile).
+  Overlays: logo bubble, topic stickers, "?!", ABONE OL button + bell + cursor click, confetti.
+- **Turkish timings offline:** `python tools/hizala_tr.py voice.wav script.txt words.json` (no Whisper). It matches the
+  pauses to word boundaries by comparing syllable counts with loudness peaks; check the printed "pause after" list.
+- `belge` (English thriller, 2 parts in ONE video, 193 s; the user cuts at "Follow for Part 2"): HOUSE (x 0), CALLER (x 100),
+  STREET (x 200), LOBBY (x 300, also the grey CCTV "REC"/"LIVE" view via an overlay), ROOM (x 400, interrogation, lights out
+  then a red emergency light that fades in), LAB (x 500, 48 pods). Cues use word INDICES (`T(i)`), not `W()`.
+  Lessons: `CamPath` glide keys END at `t` (`dur` before it); default drift .12 m/s slides long close-ups off frame
+  (use `drift: .04`); a card behind transparent glass must be on layer 0 (the character depth pass treats glass as solid);
+  `place()` does not reset `rotation.z`, so reset it after laying a card flat. Toon additions: `scar`, `p.back`, props `gun`, `paper`.

@@ -1,0 +1,405 @@
+{
+ "words": [
+  {
+   "word": "Selam!",
+   "start": 0.07,
+   "end": 0.47
+  },
+  {
+   "word": "Ben",
+   "start": 0.77,
+   "end": 0.997
+  },
+  {
+   "word": "Tuğçe.",
+   "start": 0.997,
+   "end": 1.45
+  },
+  {
+   "word": "Burası",
+   "start": 1.69,
+   "end": 2.257
+  },
+  {
+   "word": "da",
+   "start": 2.257,
+   "end": 2.447
+  },
+  {
+   "word": "Tuğçe'nin",
+   "start": 2.447,
+   "end": 3.014
+  },
+  {
+   "word": "Laf",
+   "start": 3.014,
+   "end": 3.203
+  },
+  {
+   "word": "Salatası!",
+   "start": 3.203,
+   "end": 3.96
+  },
+  {
+   "word": "Şimdi",
+   "start": 4.33,
+   "end": 4.74
+  },
+  {
+   "word": "şöyle,",
+   "start": 4.74,
+   "end": 5.15
+  },
+  {
+   "word": "ben",
+   "start": 5.41,
+   "end": 5.583
+  },
+  {
+   "word": "merak",
+   "start": 5.583,
+   "end": 5.929
+  },
+  {
+   "word": "etmeyi,",
+   "start": 5.929,
+   "end": 6.449
+  },
+  {
+   "word": "araştırmayı",
+   "start": 6.449,
+   "end": 7.315
+  },
+  {
+   "word": "ve",
+   "start": 7.315,
+   "end": 7.488
+  },
+  {
+   "word": "öğrendiğim",
+   "start": 7.488,
+   "end": 8.181
+  },
+  {
+   "word": "ilginç",
+   "start": 8.181,
+   "end": 8.527
+  },
+  {
+   "word": "şeyleri",
+   "start": 8.527,
+   "end": 9.046
+  },
+  {
+   "word": "başkalarına",
+   "start": 9.046,
+   "end": 9.912
+  },
+  {
+   "word": "anlatmayı",
+   "start": 9.912,
+   "end": 10.605
+  },
+  {
+   "word": "biraz",
+   "start": 10.605,
+   "end": 10.951
+  },
+  {
+   "word": "fazla",
+   "start": 10.951,
+   "end": 11.297
+  },
+  {
+   "word": "seviyorum.",
+   "start": 11.297,
+   "end": 11.99
+  },
+  {
+   "word": "O",
+   "start": 12.46,
+   "end": 12.66
+  },
+  {
+   "word": "yüzden",
+   "start": 12.66,
+   "end": 13.06
+  },
+  {
+   "word": "burada",
+   "start": 13.06,
+   "end": 13.66
+  },
+  {
+   "word": "bazen",
+   "start": 13.66,
+   "end": 14.06
+  },
+  {
+   "word": "bilimden,",
+   "start": 14.06,
+   "end": 14.66
+  },
+  {
+   "word": "bazen",
+   "start": 14.66,
+   "end": 15.06
+  },
+  {
+   "word": "tarihten,",
+   "start": 15.06,
+   "end": 15.66
+  },
+  {
+   "word": "bazen",
+   "start": 15.83,
+   "end": 16.258
+  },
+  {
+   "word": "uzaydan,",
+   "start": 16.258,
+   "end": 16.9
+  },
+  {
+   "word": "bazen",
+   "start": 17.05,
+   "end": 17.348
+  },
+  {
+   "word": "de",
+   "start": 17.348,
+   "end": 17.497
+  },
+  {
+   "word": "duyunca",
+   "start": 17.497,
+   "end": 17.943
+  },
+  {
+   "word": "\"Yok",
+   "start": 17.943,
+   "end": 18.092
+  },
+  {
+   "word": "artık,",
+   "start": 18.092,
+   "end": 18.39
+  },
+  {
+   "word": "gerçekten",
+   "start": 18.52,
+   "end": 19.155
+  },
+  {
+   "word": "mi?\"",
+   "start": 19.155,
+   "end": 19.367
+  },
+  {
+   "word": "diyeceğiniz",
+   "start": 19.367,
+   "end": 20.426
+  },
+  {
+   "word": "şeylerden",
+   "start": 20.426,
+   "end": 21.061
+  },
+  {
+   "word": "konuşacağız.",
+   "start": 21.061,
+   "end": 22.12
+  },
+  {
+   "word": "Kısacası",
+   "start": 22.58,
+   "end": 23.242
+  },
+  {
+   "word": "konumuz",
+   "start": 23.242,
+   "end": 23.738
+  },
+  {
+   "word": "belli",
+   "start": 23.738,
+   "end": 24.069
+  },
+  {
+   "word": "değil,",
+   "start": 24.069,
+   "end": 24.4
+  },
+  {
+   "word": "merakımızın",
+   "start": 24.53,
+   "end": 25.397
+  },
+  {
+   "word": "sınırı",
+   "start": 25.397,
+   "end": 25.917
+  },
+  {
+   "word": "yok!",
+   "start": 25.917,
+   "end": 26.09
+  },
+  {
+   "word": "Eğer",
+   "start": 26.38,
+   "end": 26.703
+  },
+  {
+   "word": "sen",
+   "start": 26.703,
+   "end": 26.865
+  },
+  {
+   "word": "de",
+   "start": 26.865,
+   "end": 27.026
+  },
+  {
+   "word": "yeni",
+   "start": 27.026,
+   "end": 27.349
+  },
+  {
+   "word": "şeyler",
+   "start": 27.349,
+   "end": 27.672
+  },
+  {
+   "word": "öğrenmeyi",
+   "start": 27.672,
+   "end": 28.319
+  },
+  {
+   "word": "ve",
+   "start": 28.319,
+   "end": 28.48
+  },
+  {
+   "word": "ilginç",
+   "start": 28.48,
+   "end": 28.803
+  },
+  {
+   "word": "hikâyeler",
+   "start": 28.803,
+   "end": 29.45
+  },
+  {
+   "word": "keşfetmeyi",
+   "start": 29.45,
+   "end": 30.096
+  },
+  {
+   "word": "seviyorsan",
+   "start": 30.096,
+   "end": 30.742
+  },
+  {
+   "word": "doğru",
+   "start": 30.742,
+   "end": 31.065
+  },
+  {
+   "word": "yerdesin.",
+   "start": 31.065,
+   "end": 31.55
+  },
+  {
+   "word": "Bu",
+   "start": 31.97,
+   "end": 32.119
+  },
+  {
+   "word": "benim",
+   "start": 32.119,
+   "end": 32.416
+  },
+  {
+   "word": "ilk",
+   "start": 32.416,
+   "end": 32.564
+  },
+  {
+   "word": "videom,",
+   "start": 32.564,
+   "end": 33.01
+  },
+  {
+   "word": "o",
+   "start": 33.33,
+   "end": 33.491
+  },
+  {
+   "word": "yüzden",
+   "start": 33.491,
+   "end": 33.813
+  },
+  {
+   "word": "takip",
+   "start": 33.813,
+   "end": 34.135
+  },
+  {
+   "word": "edip",
+   "start": 34.135,
+   "end": 34.457
+  },
+  {
+   "word": "destek",
+   "start": 34.457,
+   "end": 34.779
+  },
+  {
+   "word": "olursanız",
+   "start": 34.779,
+   "end": 35.422
+  },
+  {
+   "word": "gerçekten",
+   "start": 35.422,
+   "end": 35.905
+  },
+  {
+   "word": "çok",
+   "start": 35.905,
+   "end": 36.066
+  },
+  {
+   "word": "sevinirim.",
+   "start": 36.066,
+   "end": 36.71
+  },
+  {
+   "word": "Hadi",
+   "start": 37.06,
+   "end": 37.344
+  },
+  {
+   "word": "bakalım,",
+   "start": 37.344,
+   "end": 37.77
+  },
+  {
+   "word": "laf",
+   "start": 37.95,
+   "end": 38.125
+  },
+  {
+   "word": "salatası",
+   "start": 38.125,
+   "end": 38.825
+  },
+  {
+   "word": "başlasın!",
+   "start": 38.825,
+   "end": 39.35
+  }
+ ],
+ "duration": 39.471
+}
