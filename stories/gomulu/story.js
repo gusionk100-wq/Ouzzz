@@ -75,7 +75,7 @@ const FX0 = -8, FX1 = 8, FY0 = -3.6;
 function earthTex() {
   const Wd = 2560, Ht = Math.round(2560 * (-FY0) / (FX1 - FX0)), [c, g] = cv(Wd, Ht), R = rng(31);
   const X = x => (x - FX0) / (FX1 - FX0) * Wd, Y = y => -y / (-FY0) * Ht;
-  const layers = [[0, '#5a7a5a'], [-.12, '#8a5e4a'], [-.75, '#a07658'], [-1.5, '#8a8aa8'], [-2.3, '#9a7a62'], [-3.0, '#7a7c9a'], [-3.6, '#7a7c9a']];
+  const layers = [[0, '#5a7a5a'], [-.12, '#8a5e4a'], [-.75, '#a07658'], [-1.5, '#8a8aa8'], [-2.3, '#9a7a62'], [-3.0, '#6a5450'], [-3.6, '#5a4644']];
   for (let i = 0; i < layers.length - 1; i++) {
     const [y0, col] = layers[i], y1 = layers[i + 1][0];
     g.fillStyle = D(col); g.beginPath(); g.moveTo(0, Y(y0));
@@ -94,8 +94,8 @@ function earthTex() {
   g.strokeStyle = D('#4a3028'); g.lineWidth = 4; g.strokeRect(sx0, Y(-.05), sx1 - sx0, Y(-1.42) - Y(-.05));
   // stones: pale blue-grey ovals with a thin outline
   for (let k = 0; k < 70; k++) {
-    const x = R() * Wd, y = Y(-.3 - R() * 3.2); if (x > X(-1.3) && x < X(1.3) && y < Y(-2.75)) continue;
-    const r = 8 + R() * 22; g.fillStyle = D(shade('#b8bcd8', .85 + R() * .25)); g.strokeStyle = D('#5a5c7a'); g.lineWidth = 3;
+    const x = R() * Wd, y = Y(-.3 - R() * 3.2); if (x > X(-1.6) && x < X(1.6) && y > Y(-1.6)) continue;
+    const r = 8 + R() * 22; g.fillStyle = D(shade('#8a7e78', .85 + R() * .25)); g.strokeStyle = D('#4a3e3a'); g.lineWidth = 3;
     g.beginPath(); g.ellipse(x, y, r * 1.4, r, R() * 3, 0, 6.29); g.fill(); g.stroke();
   }
   // roots from the grass
@@ -172,7 +172,7 @@ function coffin({ name = null, scratches = false } = {}) {
   for (let i = 0; i < 5; i++) g.boards.push(box(L / 5 - .006, .05, Dp, i % 2 ? wood : painted(woodTex({ base: '#7a4a32', plank: 96 })), -L / 2 + L / 10 + i * L / 5, .025, -Dp / 2, g));
   for (const s of [-1, 1]) box(.05, H, Dp, wood, s * (L / 2 - .025), H / 2, -Dp / 2, g);
   box(L - .1, .02, Dp - .08, inner, 0, .06, -Dp / 2, g);
-  const pillow = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 10), flat('#efe6d6')); pillow.scale.set(1.2, .35, 1.4); pillow.position.set(-.72, .12, -Dp / 2); g.add(pillow);
+  const pillow = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 10), flat('#efe6d6')); pillow.scale.set(1.2, .35, 1.4); pillow.position.set(-.72, .12, -Dp / 2);
   // the front panel (visible while the coffin is above ground or not yet "cut")
   g.front = new THREE.Group(); g.add(g.front);
   box(L, H, .04, wood, 0, H / 2, -.02, g.front);
@@ -318,7 +318,7 @@ function buildCemetery(scene) {
   dyn.phoneL = new THREE.PointLight('#cfe4ff', 0, 1.6, 1.6); L.add(dyn.phoneL);
   dyn.recL = new THREE.PointLight('#ff8050', 0, 1.2, 1.6); dyn.recL.position.set(.53, C2Y + .25, -.2); L.add(dyn.recL);
   dyn.c1L = new THREE.PointLight('#8a9aff', 1.2, 1.8, 1.6); dyn.c1L.position.set(0, C1Y + .4, .5); L.add(dyn.c1L);
-  dyn.c2L = new THREE.PointLight('#8a9aff', 0, 1.8, 1.6); dyn.c2L.position.set(0, C2Y + .35, .5); L.add(dyn.c2L);
+  dyn.c2L = new THREE.PointLight('#a8b0ff', 0, 1.0, 2); dyn.c2L.position.set(0, C2Y + .35, .5); L.add(dyn.c2L);
   scene.add(L); sets.cemetery = { g, L };
   shadows(g);
   sky.castShadow = sky.receiveShadow = false; moon.castShadow = false; ground.castShadow = false; fm.castShadow = false; dyn.patch.castShadow = false;
@@ -390,7 +390,7 @@ function cameraPath() {
   const keys = [
     // hook: a hand out of his grave -> down through the earth to the coffin -> his eyes
     { t: 0, pos: [.35, .8, 1.45], look: [-.3, .58, -.4], fov: 46, creep: .3, drift: .03 },
-    { t: t('human') + .05, dur: .6, pos: [0, -1.35, 2.3], look: [0, -1.72, -.35], fov: 50, creep: .3 },
+    { t: t('human') + .05, dur: .6, pos: [-.1, -1.6, 3.05], look: [-.1, -1.7, -.35], fov: 50, creep: .3 },
     { t: t('history') + .3, dur: .3, move: 'whip', roll: 90, pos: [-.4, -1.68, .78], look: [-.4, -1.68, -.35], fov: 42, creep: .3, drift: .02 },
     // he escaped his own funeral: out of the grave, in front of them all
     { t: t('escaped') - .1, dur: .32, move: 'whip', pos: [.6, 1.4, 3.6], look: [.1, 1.0, -1.4], fov: 50, creep: .27 },
@@ -403,24 +403,24 @@ function cameraPath() {
     { t: t('problem') - .2, dur: .9, pos: [.2, -.6, 4.4], look: [0, -1.2, -.5], fov: 50, creep: .25 },
     // he wasn't dead: his eyes open
     { t: t('wasnt') - .05, move: 'cut', roll: 90, pos: [-.4, -1.68, .74], look: [-.4, -1.68, -.35], fov: 40, creep: .35, drift: .02 },
-    { t: t('underground') - .1, dur: 1.0, pos: [.1, .9, 7.5], look: [0, -.9, -.6], fov: 50, creep: .25 },
+    { t: t('underground') - .1, dur: .34, move: 'whip', pos: [.1, .9, 7.5], look: [0, -.9, -.6], fov: 50, creep: .25 },
     { t: t('barely') - .1, dur: .3, move: 'whip', roll: 90, pos: [-.35, -1.68, .7], look: [-.35, -1.68, -.35], fov: 40, creep: .3, drift: .02 },
-    { t: t('screamed') - .1, dur: .3, move: 'whip', roll: 90, pos: [-.05, -1.68, 1.9], look: [-.05, -1.7, -.35], fov: 50, creep: .3 },
+    { t: t('screamed') - .1, dur: .3, move: 'whip', pos: [-.1, -1.62, 3.0], look: [-.1, -1.72, -.35], fov: 50, creep: .3 },
     // nobody could hear him: the empty graveyard at night
     { t: t('Nobody', 2) - .1, dur: .34, move: 'whip', pos: [2.6, 1.5, 4.2], look: [-.2, .6, -3.2], fov: 52, creep: .25 },
     // someone digging
-    { t: t('suddenly') - .05, dur: .8, pos: [0, -.7, 3.0], look: [0, -1.2, -.4], fov: 52, creep: .3 },
+    { t: t('suddenly') - .05, dur: .8, pos: [.3, -1.1, 3.9], look: [.1, -1.4, -.35], fov: 52, creep: .3 },
     { t: t('Someone') - .1, dur: .32, move: 'whip', pos: [3.4, 1.25, 1.9], look: [1.4, 1.0, -.8], fov: 50, creep: .27 },
     { t: t('stopped', 1) - .1, dur: .32, move: 'whip', roll: 90, pos: [-.4, -1.68, .74], look: [-.4, -1.68, -.35], fov: 40, creep: .3, drift: .02 },
     { t: t('few') - .08, dur: .32, move: 'whip', pos: [2.6, 1.35, 1.05], look: [1.5, 1.3, -1.05], fov: 46, creep: .3 },
-    { t: t('digging', 2) - .08, dur: .8, pos: [2.3, .75, 1.5], look: [1.6, .35, -.5], fov: 48, creep: .28 },
+    { t: t('digging', 2) - .08, dur: .8, pos: [3.4, 1.3, 2.8], look: [1.5, .85, -1.0], fov: 48, creep: .28 },
     // three knocks, he freezes; the knocks come from beneath
-    { t: t('Then', 2) - .08, dur: .3, move: 'whip', roll: 90, pos: [-.05, -1.68, 1.9], look: [-.05, -1.72, -.35], fov: 50, creep: .3 },
+    { t: t('Then', 2) - .08, dur: .3, move: 'whip', pos: [-.1, -1.62, 3.0], look: [-.1, -1.72, -.35], fov: 50, creep: .3 },
     { t: t('froze') - .04, move: 'cut', roll: 90, pos: [-.4, -1.68, .72], look: [-.4, -1.68, -.35], fov: 40, creep: .35 },
     { t: t('Because', 1) - .02, dur: .3, move: 'whip', pos: [0, -2.0, 3.0], look: [0, -2.2, -.4], fov: 50, creep: .3 },
     // he digs through the floor; breaks through
-    { t: t('desperately') - .05, dur: .3, move: 'whip', roll: 90, pos: [0, -1.85, 1.9], look: [0, -1.85, -.35], fov: 50, creep: .3 },
-    { t: t('found') - .08, dur: .3, move: 'whip', pos: [0, -2.2, 2.2], look: [0, -2.4, -.35], fov: 50, creep: .3 },
+    { t: t('desperately') - .05, dur: .3, move: 'whip', pos: [-.1, -1.95, 3.25], look: [-.1, -2.1, -.35], fov: 50, creep: .3 },
+    { t: t('found') - .08, dur: .3, move: 'whip', pos: [-.1, -2.1, 3.0], look: [-.1, -2.25, -.35], fov: 50, creep: .3 },
     { t: t('name') - .2, dur: .5, pos: [0, -2.05, 2.1], look: [0, -2.05, 0], fov: 38, creep: .35, drift: .02 },
     // the recording
     { t: t('inside', 3) - .05, dur: .5, pos: [.35, -2.45, .95], look: [.35, -2.55, -.4], fov: 44, creep: .3, drift: .02 },
@@ -520,7 +520,7 @@ export function frame(t, ctx) {
     dyn.c1.boards.forEach((b, i) => { b.visible = !(broke && (i === 1 || i === 2)); b.position.y = .025 + knock * .03 * (i % 2 ? 1 : -1); b.rotation.z = (i === 1 || i === 2) && t > T('broke') - .3 && !broke ? Math.sin(t * 50) * .05 : 0; });
     // the lower coffin: hidden in the earth until "beneath", its front opened at "inside"
     dyn.patch.visible = t < T('beneath') + .02;
-    dyn.c2.front.visible = t < T('inside', 3) + .1; dyn.c2.plate.visible = t > T('found') - .1;
+    dyn.c2.front.visible = t < T('inside', 3) - .55; dyn.c2.plate.visible = t > T('found') - .1;
     dyn.c2L.intensity = t > T('beneath') ? 2.6 : 0;
     const playing = t > T('voice', 2) - .3;
     dyn.rec.reels.forEach((r, i) => r.rotation.z = playing ? -t * 6 - i : 0); dyn.rec.led.visible = playing || fi % 30 < 15;
