@@ -20,7 +20,9 @@ Spoiler içerir (Veyron'un ihaneti): izleyiciye o bölümden önce sezdirilmez, 
 Eski zamanlardan kalma bir kötü; sonradan iyiye döndü. Veyron onu öldürdü, bunu kimse bilmiyor. Khaelor ölmeden önce
 kendi gözünü, beynini ve kalbini parçalara ayırdı. Arkhain, dedesine (Darius) bakmak için çalıştığı madende bu
 parçalardan birine denk geldi ve gücünün bir kısmını aldı: Arkhain'in gücü buradan gelir.
-Sahne: maden ve parça (göz / beyin / kalp) hikâyenin başlangıcı; Khaelor'un kendisi ancak geçmiş sahnesinde görünür.
+Sahne: maden ve parça (göz / beyin / kalp) hikâyenin başlangıcı; parçanın görünüşünü anlatı tarif eder, ona göre yapılır.
+Khaelor ölü: şimdiki zamanda hiç görünmez. İleriki bölümlerde onun anıları Arkhain'in zihninde canlanır; Khaelor yalnızca
+bu anı sahnelerinde görülür (anı görünümü: soluk renk, vinyet, hafif ışık sızıntısı; şimdiki zamandan hemen ayırt edilsin).
 
 Gruplar: Arkhain'in çevresi (Darius, Nyra, Elira, Silas; zamanla Kael) · Veyron'un tarafı (Draven).
 Kullanıcı yeni bağ yazdıkça buraya eklenir.
