@@ -31,6 +31,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
 - **Checks that paid off:** `node faces.mjs <name>` once, then 3-5 rounds of `--stills` at half scale covering every beat.
   Typical fixes: faces at 35-60 % height (captions at 70 %), props not in front of faces, characters not cut by the frame.
 - **Toon options added:** `hat: 'hair'` (with `hairColor`), `hat: 'hood'` + `hatBack: true` (with `hatColor`), `glasses: true`.
+- **16:9 (landscape):** `export const SIZE = [1920, 1080];` in the story's `story.js` (default is 1080x1920). Line widths and
+  caption size follow the short side, so the look stays the same. `export const CAPTION = { y: .85 }` moves the caption
+  (any `drawCaption` option). `--stills` sheets keep the video's aspect.
 - `voice/*.wav` and `out/` are git-ignored. Keep the user's voice out of commits unless they ask.
 
 ## Stories
