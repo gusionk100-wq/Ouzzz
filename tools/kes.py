@@ -1,0 +1,51 @@
+# kes.py - cut one drawing out of a character sheet (parchment background -> transparent PNG).
+#   python tools/kes.py sheet.jpg x0 y0 x1 y1 out.png [--pocket=x,y ...]   (x,y in box pixels: a closed gap to clear too)
+# Box in sheet pixels. Background = parchment-coloured regions that touch the box edge. The ink outline stops the fill,
+# so faces and hands (the same cream as the paper) stay. A closed gap (arm against body) is cleared only with --pocket.
+# The pencil hatching under the feet (a drawn ground shadow) is removed: we cast real shadows.
+import sys
+import numpy as np, cv2
+
+src, x0, y0, x1, y1, out = sys.argv[1], *map(int, sys.argv[2:6]), sys.argv[6]
+pockets = [tuple(map(int, a.split('=')[1].split(','))) for a in sys.argv[7:] if a.startswith('--pocket=')]
+im = cv2.imread(src, cv2.IMREAD_COLOR)[y0:y1, x0:x1]
+b, g, r = [im[..., i].astype(int) for i in range(3)]
+lum = (r * 3 + g * 6 + b) / 10
+paper = (lum > 150) & (r - b > 8) & (r - g < 34) & (r - g > 2)           # beige and the pale halo round a figure; not red flame
+ink = lum < 105
+# 1) parchment connected to the border, with the ink as a wall
+free = (paper & ~cv2.dilate(ink.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)).astype(np.uint8)
+n, lab = cv2.connectedComponents(free, connectivity=4)
+edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+bg = np.isin(lab, list(edge))
+# 2) the gap between the legs, closed off by the ground hatching: big paper pockets that reach the bottom of the box
+H = lab.shape[0]
+for k in range(1, n):
+    if k in edge: continue
+    yy = np.nonzero((lab == k).any(1))[0]
+    if yy.max() > H * .88 and yy.min() > H * .45 and (lab == k).sum() > 1500: bg |= lab == k
+# and closed gaps named on the command line
+for (px, py) in pockets:
+    if lab[py, px]: bg |= lab == lab[py, px]
+# 3) the parchment fringe around the ink (anti-aliasing): pale pixels next to background
+bg = cv2.dilate(bg.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & (paper | (lum > 140) & ~ink) | bg
+alpha = np.where(bg, 0, 255).astype(np.uint8)
+# keep only the biggest solid piece (and anything touching it): drops stray specks and the sheet's captions
+n2, lab2, st, _ = cv2.connectedComponentsWithStats((alpha > 0).astype(np.uint8), connectivity=8)
+if n2 > 1:
+    keep = np.zeros_like(alpha, bool)
+    big = st[1:, cv2.CC_STAT_AREA].max()
+    for k in range(1, n2):
+        if st[k, cv2.CC_STAT_AREA] > big * .02: keep |= lab2 == k
+    alpha[~keep] = 0
+# 4) ground hatching: in the bottom tenth of the figure keep only solid parts (boots), not thin pencil strokes
+ys = np.nonzero(alpha.max(1))[0]; gy = int(ys.max() - (ys.max() - ys.min()) * .1)
+solid = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+alpha[gy:] = np.minimum(alpha[gy:], cv2.dilate(solid, np.ones((3, 3), np.uint8))[gy:])
+alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
+ys, xs = np.nonzero(alpha > 8)
+pad = 6
+ya, yb, xa, xb = max(0, ys.min() - pad), ys.max() + pad, max(0, xs.min() - pad), xs.max() + pad
+rgba = np.dstack([im, alpha])[ya:yb, xa:xb]
+cv2.imwrite(out, rgba)
+print(out, rgba.shape[1], 'x', rgba.shape[0])
