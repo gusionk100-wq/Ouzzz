@@ -33,6 +33,19 @@ for k in range(1, n):
     if k in edge: continue
     yy = np.nonzero((lab == k).any(1))[0]
     if yy.max() > H * .88 and yy.min() > H * .45 and (lab == k).sum() > 1500: bg |= lab == k
+# 2b) closed gaps that are the sheet's own parchment (between an arm and the body): same beige as the open paper round
+# the figure and flat. A face or a white robe is whiter (r-b near 0) or shaded, so it stays. --keep-gaps turns this off.
+if '--keep-gaps' not in sys.argv and bg.sum() > 500:
+    ref = np.array([np.median(c[bg]) for c in (r, g, b)])
+    for k in range(1, n):
+        if k in edge: continue
+        m = lab == k
+        if m.sum() < 120 or bg[m].any(): continue
+        mc = np.array([r[m].mean(), g[m].mean(), b[m].mean()])
+        if not (np.abs(mc - ref).max() < 12 and (mc[0] - mc[2]) > (ref[0] - ref[2]) - 6 and lum[m].std() < 14): continue
+        f = np.pad(m, 1).astype(np.uint8); cv2.floodFill(f, None, (0, 0), 2)
+        if ((f[1:-1, 1:-1] == 0).sum()) > m.sum() * .01: continue          # something drawn inside (eyes, a mouth): a face
+        bg |= m
 # --pockets: every closed paper gap goes (armour sheets: no skin there), but not a white-hot glow core inside red
 if '--pockets' in sys.argv:
     for k in range(1, n):
