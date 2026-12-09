@@ -24,6 +24,15 @@ for k in range(1, n):
     if k in edge: continue
     yy = np.nonzero((lab == k).any(1))[0]
     if yy.max() > H * .88 and yy.min() > H * .45 and (lab == k).sum() > 1500: bg |= lab == k
+# --pockets: every closed paper gap goes (armour sheets: no skin there), but not a white-hot glow core inside red
+if '--pockets' in sys.argv:
+    for k in range(1, n):
+        if k in edge: continue
+        m = lab == k
+        if m.sum() < 250: continue
+        ring = cv2.dilate(m.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) & ~m
+        if (r[ring] - g[ring]).mean() > 38: continue
+        bg |= m
 # and closed gaps named on the command line
 for (px, py) in pockets:
     if lab[py, px]: bg |= lab == lab[py, px]
@@ -36,11 +45,15 @@ if n2 > 1:
     keep = np.zeros_like(alpha, bool)
     big = st[1:, cv2.CC_STAT_AREA].max()
     for k in range(1, n2):
+        w, h = st[k, cv2.CC_STAT_WIDTH], st[k, cv2.CC_STAT_HEIGHT]
+        if min(w, h) < 14 and max(w, h) > 8 * min(w, h): continue           # a ruled line of the sheet's frame
         if st[k, cv2.CC_STAT_AREA] > big * .02: keep |= lab2 == k
     alpha[~keep] = 0
-# 4) ground hatching: in the bottom eighth of the figure keep only solid parts (boots), not thin pencil strokes
-ys = np.nonzero(alpha.max(1))[0]; gy = int(ys.max() - (ys.max() - ys.min()) * .12)
-zone = alpha[gy:].copy(); zone[lum[gy:] > 135] = 0                         # paper and pale halo between the strokes go first
+ground = '--no-ground' not in sys.argv
+# 4) ground hatching (full figures only): in the bottom eighth of the figure keep only solid parts (boots), not thin pencil strokes
+ys = np.nonzero(alpha.max(1))[0]; gy = int(ys.max() - (ys.max() - ys.min()) * .12) if ground else alpha.shape[0]
+pale = (lum > 135) & (r - g < 40)                                            # paper and pale halo, not a red flame
+zone = alpha[gy:].copy(); zone[pale[gy:]] = 0                                # go first, between the strokes
 alpha[gy:] = zone
 solid = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
 alpha[gy:] = np.minimum(alpha[gy:], cv2.dilate(solid, np.ones((3, 3), np.uint8))[gy:])
