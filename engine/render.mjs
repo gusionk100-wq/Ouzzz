@@ -22,7 +22,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new'
 const page = await browser.newPage();
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.text()); });
-await page.setViewport({ width: 540, height: 960 });
+await page.setViewport({ width: 960, height: 960 });
 await page.goto(`http://127.0.0.1:${port}/engine/index.html?story=${story}&capture=1&scale=${scale}`, { waitUntil: 'load' });
 await page.waitForFunction(() => window.__ready, { timeout: 120000 });
 const meta = await page.evaluate(() => window.__meta);
@@ -39,12 +39,13 @@ if (args.stills) {
   const dir = path.join(OUT, 'stills'); fs.mkdirSync(dir, { recursive: true });
   const files = [];
   for (const t of times) { const f = path.join(dir, `s_${t.toFixed(2)}.png`); fs.writeFileSync(f, await grab(t)); files.push(f); }
+  const tw = meta.W >= meta.H ? 640 : 360, th = Math.round(tw * meta.H / meta.W / 2) * 2;   // thumbnail keeps the video's aspect
   const cols = Math.min(files.length, +(args.cols || 5)), rows = Math.ceil(files.length / cols);
   const inputs = files.flatMap(f => ['-i', f]);
-  const lay = files.map((_, i) => `${(i % cols) * 360}_${Math.floor(i / cols) * 640}`).join('|');
+  const lay = files.map((_, i) => `${(i % cols) * tw}_${Math.floor(i / cols) * th}`).join('|');
   const sheet = path.join(OUT, args.name || 'stills.jpg');
-  const scaleF = files.map((_, i) => `[${i}:v]scale=360:640[v${i}]`).join(';');
-  const filt = files.length === 1 ? `[0:v]scale=360:640` : `${scaleF};${files.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${files.length}:layout=${lay}:fill=black`;
+  const scaleF = files.map((_, i) => `[${i}:v]scale=${tw}:${th}[v${i}]`).join(';');
+  const filt = files.length === 1 ? `[0:v]scale=${tw}:${th}` : `${scaleF};${files.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${files.length}:layout=${lay}:fill=black`;
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', filt, '-q:v', '3', sheet]);
   console.log('sheet', sheet);
 } else {
