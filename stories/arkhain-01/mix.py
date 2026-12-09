@@ -205,6 +205,7 @@ def rms(x): return np.sqrt(np.mean(x[np.abs(x) > 1e-5] ** 2)) if np.any(np.abs(x
 vr = rms(voice)
 music *= (vr / rms(music)) * 10 ** (-17 / 20)
 amb *= (vr / rms(amb)) * 10 ** (-25 / 20)
+h1 = int(next(t for t, n in sec if n == 'home') * SR); amb[:h1] *= np.linspace(.3, .45, h1)   # the opening's fire: quieter (user)
 sfx *= (vr / max(rms(sfx), 1e-6)) * 10 ** (-12 / 20)
 mix = voice + music * duck + amb * (1 - .3 * np.clip(active, 0, 1)) + sfx
 fade = np.ones(N); fl = int(round(1.5 * SR)); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade
