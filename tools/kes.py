@@ -40,6 +40,8 @@ if n2 > 1:
     alpha[~keep] = 0
 # 4) ground hatching: in the bottom eighth of the figure keep only solid parts (boots), not thin pencil strokes
 ys = np.nonzero(alpha.max(1))[0]; gy = int(ys.max() - (ys.max() - ys.min()) * .12)
+zone = alpha[gy:].copy(); zone[lum[gy:] > 135] = 0                         # paper and pale halo between the strokes go first
+alpha[gy:] = zone
 solid = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
 alpha[gy:] = np.minimum(alpha[gy:], cv2.dilate(solid, np.ones((3, 3), np.uint8))[gy:])
 alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
