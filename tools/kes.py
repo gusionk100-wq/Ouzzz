@@ -38,9 +38,9 @@ if n2 > 1:
     for k in range(1, n2):
         if st[k, cv2.CC_STAT_AREA] > big * .02: keep |= lab2 == k
     alpha[~keep] = 0
-# 4) ground hatching: in the bottom tenth of the figure keep only solid parts (boots), not thin pencil strokes
-ys = np.nonzero(alpha.max(1))[0]; gy = int(ys.max() - (ys.max() - ys.min()) * .1)
-solid = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+# 4) ground hatching: in the bottom eighth of the figure keep only solid parts (boots), not thin pencil strokes
+ys = np.nonzero(alpha.max(1))[0]; gy = int(ys.max() - (ys.max() - ys.min()) * .12)
+solid = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
 alpha[gy:] = np.minimum(alpha[gy:], cv2.dilate(solid, np.ones((3, 3), np.uint8))[gy:])
 alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
 ys, xs = np.nonzero(alpha > 8)
