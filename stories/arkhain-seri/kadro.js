@@ -42,16 +42,16 @@ export const KADRO = {
   aldric: { temel: { height: 1.8, parts: ['on', 'bas', 'mizrak'] } },   // mızraklı zırhlı (dördüncü nesil)
   fenris: { temel: { height: 1.82, parts: ['on', 'kucuk', 'poz'] } },   // gri saçlı pelerinli kılıççı
   seraphine: { temel: { height: 1.7, parts: ['on', 'kucuk', 'kucuk_b', 'on_b', 'parsomen', 'parsomen_b'] } },   // beyaz cübbeli rahibe, parşömen
-  goblin: { temel: { height: 1.3, parts: ['on', 'bas', 'saldiri', 'yan'] } },   // yaratık
-  hollowed: { temel: { height: 1.8, parts: ['on', 'bas', 'saldiri', 'yan'] } },   // yaratık: boş ceset
-  mimik: { temel: { height: 1.0, parts: ['on', 'sandik', 'yakalama', 'yan'] } },   // yaratık: sandık taklitçi
-  troll: { temel: { height: 3.4, parts: ['on', 'bas', 'kulup_darbesi', 'yan'] } },   // yaratık
-  dev: { temel: { height: 6.0, parts: ['on', 'bas', 'yan', 'yer_sarsintisi'] } },   // yaratık
-  tasdogan: { temel: { height: 4.0, parts: ['on', 'bas', 'kaya_darbesi', 'yan'] } },   // yaratık: taş doğan
-  drake: { temel: { height: 1.9, parts: ['on', 'bas', 'hizli_takip'] } },   // yaratık: kanatsız ejder, ~5 m boy
-  wyvern: { temel: { height: 3.6, parts: ['on', 'bas', 'havadan_saldiri'] } },   // yaratık: ~8 m kanat
-  umbral: { temel: { height: 2.2, parts: ['on', 'bas', 'golge_pusu'] } },   // yaratık: gölge
-  behemoth: { temel: { height: 5.5, parts: ['on', 'bas', 'deprem'] } },   // yaratık: ~13 m boy
+  goblin: { temel: { height: 1.3, parts: ['on', 'yan', 'arka', 'bas', 'saldiri'] } },   // yaratık
+  hollowed: { temel: { height: 1.8, parts: ['on', 'yan', 'arka', 'bas', 'saldiri'] } },   // yaratık: boş ceset
+  mimik: { temel: { height: 1.0, parts: ['on', 'yan', 'sandik', 'yakalama'] } },   // yaratık: sandık taklitçi
+  troll: { temel: { height: 3.4, parts: ['on', 'yan', 'arka', 'bas', 'kulup_darbesi'] } },   // yaratık
+  dev: { temel: { height: 6.0, parts: ['on', 'yan', 'arka', 'bas', 'yer_sarsintisi'] } },   // yaratık
+  tasdogan: { temel: { height: 4.0, parts: ['on', 'yan', 'arka', 'bas', 'kaya_darbesi'] } },   // yaratık: taş doğan
+  drake: { temel: { height: 1.9, parts: ['on', 'yan', 'arka', 'bas', 'hizli_takip'] } },   // yaratık: kanatsız ejder, ~5 m boy
+  wyvern: { temel: { height: 4.4, parts: ['on', 'yan', 'arka', 'bas', 'havadan_saldiri'] } },   // yaratık: ~8 m kanat
+  umbral: { temel: { height: 2.2, parts: ['on', 'yan', 'arka', 'bas', 'golge_pusu'] } },   // yaratık: gölge
+  behemoth: { temel: { height: 5.5, parts: ['on', 'yan', 'arka', 'bas', 'deprem'] } },   // yaratık: ~13 m boy
   ravok: { temel: { height: 5.0, parts: ['on', 'agir_hucum', 'arka', 'bas_kadim_sukunet', 'bas_kukreme', 'bas_odaklanma', 'bas_sessiz_ofke', 'bas_yorgun', 'ilkel_kukreme', 'kadim_durus', 'tas_siper', 'tas_yumruk', 'yan'] } },   // boss, bölüm 3: taş derili behemoth
   gormak: { temel: { height: 2.6, parts: ['on', 'arka', 'bas_emir_veren', 'bas_kibirli', 'bas_kurnaz', 'bas_ofkeli_gurleme', 'bas_yorgun', 'cekic_darbesi', 'ordu_cagrisi', 'savunma', 'vahsi_hucum', 'yan', 'zafer_kukremesi'] } },   // boss, bölüm 4: goblin kralı
   ignar: { temel: { height: 9.0, parts: ['on', 'alev_puskurtme', 'arka', 'bas_alev_koru', 'bas_emir_kukreme', 'bas_kadim_sukunet', 'bas_ofkeli_gurleme', 'bas_yorgun', 'kanat_darbesi', 'kuyruk_darbesi', 'nihai_kukreme', 'pence_darbesi', 'yan'] } },   // boss, bölüm 7: kadim alev ejderhası

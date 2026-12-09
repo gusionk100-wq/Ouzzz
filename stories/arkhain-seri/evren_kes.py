@@ -31,16 +31,19 @@ GRID = {
 
 # group and creature sheets: number -> (who, part). 'on' is the main standing figure (it sets the scale).
 FREE = {
-    'yaratik_01_03.jpg': {1: ('goblin', 'on'), 2: ('goblin', 'yan'), 3: ('goblin', 'bas'), 4: ('goblin', 'saldiri'),
-                          5: ('hollowed', 'on'), 6: ('hollowed', 'yan'), 7: ('hollowed', 'bas'), 8: ('hollowed', 'saldiri'),
-                          9: ('mimik', 'sandik'), 10: ('mimik', 'on'), 11: ('mimik', 'yan'), 12: ('mimik', 'yakalama')},
-    'yaratik_04_06.jpg': {1: ('troll', 'on'), 2: ('troll', 'yan'), 3: ('troll', 'bas'), 4: ('troll', 'kulup_darbesi'),
-                          5: ('dev', 'on'), 6: ('dev', 'yan'), 7: ('dev', 'bas'), 8: ('dev', 'yer_sarsintisi'),
-                          9: ('tasdogan', 'on'), 10: ('tasdogan', 'yan'), 11: ('tasdogan', 'bas'), 12: ('tasdogan', 'kaya_darbesi')},
-    'yaratik_07_10.jpg': {1: ('drake', 'on'), 2: ('drake', 'bas'), 3: ('drake', 'hizli_takip'),
-                          4: ('wyvern', 'on'), 5: ('wyvern', 'bas'), 6: ('wyvern', 'havadan_saldiri'),
-                          7: ('umbral', 'on'), 8: ('umbral', 'bas'), 9: ('umbral', 'golge_pusu'),
-                          10: ('behemoth', 'on'), 11: ('behemoth', 'bas'), 12: ('behemoth', 'deprem')},
+    # the first creature sheets: only the side views of goblin and hollowed are still used (the _b sheets have no side)
+    'yaratik_01_03.jpg': {2: ('goblin', 'yan'), 6: ('hollowed', 'yan')},
+    # the _b sheets (sent again with back views) replace the rest
+    'yaratik_01_03_b.jpg': {1: ('goblin', 'on'), 2: ('goblin', 'arka'), 3: ('goblin', 'bas'), 4: ('goblin', 'saldiri'),
+                            5: ('hollowed', 'on'), 6: ('hollowed', 'arka'), 7: ('hollowed', 'bas'), 8: ('hollowed', 'saldiri'),
+                            9: ('mimik', 'sandik'), 10: ('mimik', 'on'), 11: ('mimik', 'yan'), 12: ('mimik', 'yakalama')},
+    'yaratik_04_06_b.jpg': {1: ('troll', 'on'), 2: ('troll', 'arka'), 3: ('troll', 'yan'), 4: ('troll', 'bas'), 5: ('troll', 'kulup_darbesi'),
+                            6: ('dev', 'on'), 7: ('dev', 'arka'), 8: ('dev', 'yan'), 9: ('dev', 'bas'), 10: ('dev', 'yer_sarsintisi'),
+                            12: ('tasdogan', 'yan'), 13: ('tasdogan', 'bas'), 14: ('tasdogan', 'kaya_darbesi')},
+    'yaratik_07_10_b.jpg': {1: ('drake', 'yan'), 2: ('drake', 'on'), 3: ('drake', 'arka'), 4: ('drake', 'bas'), 5: ('drake', 'hizli_takip'),
+                            6: ('wyvern', 'yan'), 7: ('wyvern', 'on'), 8: ('wyvern', 'arka'), 9: ('wyvern', 'bas'), 10: ('wyvern', 'havadan_saldiri'),
+                            11: ('umbral', 'yan'), 12: ('umbral', 'on'), 13: ('umbral', 'arka'), 14: ('umbral', 'bas'), 15: ('umbral', 'golge_pusu'),
+                            16: ('behemoth', 'yan'), 17: ('behemoth', 'on'), 18: ('behemoth', 'arka'), 19: ('behemoth', 'bas'), 20: ('behemoth', 'deprem')},
     'karakter_06_11.jpg': {1: ('elira', 'on'), 2: ('elira', 'kucuk'), 7: ('elira', 'sifa'),
                            3: ('lyra', 'on'), 4: ('lyra', 'kucuk'), 8: ('lyra', 'poz'),
                            5: ('kael', 'on'), 6: ('kael', 'kucuk'), 9: ('kael', 'poz'),
@@ -64,6 +67,8 @@ FREE = {
 
 # by hand: (sheet, box, out, extra args) - figures that the finder merged with a neighbour
 HAND = [
+    ('yaratik_04_06_b.jpg', (150, 1770, 588, 2182), ('tasdogan', 'on'), ['--erase=588,1820,820,2160']),
+    ('yaratik_04_06_b.jpg', (586, 1835, 808, 2147), ('tasdogan', 'arka'), ['--erase=560,1835,590,2147']),
     ('karakter_17_21.jpg', (50, 310, 540, 1040), ('garrick', 'on'), ['--erase=420,440,545,574', '--erase=392,780,610,1040']),
     ('karakter_11_16.jpg', (25, 1360, 440, 2095), ('riven', 'on'), ['--erase=372,1655,560,1852', '--erase=340,1500,480,1656']),
     ('karakter_11_16.jpg', (340, 1662, 562, 1858), ('riven', 'kosu'), ['--erase=330,1770,372,1870']),
@@ -74,7 +79,20 @@ HAND = [
 
 # dark skin, no paper-coloured parts: every closed paper gap (under a belly, between arm and body) is cleared.
 # Not for grey stone or pale armour (Ravok, Taşdoğan, Behemoth, Seraphon): their own colour would go with the gaps.
-MONSTER = {'gormak', 'ignar', 'malgrath', 'chronyx', 'drake', 'wyvern', 'umbral', 'troll', 'goblin', 'mimik'}
+MONSTER = {'gormak', 'ignar', 'malgrath', 'chronyx', 'drake', 'wyvern', 'umbral', 'goblin', 'mimik', 'dev'}
+
+
+def tidy(path):
+    # caption letters left under a pose: small separate pieces that lie wholly in the bottom fifth
+    import cv2, numpy as np
+    im = cv2.imread(path, cv2.IMREAD_UNCHANGED); a = im[..., 3]; H = a.shape[0]
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a > 8).astype(np.uint8), connectivity=8)
+    if n < 3: return
+    big = st[1:, cv2.CC_STAT_AREA].max()
+    for k in range(1, n):
+        if st[k, cv2.CC_STAT_AREA] < big * .03 and st[k, cv2.CC_STAT_TOP] > H * .8: a[lab == k] = 0
+    ys, xs = np.nonzero(a > 8); im[..., 3] = a
+    cv2.imwrite(path, im[max(0, ys.min() - 6):ys.max() + 6, max(0, xs.min() - 6):xs.max() + 6])
 
 
 def dest(who, part):
@@ -99,7 +117,7 @@ for sheet, table in FREE.items():
     if any(w in MONSTER for w, _ in table.values()):
         subprocess.run([sys.executable, 'tools/oto_kes.py', f'{R}/{sheet}', d + 'p', '--pockets'], check=True)
     for i, (who, n) in table.items():
-        shutil.copy(f'{d}{"p" if who in MONSTER else ""}/{i:02d}.png', dest(who, n))
+        shutil.copy(f'{d}{"p" if who in MONSTER else ""}/{i:02d}.png', dest(who, n)); tidy(dest(who, n))
 for sheet, box, (who, n), extra in HAND:
     if only and who not in only: continue
     subprocess.run([sys.executable, 'tools/kes.py', f'{R}/{sheet}', *map(str, box), dest(who, n), *extra], check=True)
