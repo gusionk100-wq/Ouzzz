@@ -1,0 +1,3105 @@
+{
+ "words": [
+  {
+   "word": "In",
+   "start": 0.12,
+   "end": 0.18
+  },
+  {
+   "word": "this",
+   "start": 0.18,
+   "end": 0.35
+  },
+  {
+   "word": "world,",
+   "start": 0.35,
+   "end": 0.89
+  },
+  {
+   "word": "everyone",
+   "start": 1.4,
+   "end": 2.0
+  },
+  {
+   "word": "fights",
+   "start": 2.0,
+   "end": 2.39
+  },
+  {
+   "word": "monsters.",
+   "start": 2.39,
+   "end": 2.97
+  },
+  {
+   "word": "But",
+   "start": 3.81,
+   "end": 3.98
+  },
+  {
+   "word": "I",
+   "start": 3.98,
+   "end": 4.1
+  },
+  {
+   "word": "became",
+   "start": 4.1,
+   "end": 4.65
+  },
+  {
+   "word": "one.",
+   "start": 4.65,
+   "end": 4.9
+  },
+  {
+   "word": "Arkhain",
+   "start": 5.81,
+   "end": 6.31
+  },
+  {
+   "word": "lived",
+   "start": 6.31,
+   "end": 6.63
+  },
+  {
+   "word": "in",
+   "start": 6.63,
+   "end": 6.72
+  },
+  {
+   "word": "a",
+   "start": 6.72,
+   "end": 6.75
+  },
+  {
+   "word": "small,",
+   "start": 6.75,
+   "end": 7.44
+  },
+  {
+   "word": "old",
+   "start": 7.44,
+   "end": 7.71
+  },
+  {
+   "word": "house",
+   "start": 7.71,
+   "end": 8.15
+  },
+  {
+   "word": "with",
+   "start": 8.15,
+   "end": 8.3
+  },
+  {
+   "word": "his",
+   "start": 8.3,
+   "end": 8.43
+  },
+  {
+   "word": "sick",
+   "start": 8.43,
+   "end": 8.82
+  },
+  {
+   "word": "grandfather,",
+   "start": 8.82,
+   "end": 9.47
+  },
+  {
+   "word": "Darius.",
+   "start": 9.67,
+   "end": 10.32
+  },
+  {
+   "word": "Darius's",
+   "start": 10.9,
+   "end": 11.45
+  },
+  {
+   "word": "health",
+   "start": 11.45,
+   "end": 11.89
+  },
+  {
+   "word": "was",
+   "start": 11.89,
+   "end": 12.05
+  },
+  {
+   "word": "getting",
+   "start": 12.05,
+   "end": 12.36
+  },
+  {
+   "word": "worse",
+   "start": 12.36,
+   "end": 12.78
+  },
+  {
+   "word": "with",
+   "start": 12.78,
+   "end": 12.95
+  },
+  {
+   "word": "each",
+   "start": 13.06,
+   "end": 13.34
+  },
+  {
+   "word": "passing",
+   "start": 13.34,
+   "end": 13.82
+  },
+  {
+   "word": "day.",
+   "start": 13.82,
+   "end": 14.25
+  },
+  {
+   "word": "To",
+   "start": 14.72,
+   "end": 14.84
+  },
+  {
+   "word": "afford",
+   "start": 14.84,
+   "end": 15.2
+  },
+  {
+   "word": "his",
+   "start": 15.2,
+   "end": 15.36
+  },
+  {
+   "word": "medicine",
+   "start": 15.36,
+   "end": 15.93
+  },
+  {
+   "word": "and",
+   "start": 15.93,
+   "end": 16.06
+  },
+  {
+   "word": "provide",
+   "start": 16.06,
+   "end": 16.45
+  },
+  {
+   "word": "for",
+   "start": 16.45,
+   "end": 16.55
+  },
+  {
+   "word": "their",
+   "start": 16.55,
+   "end": 16.68
+  },
+  {
+   "word": "household,",
+   "start": 16.68,
+   "end": 17.33
+  },
+  {
+   "word": "Arkhain",
+   "start": 17.68,
+   "end": 18.1
+  },
+  {
+   "word": "woke",
+   "start": 18.1,
+   "end": 18.37
+  },
+  {
+   "word": "up",
+   "start": 18.37,
+   "end": 18.61
+  },
+  {
+   "word": "early",
+   "start": 18.61,
+   "end": 18.93
+  },
+  {
+   "word": "every",
+   "start": 19.06,
+   "end": 19.39
+  },
+  {
+   "word": "morning",
+   "start": 19.39,
+   "end": 19.87
+  },
+  {
+   "word": "and",
+   "start": 19.97,
+   "end": 20.06
+  },
+  {
+   "word": "went",
+   "start": 20.06,
+   "end": 20.29
+  },
+  {
+   "word": "to",
+   "start": 20.29,
+   "end": 20.4
+  },
+  {
+   "word": "work",
+   "start": 20.4,
+   "end": 20.68
+  },
+  {
+   "word": "in",
+   "start": 20.68,
+   "end": 20.78
+  },
+  {
+   "word": "the",
+   "start": 20.78,
+   "end": 20.84
+  },
+  {
+   "word": "mines.",
+   "start": 20.84,
+   "end": 21.4
+  },
+  {
+   "word": "That",
+   "start": 21.96,
+   "end": 22.17
+  },
+  {
+   "word": "morning",
+   "start": 22.17,
+   "end": 22.64
+  },
+  {
+   "word": "was",
+   "start": 22.79,
+   "end": 22.96
+  },
+  {
+   "word": "no",
+   "start": 22.96,
+   "end": 23.18
+  },
+  {
+   "word": "different.",
+   "start": 23.18,
+   "end": 23.73
+  },
+  {
+   "word": "He",
+   "start": 24.14,
+   "end": 24.26
+  },
+  {
+   "word": "left",
+   "start": 24.26,
+   "end": 24.53
+  },
+  {
+   "word": "home",
+   "start": 24.53,
+   "end": 24.76
+  },
+  {
+   "word": "as",
+   "start": 24.76,
+   "end": 24.9
+  },
+  {
+   "word": "usual",
+   "start": 24.9,
+   "end": 25.4
+  },
+  {
+   "word": "and",
+   "start": 25.4,
+   "end": 25.63
+  },
+  {
+   "word": "spent",
+   "start": 25.63,
+   "end": 25.92
+  },
+  {
+   "word": "the",
+   "start": 25.92,
+   "end": 26.04
+  },
+  {
+   "word": "entire",
+   "start": 26.04,
+   "end": 26.62
+  },
+  {
+   "word": "day",
+   "start": 26.62,
+   "end": 26.95
+  },
+  {
+   "word": "working",
+   "start": 26.95,
+   "end": 27.44
+  },
+  {
+   "word": "in",
+   "start": 27.44,
+   "end": 27.53
+  },
+  {
+   "word": "the",
+   "start": 27.53,
+   "end": 27.62
+  },
+  {
+   "word": "dark",
+   "start": 27.62,
+   "end": 28.03
+  },
+  {
+   "word": "tunnels",
+   "start": 28.03,
+   "end": 28.5
+  },
+  {
+   "word": "beneath",
+   "start": 28.5,
+   "end": 28.82
+  },
+  {
+   "word": "the",
+   "start": 28.82,
+   "end": 28.99
+  },
+  {
+   "word": "earth.",
+   "start": 28.99,
+   "end": 29.37
+  },
+  {
+   "word": "Near",
+   "start": 29.93,
+   "end": 30.13
+  },
+  {
+   "word": "the",
+   "start": 30.13,
+   "end": 30.29
+  },
+  {
+   "word": "end",
+   "start": 30.29,
+   "end": 30.43
+  },
+  {
+   "word": "of",
+   "start": 30.43,
+   "end": 30.52
+  },
+  {
+   "word": "his",
+   "start": 30.52,
+   "end": 30.63
+  },
+  {
+   "word": "shift,",
+   "start": 30.63,
+   "end": 31.31
+  },
+  {
+   "word": "while",
+   "start": 31.36,
+   "end": 31.58
+  },
+  {
+   "word": "breaking",
+   "start": 31.58,
+   "end": 31.98
+  },
+  {
+   "word": "rocks",
+   "start": 31.98,
+   "end": 32.41
+  },
+  {
+   "word": "in",
+   "start": 32.41,
+   "end": 32.52
+  },
+  {
+   "word": "a",
+   "start": 32.52,
+   "end": 32.56
+  },
+  {
+   "word": "narrow",
+   "start": 32.56,
+   "end": 32.92
+  },
+  {
+   "word": "passage",
+   "start": 32.92,
+   "end": 33.51
+  },
+  {
+   "word": "that",
+   "start": 33.51,
+   "end": 33.66
+  },
+  {
+   "word": "few",
+   "start": 33.66,
+   "end": 34.02
+  },
+  {
+   "word": "workers",
+   "start": 34.02,
+   "end": 34.5
+  },
+  {
+   "word": "ever",
+   "start": 34.5,
+   "end": 34.77
+  },
+  {
+   "word": "visited,",
+   "start": 34.77,
+   "end": 35.33
+  },
+  {
+   "word": "he",
+   "start": 35.72,
+   "end": 35.83
+  },
+  {
+   "word": "noticed",
+   "start": 35.83,
+   "end": 36.28
+  },
+  {
+   "word": "a",
+   "start": 36.28,
+   "end": 36.31
+  },
+  {
+   "word": "strange",
+   "start": 36.31,
+   "end": 36.93
+  },
+  {
+   "word": "glimmer",
+   "start": 37.06,
+   "end": 37.49
+  },
+  {
+   "word": "coming",
+   "start": 37.49,
+   "end": 37.84
+  },
+  {
+   "word": "from",
+   "start": 37.84,
+   "end": 38.04
+  },
+  {
+   "word": "inside",
+   "start": 38.04,
+   "end": 38.53
+  },
+  {
+   "word": "the",
+   "start": 38.53,
+   "end": 38.6
+  },
+  {
+   "word": "wall.",
+   "start": 38.6,
+   "end": 39.12
+  },
+  {
+   "word": "He",
+   "start": 39.73,
+   "end": 39.82
+  },
+  {
+   "word": "put",
+   "start": 39.82,
+   "end": 40.02
+  },
+  {
+   "word": "down",
+   "start": 40.02,
+   "end": 40.23
+  },
+  {
+   "word": "his",
+   "start": 40.23,
+   "end": 40.38
+  },
+  {
+   "word": "pickaxe",
+   "start": 40.38,
+   "end": 40.99
+  },
+  {
+   "word": "and",
+   "start": 41.09,
+   "end": 41.18
+  },
+  {
+   "word": "began",
+   "start": 41.18,
+   "end": 41.49
+  },
+  {
+   "word": "clearing",
+   "start": 41.49,
+   "end": 41.93
+  },
+  {
+   "word": "away",
+   "start": 41.93,
+   "end": 42.18
+  },
+  {
+   "word": "the",
+   "start": 42.18,
+   "end": 42.26
+  },
+  {
+   "word": "stones",
+   "start": 42.26,
+   "end": 42.75
+  },
+  {
+   "word": "with",
+   "start": 42.75,
+   "end": 42.85
+  },
+  {
+   "word": "his",
+   "start": 42.85,
+   "end": 43.03
+  },
+  {
+   "word": "hands.",
+   "start": 43.03,
+   "end": 43.57
+  },
+  {
+   "word": "Hidden",
+   "start": 44.17,
+   "end": 44.51
+  },
+  {
+   "word": "inside",
+   "start": 44.51,
+   "end": 45.07
+  },
+  {
+   "word": "the",
+   "start": 45.07,
+   "end": 45.14
+  },
+  {
+   "word": "wall",
+   "start": 45.14,
+   "end": 45.69
+  },
+  {
+   "word": "was",
+   "start": 45.75,
+   "end": 45.88
+  },
+  {
+   "word": "a",
+   "start": 45.88,
+   "end": 45.91
+  },
+  {
+   "word": "small,",
+   "start": 45.91,
+   "end": 46.52
+  },
+  {
+   "word": "dark",
+   "start": 46.65,
+   "end": 46.94
+  },
+  {
+   "word": "object",
+   "start": 46.94,
+   "end": 47.59
+  },
+  {
+   "word": "with",
+   "start": 47.59,
+   "end": 47.76
+  },
+  {
+   "word": "a",
+   "start": 47.76,
+   "end": 47.79
+  },
+  {
+   "word": "sharp,",
+   "start": 47.79,
+   "end": 48.35
+  },
+  {
+   "word": "pointed",
+   "start": 48.35,
+   "end": 48.87
+  },
+  {
+   "word": "shape.",
+   "start": 48.87,
+   "end": 49.4
+  },
+  {
+   "word": "Curiously,",
+   "start": 49.91,
+   "end": 50.66
+  },
+  {
+   "word": "Arkhain",
+   "start": 50.93,
+   "end": 51.36
+  },
+  {
+   "word": "picked",
+   "start": 51.36,
+   "end": 51.65
+  },
+  {
+   "word": "it",
+   "start": 51.65,
+   "end": 51.75
+  },
+  {
+   "word": "up.",
+   "start": 51.75,
+   "end": 52.02
+  },
+  {
+   "word": "Thin",
+   "start": 52.51,
+   "end": 52.92
+  },
+  {
+   "word": "lines",
+   "start": 52.92,
+   "end": 53.35
+  },
+  {
+   "word": "suddenly",
+   "start": 53.35,
+   "end": 53.87
+  },
+  {
+   "word": "appeared",
+   "start": 53.87,
+   "end": 54.29
+  },
+  {
+   "word": "across",
+   "start": 54.29,
+   "end": 54.61
+  },
+  {
+   "word": "its",
+   "start": 54.61,
+   "end": 54.81
+  },
+  {
+   "word": "surface.",
+   "start": 54.81,
+   "end": 55.39
+  },
+  {
+   "word": "He",
+   "start": 55.95,
+   "end": 56.03
+  },
+  {
+   "word": "tried",
+   "start": 56.03,
+   "end": 56.32
+  },
+  {
+   "word": "to",
+   "start": 56.32,
+   "end": 56.4
+  },
+  {
+   "word": "pull",
+   "start": 56.4,
+   "end": 56.58
+  },
+  {
+   "word": "his",
+   "start": 56.58,
+   "end": 56.73
+  },
+  {
+   "word": "hand",
+   "start": 56.73,
+   "end": 56.96
+  },
+  {
+   "word": "away,",
+   "start": 56.96,
+   "end": 57.28
+  },
+  {
+   "word": "but",
+   "start": 57.51,
+   "end": 57.65
+  },
+  {
+   "word": "the",
+   "start": 57.65,
+   "end": 57.77
+  },
+  {
+   "word": "object",
+   "start": 57.77,
+   "end": 58.16
+  },
+  {
+   "word": "slipped",
+   "start": 58.16,
+   "end": 58.63
+  },
+  {
+   "word": "from",
+   "start": 58.63,
+   "end": 58.77
+  },
+  {
+   "word": "his",
+   "start": 58.77,
+   "end": 58.96
+  },
+  {
+   "word": "fingers",
+   "start": 58.96,
+   "end": 59.42
+  },
+  {
+   "word": "and",
+   "start": 59.42,
+   "end": 59.61
+  },
+  {
+   "word": "moved",
+   "start": 59.61,
+   "end": 60.04
+  },
+  {
+   "word": "toward",
+   "start": 60.04,
+   "end": 60.35
+  },
+  {
+   "word": "his",
+   "start": 60.35,
+   "end": 60.54
+  },
+  {
+   "word": "chest.",
+   "start": 60.54,
+   "end": 61.03
+  },
+  {
+   "word": "In",
+   "start": 61.51,
+   "end": 61.64
+  },
+  {
+   "word": "an",
+   "start": 61.64,
+   "end": 61.74
+  },
+  {
+   "word": "instant,",
+   "start": 61.84,
+   "end": 62.38
+  },
+  {
+   "word": "it",
+   "start": 62.62,
+   "end": 62.74
+  },
+  {
+   "word": "sank",
+   "start": 62.74,
+   "end": 63.22
+  },
+  {
+   "word": "into",
+   "start": 63.22,
+   "end": 63.42
+  },
+  {
+   "word": "his",
+   "start": 63.42,
+   "end": 63.6
+  },
+  {
+   "word": "body",
+   "start": 63.6,
+   "end": 64.02
+  },
+  {
+   "word": "and",
+   "start": 64.25,
+   "end": 64.4
+  },
+  {
+   "word": "disappeared.",
+   "start": 64.4,
+   "end": 65.21
+  },
+  {
+   "word": "A",
+   "start": 66.61,
+   "end": 66.68
+  },
+  {
+   "word": "sharp",
+   "start": 66.68,
+   "end": 67.15
+  },
+  {
+   "word": "pain",
+   "start": 67.15,
+   "end": 67.63
+  },
+  {
+   "word": "spread",
+   "start": 67.63,
+   "end": 68.12
+  },
+  {
+   "word": "through",
+   "start": 68.12,
+   "end": 68.35
+  },
+  {
+   "word": "Arkhain's",
+   "start": 68.35,
+   "end": 68.84
+  },
+  {
+   "word": "chest.",
+   "start": 68.84,
+   "end": 69.32
+  },
+  {
+   "word": "His",
+   "start": 69.67,
+   "end": 69.81
+  },
+  {
+   "word": "breathing",
+   "start": 69.81,
+   "end": 70.27
+  },
+  {
+   "word": "stopped.",
+   "start": 70.27,
+   "end": 70.83
+  },
+  {
+   "word": "He",
+   "start": 71.19,
+   "end": 71.28
+  },
+  {
+   "word": "collapsed",
+   "start": 71.28,
+   "end": 71.75
+  },
+  {
+   "word": "to",
+   "start": 71.75,
+   "end": 71.85
+  },
+  {
+   "word": "his",
+   "start": 71.85,
+   "end": 72.03
+  },
+  {
+   "word": "knees",
+   "start": 72.03,
+   "end": 72.47
+  },
+  {
+   "word": "and",
+   "start": 72.63,
+   "end": 72.78
+  },
+  {
+   "word": "lost",
+   "start": 72.78,
+   "end": 73.11
+  },
+  {
+   "word": "consciousness.",
+   "start": 73.11,
+   "end": 73.88
+  },
+  {
+   "word": "He",
+   "start": 74.48,
+   "end": 74.57
+  },
+  {
+   "word": "had",
+   "start": 74.57,
+   "end": 74.79
+  },
+  {
+   "word": "no",
+   "start": 74.79,
+   "end": 75.15
+  },
+  {
+   "word": "idea",
+   "start": 75.15,
+   "end": 75.62
+  },
+  {
+   "word": "how",
+   "start": 75.62,
+   "end": 75.84
+  },
+  {
+   "word": "much",
+   "start": 75.84,
+   "end": 76.08
+  },
+  {
+   "word": "time",
+   "start": 76.08,
+   "end": 76.37
+  },
+  {
+   "word": "had",
+   "start": 76.37,
+   "end": 76.48
+  },
+  {
+   "word": "passed.",
+   "start": 76.48,
+   "end": 77.03
+  },
+  {
+   "word": "When",
+   "start": 77.61,
+   "end": 77.72
+  },
+  {
+   "word": "he",
+   "start": 77.72,
+   "end": 77.89
+  },
+  {
+   "word": "opened",
+   "start": 77.89,
+   "end": 78.15
+  },
+  {
+   "word": "his",
+   "start": 78.15,
+   "end": 78.32
+  },
+  {
+   "word": "eyes,",
+   "start": 78.32,
+   "end": 78.75
+  },
+  {
+   "word": "he",
+   "start": 78.97,
+   "end": 79.09
+  },
+  {
+   "word": "was",
+   "start": 79.09,
+   "end": 79.21
+  },
+  {
+   "word": "still",
+   "start": 79.21,
+   "end": 79.63
+  },
+  {
+   "word": "inside",
+   "start": 79.63,
+   "end": 80.03
+  },
+  {
+   "word": "the",
+   "start": 80.03,
+   "end": 80.1
+  },
+  {
+   "word": "mine.",
+   "start": 80.1,
+   "end": 80.54
+  },
+  {
+   "word": "He",
+   "start": 81.09,
+   "end": 81.16
+  },
+  {
+   "word": "struggled",
+   "start": 81.16,
+   "end": 81.64
+  },
+  {
+   "word": "to",
+   "start": 81.64,
+   "end": 81.75
+  },
+  {
+   "word": "stand.",
+   "start": 81.75,
+   "end": 82.34
+  },
+  {
+   "word": "A",
+   "start": 82.76,
+   "end": 82.8
+  },
+  {
+   "word": "strange",
+   "start": 82.8,
+   "end": 83.39
+  },
+  {
+   "word": "ache",
+   "start": 83.54,
+   "end": 83.92
+  },
+  {
+   "word": "lingered",
+   "start": 83.92,
+   "end": 84.35
+  },
+  {
+   "word": "in",
+   "start": 84.35,
+   "end": 84.44
+  },
+  {
+   "word": "his",
+   "start": 84.44,
+   "end": 84.65
+  },
+  {
+   "word": "chest,",
+   "start": 84.65,
+   "end": 85.1
+  },
+  {
+   "word": "but",
+   "start": 85.42,
+   "end": 85.53
+  },
+  {
+   "word": "there",
+   "start": 85.53,
+   "end": 85.63
+  },
+  {
+   "word": "was",
+   "start": 85.63,
+   "end": 85.77
+  },
+  {
+   "word": "no",
+   "start": 85.77,
+   "end": 85.95
+  },
+  {
+   "word": "visible",
+   "start": 85.95,
+   "end": 86.43
+  },
+  {
+   "word": "change",
+   "start": 86.43,
+   "end": 86.87
+  },
+  {
+   "word": "in",
+   "start": 86.87,
+   "end": 86.95
+  },
+  {
+   "word": "his",
+   "start": 86.95,
+   "end": 87.1
+  },
+  {
+   "word": "body.",
+   "start": 87.1,
+   "end": 87.55
+  },
+  {
+   "word": "After",
+   "start": 88.14,
+   "end": 88.4
+  },
+  {
+   "word": "finishing",
+   "start": 88.4,
+   "end": 88.8
+  },
+  {
+   "word": "his",
+   "start": 88.8,
+   "end": 88.93
+  },
+  {
+   "word": "shift,",
+   "start": 88.93,
+   "end": 89.55
+  },
+  {
+   "word": "he",
+   "start": 89.61,
+   "end": 89.75
+  },
+  {
+   "word": "left",
+   "start": 89.75,
+   "end": 90.03
+  },
+  {
+   "word": "the",
+   "start": 90.03,
+   "end": 90.1
+  },
+  {
+   "word": "mine.",
+   "start": 90.1,
+   "end": 90.5
+  },
+  {
+   "word": "Night",
+   "start": 91.03,
+   "end": 91.47
+  },
+  {
+   "word": "had",
+   "start": 91.47,
+   "end": 91.58
+  },
+  {
+   "word": "fallen.",
+   "start": 91.58,
+   "end": 92.07
+  },
+  {
+   "word": "To",
+   "start": 92.62,
+   "end": 92.7
+  },
+  {
+   "word": "get",
+   "start": 92.7,
+   "end": 92.89
+  },
+  {
+   "word": "home,",
+   "start": 92.89,
+   "end": 93.32
+  },
+  {
+   "word": "he",
+   "start": 93.46,
+   "end": 93.56
+  },
+  {
+   "word": "had",
+   "start": 93.56,
+   "end": 93.77
+  },
+  {
+   "word": "to",
+   "start": 93.77,
+   "end": 93.86
+  },
+  {
+   "word": "take",
+   "start": 93.86,
+   "end": 94.08
+  },
+  {
+   "word": "the",
+   "start": 94.08,
+   "end": 94.17
+  },
+  {
+   "word": "road",
+   "start": 94.17,
+   "end": 94.49
+  },
+  {
+   "word": "that",
+   "start": 94.49,
+   "end": 94.61
+  },
+  {
+   "word": "passed",
+   "start": 94.61,
+   "end": 95.02
+  },
+  {
+   "word": "through",
+   "start": 95.02,
+   "end": 95.22
+  },
+  {
+   "word": "the",
+   "start": 95.22,
+   "end": 95.31
+  },
+  {
+   "word": "forest.",
+   "start": 95.31,
+   "end": 95.97
+  },
+  {
+   "word": "He",
+   "start": 96.41,
+   "end": 96.53
+  },
+  {
+   "word": "walked",
+   "start": 96.53,
+   "end": 96.86
+  },
+  {
+   "word": "in",
+   "start": 96.86,
+   "end": 96.96
+  },
+  {
+   "word": "silence",
+   "start": 96.96,
+   "end": 97.52
+  },
+  {
+   "word": "for",
+   "start": 97.52,
+   "end": 97.68
+  },
+  {
+   "word": "a",
+   "start": 97.68,
+   "end": 97.71
+  },
+  {
+   "word": "while,",
+   "start": 97.71,
+   "end": 98.11
+  },
+  {
+   "word": "until",
+   "start": 98.36,
+   "end": 98.59
+  },
+  {
+   "word": "the",
+   "start": 98.59,
+   "end": 98.68
+  },
+  {
+   "word": "sound",
+   "start": 98.68,
+   "end": 99.04
+  },
+  {
+   "word": "of",
+   "start": 99.04,
+   "end": 99.13
+  },
+  {
+   "word": "growling",
+   "start": 99.13,
+   "end": 99.8
+  },
+  {
+   "word": "from",
+   "start": 99.8,
+   "end": 99.99
+  },
+  {
+   "word": "the",
+   "start": 99.99,
+   "end": 100.06
+  },
+  {
+   "word": "bushes",
+   "start": 100.06,
+   "end": 100.61
+  },
+  {
+   "word": "caught",
+   "start": 100.61,
+   "end": 100.87
+  },
+  {
+   "word": "his",
+   "start": 100.87,
+   "end": 101.01
+  },
+  {
+   "word": "attention.",
+   "start": 101.01,
+   "end": 101.62
+  },
+  {
+   "word": "Several",
+   "start": 102.16,
+   "end": 102.72
+  },
+  {
+   "word": "Goblins",
+   "start": 102.72,
+   "end": 103.3
+  },
+  {
+   "word": "emerged",
+   "start": 103.3,
+   "end": 103.82
+  },
+  {
+   "word": "from",
+   "start": 103.82,
+   "end": 103.97
+  },
+  {
+   "word": "between",
+   "start": 103.97,
+   "end": 104.33
+  },
+  {
+   "word": "the",
+   "start": 104.33,
+   "end": 104.4
+  },
+  {
+   "word": "trees.",
+   "start": 104.4,
+   "end": 104.97
+  },
+  {
+   "word": "Arkhain",
+   "start": 105.39,
+   "end": 105.81
+  },
+  {
+   "word": "stepped",
+   "start": 105.81,
+   "end": 106.17
+  },
+  {
+   "word": "backward.",
+   "start": 106.17,
+   "end": 106.69
+  },
+  {
+   "word": "One",
+   "start": 107.08,
+   "end": 107.24
+  },
+  {
+   "word": "of",
+   "start": 107.24,
+   "end": 107.33
+  },
+  {
+   "word": "the",
+   "start": 107.33,
+   "end": 107.41
+  },
+  {
+   "word": "creatures",
+   "start": 107.41,
+   "end": 107.86
+  },
+  {
+   "word": "raised",
+   "start": 107.86,
+   "end": 108.32
+  },
+  {
+   "word": "its",
+   "start": 108.32,
+   "end": 108.45
+  },
+  {
+   "word": "rusty",
+   "start": 108.45,
+   "end": 108.87
+  },
+  {
+   "word": "weapon",
+   "start": 108.87,
+   "end": 109.28
+  },
+  {
+   "word": "and",
+   "start": 109.28,
+   "end": 109.58
+  },
+  {
+   "word": "charged",
+   "start": 109.58,
+   "end": 110.04
+  },
+  {
+   "word": "at",
+   "start": 110.04,
+   "end": 110.23
+  },
+  {
+   "word": "him.",
+   "start": 110.23,
+   "end": 110.38
+  },
+  {
+   "word": "Arkhain",
+   "start": 110.84,
+   "end": 111.2
+  },
+  {
+   "word": "tried",
+   "start": 111.2,
+   "end": 111.5
+  },
+  {
+   "word": "to",
+   "start": 111.5,
+   "end": 111.62
+  },
+  {
+   "word": "escape,",
+   "start": 111.62,
+   "end": 112.1
+  },
+  {
+   "word": "but",
+   "start": 112.34,
+   "end": 112.45
+  },
+  {
+   "word": "one",
+   "start": 112.45,
+   "end": 112.63
+  },
+  {
+   "word": "of",
+   "start": 112.63,
+   "end": 112.73
+  },
+  {
+   "word": "the",
+   "start": 112.73,
+   "end": 112.81
+  },
+  {
+   "word": "Goblins",
+   "start": 112.81,
+   "end": 113.26
+  },
+  {
+   "word": "managed",
+   "start": 113.26,
+   "end": 113.63
+  },
+  {
+   "word": "to",
+   "start": 113.63,
+   "end": 113.71
+  },
+  {
+   "word": "wound",
+   "start": 113.71,
+   "end": 114.09
+  },
+  {
+   "word": "his",
+   "start": 114.09,
+   "end": 114.29
+  },
+  {
+   "word": "arm.",
+   "start": 114.29,
+   "end": 114.6
+  },
+  {
+   "word": "The",
+   "start": 115.0,
+   "end": 115.14
+  },
+  {
+   "word": "others",
+   "start": 115.14,
+   "end": 115.48
+  },
+  {
+   "word": "quickly",
+   "start": 115.48,
+   "end": 115.97
+  },
+  {
+   "word": "surrounded",
+   "start": 115.97,
+   "end": 116.46
+  },
+  {
+   "word": "him.",
+   "start": 116.46,
+   "end": 116.69
+  },
+  {
+   "word": "At",
+   "start": 117.13,
+   "end": 117.26
+  },
+  {
+   "word": "that",
+   "start": 117.26,
+   "end": 117.46
+  },
+  {
+   "word": "moment,",
+   "start": 117.46,
+   "end": 117.94
+  },
+  {
+   "word": "the",
+   "start": 118.15,
+   "end": 118.23
+  },
+  {
+   "word": "pain",
+   "start": 118.23,
+   "end": 118.67
+  },
+  {
+   "word": "in",
+   "start": 118.67,
+   "end": 118.76
+  },
+  {
+   "word": "his",
+   "start": 118.76,
+   "end": 118.98
+  },
+  {
+   "word": "chest",
+   "start": 118.98,
+   "end": 119.41
+  },
+  {
+   "word": "returned.",
+   "start": 119.41,
+   "end": 120.01
+  },
+  {
+   "word": "Arkhain",
+   "start": 120.42,
+   "end": 120.91
+  },
+  {
+   "word": "dropped",
+   "start": 120.91,
+   "end": 121.25
+  },
+  {
+   "word": "to",
+   "start": 121.25,
+   "end": 121.34
+  },
+  {
+   "word": "his",
+   "start": 121.34,
+   "end": 121.54
+  },
+  {
+   "word": "knees.",
+   "start": 121.54,
+   "end": 121.96
+  },
+  {
+   "word": "His",
+   "start": 122.3,
+   "end": 122.46
+  },
+  {
+   "word": "body",
+   "start": 122.46,
+   "end": 122.84
+  },
+  {
+   "word": "began",
+   "start": 122.84,
+   "end": 123.13
+  },
+  {
+   "word": "shaking",
+   "start": 123.13,
+   "end": 123.7
+  },
+  {
+   "word": "uncontrollably.",
+   "start": 123.7,
+   "end": 124.62
+  },
+  {
+   "word": "His",
+   "start": 125.04,
+   "end": 125.22
+  },
+  {
+   "word": "bones",
+   "start": 125.22,
+   "end": 125.72
+  },
+  {
+   "word": "grew,",
+   "start": 125.72,
+   "end": 126.19
+  },
+  {
+   "word": "his",
+   "start": 126.43,
+   "end": 126.58
+  },
+  {
+   "word": "muscles",
+   "start": 126.58,
+   "end": 127.1
+  },
+  {
+   "word": "expanded,",
+   "start": 127.1,
+   "end": 127.8
+  },
+  {
+   "word": "and",
+   "start": 128.06,
+   "end": 128.15
+  },
+  {
+   "word": "his",
+   "start": 128.15,
+   "end": 128.31
+  },
+  {
+   "word": "body",
+   "start": 128.31,
+   "end": 128.67
+  },
+  {
+   "word": "transformed",
+   "start": 128.67,
+   "end": 129.46
+  },
+  {
+   "word": "into",
+   "start": 129.46,
+   "end": 129.79
+  },
+  {
+   "word": "a",
+   "start": 129.79,
+   "end": 129.86
+  },
+  {
+   "word": "terrifying",
+   "start": 129.86,
+   "end": 130.75
+  },
+  {
+   "word": "creature",
+   "start": 130.75,
+   "end": 131.19
+  },
+  {
+   "word": "covered",
+   "start": 131.58,
+   "end": 131.9
+  },
+  {
+   "word": "in",
+   "start": 131.9,
+   "end": 132.03
+  },
+  {
+   "word": "black",
+   "start": 132.03,
+   "end": 132.44
+  },
+  {
+   "word": "armor",
+   "start": 132.44,
+   "end": 132.76
+  },
+  {
+   "word": "with",
+   "start": 132.96,
+   "end": 133.13
+  },
+  {
+   "word": "dark",
+   "start": 133.13,
+   "end": 133.62
+  },
+  {
+   "word": "crimson",
+   "start": 133.62,
+   "end": 134.16
+  },
+  {
+   "word": "details.",
+   "start": 134.16,
+   "end": 134.85
+  },
+  {
+   "word": "A",
+   "start": 135.34,
+   "end": 135.41
+  },
+  {
+   "word": "strange",
+   "start": 135.41,
+   "end": 136.08
+  },
+  {
+   "word": "voice",
+   "start": 136.08,
+   "end": 136.58
+  },
+  {
+   "word": "echoed",
+   "start": 136.68,
+   "end": 137.12
+  },
+  {
+   "word": "deep",
+   "start": 137.21,
+   "end": 137.5
+  },
+  {
+   "word": "inside",
+   "start": 137.5,
+   "end": 137.9
+  },
+  {
+   "word": "his",
+   "start": 137.9,
+   "end": 138.09
+  },
+  {
+   "word": "mind:",
+   "start": 138.09,
+   "end": 138.53
+  },
+  {
+   "word": "\"Use",
+   "start": 139.04,
+   "end": 139.5
+  },
+  {
+   "word": "my",
+   "start": 139.5,
+   "end": 139.81
+  },
+  {
+   "word": "power.\"",
+   "start": 139.81,
+   "end": 140.3
+  },
+  {
+   "word": "Arkhain",
+   "start": 141.04,
+   "end": 141.54
+  },
+  {
+   "word": "was",
+   "start": 141.54,
+   "end": 141.81
+  },
+  {
+   "word": "no",
+   "start": 141.81,
+   "end": 142.16
+  },
+  {
+   "word": "longer",
+   "start": 142.16,
+   "end": 142.48
+  },
+  {
+   "word": "human.",
+   "start": 142.48,
+   "end": 143.14
+  },
+  {
+   "word": "When",
+   "start": 143.71,
+   "end": 143.83
+  },
+  {
+   "word": "the",
+   "start": 143.83,
+   "end": 143.91
+  },
+  {
+   "word": "first",
+   "start": 143.91,
+   "end": 144.31
+  },
+  {
+   "word": "Goblin",
+   "start": 144.31,
+   "end": 144.69
+  },
+  {
+   "word": "attacked,",
+   "start": 144.69,
+   "end": 145.3
+  },
+  {
+   "word": "he",
+   "start": 145.45,
+   "end": 145.62
+  },
+  {
+   "word": "stopped",
+   "start": 145.62,
+   "end": 146.08
+  },
+  {
+   "word": "its",
+   "start": 146.08,
+   "end": 146.29
+  },
+  {
+   "word": "strike",
+   "start": 146.29,
+   "end": 146.72
+  },
+  {
+   "word": "with",
+   "start": 146.72,
+   "end": 146.83
+  },
+  {
+   "word": "one",
+   "start": 146.83,
+   "end": 147.16
+  },
+  {
+   "word": "hand.",
+   "start": 147.16,
+   "end": 147.69
+  },
+  {
+   "word": "Then",
+   "start": 148.08,
+   "end": 148.37
+  },
+  {
+   "word": "he",
+   "start": 148.37,
+   "end": 148.58
+  },
+  {
+   "word": "hurled",
+   "start": 148.58,
+   "end": 149.07
+  },
+  {
+   "word": "the",
+   "start": 149.07,
+   "end": 149.16
+  },
+  {
+   "word": "creature",
+   "start": 149.16,
+   "end": 149.55
+  },
+  {
+   "word": "violently",
+   "start": 149.55,
+   "end": 150.23
+  },
+  {
+   "word": "to",
+   "start": 150.23,
+   "end": 150.35
+  },
+  {
+   "word": "the",
+   "start": 150.35,
+   "end": 150.44
+  },
+  {
+   "word": "ground.",
+   "start": 150.44,
+   "end": 150.99
+  },
+  {
+   "word": "The",
+   "start": 151.55,
+   "end": 151.68
+  },
+  {
+   "word": "other",
+   "start": 151.68,
+   "end": 151.88
+  },
+  {
+   "word": "Goblins",
+   "start": 151.88,
+   "end": 152.35
+  },
+  {
+   "word": "tried",
+   "start": 152.35,
+   "end": 152.63
+  },
+  {
+   "word": "to",
+   "start": 152.63,
+   "end": 152.73
+  },
+  {
+   "word": "retreat,",
+   "start": 152.73,
+   "end": 153.33
+  },
+  {
+   "word": "but",
+   "start": 153.57,
+   "end": 153.73
+  },
+  {
+   "word": "Arkhain",
+   "start": 153.73,
+   "end": 154.26
+  },
+  {
+   "word": "charged",
+   "start": 154.26,
+   "end": 154.84
+  },
+  {
+   "word": "after",
+   "start": 154.84,
+   "end": 155.13
+  },
+  {
+   "word": "them.",
+   "start": 155.13,
+   "end": 155.38
+  },
+  {
+   "word": "He",
+   "start": 155.89,
+   "end": 155.99
+  },
+  {
+   "word": "grabbed",
+   "start": 155.99,
+   "end": 156.39
+  },
+  {
+   "word": "one",
+   "start": 156.39,
+   "end": 156.67
+  },
+  {
+   "word": "and",
+   "start": 156.67,
+   "end": 156.82
+  },
+  {
+   "word": "slammed",
+   "start": 156.82,
+   "end": 157.35
+  },
+  {
+   "word": "it",
+   "start": 157.35,
+   "end": 157.48
+  },
+  {
+   "word": "into",
+   "start": 157.48,
+   "end": 157.65
+  },
+  {
+   "word": "the",
+   "start": 157.65,
+   "end": 157.75
+  },
+  {
+   "word": "ground.",
+   "start": 157.75,
+   "end": 158.29
+  },
+  {
+   "word": "He",
+   "start": 158.77,
+   "end": 158.87
+  },
+  {
+   "word": "dodged",
+   "start": 158.87,
+   "end": 159.24
+  },
+  {
+   "word": "another",
+   "start": 159.24,
+   "end": 159.53
+  },
+  {
+   "word": "creature's",
+   "start": 159.53,
+   "end": 159.95
+  },
+  {
+   "word": "attack",
+   "start": 159.95,
+   "end": 160.32
+  },
+  {
+   "word": "and",
+   "start": 160.32,
+   "end": 160.6
+  },
+  {
+   "word": "struck",
+   "start": 160.6,
+   "end": 161.03
+  },
+  {
+   "word": "it",
+   "start": 161.03,
+   "end": 161.14
+  },
+  {
+   "word": "down",
+   "start": 161.14,
+   "end": 161.44
+  },
+  {
+   "word": "with",
+   "start": 161.44,
+   "end": 161.59
+  },
+  {
+   "word": "a",
+   "start": 161.59,
+   "end": 161.63
+  },
+  {
+   "word": "single",
+   "start": 161.63,
+   "end": 162.17
+  },
+  {
+   "word": "blow.",
+   "start": 162.17,
+   "end": 162.6
+  },
+  {
+   "word": "The",
+   "start": 163.11,
+   "end": 163.19
+  },
+  {
+   "word": "last",
+   "start": 163.19,
+   "end": 163.59
+  },
+  {
+   "word": "Goblin",
+   "start": 163.59,
+   "end": 163.94
+  },
+  {
+   "word": "tried",
+   "start": 163.94,
+   "end": 164.25
+  },
+  {
+   "word": "to",
+   "start": 164.25,
+   "end": 164.35
+  },
+  {
+   "word": "flee,",
+   "start": 164.35,
+   "end": 164.84
+  },
+  {
+   "word": "but",
+   "start": 165.06,
+   "end": 165.23
+  },
+  {
+   "word": "Arkhain",
+   "start": 165.23,
+   "end": 165.74
+  },
+  {
+   "word": "caught",
+   "start": 165.74,
+   "end": 166.18
+  },
+  {
+   "word": "it",
+   "start": 166.18,
+   "end": 166.27
+  },
+  {
+   "word": "before",
+   "start": 166.27,
+   "end": 166.65
+  },
+  {
+   "word": "it",
+   "start": 166.65,
+   "end": 166.71
+  },
+  {
+   "word": "could",
+   "start": 166.71,
+   "end": 166.83
+  },
+  {
+   "word": "escape.",
+   "start": 166.83,
+   "end": 167.36
+  },
+  {
+   "word": "Within",
+   "start": 168.02,
+   "end": 168.25
+  },
+  {
+   "word": "minutes,",
+   "start": 168.25,
+   "end": 168.89
+  },
+  {
+   "word": "the",
+   "start": 169.15,
+   "end": 169.22
+  },
+  {
+   "word": "forest",
+   "start": 169.22,
+   "end": 169.78
+  },
+  {
+   "word": "fell",
+   "start": 169.78,
+   "end": 169.98
+  },
+  {
+   "word": "silent",
+   "start": 169.98,
+   "end": 170.61
+  },
+  {
+   "word": "once",
+   "start": 170.61,
+   "end": 170.86
+  },
+  {
+   "word": "again.",
+   "start": 170.86,
+   "end": 171.33
+  },
+  {
+   "word": "Arkhain's",
+   "start": 171.89,
+   "end": 172.42
+  },
+  {
+   "word": "body",
+   "start": 172.42,
+   "end": 172.78
+  },
+  {
+   "word": "slowly",
+   "start": 172.78,
+   "end": 173.35
+  },
+  {
+   "word": "returned",
+   "start": 173.35,
+   "end": 173.96
+  },
+  {
+   "word": "to",
+   "start": 173.96,
+   "end": 174.14
+  },
+  {
+   "word": "its",
+   "start": 174.14,
+   "end": 174.3
+  },
+  {
+   "word": "original",
+   "start": 174.3,
+   "end": 174.75
+  },
+  {
+   "word": "form.",
+   "start": 174.75,
+   "end": 175.23
+  },
+  {
+   "word": "He",
+   "start": 177.5,
+   "end": 177.61
+  },
+  {
+   "word": "was",
+   "start": 177.61,
+   "end": 177.78
+  },
+  {
+   "word": "breathing",
+   "start": 177.78,
+   "end": 178.31
+  },
+  {
+   "word": "heavily.",
+   "start": 178.31,
+   "end": 178.86
+  },
+  {
+   "word": "As",
+   "start": 179.52,
+   "end": 179.64
+  },
+  {
+   "word": "he",
+   "start": 179.64,
+   "end": 179.73
+  },
+  {
+   "word": "tried",
+   "start": 179.73,
+   "end": 180.06
+  },
+  {
+   "word": "to",
+   "start": 180.06,
+   "end": 180.22
+  },
+  {
+   "word": "understand",
+   "start": 180.22,
+   "end": 180.87
+  },
+  {
+   "word": "what",
+   "start": 180.87,
+   "end": 180.99
+  },
+  {
+   "word": "had",
+   "start": 180.99,
+   "end": 181.09
+  },
+  {
+   "word": "happened,",
+   "start": 181.09,
+   "end": 181.64
+  },
+  {
+   "word": "he",
+   "start": 181.96,
+   "end": 182.07
+  },
+  {
+   "word": "looked",
+   "start": 182.07,
+   "end": 182.33
+  },
+  {
+   "word": "down",
+   "start": 182.33,
+   "end": 182.65
+  },
+  {
+   "word": "at",
+   "start": 182.65,
+   "end": 182.74
+  },
+  {
+   "word": "his",
+   "start": 182.74,
+   "end": 182.9
+  },
+  {
+   "word": "hands.",
+   "start": 182.9,
+   "end": 183.46
+  },
+  {
+   "word": "They",
+   "start": 183.97,
+   "end": 184.1
+  },
+  {
+   "word": "were",
+   "start": 184.1,
+   "end": 184.22
+  },
+  {
+   "word": "covered",
+   "start": 184.22,
+   "end": 184.84
+  },
+  {
+   "word": "in",
+   "start": 184.84,
+   "end": 185.04
+  },
+  {
+   "word": "blood.",
+   "start": 185.04,
+   "end": 185.58
+  },
+  {
+   "word": "After",
+   "start": 186.26,
+   "end": 186.47
+  },
+  {
+   "word": "taking",
+   "start": 186.47,
+   "end": 186.85
+  },
+  {
+   "word": "a",
+   "start": 186.85,
+   "end": 186.89
+  },
+  {
+   "word": "moment",
+   "start": 186.89,
+   "end": 187.23
+  },
+  {
+   "word": "to",
+   "start": 187.23,
+   "end": 187.33
+  },
+  {
+   "word": "recover,",
+   "start": 187.33,
+   "end": 187.83
+  },
+  {
+   "word": "he",
+   "start": 188.24,
+   "end": 188.33
+  },
+  {
+   "word": "continued",
+   "start": 188.33,
+   "end": 188.9
+  },
+  {
+   "word": "along",
+   "start": 188.9,
+   "end": 189.17
+  },
+  {
+   "word": "the",
+   "start": 189.17,
+   "end": 189.24
+  },
+  {
+   "word": "road",
+   "start": 189.24,
+   "end": 189.74
+  },
+  {
+   "word": "and",
+   "start": 189.74,
+   "end": 189.89
+  },
+  {
+   "word": "eventually",
+   "start": 189.89,
+   "end": 190.49
+  },
+  {
+   "word": "reached",
+   "start": 190.49,
+   "end": 190.83
+  },
+  {
+   "word": "home.",
+   "start": 190.83,
+   "end": 191.2
+  },
+  {
+   "word": "When",
+   "start": 191.83,
+   "end": 191.95
+  },
+  {
+   "word": "he",
+   "start": 191.95,
+   "end": 192.1
+  },
+  {
+   "word": "opened",
+   "start": 192.1,
+   "end": 192.36
+  },
+  {
+   "word": "the",
+   "start": 192.36,
+   "end": 192.44
+  },
+  {
+   "word": "door,",
+   "start": 192.44,
+   "end": 192.84
+  },
+  {
+   "word": "Darius",
+   "start": 193.26,
+   "end": 193.83
+  },
+  {
+   "word": "was",
+   "start": 193.83,
+   "end": 194.02
+  },
+  {
+   "word": "waiting",
+   "start": 194.02,
+   "end": 194.36
+  },
+  {
+   "word": "for",
+   "start": 194.36,
+   "end": 194.59
+  },
+  {
+   "word": "him.",
+   "start": 194.59,
+   "end": 194.84
+  },
+  {
+   "word": "\"Arkhain,",
+   "start": 195.21,
+   "end": 195.87
+  },
+  {
+   "word": "where",
+   "start": 196.19,
+   "end": 196.35
+  },
+  {
+   "word": "have",
+   "start": 196.35,
+   "end": 196.48
+  },
+  {
+   "word": "you",
+   "start": 196.48,
+   "end": 196.62
+  },
+  {
+   "word": "been?",
+   "start": 196.62,
+   "end": 197.24
+  },
+  {
+   "word": "It's",
+   "start": 197.6,
+   "end": 197.75
+  },
+  {
+   "word": "already",
+   "start": 197.75,
+   "end": 198.15
+  },
+  {
+   "word": "dark.\"",
+   "start": 198.15,
+   "end": 198.76
+  },
+  {
+   "word": "Arkhain",
+   "start": 199.11,
+   "end": 199.59
+  },
+  {
+   "word": "tried",
+   "start": 199.59,
+   "end": 200.01
+  },
+  {
+   "word": "to",
+   "start": 200.01,
+   "end": 200.12
+  },
+  {
+   "word": "hide",
+   "start": 200.12,
+   "end": 200.52
+  },
+  {
+   "word": "his",
+   "start": 200.52,
+   "end": 200.71
+  },
+  {
+   "word": "injuries.",
+   "start": 200.71,
+   "end": 201.35
+  },
+  {
+   "word": "\"The",
+   "start": 201.71,
+   "end": 201.82
+  },
+  {
+   "word": "work",
+   "start": 201.82,
+   "end": 202.17
+  },
+  {
+   "word": "at",
+   "start": 202.17,
+   "end": 202.27
+  },
+  {
+   "word": "the",
+   "start": 202.27,
+   "end": 202.34
+  },
+  {
+   "word": "mine",
+   "start": 202.34,
+   "end": 202.75
+  },
+  {
+   "word": "took",
+   "start": 202.75,
+   "end": 202.99
+  },
+  {
+   "word": "longer",
+   "start": 202.99,
+   "end": 203.33
+  },
+  {
+   "word": "than",
+   "start": 203.33,
+   "end": 203.47
+  },
+  {
+   "word": "expected.",
+   "start": 203.47,
+   "end": 204.13
+  },
+  {
+   "word": "Don't",
+   "start": 204.98,
+   "end": 205.15
+  },
+  {
+   "word": "worry,",
+   "start": 205.15,
+   "end": 205.41
+  },
+  {
+   "word": "I'm",
+   "start": 206.07,
+   "end": 206.19
+  },
+  {
+   "word": "fine.\"",
+   "start": 206.19,
+   "end": 206.6
+  },
+  {
+   "word": "He",
+   "start": 207.17,
+   "end": 207.26
+  },
+  {
+   "word": "handed",
+   "start": 207.26,
+   "end": 207.66
+  },
+  {
+   "word": "Darius",
+   "start": 207.66,
+   "end": 208.13
+  },
+  {
+   "word": "the",
+   "start": 208.13,
+   "end": 208.22
+  },
+  {
+   "word": "medicine",
+   "start": 208.22,
+   "end": 208.74
+  },
+  {
+   "word": "he",
+   "start": 208.74,
+   "end": 208.86
+  },
+  {
+   "word": "had",
+   "start": 208.86,
+   "end": 208.96
+  },
+  {
+   "word": "brought",
+   "start": 208.96,
+   "end": 209.25
+  },
+  {
+   "word": "home.",
+   "start": 209.25,
+   "end": 209.66
+  },
+  {
+   "word": "Then",
+   "start": 210.14,
+   "end": 210.42
+  },
+  {
+   "word": "he",
+   "start": 210.42,
+   "end": 210.57
+  },
+  {
+   "word": "prepared",
+   "start": 210.57,
+   "end": 210.97
+  },
+  {
+   "word": "some",
+   "start": 210.97,
+   "end": 211.16
+  },
+  {
+   "word": "food",
+   "start": 211.16,
+   "end": 211.7
+  },
+  {
+   "word": "and",
+   "start": 211.7,
+   "end": 211.84
+  },
+  {
+   "word": "sat",
+   "start": 211.84,
+   "end": 212.17
+  },
+  {
+   "word": "beside",
+   "start": 212.17,
+   "end": 212.52
+  },
+  {
+   "word": "his",
+   "start": 212.52,
+   "end": 212.67
+  },
+  {
+   "word": "grandfather.",
+   "start": 212.67,
+   "end": 213.25
+  },
+  {
+   "word": "Darius",
+   "start": 213.91,
+   "end": 214.35
+  },
+  {
+   "word": "noticed",
+   "start": 214.35,
+   "end": 214.85
+  },
+  {
+   "word": "how",
+   "start": 214.85,
+   "end": 215.02
+  },
+  {
+   "word": "exhausted",
+   "start": 215.02,
+   "end": 215.76
+  },
+  {
+   "word": "Arkhain",
+   "start": 215.76,
+   "end": 216.18
+  },
+  {
+   "word": "looked,",
+   "start": 216.18,
+   "end": 216.6
+  },
+  {
+   "word": "but",
+   "start": 216.6,
+   "end": 217.04
+  },
+  {
+   "word": "he",
+   "start": 217.04,
+   "end": 217.11
+  },
+  {
+   "word": "didn't",
+   "start": 217.11,
+   "end": 217.41
+  },
+  {
+   "word": "ask",
+   "start": 217.41,
+   "end": 217.74
+  },
+  {
+   "word": "any",
+   "start": 217.74,
+   "end": 217.88
+  },
+  {
+   "word": "further",
+   "start": 217.88,
+   "end": 218.2
+  },
+  {
+   "word": "questions.",
+   "start": 218.2,
+   "end": 218.93
+  },
+  {
+   "word": "That",
+   "start": 219.47,
+   "end": 219.68
+  },
+  {
+   "word": "night,",
+   "start": 219.68,
+   "end": 220.16
+  },
+  {
+   "word": "Arkhain",
+   "start": 220.38,
+   "end": 220.9
+  },
+  {
+   "word": "lay",
+   "start": 220.9,
+   "end": 221.12
+  },
+  {
+   "word": "in",
+   "start": 221.12,
+   "end": 221.27
+  },
+  {
+   "word": "bed,",
+   "start": 221.27,
+   "end": 221.66
+  },
+  {
+   "word": "unable",
+   "start": 221.93,
+   "end": 222.46
+  },
+  {
+   "word": "to",
+   "start": 222.46,
+   "end": 222.58
+  },
+  {
+   "word": "close",
+   "start": 222.58,
+   "end": 222.94
+  },
+  {
+   "word": "his",
+   "start": 222.94,
+   "end": 223.14
+  },
+  {
+   "word": "eyes.",
+   "start": 223.14,
+   "end": 223.57
+  },
+  {
+   "word": "The",
+   "start": 224.16,
+   "end": 224.29
+  },
+  {
+   "word": "object",
+   "start": 224.29,
+   "end": 224.85
+  },
+  {
+   "word": "he",
+   "start": 224.85,
+   "end": 224.92
+  },
+  {
+   "word": "had",
+   "start": 224.92,
+   "end": 225.03
+  },
+  {
+   "word": "found",
+   "start": 225.03,
+   "end": 225.43
+  },
+  {
+   "word": "in",
+   "start": 225.43,
+   "end": 225.53
+  },
+  {
+   "word": "the",
+   "start": 225.53,
+   "end": 225.6
+  },
+  {
+   "word": "mine,",
+   "start": 225.6,
+   "end": 226.09
+  },
+  {
+   "word": "the",
+   "start": 226.49,
+   "end": 226.57
+  },
+  {
+   "word": "transformation",
+   "start": 226.57,
+   "end": 227.51
+  },
+  {
+   "word": "in",
+   "start": 227.51,
+   "end": 227.61
+  },
+  {
+   "word": "the",
+   "start": 227.61,
+   "end": 227.67
+  },
+  {
+   "word": "forest,",
+   "start": 227.67,
+   "end": 228.29
+  },
+  {
+   "word": "and",
+   "start": 228.55,
+   "end": 228.66
+  },
+  {
+   "word": "the",
+   "start": 228.66,
+   "end": 228.73
+  },
+  {
+   "word": "voice",
+   "start": 228.73,
+   "end": 229.21
+  },
+  {
+   "word": "he",
+   "start": 229.21,
+   "end": 229.32
+  },
+  {
+   "word": "had",
+   "start": 229.32,
+   "end": 229.42
+  },
+  {
+   "word": "heard...",
+   "start": 229.42,
+   "end": 229.88
+  },
+  {
+   "word": "He",
+   "start": 230.45,
+   "end": 230.56
+  },
+  {
+   "word": "couldn't",
+   "start": 230.56,
+   "end": 230.96
+  },
+  {
+   "word": "explain",
+   "start": 230.96,
+   "end": 231.51
+  },
+  {
+   "word": "any",
+   "start": 231.51,
+   "end": 231.93
+  },
+  {
+   "word": "of",
+   "start": 231.93,
+   "end": 232.05
+  },
+  {
+   "word": "it.",
+   "start": 232.05,
+   "end": 232.37
+  },
+  {
+   "word": "The",
+   "start": 232.84,
+   "end": 233.05
+  },
+  {
+   "word": "only",
+   "start": 233.05,
+   "end": 233.4
+  },
+  {
+   "word": "thing",
+   "start": 233.4,
+   "end": 233.62
+  },
+  {
+   "word": "he",
+   "start": 233.62,
+   "end": 233.8
+  },
+  {
+   "word": "knew",
+   "start": 233.8,
+   "end": 234.2
+  },
+  {
+   "word": "was",
+   "start": 234.27,
+   "end": 234.5
+  },
+  {
+   "word": "that",
+   "start": 234.5,
+   "end": 234.65
+  },
+  {
+   "word": "something",
+   "start": 234.65,
+   "end": 235.22
+  },
+  {
+   "word": "inside",
+   "start": 235.22,
+   "end": 235.68
+  },
+  {
+   "word": "his",
+   "start": 235.68,
+   "end": 235.86
+  },
+  {
+   "word": "body",
+   "start": 235.86,
+   "end": 236.3
+  },
+  {
+   "word": "now",
+   "start": 236.48,
+   "end": 236.75
+  },
+  {
+   "word": "possessed",
+   "start": 236.75,
+   "end": 237.24
+  },
+  {
+   "word": "a",
+   "start": 237.24,
+   "end": 237.28
+  },
+  {
+   "word": "power",
+   "start": 237.28,
+   "end": 237.77
+  },
+  {
+   "word": "that",
+   "start": 238.1,
+   "end": 238.25
+  },
+  {
+   "word": "did",
+   "start": 238.25,
+   "end": 238.52
+  },
+  {
+   "word": "not",
+   "start": 238.52,
+   "end": 238.84
+  },
+  {
+   "word": "belong",
+   "start": 238.84,
+   "end": 239.22
+  },
+  {
+   "word": "to",
+   "start": 239.22,
+   "end": 239.33
+  },
+  {
+   "word": "him.",
+   "start": 239.33,
+   "end": 239.68
+  }
+ ],
+ "duration": 239.961
+}
