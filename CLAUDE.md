@@ -41,3 +41,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
 - `is-odasi` (Turkish, sample of the original repo)
 - `unutulan` (English sci-fi, 52.7 s): LAB set (x 0, also shown as an "old recording" with an overlay) and CITY set
   (x 200, night street with creature sprites). Reuse these sets for sequels; that is far cheaper than new sets.
+- **Arkhain series** (medieval, 16:9, about 18 parts, about 30 characters; the user's own drawings, NOT the egg-head toon):
+  every character sheet the user sends is kept and returns in later parts. Sheets in `referans/<character>/`, cut by
+  `stories/arkhain-seri/kes.sh` (13 parts per sheet: 3 views, 5 heads, 5 poses), cast list with heights in
+  `stories/arkhain-seri/kadro.js`, shared village set `stories/arkhain-seri/koy.js`, cards `engine/src/kagit.js`.
+  Arkhain has a human form and levels 1-6; an old level is never used again once he evolves. Levels 1-3 carry an aura
+  (less human); 4 as drawn; never change 5 and 6. Check page: `node render.mjs arkhain-dizi --stills=1`.
