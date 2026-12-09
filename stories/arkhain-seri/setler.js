@@ -175,10 +175,10 @@ export function buildMaden() {
   // lanterns: a box with a warm core, each a point light (two with shadows)
   for (const [x, sh] of [[-12.8, false], [-6.4, true], [0, false], [5.2, true], [12.6, false]]) {
     const y = x > 8 ? 2.05 : 2.85, z = x > 8 ? -1.2 : -1.9;
-    box(g, .2, .26, .2, flat('#2a2420'), x + .4, y, z);
-    const core = add(g, new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(2.6, 1.6, .7) })), x + .4, y, z); core.userData.noShadow = true;
-    const gl = glow(g, V(x + .4, y, z), '#ffb060', 1.3, .75); g.remove(gl); add(g, gl, x + .4, y, z);
-    const l = new THREE.PointLight(new THREE.Color('#ffb070'), x > 8 ? 12 : 20, 11, 1.3); l.position.set(x + .4, y - .1, z + .4);
+    box(g, .2, .26, .2, flat('#2a2420'), x + 1.6, y, z);
+    const core = add(g, new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(2.6, 1.6, .7) })), x + 1.6, y, z); core.userData.noShadow = true;
+    const gl = glow(g, V(x + 1.6, y, z), '#ffb060', 1.3, .75); g.remove(gl); add(g, gl, x + 1.6, y, z);
+    const l = new THREE.PointLight(new THREE.Color('#ffb070'), x > 8 ? 12 : 20, 11, 1.3); l.position.set(x + 1.6, y - .1, z + .4);
     if (sh) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -.002; }
     g.add(l); lanterns.push({ l, gl, base: l.intensity, x });
   }
@@ -195,15 +195,15 @@ export function buildMaden() {
   // the glimmer is; small stones cover the niche (dyn: they are pulled away). at.niche = where the shard lies.
   const outM = flat('#5e544c', { flatShading: true });
   for (let k = 0; k < 9; k++) { const m = add(g, new THREE.Mesh(new THREE.IcosahedronGeometry(.45 + R() * .35, 0), outM), 15 + (R() - .3) * .9, .3 + R() * 1.4, -1.1 + (R() - .5) * .6); m.rotation.set(R() * 3, R() * 3, R() * 3); }
-  at.niche = V(14.42, .52, -.62);
-  add(g, new THREE.Mesh(new THREE.SphereGeometry(.2, 10, 8), new THREE.MeshBasicMaterial({ color: '#0c0807' })), 14.5, .52, -.66).scale.set(.6, .9, .7);
-  at.glim = glow(g, at.niche.clone(), '#ff5a46', .45, 0); g.remove(at.glim); add(g, at.glim, 14.36, .52, -.58);
+  at.niche = V(14.42, .22, -.62);
+  add(g, new THREE.Mesh(new THREE.SphereGeometry(.2, 10, 8), new THREE.MeshBasicMaterial({ color: '#0c0807' })), 14.5, .22, -.66).scale.set(.6, .9, .7);
+  at.glim = glow(g, at.niche.clone(), '#ff5a46', .45, 0); g.remove(at.glim); add(g, at.glim, 14.36, .22, -.58);
   at.stones = [];
   for (let k = 0; k < 8; k++) {
-    const m = add(g, new THREE.Mesh(new THREE.IcosahedronGeometry(.07 + R() * .06, 0), flat('#6a6058', { flatShading: true })), 14.34 + R() * .06, .4 + R() * .25, -.72 + R() * .2);
+    const m = add(g, new THREE.Mesh(new THREE.IcosahedronGeometry(.07 + R() * .06, 0), flat('#6a6058', { flatShading: true })), 14.34 + R() * .06, .1 + R() * .25, -.72 + R() * .2);
     m.rotation.set(R() * 3, R() * 3, 0); m.userData.home = m.position.clone(); m.userData.v = V(-.6 - R() * .8, .3 + R() * .5, .2 + R() * .6); at.stones.push(m);
   }
-  const lightP = new THREE.PointLight(new THREE.Color('#ff4a3a'), 0, 3, 2); lightP.position.set(14.1, .7, -.3); g.add(lightP); at.redLight = lightP;
+  const lightP = new THREE.PointLight(new THREE.Color('#ff4a3a'), 0, 3, 2); lightP.position.set(14.1, .45, -.3); g.add(lightP); at.redLight = lightP;
   const amb = new THREE.HemisphereLight(new THREE.Color('#8a8090'), new THREE.Color('#3a3028'), 1.2); g.add(amb);
 
   // ---- the mouth, 60 m right: a hillside at dusk with a timber portal into the dark
