@@ -65,7 +65,9 @@ function groundTex() {                    // grass with a packed-dirt road runni
     g.strokeStyle = shade('#9cba62', R() < .5 ? .72 : 1.15); g.lineWidth = 3; g.lineCap = 'round';
     for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(x + i * 5, y); g.lineTo(x + i * 9, y - 14 - R() * 8); g.stroke(); }
   }
-  for (let k = 0; k < 260; k++) { g.fillStyle = shade('#9a9488', .8 + R() * .4); g.beginPath(); g.ellipse(R() * S, R() * S, 4 + R() * 6, 3 + R() * 4, 0, 0, 6.29); g.fill(); }
+  g.globalAlpha = .55;                                                 // pebbles: small and pale (big grey ones read as holes)
+  for (let k = 0; k < 260; k++) { g.fillStyle = shade('#b8b0a0', .9 + R() * .25); g.beginPath(); g.ellipse(R() * S, R() * S, 1.5 + R() * 2.5, 1 + R() * 1.5, 0, 0, 6.29); g.fill(); }
+  g.globalAlpha = 1;
   return tx(c, [1, 1]);
 }
 function plasterTex({ w = 4, h = 3, seed = 1, door = false } = {}) {   // half-timbered wall: cream plaster, dark oak frame, a window

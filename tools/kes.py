@@ -1,5 +1,5 @@
 # kes.py - cut one drawing out of a character sheet (parchment background -> transparent PNG).
-#   python tools/kes.py sheet.jpg x0 y0 x1 y1 out.png [--pocket=x,y ...]   (x,y in box pixels: a closed gap to clear too)
+#   python tools/kes.py sheet.jpg x0 y0 x1 y1 out.png [--pocket=x,y ...] [--erase=x0,y0,x1,y1 ...] [--keep=mask.png]   (x,y in box pixels: a closed gap to clear too)
 # Box in sheet pixels. Background = parchment-coloured regions that touch the box edge. The ink outline stops the fill,
 # so faces and hands (the same cream as the paper) stay. A closed gap (arm against body) is cleared only with --pocket.
 # The pencil hatching under the feet (a drawn ground shadow) is removed: we cast real shadows.
@@ -8,7 +8,16 @@ import numpy as np, cv2
 
 src, x0, y0, x1, y1, out = sys.argv[1], *map(int, sys.argv[2:6]), sys.argv[6]
 pockets = [tuple(map(int, a.split('=')[1].split(','))) for a in sys.argv[7:] if a.startswith('--pocket=')]
-im = cv2.imread(src, cv2.IMREAD_COLOR)[y0:y1, x0:x1]
+im = cv2.imread(src, cv2.IMREAD_COLOR)[y0:y1, x0:x1].copy()
+# --erase=x0,y0,x1,y1 (sheet pixels): paint a neighbouring figure that sits inside the box with paper first
+for a in sys.argv[7:]:
+    if a.startswith('--erase='):
+        ex0, ey0, ex1, ey1 = map(int, a.split('=')[1].split(','))
+        im[max(0, ey0 - y0):max(0, ey1 - y0), max(0, ex0 - x0):max(0, ex1 - x0)] = (200, 225, 238)
+# --keep=mask.png (box-sized): where the mask is black, paint paper (oto_kes: another drawing reaching into the box)
+for a in sys.argv[7:]:
+    if a.startswith('--keep='):
+        im[cv2.imread(a.split('=', 1)[1], cv2.IMREAD_GRAYSCALE) < 128] = (200, 225, 238)
 b, g, r = [im[..., i].astype(int) for i in range(3)]
 lum = (r * 3 + g * 6 + b) / 10
 paper = (lum > 150) & (r - b > 8) & (r - g < 34) & (r - g > 2)           # beige and the pale halo round a figure; not red flame
@@ -52,8 +61,11 @@ if n2 > 1:
 ground = '--no-ground' not in sys.argv
 # 4) ground hatching (full figures only): in the bottom eighth of the figure keep only solid parts (boots), not thin pencil strokes
 ys = np.nonzero(alpha.max(1))[0]; gy = int(ys.max() - (ys.max() - ys.min()) * .12) if ground else alpha.shape[0]
-pale = (lum > 135) & (r - g < 40)                                            # paper and pale halo, not a red flame
-zone = alpha[gy:].copy(); zone[pale[gy:]] = 0                                # go first, between the strokes
+pale = ((lum > 135) & (r - g < 40)).astype(np.uint8)                         # paper and pale halo, not a red flame
+pale[:gy] = 0
+pn, plab, pst, _ = cv2.connectedComponentsWithStats(pale, connectivity=4)
+small = np.isin(plab, [k for k in range(1, pn) if pst[k, cv2.CC_STAT_AREA] < 700])  # slivers between strokes; a white robe stays
+zone = alpha[gy:].copy(); zone[small[gy:]] = 0
 alpha[gy:] = zone
 solid = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
 alpha[gy:] = np.minimum(alpha[gy:], cv2.dilate(solid, np.ones((3, 3), np.uint8))[gy:])

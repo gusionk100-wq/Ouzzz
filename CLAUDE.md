@@ -45,5 +45,8 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   every character sheet the user sends is kept and returns in later parts. Sheets in `referans/<character>/`, cut by
   `stories/arkhain-seri/kes.sh` (13 parts per sheet: 3 views, 5 heads, 5 poses), cast list with heights in
   `stories/arkhain-seri/kadro.js`, shared village set `stories/arkhain-seri/koy.js`, cards `engine/src/kagit.js`.
+  The rest of the cast (35 characters, creatures and bosses, one form `temel` each) is in `referans/arkhain-evreni/`, cut by
+  `stories/arkhain-seri/evren_kes.py` (auto-found with `tools/oto_kes.py`, numbers named in its tables), whole-cast check:
+  `node render.mjs arkhain-kadro --stills=0.5,1.5,2.5,3.5`. In a story, set the camera before `place()` (cards face it).
   Arkhain has a human form and levels 1-6; an old level is never used again once he evolves. Levels 1-3 carry an aura
   (less human); 4 as drawn; never change 5 and 6. Check page: `node render.mjs arkhain-dizi --stills=1`.
