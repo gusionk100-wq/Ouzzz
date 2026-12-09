@@ -1,4 +1,356 @@
 {
- "DUR": 4,
- "cues": []
+ "DUR": 216.78,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 4.4,
+   "type": "section",
+   "name": "home"
+  },
+  {
+   "t": 22.4,
+   "type": "section",
+   "name": "mine"
+  },
+  {
+   "t": 31.9,
+   "type": "section",
+   "name": "shard"
+  },
+  {
+   "t": 59.25,
+   "type": "section",
+   "name": "pain"
+  },
+  {
+   "t": 66.28,
+   "type": "section",
+   "name": "wake"
+  },
+  {
+   "t": 80.73,
+   "type": "section",
+   "name": "road"
+  },
+  {
+   "t": 87.29,
+   "type": "section",
+   "name": "threat"
+  },
+  {
+   "t": 107.63,
+   "type": "section",
+   "name": "change"
+  },
+  {
+   "t": 129.07,
+   "type": "section",
+   "name": "fight"
+  },
+  {
+   "t": 151.01,
+   "type": "section",
+   "name": "silence"
+  },
+  {
+   "t": 166.77,
+   "type": "section",
+   "name": "return"
+  },
+  {
+   "t": 171.68,
+   "type": "section",
+   "name": "house"
+  },
+  {
+   "t": 196.55,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 208.09,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 3.28,
+   "type": "boom",
+   "g": 1
+  },
+  {
+   "t": 3.84,
+   "type": "boom",
+   "g": 0.6666666666666666
+  },
+  {
+   "t": 3.84,
+   "type": "thud"
+  },
+  {
+   "t": 23.151,
+   "type": "pick"
+  },
+  {
+   "t": 24.201,
+   "type": "pick"
+  },
+  {
+   "t": 25.251,
+   "type": "pick"
+  },
+  {
+   "t": 26.301,
+   "type": "pick"
+  },
+  {
+   "t": 27.081,
+   "type": "pick"
+  },
+  {
+   "t": 28.131,
+   "type": "pick"
+  },
+  {
+   "t": 29.181,
+   "type": "pick"
+  },
+  {
+   "t": 30.231,
+   "type": "pick"
+  },
+  {
+   "t": 31.281,
+   "type": "pick"
+  },
+  {
+   "t": 56.12,
+   "type": "boom",
+   "g": 0.4666666666666666
+  },
+  {
+   "t": 101.42,
+   "type": "slash"
+  },
+  {
+   "t": 115.45,
+   "type": "boom",
+   "g": 1
+  },
+  {
+   "t": 115.45,
+   "type": "thud"
+  },
+  {
+   "t": 116.62,
+   "type": "boom",
+   "g": 0.7333333333333334
+  },
+  {
+   "t": 116.92,
+   "type": "boom",
+   "g": 0.7333333333333334
+  },
+  {
+   "t": 130.97,
+   "type": "hit"
+  },
+  {
+   "t": 135.56,
+   "type": "boom",
+   "g": 0.5333333333333333
+  },
+  {
+   "t": 135.56,
+   "type": "thud"
+  },
+  {
+   "t": 139.51,
+   "type": "thud"
+  },
+  {
+   "t": 141.09,
+   "type": "boom",
+   "g": 0.5333333333333333
+  },
+  {
+   "t": 141.09,
+   "type": "thud"
+  },
+  {
+   "t": 143.76,
+   "type": "slash"
+  },
+  {
+   "t": 144.55,
+   "type": "slash"
+  },
+  {
+   "t": 144.63,
+   "type": "hit"
+  },
+  {
+   "t": 145.28,
+   "type": "thud"
+  },
+  {
+   "t": 149.19,
+   "type": "hit"
+  },
+  {
+   "t": 149.54,
+   "type": "thud"
+  },
+  {
+   "t": 150.28,
+   "type": "thud"
+  },
+  {
+   "t": 128.97,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 130.72,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 133.13,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 136.17,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 138.02,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 140.05,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 142.75,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 144.48,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 146.63,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 149.09,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 32.48,
+   "type": "shimmer",
+   "dur": 2.5
+  },
+  {
+   "t": 47.2,
+   "type": "shimmer",
+   "dur": 2.2
+  },
+  {
+   "t": 56.12,
+   "type": "sink"
+  },
+  {
+   "t": 88.06,
+   "type": "growl",
+   "dur": 2
+  },
+  {
+   "t": 88.06,
+   "type": "rustle",
+   "dur": 2.6
+  },
+  {
+   "t": 90.74,
+   "type": "growl",
+   "dur": 2.4
+  },
+  {
+   "t": 92.54,
+   "type": "growl",
+   "dur": 1.3,
+   "g": 1.2
+  },
+  {
+   "t": 97.73,
+   "type": "growl",
+   "dur": 0.8
+  },
+  {
+   "t": 116.57,
+   "type": "roar",
+   "dur": 1.8
+  },
+  {
+   "t": 202.72,
+   "type": "roar",
+   "dur": 1.2,
+   "g": 0.5
+  },
+  {
+   "t": 109.38,
+   "type": "rumble",
+   "dur": 7.189999999999998
+  },
+  {
+   "t": 125.02,
+   "type": "echo",
+   "dur": 1.75
+  },
+  {
+   "t": 171.95,
+   "type": "door"
+  },
+  {
+   "t": 104.64,
+   "type": "heart",
+   "dur": 2.989999999999995,
+   "g": 0.55
+  },
+  {
+   "t": 59.25,
+   "type": "heart",
+   "dur": 4.219999999999999,
+   "g": 0.6
+  },
+  {
+   "t": 109.38,
+   "type": "heart",
+   "dur": 2.780000000000001,
+   "g": 0.7
+  },
+  {
+   "t": 209.81,
+   "type": "heart",
+   "dur": 4.449999999999989,
+   "g": 0.35
+  },
+  {
+   "t": 3.23,
+   "type": "boom",
+   "g": 1
+  }
+ ]
 }
