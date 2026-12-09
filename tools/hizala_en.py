@@ -14,7 +14,9 @@ y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1'
 dur = len(y) / SR
 words = open(script, encoding='utf-8').read().split()
 
-NUM = {'500': 'five hundred'}
+NUM = {'500': 'five hundred',     # numbers, and words the dictionary lacks spelled as words it has (same sounds)
+       'arkhain': 'ark kane', "arkhain's": 'ark canes', "darius's": 'darius is', "creature's": 'creatures',
+       'pickaxe': 'pick axe'}
 def say(w):                       # script word -> dictionary words
     w = w.lower().strip('"\'.,:;!?…').replace('…', '').replace('’', "'")
     w = re.sub(r"\.+$", '', w)
@@ -70,7 +72,8 @@ if not all(times):                # fall back: sentence by sentence between paus
         cuts.append(min((b for b in bounds if b > cuts[-1]), key=lambda b: abs(b - guess)))
     cuts.append(len(y)); idx = 0
     for si, s in enumerate(sents):
-        r = align(cuts[si], cuts[si + 1], s)
+        try: r = align(cuts[si], cuts[si + 1], s)
+        except Exception: r = [None] * len(s)                   # left to interpolation below
         for k, t in enumerate(r): times[idx + k] = t
         idx += len(s)
 

@@ -13,11 +13,17 @@ function tx(c, rep = [1, 1], srgb = true) { const t = new THREE.CanvasTexture(c)
 const add = (g, m, x, y, z) => { m.position.set(x, y, z); g.add(m); return m; };
 
 // ---------------------------------------------------------------- painted textures
-function skyTex() {                       // screen background: deep blue at the top to a warm pale band at the horizon
+export function skyTex(cols = ['#4f7fc0', '#8fb6e0', '#e8dcc0', '#f0d8b0'], night = false) {   // top to horizon
   const [c, g] = cv(1024, 1024), R = rng(5);
   const gr = g.createLinearGradient(0, 0, 0, 1024);
-  gr.addColorStop(0, D('#4f7fc0')); gr.addColorStop(.45, D('#8fb6e0')); gr.addColorStop(.7, D('#e8dcc0')); gr.addColorStop(1, D('#f0d8b0'));
+  gr.addColorStop(0, D(cols[0])); gr.addColorStop(.45, D(cols[1])); gr.addColorStop(.7, D(cols[2])); gr.addColorStop(1, D(cols[3]));
   g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+  if (night) {                                                           // stars and a moon, no clouds
+    for (let k = 0; k < 260; k++) { g.globalAlpha = .3 + R() * .7; g.fillStyle = '#ffffff'; g.fillRect(R() * 1024, R() * 600, 1 + R() * 1.6, 1 + R() * 1.6); }
+    g.globalAlpha = .25; g.fillStyle = D('#dfe6ff'); g.beginPath(); g.arc(780, 190, 70, 0, 6.29); g.fill();
+    g.globalAlpha = 1; g.fillStyle = D('#f2f4ff'); g.beginPath(); g.arc(780, 190, 34, 0, 6.29); g.fill();
+    return tx(c);
+  }
   for (let k = 0; k < 7; k++) {                                       // soft flat clouds with a lit top
     const x = R() * 1024, y = 120 + R() * 300, w = 120 + R() * 200;
     g.fillStyle = D('#f6efe2', .85); for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(x + (i - 2.5) * w * .22, y - Math.sin(i / 5 * 3.14) * w * .12, w * .2, w * .12, 0, 0, 6.29); g.fill(); }
@@ -70,7 +76,7 @@ function groundTex() {                    // grass with a packed-dirt road runni
   g.globalAlpha = 1;
   return tx(c, [1, 1]);
 }
-function plasterTex({ w = 4, h = 3, seed = 1, door = false } = {}) {   // half-timbered wall: cream plaster, dark oak frame, a window
+export function plasterTex({ w = 4, h = 3, seed = 1, door = false } = {}) {   // half-timbered wall: cream plaster, dark oak frame, a window
   const P = 128, W = w * P, H = h * P, [c, g] = cv(W, H), R = rng(seed);
   g.fillStyle = '#f4e8cc'; g.fillRect(0, 0, W, H);
   for (let k = 0; k < 300; k++) { g.globalAlpha = .18; g.fillStyle = shade('#e9dcc0', .86 + R() * .2); g.beginPath(); g.ellipse(R() * W, R() * H, 8 + R() * 30, 5 + R() * 14, R() * 3, 0, 6.29); g.fill(); }
@@ -88,7 +94,7 @@ function plasterTex({ w = 4, h = 3, seed = 1, door = false } = {}) {   // half-t
     g.strokeStyle = '#3e2a1e'; g.lineWidth = 4; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(x + k * 22, H * .58); g.lineTo(x + k * 22, H); g.stroke(); } }
   return tx(c);
 }
-function thatchTex(base = '#b8925a') {    // straw roof: rows of short strokes, each row's lower edge darker
+export function thatchTex(base = '#b8925a') {    // straw roof: rows of short strokes, each row's lower edge darker
   const [c, g] = cv(512, 512), R = rng(11); g.fillStyle = base; g.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += 32) {
     for (let k = 0; k < 160; k++) { const x = R() * 512; g.strokeStyle = shade(base, .75 + R() * .5); g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - .5) * 6, y + 26 + R() * 10); g.stroke(); }
@@ -96,14 +102,14 @@ function thatchTex(base = '#b8925a') {    // straw roof: rows of short strokes, 
   }
   return tx(c, [2, 2]);
 }
-function logTex() {                       // bark: long vertical strokes
+export function logTex() {                       // bark: long vertical strokes
   const [c, g] = cv(256, 512), R = rng(13), base = '#b08058'; g.fillStyle = base; g.fillRect(0, 0, 256, 512);
   for (let k = 0; k < 140; k++) { const x = R() * 256; g.strokeStyle = shade(base, .7 + R() * .55); g.lineWidth = 3 + R() * 3; g.beginPath(); g.moveTo(x, R() * 512); g.lineTo(x + (R() - .5) * 8, R() * 512); g.stroke(); }
   return tx(c, [2, 1]);
 }
 
 // ---------------------------------------------------------------- set pieces
-function house(scene, { x, z, w, d, h, ry = 0, roof = '#b8925a', seed = 1, door = true }) {
+export function house(scene, { x, z, w, d, h, ry = 0, roof = '#b8925a', seed = 1, door = true }) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
   const front = painted(plasterTex({ w: Math.round(w), h: 3, seed, door })), side = painted(plasterTex({ w: Math.round(d), h: 3, seed: seed + 7 }));
   add(g, new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, flat('#e9dcc0'), flat('#e9dcc0'), front, front]), 0, h / 2, 0);
@@ -135,14 +141,14 @@ function palisade(scene, z, x0, x1, gap = [-1.6, 1.6]) {
   add(g, new THREE.Mesh(new THREE.BoxGeometry(4.8, .3, .3), flat('#5a3e2c')), 0, 3.05, z + .1);   // the lintel
   return g;
 }
-function barrel(scene, x, z, r = .32) {
+export function barrel(scene, x, z, r = .32) {
   const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
   const pts = []; for (let i = 0; i <= 10; i++) { const v = i / 10; pts.push(new THREE.Vector2(r * (.86 + .14 * Math.sin(v * Math.PI)), v * r * 2.6)); }
   add(g, new THREE.Mesh(new THREE.LatheGeometry(pts, 18), painted(woodTex({ base: '#9a6a40', vertical: true, plank: 32, rep: [2, 1] }))), 0, 0, 0);
   for (const v of [.18, .82]) add(g, new THREE.Mesh(new THREE.TorusGeometry(r * (.86 + .14 * Math.sin(v * Math.PI)) + .01, .025, 6, 24), flat('#4a4448')), 0, v * r * 2.6, 0).rotation.x = Math.PI / 2;
   add(g, new THREE.Mesh(new THREE.CircleGeometry(r * .86, 18), painted(woodTex({ base: '#a87a4a', plank: 40 }))), 0, r * 2.6, 0).rotation.x = -Math.PI / 2;
 }
-function crate(scene, x, z, s = .6, ry = 0) {
+export function crate(scene, x, z, s = .6, ry = 0) {
   const m = painted(woodTex({ base: '#a77c4e', plank: 42 })), b = add(scene, new THREE.Mesh(new THREE.BoxGeometry(s, s, s), m), x, s / 2, z); b.rotation.y = ry; return b;
 }
 function well(scene, x, z) {
@@ -158,14 +164,14 @@ function well(scene, x, z) {
   add(g, new THREE.Mesh(rg, painted(thatchTex('#a27a48'))), 0, 2.12, 0);
   add(g, new THREE.Mesh(new THREE.CylinderGeometry(.12, .1, .2, 10), flat('#8a6a48')), .1, 1.25, 0);   // bucket
 }
-function torch(scene, x, z) {
+export function torch(scene, x, z) {
   add(scene, new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 2, 8), flat('#5a3e2c')), x, 1, z);
   add(scene, new THREE.Mesh(new THREE.CylinderGeometry(.11, .07, .22, 10), flat('#3e3438')), x, 2.05, z);
   const f = add(scene, new THREE.Mesh(new THREE.ConeGeometry(.09, .3, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(2.2, 1.3, .5) })), x, 2.3, z);
   f.userData.noShadow = true; glow(scene, V(x, 2.3, z), '#ffb060', .9, .6);
   return f;
 }
-function tree(scene, x, z, s = 1) {
+export function tree(scene, x, z, s = 1) {
   add(scene, new THREE.Mesh(new THREE.CylinderGeometry(.14 * s, .22 * s, 2.2 * s, 10), painted(logTex())), x, 1.1 * s, z);
   const R = rng(Math.round(x * 13 + z * 7)), leaf = ['#5f8a4a', '#6e9a55', '#58804a'];
   for (let k = 0; k < 6; k++) add(scene, new THREE.Mesh(new THREE.IcosahedronGeometry((.7 + R() * .4) * s, 1), flat(leaf[k % 3], { flatShading: true })),
@@ -175,8 +181,9 @@ function tree(scene, x, z, s = 1) {
 
 export function buildKoy(scene) {
   const dyn = {};
-  scene.background = skyTex();
-  scene.fog = new THREE.Fog(new THREE.Color('#cfd6dc'), 40, 160);
+  // `scene` may be a Group (a part with several sets): then the sky and fog are returned, not set
+  const bg = skyTex(), fog = new THREE.Fog(new THREE.Color('#cfd6dc'), 40, 160);
+  if (scene.isScene) { scene.background = bg; scene.fog = fog; }
   const hills = new THREE.Mesh(new THREE.PlaneGeometry(260, 65), new THREE.MeshBasicMaterial({ map: hillsTex(), transparent: true, fog: false }));
   hills.position.set(0, 14, -95); scene.add(hills);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), painted(groundTex())); ground.rotation.x = -Math.PI / 2; ground.position.z = -20; ground.receiveShadow = true; scene.add(ground);
@@ -198,8 +205,23 @@ export function buildKoy(scene) {
   sun.position.copy(SUN).multiplyScalar(-40); sun.target.position.set(0, 0, -4); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 120 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .04;
-  scene.add(new THREE.HemisphereLight(new THREE.Color('#a8c4f0'), new THREE.Color('#9a8a68'), 1.9));
+  const hemi = new THREE.HemisphereLight(new THREE.Color('#a8c4f0'), new THREE.Color('#9a8a68'), 1.9); scene.add(hemi);
   scene.traverse(o => { if (o.isMesh && o.material.isMeshLambertMaterial) { o.receiveShadow = true; if (!o.userData.noShadow && o !== ground) o.castShadow = true; } });
 
-  return { dyn, frame(t) { const fl = 1 + Math.sin(t * 23) * .08 + Math.sin(t * 37) * .05; for (const f of dyn.flames) f.scale.set(1, fl, 1); } };
+  // moods: 'day' (as built), 'dawn' (low warm sun, pale sky), 'night' (cool moon, torches carry the warmth)
+  const skies = { day: bg, dawn: skyTex(['#6a7fb0', '#c9b6c8', '#f3c9a0', '#f6d2a8']), night: skyTex(['#0b1230', '#1b2a52', '#3a4470', '#4a4a6a'], true) };
+  const MOODS = {
+    day: { sun: ['#ffe6c0', 3.6], sky: ['#a8c4f0', '#9a8a68', 1.9], fog: '#cfd6dc', hills: 1, torch: .6 },
+    dawn: { sun: ['#ffc490', 2.4], sky: ['#b8b0d8', '#8a7a68', 1.5], fog: '#d8c8c0', hills: .85, torch: .7 },
+    night: { sun: ['#9fb4ff', .75], sky: ['#3a4a80', '#20202c', .75], fog: '#141c34', hills: .3, torch: 1.4 },
+  };
+  dyn.glows = []; scene.traverse(o => { if (o.isSprite) dyn.glows.push(o); });
+  function mood(name) {
+    const m = MOODS[name]; sun.color.set(m.sun[0]); sun.intensity = m.sun[1];
+    hemi.color.set(m.sky[0]); hemi.groundColor.set(m.sky[1]); hemi.intensity = m.sky[2];
+    fog.color.set(m.fog); hills.material.color.setScalar(m.hills);
+    for (const s of dyn.glows) s.material.opacity = .6 * m.torch;
+    return { bg: skies[name], fog };
+  }
+  return { dyn, bg, fog, sun, mood, frame(t) { const fl = 1 + Math.sin(t * 23) * .08 + Math.sin(t * 37) * .05; for (const f of dyn.flames) f.scale.set(1, fl, 1); } };
 }

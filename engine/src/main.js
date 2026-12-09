@@ -49,6 +49,7 @@ window.render = (t) => {
     }
     g.globalAlpha = 1;
   }
+  if (story.underlay) story.underlay(g, t, ctx);              // 2D effects under the caption (flashes, blood, slashes)
   if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H, story.CAPTION);
   if (story.overlay) story.overlay(g, t, ctx);
 };
