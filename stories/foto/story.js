@@ -479,6 +479,7 @@ export function frame(t, ctx) {
   dyn.scL.intensity = lamp ? 3.2 : 1.2; dyn.sconceGlow.visible = lamp;
   dyn.hemi.intensity = fire ? .8 : lamp ? 1.15 : .85;
   dyn.phoneL.intensity = 0;
+  dyn.fireL.castShadow = fire; dyn.lampL.castShadow = lamp;          // an unlit point light still renders 6 shadow maps
   let look;
   if (phase === 'now') {
     // her at the bin: a print burns in her hand, she lets it fall, takes the next
