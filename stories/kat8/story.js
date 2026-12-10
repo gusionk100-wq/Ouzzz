@@ -716,8 +716,8 @@ export function frame(t, ctx) {
     if (t < T(119) - .3) {
       mp = t < T(83) + .2 ? walkTo(t, T(69), T(83) + .2, V(200.4, 0, -.45), V(200, 0, -10.4)) : walkTo(t, T(83) + .2, T(87), V(200, 0, -10.4), MR);
       md.bob = bob(t, T(69), T(87));
-    } else if (t < T(144)) { mp = walkTo(t, T(119) - .3, T(119) + .3, MR, MS); }
-    else if (t < T(231)) { mp = walkTo(t, T(144), T(149), MS, MH2); md.bob = bob(t, T(144), T(149), 14); back = t < T(173);
+    } else if (t < T(144)) { mp = t < T(126) ? walkTo(t, T(119) - .3, T(119) + .3, MR, MS) : walkTo(t, T(126), T(128), MS, V(199.5, 0, -13.6)); }
+    else if (t < T(231)) { mp = walkTo(t, T(144), T(149), V(199.5, 0, -13.6), MH2); md.bob = bob(t, T(144), T(149), 14); back = t < T(173);
       if (!back) Object.assign(md, { expr: 'surprised', look: 0, lookY: 0, sweat: 1, brow: 1, blink: bl(4, A(175), A(189)) }); }
     else { mp = walkTo(t, T(231), T(234), MH2, MD); back = t < T(244); md.bob = bob(t, T(231), T(234), 14);
       if (!back) Object.assign(md, { expr: t > A(256) ? 'surprised' : 'worried', look: 0, sweat: 1, brow: 1, lid: 0, blink: t > A(256) && t < T(279) ? 0 : bl(5, A(245), A(256), A(279)) }); }
