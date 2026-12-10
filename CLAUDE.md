@@ -76,3 +76,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   prints lying flat (`screenCard` planes, drawn canvases 360x480: tiny egg-head people + the dark `figure()` with poses
   stand / hold / open), a burning metal bin (HDR cones, flickering `pointKey`, embers + smoke) and the selfie on a phone.
   Close-ups of a flat print: camera ~.4-.5 m above, .14 m toward the viewer, fov 34-36. Phases by time: fire / lamp / phone.
+- `gazete` (English horror, 68.8 s, one whip only): HOUSE at dawn (`dawnWindowTex`, the man holds a drawn newspaper
+  `paperCard` with two `Arm3D`s; close-ups via `cuA(u, v, widthMetres)` = canvas px -> world, `fit()` gives the distance
+  for a 9:16 frame) and CAR (x 100, an open cabin seen from the hood; the road texture and posts/trees/lamps slide by
+  `roadDist(t)`, they stop at the brake). Seated man = standing card placed at y -.12, hands on the wheel by `Arm3D`s.
+  Lessons: a solid lower-body box filled the cabin and hid the seat prop; roof/header must hide when the camera is above
+  them (`dyn.top`); long holds need low `creep` (.08-.15) or the zoom piles up.

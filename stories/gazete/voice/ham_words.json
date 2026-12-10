@@ -1,0 +1,1010 @@
+{
+ "words": [
+  {
+   "word": "This",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "word": "man",
+   "start": 0.38,
+   "end": 0.69
+  },
+  {
+   "word": "received",
+   "start": 0.69,
+   "end": 1.09
+  },
+  {
+   "word": "a",
+   "start": 1.09,
+   "end": 1.15
+  },
+  {
+   "word": "newspaper",
+   "start": 1.15,
+   "end": 1.88
+  },
+  {
+   "word": "every",
+   "start": 1.88,
+   "end": 2.19
+  },
+  {
+   "word": "morning.",
+   "start": 2.19,
+   "end": 2.74
+  },
+  {
+   "word": "But",
+   "start": 3.42,
+   "end": 3.61
+  },
+  {
+   "word": "one",
+   "start": 3.61,
+   "end": 3.87
+  },
+  {
+   "word": "day,",
+   "start": 3.87,
+   "end": 4.27
+  },
+  {
+   "word": "the",
+   "start": 4.46,
+   "end": 4.56
+  },
+  {
+   "word": "newspaper",
+   "start": 4.56,
+   "end": 5.1
+  },
+  {
+   "word": "showed",
+   "start": 5.1,
+   "end": 5.39
+  },
+  {
+   "word": "tomorrow's",
+   "start": 5.39,
+   "end": 5.86
+  },
+  {
+   "word": "date.",
+   "start": 5.86,
+   "end": 6.28
+  },
+  {
+   "word": "At",
+   "start": 6.79,
+   "end": 6.96
+  },
+  {
+   "word": "first,",
+   "start": 6.96,
+   "end": 7.57
+  },
+  {
+   "word": "he",
+   "start": 7.6,
+   "end": 7.76
+  },
+  {
+   "word": "laughed.",
+   "start": 7.76,
+   "end": 8.36
+  },
+  {
+   "word": "Until",
+   "start": 9.43,
+   "end": 9.78
+  },
+  {
+   "word": "he",
+   "start": 9.78,
+   "end": 9.91
+  },
+  {
+   "word": "noticed",
+   "start": 9.91,
+   "end": 10.28
+  },
+  {
+   "word": "his",
+   "start": 10.28,
+   "end": 10.5
+  },
+  {
+   "word": "own",
+   "start": 10.5,
+   "end": 10.76
+  },
+  {
+   "word": "name",
+   "start": 10.76,
+   "end": 11.05
+  },
+  {
+   "word": "on",
+   "start": 11.05,
+   "end": 11.12
+  },
+  {
+   "word": "the",
+   "start": 11.12,
+   "end": 11.19
+  },
+  {
+   "word": "front",
+   "start": 11.19,
+   "end": 11.48
+  },
+  {
+   "word": "page.",
+   "start": 11.48,
+   "end": 11.93
+  },
+  {
+   "word": "The",
+   "start": 12.45,
+   "end": 12.55
+  },
+  {
+   "word": "headline",
+   "start": 12.55,
+   "end": 13.08
+  },
+  {
+   "word": "said",
+   "start": 13.08,
+   "end": 13.31
+  },
+  {
+   "word": "he",
+   "start": 13.31,
+   "end": 13.41
+  },
+  {
+   "word": "would",
+   "start": 13.41,
+   "end": 13.59
+  },
+  {
+   "word": "die",
+   "start": 13.59,
+   "end": 13.87
+  },
+  {
+   "word": "tomorrow.",
+   "start": 13.87,
+   "end": 14.36
+  },
+  {
+   "word": "Terrified,",
+   "start": 14.94,
+   "end": 15.97
+  },
+  {
+   "word": "he",
+   "start": 15.97,
+   "end": 16.15
+  },
+  {
+   "word": "read",
+   "start": 16.15,
+   "end": 16.4
+  },
+  {
+   "word": "the",
+   "start": 16.4,
+   "end": 16.51
+  },
+  {
+   "word": "entire",
+   "start": 16.51,
+   "end": 17.06
+  },
+  {
+   "word": "article.",
+   "start": 17.06,
+   "end": 17.48
+  },
+  {
+   "word": "It",
+   "start": 18.0,
+   "end": 18.09
+  },
+  {
+   "word": "described",
+   "start": 18.09,
+   "end": 18.59
+  },
+  {
+   "word": "his",
+   "start": 18.59,
+   "end": 18.77
+  },
+  {
+   "word": "house,",
+   "start": 18.77,
+   "end": 19.31
+  },
+  {
+   "word": "his",
+   "start": 19.6,
+   "end": 19.75
+  },
+  {
+   "word": "clothes,",
+   "start": 19.75,
+   "end": 20.44
+  },
+  {
+   "word": "and",
+   "start": 20.63,
+   "end": 20.86
+  },
+  {
+   "word": "even",
+   "start": 20.86,
+   "end": 21.17
+  },
+  {
+   "word": "the",
+   "start": 21.17,
+   "end": 21.28
+  },
+  {
+   "word": "exact",
+   "start": 21.28,
+   "end": 21.77
+  },
+  {
+   "word": "place",
+   "start": 21.77,
+   "end": 22.19
+  },
+  {
+   "word": "where",
+   "start": 22.19,
+   "end": 22.36
+  },
+  {
+   "word": "his",
+   "start": 22.36,
+   "end": 22.5
+  },
+  {
+   "word": "body",
+   "start": 22.5,
+   "end": 22.76
+  },
+  {
+   "word": "would",
+   "start": 22.76,
+   "end": 22.91
+  },
+  {
+   "word": "be",
+   "start": 22.91,
+   "end": 23.02
+  },
+  {
+   "word": "found.",
+   "start": 23.02,
+   "end": 23.57
+  },
+  {
+   "word": "He",
+   "start": 24.03,
+   "end": 24.18
+  },
+  {
+   "word": "immediately",
+   "start": 24.18,
+   "end": 24.81
+  },
+  {
+   "word": "called",
+   "start": 24.81,
+   "end": 25.05
+  },
+  {
+   "word": "the",
+   "start": 25.05,
+   "end": 25.12
+  },
+  {
+   "word": "police.",
+   "start": 25.12,
+   "end": 25.66
+  },
+  {
+   "word": "But",
+   "start": 26.13,
+   "end": 26.28
+  },
+  {
+   "word": "they",
+   "start": 26.28,
+   "end": 26.41
+  },
+  {
+   "word": "laughed",
+   "start": 26.41,
+   "end": 26.87
+  },
+  {
+   "word": "when",
+   "start": 26.87,
+   "end": 26.99
+  },
+  {
+   "word": "he",
+   "start": 26.99,
+   "end": 27.09
+  },
+  {
+   "word": "explained",
+   "start": 27.09,
+   "end": 27.54
+  },
+  {
+   "word": "everything.",
+   "start": 27.54,
+   "end": 28.05
+  },
+  {
+   "word": "So",
+   "start": 28.51,
+   "end": 28.71
+  },
+  {
+   "word": "he",
+   "start": 28.71,
+   "end": 28.83
+  },
+  {
+   "word": "decided",
+   "start": 28.83,
+   "end": 29.37
+  },
+  {
+   "word": "to",
+   "start": 29.37,
+   "end": 29.47
+  },
+  {
+   "word": "leave",
+   "start": 29.47,
+   "end": 29.71
+  },
+  {
+   "word": "town.",
+   "start": 29.71,
+   "end": 30.19
+  },
+  {
+   "word": "He",
+   "start": 30.72,
+   "end": 30.84
+  },
+  {
+   "word": "packed",
+   "start": 30.84,
+   "end": 31.18
+  },
+  {
+   "word": "his",
+   "start": 31.18,
+   "end": 31.36
+  },
+  {
+   "word": "bags",
+   "start": 31.36,
+   "end": 31.81
+  },
+  {
+   "word": "and",
+   "start": 31.81,
+   "end": 31.92
+  },
+  {
+   "word": "drove",
+   "start": 31.92,
+   "end": 32.24
+  },
+  {
+   "word": "toward",
+   "start": 32.24,
+   "end": 32.48
+  },
+  {
+   "word": "the",
+   "start": 32.48,
+   "end": 32.57
+  },
+  {
+   "word": "airport.",
+   "start": 32.57,
+   "end": 33.04
+  },
+  {
+   "word": "Then",
+   "start": 33.56,
+   "end": 33.72
+  },
+  {
+   "word": "his",
+   "start": 33.72,
+   "end": 33.89
+  },
+  {
+   "word": "phone",
+   "start": 33.89,
+   "end": 34.15
+  },
+  {
+   "word": "rang.",
+   "start": 34.15,
+   "end": 34.54
+  },
+  {
+   "word": "It",
+   "start": 34.94,
+   "end": 35.05
+  },
+  {
+   "word": "was",
+   "start": 35.05,
+   "end": 35.22
+  },
+  {
+   "word": "his",
+   "start": 35.22,
+   "end": 35.39
+  },
+  {
+   "word": "own",
+   "start": 35.39,
+   "end": 35.6
+  },
+  {
+   "word": "number.",
+   "start": 35.6,
+   "end": 36.06
+  },
+  {
+   "word": "He",
+   "start": 36.46,
+   "end": 36.66
+  },
+  {
+   "word": "answered.",
+   "start": 36.66,
+   "end": 37.11
+  },
+  {
+   "word": "A",
+   "start": 37.57,
+   "end": 37.67
+  },
+  {
+   "word": "terrified",
+   "start": 37.67,
+   "end": 38.43
+  },
+  {
+   "word": "voice",
+   "start": 38.43,
+   "end": 38.73
+  },
+  {
+   "word": "whispered:",
+   "start": 38.73,
+   "end": 39.3
+  },
+  {
+   "word": "\"Don't",
+   "start": 39.57,
+   "end": 39.84
+  },
+  {
+   "word": "go",
+   "start": 39.84,
+   "end": 40.04
+  },
+  {
+   "word": "to",
+   "start": 40.04,
+   "end": 40.15
+  },
+  {
+   "word": "the",
+   "start": 40.15,
+   "end": 40.33
+  },
+  {
+   "word": "airport.",
+   "start": 40.33,
+   "end": 41.01
+  },
+  {
+   "word": "That's",
+   "start": 41.39,
+   "end": 41.63
+  },
+  {
+   "word": "where",
+   "start": 41.63,
+   "end": 41.77
+  },
+  {
+   "word": "they",
+   "start": 41.77,
+   "end": 41.89
+  },
+  {
+   "word": "find",
+   "start": 41.89,
+   "end": 42.33
+  },
+  {
+   "word": "you.\"",
+   "start": 42.33,
+   "end": 42.57
+  },
+  {
+   "word": "He",
+   "start": 44.48,
+   "end": 44.58
+  },
+  {
+   "word": "slammed",
+   "start": 44.58,
+   "end": 45.05
+  },
+  {
+   "word": "the",
+   "start": 45.05,
+   "end": 45.11
+  },
+  {
+   "word": "brakes.",
+   "start": 45.11,
+   "end": 45.66
+  },
+  {
+   "word": "Then",
+   "start": 46.03,
+   "end": 46.19
+  },
+  {
+   "word": "he",
+   "start": 46.19,
+   "end": 46.27
+  },
+  {
+   "word": "looked",
+   "start": 46.27,
+   "end": 46.52
+  },
+  {
+   "word": "at",
+   "start": 46.52,
+   "end": 46.6
+  },
+  {
+   "word": "the",
+   "start": 46.6,
+   "end": 46.68
+  },
+  {
+   "word": "passenger",
+   "start": 46.68,
+   "end": 47.22
+  },
+  {
+   "word": "seat.",
+   "start": 47.22,
+   "end": 47.53
+  },
+  {
+   "word": "There",
+   "start": 48.03,
+   "end": 48.19
+  },
+  {
+   "word": "was",
+   "start": 48.19,
+   "end": 48.37
+  },
+  {
+   "word": "another",
+   "start": 48.37,
+   "end": 48.78
+  },
+  {
+   "word": "newspaper.",
+   "start": 48.78,
+   "end": 49.45
+  },
+  {
+   "word": "But",
+   "start": 49.81,
+   "end": 50.02
+  },
+  {
+   "word": "this",
+   "start": 50.02,
+   "end": 50.26
+  },
+  {
+   "word": "time,",
+   "start": 50.26,
+   "end": 50.72
+  },
+  {
+   "word": "the",
+   "start": 50.83,
+   "end": 50.92
+  },
+  {
+   "word": "headline",
+   "start": 50.92,
+   "end": 51.39
+  },
+  {
+   "word": "was",
+   "start": 51.39,
+   "end": 51.55
+  },
+  {
+   "word": "different.",
+   "start": 51.55,
+   "end": 52.02
+  },
+  {
+   "word": "It",
+   "start": 52.39,
+   "end": 52.52
+  },
+  {
+   "word": "said:",
+   "start": 52.52,
+   "end": 52.96
+  },
+  {
+   "word": "\"Man",
+   "start": 53.18,
+   "end": 53.6
+  },
+  {
+   "word": "survives",
+   "start": 53.6,
+   "end": 54.2
+  },
+  {
+   "word": "tomorrow's",
+   "start": 54.2,
+   "end": 54.69
+  },
+  {
+   "word": "predicted",
+   "start": 54.69,
+   "end": 55.2
+  },
+  {
+   "word": "death.\"",
+   "start": 55.2,
+   "end": 55.63
+  },
+  {
+   "word": "He",
+   "start": 56.11,
+   "end": 56.27
+  },
+  {
+   "word": "smiled.",
+   "start": 56.27,
+   "end": 56.89
+  },
+  {
+   "word": "Until",
+   "start": 58.27,
+   "end": 58.62
+  },
+  {
+   "word": "he",
+   "start": 58.62,
+   "end": 58.76
+  },
+  {
+   "word": "noticed",
+   "start": 58.76,
+   "end": 59.15
+  },
+  {
+   "word": "the",
+   "start": 59.15,
+   "end": 59.22
+  },
+  {
+   "word": "photograph",
+   "start": 59.22,
+   "end": 59.82
+  },
+  {
+   "word": "beneath",
+   "start": 59.82,
+   "end": 60.12
+  },
+  {
+   "word": "the",
+   "start": 60.12,
+   "end": 60.22
+  },
+  {
+   "word": "headline.",
+   "start": 60.22,
+   "end": 60.81
+  },
+  {
+   "word": "It",
+   "start": 61.33,
+   "end": 61.42
+  },
+  {
+   "word": "showed",
+   "start": 61.42,
+   "end": 61.74
+  },
+  {
+   "word": "him",
+   "start": 61.74,
+   "end": 61.91
+  },
+  {
+   "word": "sitting",
+   "start": 61.91,
+   "end": 62.3
+  },
+  {
+   "word": "in",
+   "start": 62.3,
+   "end": 62.38
+  },
+  {
+   "word": "his",
+   "start": 62.38,
+   "end": 62.5
+  },
+  {
+   "word": "car.",
+   "start": 62.5,
+   "end": 62.97
+  },
+  {
+   "word": "And",
+   "start": 63.51,
+   "end": 63.64
+  },
+  {
+   "word": "someone",
+   "start": 63.64,
+   "end": 64.15
+  },
+  {
+   "word": "was",
+   "start": 64.15,
+   "end": 64.26
+  },
+  {
+   "word": "sitting",
+   "start": 64.26,
+   "end": 64.59
+  },
+  {
+   "word": "behind",
+   "start": 64.59,
+   "end": 64.99
+  },
+  {
+   "word": "him.",
+   "start": 64.99,
+   "end": 65.19
+  },
+  {
+   "word": "He",
+   "start": 65.58,
+   "end": 65.7
+  },
+  {
+   "word": "slowly",
+   "start": 65.7,
+   "end": 66.29
+  },
+  {
+   "word": "turned",
+   "start": 66.29,
+   "end": 66.61
+  },
+  {
+   "word": "around.",
+   "start": 66.61,
+   "end": 67.18
+  },
+  {
+   "word": "Nobody",
+   "start": 67.75,
+   "end": 68.14
+  },
+  {
+   "word": "was",
+   "start": 68.14,
+   "end": 68.37
+  },
+  {
+   "word": "there.",
+   "start": 68.37,
+   "end": 68.76
+  },
+  {
+   "word": "But",
+   "start": 69.26,
+   "end": 69.4
+  },
+  {
+   "word": "when",
+   "start": 69.4,
+   "end": 69.54
+  },
+  {
+   "word": "he",
+   "start": 69.54,
+   "end": 69.62
+  },
+  {
+   "word": "looked",
+   "start": 69.62,
+   "end": 69.88
+  },
+  {
+   "word": "back",
+   "start": 69.88,
+   "end": 70.09
+  },
+  {
+   "word": "at",
+   "start": 70.09,
+   "end": 70.18
+  },
+  {
+   "word": "the",
+   "start": 70.18,
+   "end": 70.25
+  },
+  {
+   "word": "newspaper...",
+   "start": 70.25,
+   "end": 70.96
+  },
+  {
+   "word": "The",
+   "start": 71.51,
+   "end": 71.59
+  },
+  {
+   "word": "photograph",
+   "start": 71.59,
+   "end": 72.2
+  },
+  {
+   "word": "had",
+   "start": 72.2,
+   "end": 72.35
+  },
+  {
+   "word": "changed.",
+   "start": 72.35,
+   "end": 73.0
+  },
+  {
+   "word": "Now",
+   "start": 73.48,
+   "end": 73.81
+  },
+  {
+   "word": "it",
+   "start": 73.81,
+   "end": 73.88
+  },
+  {
+   "word": "showed",
+   "start": 73.88,
+   "end": 74.2
+  },
+  {
+   "word": "an",
+   "start": 74.2,
+   "end": 74.33
+  },
+  {
+   "word": "empty",
+   "start": 74.33,
+   "end": 74.73
+  },
+  {
+   "word": "driver's",
+   "start": 74.73,
+   "end": 75.19
+  },
+  {
+   "word": "seat.",
+   "start": 75.19,
+   "end": 75.53
+  },
+  {
+   "word": "And",
+   "start": 75.91,
+   "end": 76.03
+  },
+  {
+   "word": "the",
+   "start": 76.03,
+   "end": 76.15
+  },
+  {
+   "word": "article",
+   "start": 76.15,
+   "end": 76.63
+  },
+  {
+   "word": "ended",
+   "start": 76.63,
+   "end": 76.91
+  },
+  {
+   "word": "with",
+   "start": 76.91,
+   "end": 77.11
+  },
+  {
+   "word": "one",
+   "start": 77.11,
+   "end": 77.34
+  },
+  {
+   "word": "sentence:",
+   "start": 77.34,
+   "end": 77.94
+  },
+  {
+   "word": "\"His",
+   "start": 78.42,
+   "end": 78.65
+  },
+  {
+   "word": "body",
+   "start": 78.65,
+   "end": 79.06
+  },
+  {
+   "word": "was",
+   "start": 79.06,
+   "end": 79.3
+  },
+  {
+   "word": "never",
+   "start": 79.3,
+   "end": 79.58
+  },
+  {
+   "word": "found.\"",
+   "start": 79.58,
+   "end": 80.11
+  }
+ ],
+ "duration": 80.274
+}
