@@ -510,6 +510,13 @@ export class Toon {
       g.strokeStyle = shade(L.hairColor || '#3a2630', 1.6); g.lineWidth = 4; for (const x of [-.25, -.05, .15, .3]) { g.beginPath(); g.moveTo(hw * x, -hh * .5); g.quadraticCurveTo(hw * (x + .06), 0, hw * (x - .02), hh * .5); g.stroke(); }
       g.restore(); ink(g, hp);
     } else face(g, hw, hh, p, L);                                              // after the hat: raised brows stay visible on its edge
+    if (p.shush && !p.back) {                                                  // a finger raised to the lips (0..1: from the chest up to the mouth); use with noArmR
+      const k = clamp(p.shush, 0, 1), turn = clamp(p.look || 0, -1, 1), mx = turn * hw * .13, my = (L.hat ? hh * .035 : 0) + hh * .2;
+      const fy = my + hh * .34 + (1 - k) * hh * .9, sx = bw * .36, sy = sh - 200 - bob;
+      g.strokeStyle = PLUM; g.lineCap = 'round'; g.lineWidth = LIMB; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx + 40, fy + 60, mx + 14, fy + 10); g.stroke();
+      g.fillStyle = PLUM; g.beginPath(); g.arc(mx + 8, fy, 19, 0, 6.29); g.fill();
+      g.lineWidth = 15; g.beginPath(); g.moveTo(mx + 2, fy - 8); g.lineTo(mx + 2, fy - 8 - hh * .3 * Math.min(1, k * 1.4)); g.stroke();
+    }
     if (L.scar && !p.back) {                                                   // a scar across the left cheek, with stitch marks
       const fx = clamp(p.look || 0, -1, 1) * hw * .1, x0 = fx - hw * .3, y0 = hh * .02;
       g.strokeStyle = '#c86a7a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + hw * .12, y0 + hh * .2); g.stroke();

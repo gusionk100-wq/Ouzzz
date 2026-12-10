@@ -1,0 +1,134 @@
+{
+ "DUR": 35.1,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 6.22,
+   "type": "section",
+   "name": "wife"
+  },
+  {
+   "t": 10.39,
+   "type": "section",
+   "name": "memory"
+  },
+  {
+   "t": 21.14,
+   "type": "section",
+   "name": "tonight"
+  },
+  {
+   "t": 23.44,
+   "type": "section",
+   "name": "reveal"
+  },
+  {
+   "t": 28.94,
+   "type": "section",
+   "name": "whisper"
+  },
+  {
+   "t": 32.89,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 1.25,
+   "type": "whoosh"
+  },
+  {
+   "t": 2,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.24,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.07,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.19,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.24,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.84,
+   "type": "whoosh"
+  },
+  {
+   "t": 20.99,
+   "type": "whoosh"
+  },
+  {
+   "t": 24.99,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.74,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.74,
+   "type": "curtain",
+   "dur": 1.97
+  },
+  {
+   "t": 2.45,
+   "type": "thud",
+   "g": 0.5
+  },
+  {
+   "t": 10.39,
+   "type": "drone",
+   "dur": 10.75
+  },
+  {
+   "t": 12.92,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 20.34,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 21.24,
+   "type": "click"
+  },
+  {
+   "t": 23.54,
+   "type": "rise",
+   "dur": 1.3399999999999999
+  },
+  {
+   "t": 24.38,
+   "type": "boom",
+   "g": 1
+  },
+  {
+   "t": 26.25,
+   "type": "heart",
+   "dur": 2.6900000000000013
+  },
+  {
+   "t": 29.67,
+   "type": "rise",
+   "dur": 1.9100000000000001
+  },
+  {
+   "t": 31.65,
+   "type": "boom",
+   "g": 1.1
+  }
+ ]
+}

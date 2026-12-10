@@ -64,3 +64,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   Lessons: `CamPath` glide keys END at `t` (`dur` before it); default drift .12 m/s slides long close-ups off frame
   (use `drift: .04`); a card behind transparent glass must be on layer 0 (the character depth pass treats glass as solid);
   `place()` does not reset `rotation.z`, so reset it after laying a card flat. Toon additions: `scar`, `p.back`, props `gun`, `paper`.
+- `ayna` (English horror, 35 s, NO hard cuts: whips and glides only): HOUSE (x 0, bodrum's living room without phone/photo,
+  sliding black curtains `dyn.curt`, pale marks where mirrors hung, a sheet-covered stack) and BATH (x 100, tiles, sink,
+  a mirror = a hole in the back wall with a shallow "mirror room" behind it; the reflection is a second Toon with
+  `flip: true` at the man's mirrored z). A reflection only shows through the hole if the man stands square in front of it
+  (x = hole centre); film side views at ~25° with fov 54-56. "Tonight": frame hidden, a pale tile patch fades to reveal it.
+  Toon addition: `shush` (0..1, with `noArmR`) raises a finger to the lips, drawn over the face. Words by index (`T(i)`).

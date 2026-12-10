@@ -1,0 +1,455 @@
+{
+ "words": [
+  {
+   "word": "This",
+   "start": 0.0,
+   "end": 0.39
+  },
+  {
+   "word": "man",
+   "start": 0.39,
+   "end": 0.67
+  },
+  {
+   "word": "removed",
+   "start": 0.67,
+   "end": 1.23
+  },
+  {
+   "word": "every",
+   "start": 1.23,
+   "end": 1.65
+  },
+  {
+   "word": "mirror",
+   "start": 1.65,
+   "end": 2.1
+  },
+  {
+   "word": "from",
+   "start": 2.1,
+   "end": 2.32
+  },
+  {
+   "word": "his",
+   "start": 2.32,
+   "end": 2.49
+  },
+  {
+   "word": "house.",
+   "start": 2.49,
+   "end": 3.07
+  },
+  {
+   "word": "He",
+   "start": 3.61,
+   "end": 3.8
+  },
+  {
+   "word": "even",
+   "start": 3.8,
+   "end": 4.08
+  },
+  {
+   "word": "covered",
+   "start": 4.08,
+   "end": 4.39
+  },
+  {
+   "word": "the",
+   "start": 4.39,
+   "end": 4.46
+  },
+  {
+   "word": "windows",
+   "start": 4.46,
+   "end": 5.08
+  },
+  {
+   "word": "with",
+   "start": 5.08,
+   "end": 5.19
+  },
+  {
+   "word": "black",
+   "start": 5.19,
+   "end": 5.53
+  },
+  {
+   "word": "curtains.",
+   "start": 5.53,
+   "end": 6.34
+  },
+  {
+   "word": "His",
+   "start": 7.43,
+   "end": 7.66
+  },
+  {
+   "word": "wife",
+   "start": 7.66,
+   "end": 8.02
+  },
+  {
+   "word": "thought",
+   "start": 8.02,
+   "end": 8.22
+  },
+  {
+   "word": "he",
+   "start": 8.22,
+   "end": 8.28
+  },
+  {
+   "word": "was",
+   "start": 8.28,
+   "end": 8.43
+  },
+  {
+   "word": "losing",
+   "start": 8.43,
+   "end": 8.82
+  },
+  {
+   "word": "his",
+   "start": 8.82,
+   "end": 8.95
+  },
+  {
+   "word": "mind.",
+   "start": 8.95,
+   "end": 9.63
+  },
+  {
+   "word": "But",
+   "start": 10.05,
+   "end": 10.24
+  },
+  {
+   "word": "he",
+   "start": 10.24,
+   "end": 10.54
+  },
+  {
+   "word": "knew",
+   "start": 10.54,
+   "end": 10.74
+  },
+  {
+   "word": "something",
+   "start": 10.74,
+   "end": 11.24
+  },
+  {
+   "word": "she",
+   "start": 11.24,
+   "end": 11.58
+  },
+  {
+   "word": "didn't.",
+   "start": 11.58,
+   "end": 12.18
+  },
+  {
+   "word": "Three",
+   "start": 12.64,
+   "end": 12.99
+  },
+  {
+   "word": "days",
+   "start": 12.99,
+   "end": 13.31
+  },
+  {
+   "word": "earlier,",
+   "start": 13.31,
+   "end": 13.83
+  },
+  {
+   "word": "he",
+   "start": 13.95,
+   "end": 14.11
+  },
+  {
+   "word": "had",
+   "start": 14.11,
+   "end": 14.23
+  },
+  {
+   "word": "seen",
+   "start": 14.23,
+   "end": 14.52
+  },
+  {
+   "word": "his",
+   "start": 14.52,
+   "end": 14.7
+  },
+  {
+   "word": "reflection",
+   "start": 14.7,
+   "end": 15.28
+  },
+  {
+   "word": "move",
+   "start": 15.28,
+   "end": 15.74
+  },
+  {
+   "word": "independently.",
+   "start": 15.74,
+   "end": 16.79
+  },
+  {
+   "word": "At",
+   "start": 17.31,
+   "end": 17.42
+  },
+  {
+   "word": "first,",
+   "start": 17.42,
+   "end": 18.11
+  },
+  {
+   "word": "it",
+   "start": 18.14,
+   "end": 18.33
+  },
+  {
+   "word": "only",
+   "start": 18.33,
+   "end": 18.5
+  },
+  {
+   "word": "smiled",
+   "start": 18.5,
+   "end": 19.08
+  },
+  {
+   "word": "when",
+   "start": 19.08,
+   "end": 19.22
+  },
+  {
+   "word": "he",
+   "start": 19.22,
+   "end": 19.49
+  },
+  {
+   "word": "wasn't",
+   "start": 19.49,
+   "end": 19.83
+  },
+  {
+   "word": "smiling.",
+   "start": 19.83,
+   "end": 20.38
+  },
+  {
+   "word": "Then",
+   "start": 20.92,
+   "end": 21.41
+  },
+  {
+   "word": "it",
+   "start": 21.49,
+   "end": 21.61
+  },
+  {
+   "word": "started",
+   "start": 21.61,
+   "end": 22.04
+  },
+  {
+   "word": "waving.",
+   "start": 22.04,
+   "end": 22.74
+  },
+  {
+   "word": "Yesterday,",
+   "start": 23.21,
+   "end": 23.91
+  },
+  {
+   "word": "it",
+   "start": 24.07,
+   "end": 24.19
+  },
+  {
+   "word": "pointed",
+   "start": 24.19,
+   "end": 24.71
+  },
+  {
+   "word": "behind",
+   "start": 24.71,
+   "end": 25.17
+  },
+  {
+   "word": "him.",
+   "start": 25.17,
+   "end": 25.44
+  },
+  {
+   "word": "Tonight,",
+   "start": 25.9,
+   "end": 26.53
+  },
+  {
+   "word": "he",
+   "start": 26.68,
+   "end": 26.84
+  },
+  {
+   "word": "looked",
+   "start": 26.84,
+   "end": 27.2
+  },
+  {
+   "word": "at",
+   "start": 27.2,
+   "end": 27.26
+  },
+  {
+   "word": "the",
+   "start": 27.26,
+   "end": 27.35
+  },
+  {
+   "word": "bathroom",
+   "start": 27.35,
+   "end": 27.89
+  },
+  {
+   "word": "wall.",
+   "start": 27.89,
+   "end": 28.33
+  },
+  {
+   "word": "His",
+   "start": 28.81,
+   "end": 28.95
+  },
+  {
+   "word": "reflection",
+   "start": 28.95,
+   "end": 29.58
+  },
+  {
+   "word": "was",
+   "start": 29.58,
+   "end": 29.73
+  },
+  {
+   "word": "standing",
+   "start": 29.73,
+   "end": 30.26
+  },
+  {
+   "word": "there.",
+   "start": 30.26,
+   "end": 30.49
+  },
+  {
+   "word": "But",
+   "start": 31.01,
+   "end": 31.18
+  },
+  {
+   "word": "he",
+   "start": 31.18,
+   "end": 31.48
+  },
+  {
+   "word": "wasn't.",
+   "start": 31.48,
+   "end": 32.08
+  },
+  {
+   "word": "It",
+   "start": 32.53,
+   "end": 32.67
+  },
+  {
+   "word": "slowly",
+   "start": 32.67,
+   "end": 33.21
+  },
+  {
+   "word": "raised",
+   "start": 33.21,
+   "end": 33.62
+  },
+  {
+   "word": "one",
+   "start": 33.62,
+   "end": 33.97
+  },
+  {
+   "word": "finger",
+   "start": 33.97,
+   "end": 34.42
+  },
+  {
+   "word": "to",
+   "start": 34.42,
+   "end": 34.6
+  },
+  {
+   "word": "its",
+   "start": 34.6,
+   "end": 34.78
+  },
+  {
+   "word": "lips.",
+   "start": 34.78,
+   "end": 35.28
+  },
+  {
+   "word": "And",
+   "start": 35.74,
+   "end": 35.85
+  },
+  {
+   "word": "whispered:",
+   "start": 35.85,
+   "end": 36.45
+  },
+  {
+   "word": "\"Tomorrow,",
+   "start": 36.79,
+   "end": 37.43
+  },
+  {
+   "word": "I'll",
+   "start": 37.69,
+   "end": 37.88
+  },
+  {
+   "word": "take",
+   "start": 37.88,
+   "end": 38.23
+  },
+  {
+   "word": "your",
+   "start": 38.23,
+   "end": 38.39
+  },
+  {
+   "word": "place.\"",
+   "start": 38.39,
+   "end": 39.04
+  },
+  {
+   "word": "That's",
+   "start": 40.79,
+   "end": 41.11
+  },
+  {
+   "word": "why.",
+   "start": 41.11,
+   "end": 41.47
+  }
+ ],
+ "duration": 41.796
+}
