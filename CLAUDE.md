@@ -34,6 +34,8 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
 - **16:9 (landscape):** `export const SIZE = [1920, 1080];` in the story's `story.js` (default is 1080x1920). Line widths and
   caption size follow the short side, so the look stays the same. `export const CAPTION = { y: .85 }` moves the caption
   (any `drawCaption` option). `--stills` sheets keep the video's aspect.
+- **Thumbnails:** `node render.mjs <story> --nocap --stills=<t>` passes `&nocap=1`; a story that reads it (`NOCAP` in
+  `ayna`) skips captions and labels. Full-size PNGs land in `out/stills/`; add the title with PIL (Inter Display Black).
 - `voice/*.wav` and `out/` are git-ignored. Keep the user's voice out of commits unless they ask.
 
 ## Stories

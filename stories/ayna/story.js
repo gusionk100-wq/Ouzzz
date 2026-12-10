@@ -315,6 +315,7 @@ export const LOOK = {
 // 40 At 44 smiled 47 wasn't 49 Then 52 waving 53 Yesterday 55 pointed 56 behind 58 Tonight 59 looked 64 wall 65 His
 // 68 standing 70 But 72 wasn't 73 It 74 slowly 75 raised 80 lips 81 And 82 whispered 83 Tomorrow 87 place 88 That's 89 why
 let T, TE;
+const NOCAP = typeof location !== 'undefined' && /[?&]nocap=1/.test(location.search);   // render.mjs --nocap (thumbnails)
 const WMAN = V(-3.15, 0, -.75);   // the man at the window, closing the curtains
 const RM = V(100, 0, -1.25);     // the man at the sink (memory)
 const DOOR = V(98.75, 0, .9);      // the man in the doorway (tonight)
@@ -498,6 +499,7 @@ export function frame(t, ctx) {
       if (t > A(44)) { rd.expr = 'grin'; rd.look = .1; rd.gazeX = 0; }                // it smiles
       if (t > A(49)) { rd.expr = 'smile'; rd.armR = [150, 25 + 30 * Math.sin((t - T(49)) * 11)]; }   // it waves
       if (t > A(53)) { rd.expr = 'smug'; rd.lid = .3; rd.armR = [100, 0]; rd.look = .4; }        // it points behind him
+      if (NOCAP && t > A(53)) { rd.expr = 'grin'; rd.lid = 0; rd.look = .2; }                   // thumbnail: it grins at him
     } else {
       Object.assign(rd, { expr: 'smug', lid: .35, look: 0, lookY: 0, gazeX: 0, blink: bl(8, A(73), A(81)), shade: SHADE.bath });
       if (t > A(73)) { const k = ramp(t, T(74), TE(80)); rd.noArmR = true; rd.shush = k; rd.expr = k > .9 ? 'smug' : 'neutral'; rd.lid = .45; }
@@ -528,7 +530,7 @@ export function frame(t, ctx) {
 // "3 DAYS EARLIER" / "YESTERDAY" over the old film look, the captions, a SUBSCRIBE button at the end
 export function overlay(g, t, ctx) {
   const { W: Wd, H } = ctx, s = Wd / 1080, fi = Math.floor(t * FPS);
-  if (dyn.mem) {
+  if (dyn.mem && !NOCAP) {
     g.save();
     for (let i = 0; i < 3; i++) if (hash(fi, i + 3) < .5) { g.fillStyle = 'rgba(255,240,210,.16)'; g.fillRect(hash(fi, i + 9) * Wd, 0, 2 * s, H); }
     for (let i = 0; i < 40; i++) { g.fillStyle = hash(fi * 40 + i, 1) < .5 ? 'rgba(255,240,220,.22)' : 'rgba(40,30,30,.22)'; g.fillRect(hash(fi * 40 + i, 2) * Wd, hash(fi * 40 + i, 3) * H, 3 * s, 3 * s); }
@@ -536,10 +538,11 @@ export function overlay(g, t, ctx) {
     g.font = `900 ${50 * s}px "Arial Black", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = 'rgba(40,24,20,.55)'; g.fillText(txt, Wd / 2 + 4 * s, 264 * s); g.fillStyle = 'rgba(255,240,215,.92)'; g.fillText(txt, Wd / 2, 260 * s);
     g.restore();
-  } else if (dyn.tonight && t < T(65)) {
+  } else if (dyn.tonight && t < T(65) && !NOCAP) {
     g.save(); g.font = `900 ${50 * s}px "Arial Black", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = 1 - lin(t, T(64), T(65));
     g.fillStyle = 'rgba(10,14,40,.55)'; g.fillText('TONIGHT', Wd / 2 + 4 * s, 264 * s); g.fillStyle = 'rgba(235,240,255,.95)'; g.fillText('TONIGHT', Wd / 2, 260 * s); g.restore();
   }
+  if (NOCAP) return;                              // thumbnail stills: no captions, no labels, no button
   drawCaption(g, groups, t, Wd, H);
   const t0 = TE(89) + .15;
   if (t > t0) {
