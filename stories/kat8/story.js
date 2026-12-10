@@ -431,8 +431,8 @@ function buildBuilding(scene) {
   for (const [x, h, z] of [[-17, 15, -4], [17, 18, -8], [-30, 24, -20], [30, 12, -2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(14, h, 16), painted(facadeTex(10 + x))); b.position.set(x, -21 + h / 2, z); b.material.color = HDR(.55, .55, .65); g.add(b); }
   // floor numbers beside the facade (they light up one by one as the camera climbs)
   dyn.floors = [];
-  for (let f = 0; f < 7; f++) { const n = screenCard(1.6, 1.6, 200, (gg, w, h) => { gg.clearRect(0, 0, w, h); gg.fillStyle = '#ffffff'; gg.strokeStyle = '#2a1a2c'; gg.lineWidth = 14; gg.font = '900 150px "Arial Black", sans-serif'; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.strokeText(String(f + 1), w / 2, h / 2 + 8); gg.fillText(String(f + 1), w / 2, h / 2 + 8); }, { add: false, gain: 1.4, layer: 1 });
-    n.material.transparent = true; n.paint('0'); n.position.set(B0.x - 9.6, -21 + f * 3 + 1.5, 6.3); scene.add(n); dyn.floors.push(n); }
+  for (let f = 0; f < 7; f++) { const n = screenCard(2.4, 2.4, 200, (gg, w, h) => { gg.clearRect(0, 0, w, h); gg.fillStyle = '#ffffff'; gg.strokeStyle = '#2a1a2c'; gg.lineWidth = 14; gg.font = '900 150px "Arial Black", sans-serif'; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.strokeText(String(f + 1), w / 2, h / 2 + 8); gg.fillText(String(f + 1), w / 2, h / 2 + 8); }, { add: false, gain: 1.4, layer: 1 });
+    n.material.transparent = true; n.paint('0'); n.position.set(B0.x - 6.4, -21 + f * 3 + 1.5, 6.35); scene.add(n); dyn.floors.push(n); }
   // the roof: parapet, a water tank, an access hut, vents
   const roofM = flat('#5a5670');
   const roof = new THREE.Mesh(new THREE.PlaneGeometry(16, 24), painted(stoneTex({ base: '#5a5670', rep: [6, 9] }))); roof.rotation.x = -Math.PI / 2; roof.position.set(0, .001, -6); g.add(roof);
@@ -493,6 +493,7 @@ function buildBuilding(scene) {
   // the moon on the roof, the flashlight
   dyn.moonB = keySpot('#a8b8ff', 2.4, [B0.x - 16, 26, 18], [B0.x, 0, -6], .55, { near: 10, far: 60, size: 2048 }); scene.add(dyn.moonB); scene.add(dyn.moonB.target);
   dyn.torch = new THREE.SpotLight('#fff0c8', 0, 14, .32, .5, 1.2); dyn.torch.castShadow = false; scene.add(dyn.torch); scene.add(dyn.torch.target);
+  dyn.outGlow = glow(scene, [B0.x, 1.2, -1.3], '#8aa0ff', 1.6, .55);
   sets.bld = { g };
   shadows(g);
   dyn.mons.forEach(m => m.castShadow = false); dyn.wall.castShadow = false; dyn.side.castShadow = false;
@@ -524,3 +525,269 @@ const photoW = i => { const [x, y] = cell(i); return V(B0.x + (x / PW - .5) * 5.
 const cuP = (i, wv = .62, fov = 38, dy = 0) => { const p = photoW(i).add(V(0, dy, 0)); return { pos: [p.x, p.y + .02, p.z + fit(wv, fov)], look: [p.x, p.y, p.z], fov }; };
 const P = (x, y, z) => [B0.x + x, y, z];
 
+
+// ---------------------------------------------------------------- CAMERA (glides; whip pans between the sets)
+const MR = V(199.4, 0, -14.6), MS = V(200.3, 0, -13.3), MH2 = V(200, 0, -6.7), MD = V(200.05, 0, -2.75);
+const KH2 = V(200, 0, -6.0), PHK = V(200.2, 1.2, -10.48), LL = V(-1.55, 0, -3.55), ML = V(-.55, 0, -3.0);
+function cameraPath() {
+  const keys = [
+    // his front door, covered in notes; him with one in his hand
+    { t: 0, pos: [-1.5, 1.48, -2.55], look: [-1.55, 1.42, -3.98], fov: 46, creep: .15, drift: .01 },
+    { t: T(8), dur: 1.0, pos: [-.25, 1.5, -1.05], look: [-.85, 1.38, -3.4], fov: 46, creep: .15, drift: .02 },
+    // whip to the building; climb the facade past the floor numbers; above the roof: nothing
+    { t: T(15) + .15, dur: .4, move: 'whip', pos: P(1.5, -19.2, 34), look: P(0, -12, 6), fov: 58, creep: .05, drift: .02 },
+    { t: T(23) + .3, dur: 2.5, pos: P(0, 8.5, 17), look: P(0, -.5, -2), fov: 54, creep: .1, drift: .02 },
+    // 2:40 AM: the clock, then him under the ceiling, looking up
+    { t: T(26) + .1, dur: .4, move: 'whip', pos: [CLK.x + .04, 1.02, CLK.z + .42], look: [CLK.x, .9, CLK.z], fov: 40, creep: .15, drift: .004 },
+    { t: T(31) + .1, dur: .9, pos: [MC.x + .7, .85, MC.z + 2.0], look: [MC.x - .05, 1.95, MC.z - .5], fov: 54, creep: .12, drift: .01 },
+    // the roof at night: him with a flashlight; a door he has never seen; the 8
+    { t: T(39) + .3, dur: .4, move: 'whip', pos: P(2.5, 1.55, 7.2), look: P(3.6, 1.3, 2.8), fov: 50, creep: .12, drift: .02 },
+    { t: T(50), dur: 1.4, pos: P(4.6, 1.75, 5.0), look: P(0, 1.2, -2), fov: 50, creep: .1, drift: .02 },
+    { t: T(59) + .1, dur: 1.0, pos: P(-.55, 1.55, .85), look: P(.1, 1.5, -2), fov: 40, creep: .12, drift: .006 },
+    // through the door: the hallway, the room at its end
+    { t: T(73) + .3, dur: 2.4, pos: P(0, 1.6, -2.9), look: P(0, 1.4, -11), fov: 56, creep: .1, drift: .01 },
+    { t: T(83) + .2, dur: 1.4, pos: P(.1, 1.6, -8.6), look: P(0, 1.3, -15), fov: 56, creep: .1, drift: .01 },
+    { t: T(87) + .1, dur: 1.4, pos: P(.7, 1.6, -11.9), look: P(-.1, 1.42, -17), fov: 60, creep: .12, drift: .01 },
+    // the residents: sleeping, eating, leaving; his photo; TOMORROW
+    { t: T(98) + .1, dur: .6, ...cuP(SLEEP), creep: .15, drift: .004 },
+    { t: T(99) + .05, dur: .45, ...cuP(EAT), creep: .15, drift: .004 },
+    { t: T(100) + .05, dur: .45, ...cuP(LEAVE), creep: .15, drift: .004 },
+    { t: T(107), dur: .9, ...cuP(HIS, .72), creep: .15, drift: .004 },
+    { t: T(116), dur: .6, ...cuP(HIS, .5, 38, -.13), creep: .2, drift: .003 },
+    // the door slams far behind him; the killer steps out of the dark; "You're finally here"
+    { t: T(122) + .1, dur: .45, move: 'whip', pos: P(.9, 1.55, -15.4), look: P(-.1, 1.45, -2), fov: 46, creep: .12, drift: .01 },
+    { t: T(128), dur: .8, pos: P(.2, 1.6, -12.3), look: P(1.45, 1.35, -15.5), fov: 48, creep: .12, drift: .01 },
+    { t: T(137), dur: .7, pos: P(.75, 1.72, -13.55), look: [K1.x, 1.66, K1.z], fov: 40, creep: .15, drift: .005 },
+    // he runs; a woman screams from the cell at the other end
+    { t: T(143) + .2, dur: .45, move: 'whip', pos: P(0, 1.6, -12.6), look: P(0, 1.3, -3), fov: 50, creep: .1, drift: .01 },
+    { t: T(150), dur: .6, pos: P(-.55, 1.5, -3.9), look: [CELL.x, 1.45, CELL.z], fov: 44, creep: .15, drift: .006 },
+    // the killer's phone: TARGET 8: HAS ENTERED
+    { t: T(162), dur: 1.1, pos: P(.25, 1.45, -9.95), look: PHK.toArray(), fov: 42, creep: .12, drift: .004 },
+    { t: T(169), dur: .6, pos: P(.19, 1.3, -10.24), look: PHK.toArray(), fov: 38, creep: .15, drift: .002 },
+    // he understands: watched for a long time
+    { t: T(175), dur: .8, pos: P(.3, 1.6, -8.1), look: P(0, 1.55, -6.7), fov: 42, creep: .1, drift: .006 },
+    { t: T(186) + .2, dur: 1.2, pos: P(.15, 1.6, -7.55), look: P(0, 1.55, -6.7), fov: 40, creep: .12, drift: .004 },
+    // the photos: the missing; last seen at Elm Tower
+    { t: T(196) + .1, dur: .5, move: 'whip', pos: P(.4, 1.55, -13.2), look: P(0, 1.4, -17), fov: 52, creep: .1, drift: .01 },
+    { t: T(203), dur: .9, ...cuP(17, 1.05), creep: .15, drift: .005 },
+    // the spy desk: monitors on every flat
+    { t: T(218), dur: 1.0, pos: P(1.3, 1.45, -14.3), look: P(2.9, 1.15, -14.3), fov: 50, creep: .12, drift: .006 },
+    { t: T(228), dur: .8, pos: P(.9, 1.35, -14.3), look: P(2.9, 1.15, -14.3), fov: 36, creep: .15, drift: .004 },
+    // at the door, about to escape; the killer behind him: "Your photograph has been hanging here for a week."
+    { t: T(234), dur: .5, move: 'whip', pos: P(-.5, 1.6, -3.65), look: [MD.x, 1.5, MD.z], fov: 48, creep: .1, drift: .006 },
+    { t: T(245), dur: .6, pos: P(.3, 1.72, -4.4), look: [KH2.x, 1.66, KH2.z], fov: 40, creep: .12, drift: .004 },
+    { t: T(256), dur: .5, pos: P(-.25, 1.6, -3.75), look: [MD.x, 1.55, MD.z], fov: 38, creep: .12, drift: .004 },
+    { t: T(265), dur: 2.0, pos: P(-.15, 1.58, -3.45), look: [MD.x, 1.55, MD.z], fov: 36, creep: .1, drift: .003 },
+    { t: T(281), dur: .6, pos: P(.25, 1.72, -4.7), look: [KH2.x, 1.66, KH2.z], fov: 38, creep: .15, drift: .003 },
+    // "Because I'm the one who rented you this apartment." — one week ago, at his front door
+    { t: T(282) + .25, dur: .4, move: 'whip', pos: [-1.0, 1.5, -.6], look: [-1.0, 1.35, -3.3], fov: 52, creep: .12, drift: .01 },
+    { t: T(291), dur: 1.0, pos: [-1.15, 1.72, -2.5], look: [LL.x, 1.68, LL.z], fov: 38, creep: .12, drift: .004 },
+  ];
+  for (let i = 1; i < keys.length; i++) if (keys[i].t <= keys[i - 1].t) throw new Error('camera keys out of order at ' + i);
+  const cp = new CamPath(keys, { fps: FPS });
+  cp.kick(T(35) + .1, .5); cp.kick(T(37) + .2, .4); cp.kick(T(118), .6); cp.kick(T(122) + .05, 1.0); cp.kick(T(135), .5); cp.kick(T(150), .5); cp.kick(T(169), .6); cp.kick(T(256), .6);
+  return cp;
+}
+// whip midpoints: the phase changes there
+const WHIPS = () => [T(15) - .05, T(26) - .1, T(39) + .1, T(282) + .05];
+
+// ---------------------------------------------------------------- SETUP
+export async function setup(ctx) {
+  W = wordTimes(ctx.words); groups = groupWords(ctx.words);
+  const ws = ctx.words; T = i => ws[i].start; TE = i => ws[i].end;
+  DUR = Math.ceil((ws[ws.length - 1].end + 1.6) * FPS) / FPS;
+  const { scene } = ctx;
+  scene.background = new THREE.Color('#141a36');
+  buildHouse(scene); buildApt(scene); buildBuilding(scene);
+  for (const [k, l] of Object.entries(LOOK)) cast[k] = new Toon(l, scene);
+  dyn.arm = new Arm3D(scene, cast.man); dyn.karm = new Arm3D(scene, cast.killer);
+  dyn.phoneK = phone(); scene.add(dyn.phoneK);
+  dyn.moonBeam = beam(scene, [-4.1, 1.7, WIN.z], [-.8, 0, -1.6], { r0: .5, r1: 1.4, color: '#a8c0ff', strength: .14 });
+  smokes.dust = new Smoke(scene, { color: '#d8d0e8', maxPoints: 120, H: ctx.H, near: .2 });
+  smokes.dust.wisps.push({ n: 50, size: .012, alpha: .8, speed: .5, on: () => dyn.dust, path: (u, t, i) =>
+    [MC.x + (hash(i, 1) - .5) * 2.4, 2.88 - u * 2.6, MC.z + (hash(i, 2) - .5) * 2.0 + Math.sin(u * 4 + i) * .03] });
+  dyn.cam = cameraPath();
+  const cue = (t, type, extra = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...extra });
+  for (const [n, i] of [['hook', -1], ['ext', 15], ['night', 24], ['roof', 39], ['hall', 69], ['photos', 84], ['slam', 119], ['scream', 142], ['phone', 158],
+    ['truth', 186], ['spy', 214], ['last', 231], ['end', 282]]) cue(i < 0 ? 0 : T(i), 'section', { name: n });
+  for (const w of WHIPS()) cue(w - .2, 'whoosh');
+  cue(T(31), 'drag', { dur: T(39) - T(31) - .2 }); cue(T(28), 'click');
+  cue(T(39) + .4, 'wind', { dur: T(73) - T(39) }); cue(T(65), 'creak', { dur: 1.2 });
+  cue(T(73), 'steps', { dur: T(87) - T(73) }); cue(T(84), 'rise', { dur: T(87) - T(84) + .5, g: .5 });
+  for (const i of [98, 99, 100]) cue(T(i), 'click', { g: .6 });
+  cue(T(107), 'rise', { dur: T(118) - T(107), g: .6 }); cue(T(118), 'boom', { g: .8 });
+  cue(T(122) + .05, 'slam'); cue(T(128), 'heart', { dur: T(142) - T(128) }); cue(T(135), 'blade'); cue(T(135) + .05, 'boom', { g: .7 });
+  cue(T(144), 'steps', { dur: 1.4, g: 1.3 }); cue(T(150), 'scream', { dur: 1.3 });
+  cue(T(162) + .3, 'ping'); cue(T(169), 'boom', { g: .9 });
+  cue(T(196), 'rise', { dur: T(200) - T(196), g: .6 }); cue(T(198), 'boom', { g: .7 });
+  cue(T(218), 'tape', { dur: T(231) - T(218) });
+  cue(T(245), 'heart', { dur: T(282) - T(245) }); cue(T(256), 'boom', { g: .8 });
+  cue(T(281), 'rise', { dur: T(282) - T(281) + .3, g: .8 }); cue(T(287), 'boom', { g: 1.1 });
+}
+
+// ---------------------------------------------------------------- PER FRAME
+const GRADE = { apt: [1.02, .99, 1.0], ext: [.95, .98, 1.08], bld: [.97, .97, 1.04], in: [1.04, .96, .98], flash: [1.1, .99, .8] };
+const focusOn = (cam, p, coc, range) => ({ focus: cam.position.distanceTo(p), coc, range });
+const walkTo = (t, t0, t1, a, b) => a.clone().lerp(b, S(Math.min(1, Math.max(0, (t - t0) / (t1 - t0)))));
+const bob = (t, t0, t1, f = 9) => t > t0 && t < t1 ? -Math.abs(Math.sin(t * f)) * 10 : 0;
+export function frame(t, ctx) {
+  const { cam, env } = ctx;
+  const cp = dyn.cam.apply(cam, t);
+  const [w1, w2, w3, w4] = WHIPS();
+  const phase = t < w1 ? 'apt' : t < w2 ? 'ext' : t < w3 ? 'apt2' : t < w4 ? (t < T(69) ? 'roof' : 'in') : 'flash';
+  dyn.phase = phase;
+  const A = i => T(i) - 2 / FPS, fi = Math.floor(t * FPS);
+  const grade = GRADE[phase === 'apt2' ? 'apt' : phase === 'roof' ? 'bld' : phase];
+  const tint = [1, 1, 1].map((v, i) => [1, .99, .98][i] / grade[i]);
+  const bl = (seed, ...swaps) => blinkAt(t, seed, swaps, FPS);
+  for (const c of Object.values(cast)) c.hide();
+  dyn.arm.hide(); dyn.karm.hide(); dyn.heldNote.visible = dyn.phoneK.visible = false; dyn.dust = false;
+  dyn.candle.scale.set(1, 1 + .15 * Math.sin(t * 19) * Math.sin(t * 7.3), 1);
+  const home = phase === 'apt' || phase === 'apt2' || phase === 'flash', bld = phase === 'ext' || phase === 'roof' || phase === 'in';
+  // lights by place
+  dyn.lampL.intensity = phase === 'apt' || phase === 'flash' ? 8 : 0; dyn.lampL.castShadow = phase === 'apt' || phase === 'flash'; dyn.lampGlow.visible = dyn.lampL.intensity > 0;
+  dyn.shadeM.color.copy(dyn.lampL.intensity > 0 ? HDR(2.4, 1.75, .95) : HDR(.5, .42, .36));
+  dyn.moon.intensity = home ? 2.0 : 0; dyn.moon.castShadow = home;
+  dyn.scL.intensity = home ? 2.4 : 0; dyn.sconceGlow.visible = home;
+  dyn.pendL.intensity = phase === 'apt2' ? 3.2 : 0;
+  dyn.moonB.intensity = bld ? (phase === 'in' ? 1.6 : 2.4) : 0; dyn.moonB.castShadow = phase === 'ext' || phase === 'roof';
+  const inside = phase === 'in';
+  dyn.redL.intensity = inside ? 7 * (.92 + .08 * Math.sin(t * 13)) : 0; dyn.redL.castShadow = inside;
+  const fl = hash(fi >> 1, 3) < .12 ? .2 : 1;                                         // the hallway bulb flickers
+  dyn.hallL.intensity = bld ? 2.2 * fl : 0; dyn.hallBulb.material.color.copy(HDR(2.4 * fl, 2.1 * fl, 1.4 * fl));
+  dyn.fillR.intensity = inside ? 1.2 : 0; dyn.monL.intensity = inside ? 1.2 : 0; dyn.cellL.intensity = inside ? .8 : 0; dyn.hutL.intensity = bld ? 1.4 : 0;
+  dyn.hemi.intensity = phase === 'ext' ? 1.5 : phase === 'roof' ? .85 : inside ? .55 : phase === 'apt2' ? .8 : 1.1;
+  dyn.hemi.color.set(phase === 'flash' ? '#c8b8a0' : '#7c8cf0');
+  dyn.torch.intensity = 0;
+  dyn.outGlow.visible = inside && t < T(122) + .1;
+  dyn.pen.visible = t > T(39);
+  dyn.boxes.visible = phase === 'flash';
+  dyn.notes.forEach(n => n.visible = phase !== 'flash');
+  dyn.door.rotation.y = phase === 'flash' ? -1.25 : 0;
+  dyn.moonBeam.material.uniforms.uT.value = t;
+  // the 8th-floor doors
+  dyn.door8.rotation.y = t < T(122) + .05 ? 1.7 * S(lin(t, T(65), T(67) + .3)) : 1.7 * (1 - lin(t, T(122) + .05, T(122) + .2));
+  dyn.floors.forEach((n, f) => { n.visible = phase === 'ext'; n.material.opacity = lin(t, T(16) + f * .3, T(16) + f * .3 + .25); });
+  // the wall: TOMORROW ringed; MISSING stamps; LAST SEEN
+  const k = lin(t, T(198) - .2, T(200)), m = lin(t, T(209), T(211) + .3), hi = lin(t, T(117), T(118) + .3);
+  if (inside) { dyn.wall.paint(`${Math.round(k * 24)}-${Math.round(m * 8)}-${Math.round(hi * 8)}`, k, m, hi); dyn.mons.forEach(mn => mn.paint(fi >> 3, fi)); }
+  let look;
+  const man = cast.man, kil = cast.killer;
+  if (phase === 'apt') {
+    // at his front door: notes everywhere, one in his hand
+    man.show(); man.place(MA.x, 0, MA.z, cam, tint);
+    man.draw({ expr: t > A(18) ? 'worried' : 'angry', look: -.35, lookY: .2, gazeX: -.5, gazeY: .4, brow: .5, blink: bl(1, A(8)), armL: [14, 20], noArmR: true, lit: 1, shade: '#d4d0ee', rim: { color: '#ffc880', a: .3 } });
+    const hp = man.toWorld(170, 520, .16);
+    dyn.heldNote.visible = true; dyn.heldNote.position.copy(hp).add(V(0, .08, 0)); dyn.heldNote.lookAt(cam.position); dyn.heldNote.rotateZ(.15);
+    dyn.arm.set(1, hp.clone().add(V(0, -.02, .01)), { sag: .05, tint });
+    man.castFrom(V(LAMP.x, 1.3, LAMP.z));
+    look = t < T(6) ? focusOn(cam, V(BD.x, 1.4, -3.95), 4, .3) : focusOn(cam, V(MA.x, 1.5, MA.z), 3, .8);
+    Object.assign(look, { sat: 1.08, lift: [.09, .08, .14], bloom: .8, vignette: .36 });
+  } else if (phase === 'ext') {
+    look = { focus: 20, coc: 0, range: 40, sat: 1.05, lift: [.06, .07, .16], bloom: 1.0, vignette: .4 };
+  } else if (phase === 'apt2') {
+    // 2:40 AM: something heavy dragged across the ceiling; the lamp swings, dust falls
+    const drag = t > T(31) - .2;
+    dyn.dust = drag;
+    dyn.pend.rotation.z = drag ? .14 * Math.sin((t - T(31)) * 3.1) * Math.min(1, (t - T(31) + .2) * 1.5) : 0; dyn.pend.rotation.x = drag ? .05 * Math.sin((t - T(31)) * 2.3) : 0;
+    man.show(); man.place(MC.x, 0, MC.z, cam, tint);
+    man.draw({ expr: t > A(35) ? 'surprised' : 'worried', look: .1, lookY: -.6, gazeX: .1, gazeY: -1, brow: 1, sweat: t > A(35) ? 1 : 0, blink: bl(2, A(31), A(35)), armL: [14, 20], armR: [14, 20], lit: 1, shade: '#c8d0f0', rim: { color: '#ffc880', a: .35 } });
+    man.castFrom(V(PEND.x, 2.2, PEND.z));
+    look = t < T(30) ? focusOn(cam, CLK, 5, .15) : focusOn(cam, V(MC.x, 1.5, MC.z), 3, .9);
+    Object.assign(look, { sat: 1.05, lift: [.07, .07, .15], bloom: .9, vignette: .42 });
+  } else if (phase === 'roof') {
+    // the roof: out of the access hut with a flashlight, across to the door marked 8; he opens it
+    const p0 = V(203.6, 0, 2.8), p1 = V(200.45, 0, -.45);
+    const p = walkTo(t, T(48) - .2, T(56), p0, p1);
+    const back = t > T(48) - .2;
+    man.show(); man.place(p.x, 0, p.z, cam, tint);
+    const reach = t > T(64) && t < T(67) + .4;
+    man.draw({ expr: t > A(59) ? 'worried' : 'focused', back, look: -.4, lookY: 0, gazeX: -.6, brow: .6, blink: bl(3, A(48), A(59)), armL: [14, 20], armR: reach ? [14, 20] : [62, 6], propR: reach ? null : 'flashlight', noArmR: reach,
+      bob: bob(t, T(48) - .2, T(56)), lit: 1, shade: '#c8d0f4', rim: { color: '#a8b8ff', a: .45 } });
+    if (reach) dyn.arm.set(1, dyn.door8.localToWorld(V(.8, 1.02, .06)), { sag: .05, tint });
+    man.castFrom(V(B0.x - 16, 26, 18));
+    const hand = man.toWorld(150, 560, .2);
+    dyn.torch.position.copy(hand); dyn.torch.target.position.copy(t < T(48) ? V(201, .3, 0) : V(200, 1.2, -2)); dyn.torch.intensity = reach ? 0 : 6;
+    look = t > T(59) ? focusOn(cam, V(200, 1.5, -2), 4, .4) : focusOn(cam, V(p.x, 1.5, p.z), 3, 1.2);
+    Object.assign(look, { sat: 1.05, lift: [.06, .07, .16], bloom: .95, vignette: .42 });
+  } else if (phase === 'in') {
+    // ---- the man
+    let mp, back = true, md = { expr: 'worried', look: 0, lookY: 0, brow: .8, sweat: t > A(107) ? 1 : 0, armL: [14, 20], armR: [14, 20], lit: 1, shade: '#d8c8e0', rim: { color: '#ff6a5a', a: .4 } };
+    if (t < T(119) - .3) {
+      mp = t < T(83) + .2 ? walkTo(t, T(69), T(83) + .2, V(200.4, 0, -.45), V(200, 0, -10.4)) : walkTo(t, T(83) + .2, T(87), V(200, 0, -10.4), MR);
+      md.bob = bob(t, T(69), T(87));
+    } else if (t < T(144)) { mp = walkTo(t, T(119) - .3, T(119) + .3, MR, MS); }
+    else if (t < T(231)) { mp = walkTo(t, T(144), T(149), MS, MH2); md.bob = bob(t, T(144), T(149), 14); back = t < T(173);
+      if (!back) Object.assign(md, { expr: 'surprised', look: 0, lookY: 0, sweat: 1, brow: 1, blink: bl(4, A(175), A(189)) }); }
+    else { mp = walkTo(t, T(231), T(234), MH2, MD); back = t < T(244); md.bob = bob(t, T(231), T(234), 14);
+      if (!back) Object.assign(md, { expr: t > A(256) ? 'surprised' : 'worried', look: 0, sweat: 1, brow: 1, lid: 0, blink: t > A(256) && t < T(279) ? 0 : bl(5, A(245), A(256), A(279)) }); }
+    md.back = back;
+    man.show(); man.place(mp.x, 0, mp.z, cam, tint); man.draw(md); man.castFrom(V(B0.x, 2.45, -13.8));
+    // ---- the killer: out of the dark corner, then at the room's mouth with his phone, then behind the man
+    if (t > T(126) - .4 && !(t > T(194) && t < T(232))) {
+      let kp, kmd = { expr: 'smug', look: -.2, lookY: .1, brow: -.2, armL: [60, 70], propL: 'knifeB', armR: [14, 20], blink: bl(6, A(137), A(281)), lit: 1, shade: '#c8b8d0', rim: { color: '#ff5040', a: .5 } };
+      let kt = tint;
+      if (t < T(150)) { kp = walkTo(t, T(127), T(132), KD, K1); const d = .2 + .8 * ramp(t, T(127), T(132)); kt = tint.map(v => v * d); kmd.bob = bob(t, T(127), T(132), 6); }
+      else if (t < T(232)) { kp = KH; kmd.noArmR = true; kmd.expr = t > A(169) ? 'smug' : 'neutral'; kmd.look = .1; kmd.lookY = .5; kmd.gazeY = .9; }
+      else kp = KH2;
+      if (t > T(137) && t < TE(139) + .1 || t > T(245) && t < TE(253) + .1) kmd.mouth = flap(env, t);
+      if (t > A(281)) { kmd.expr = 'grin'; kmd.mouth = t > T(282) ? flap(env, t) : 0; }
+      kil.show(); kil.place(kp.x, 0, kp.z, cam, kt); kil.draw(kmd); kil.castFrom(V(B0.x, 2.45, -13.8));
+      if (kmd.noArmR) {
+        dyn.phoneK.visible = true; dyn.phoneK.position.copy(PHK); dyn.phoneK.lookAt(V(200.2, 1.45, -9.9)); dyn.phoneK.rotateX(.15);
+        dyn.phoneK.scr.paint(`${Math.round(Math.max(0, t - T(165) + .2) * 12)}`, 'target', Math.max(0, t - T(165) + .2));
+        dyn.karm.set(1, PHK.clone().add(V(0, -.085, -.01)), { sag: .05, tint });
+      }
+    }
+    // ---- the woman in the cell: she screams
+    if (t > T(146)) {
+      const w = cast.woman, scream = t > A(150) && t < T(158), sh = scream ? Math.sin(t * 47) * .012 : 0;
+      w.show(); w.place(CELL.x + sh, 0, CELL.z, cam, tint);
+      w.draw({ expr: scream ? 'surprised' : 'worried', mouth: scream ? 1 : 0, look: -.4, brow: 1, sweat: 1, armL: [80, 40], armR: [80, 40], blink: scream ? 0 : bl(7, A(158)), lit: 1, shade: '#c8d0f0', rim: { color: '#c8d0ff', a: .4 } });
+      w.castFrom(V(201.6, 2.2, -3.85));
+    }
+    const onWall = (t > T(98) - .2 && t < T(119)) || (t > T(200) && t < T(214));
+    look = onWall ? focusOn(cam, V(cam.position.x, cam.position.y, RM.z1), 4, .2) : (t > T(162) - .3 && t < T(173)) ? focusOn(cam, PHK, 5, .12) : { focus: 4, coc: 0, range: 8 };
+    Object.assign(look, { sat: 1.12, lift: [.08, .05, .1], bloom: 1.0, vignette: .46 });
+  } else {
+    // one week ago: the landlord hands him the keys
+    cast.landlord.show(); cast.landlord.place(LL.x, 0, LL.z, cam, tint);
+    cast.landlord.draw({ expr: t > A(291) ? 'grin' : 'smile', look: .35, gazeX: .5, mouth: t < TE(290) ? flap(env, t) : 0, armL: [14, 20], armR: [48, 40], propR: 'keys', blink: bl(8, A(291)), lit: 1, shade: '#e0d0c0', rim: { color: '#ffc880', a: .3 } });
+    cast.landlord.castFrom(V(LAMP.x, 1.3, LAMP.z));
+    man.show(); man.place(ML.x, 0, ML.z, cam, tint);
+    man.draw({ expr: 'smile', look: -.5, gazeX: -.8, armL: [14, 20], armR: [40, 30], blink: bl(9), lit: 1, shade: '#e0d0c0', rim: { color: '#ffc880', a: .3 } });
+    man.castFrom(V(LAMP.x, 1.3, LAMP.z));
+    look = focusOn(cam, V(LL.x, 1.6, LL.z), 3, .8);
+    Object.assign(look, { sat: .38, lift: [.12, .09, .05], bloom: .9, vignette: .5 });
+  }
+  for (const s of Object.values(smokes)) s.update(t);
+  look.tint = grade;
+  look.blur = cp.moving > .15 ? 16 : 0;
+  look.flash = (t >= T(122) + .05 && t < T(122) + .05 + 2 / FPS) ? .3 : (t >= T(287) && t < T(287) + 2 / FPS) ? .3 : 0;
+  look.captions = false;
+  return look;
+}
+
+// "8TH FLOOR?", "1 WEEK AGO", the captions, a SUBSCRIBE button at the end
+export function overlay(g, t, ctx) {
+  const { W: Wd, H } = ctx, s = Math.min(Wd, H) / 1080;
+  if (NOCAP) return;
+  const label = (txt, y, a = 1, col = 'rgba(245,240,255,.95)', size = 56) => {
+    g.save(); g.globalAlpha = Math.max(0, Math.min(1, a)); g.font = `900 ${size * s}px "Arial Black", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(20,14,30,.6)'; g.fillText(txt, Wd / 2 + 4 * s, y + 4 * s); g.fillStyle = col; g.fillText(txt, Wd / 2, y); g.restore();
+  };
+  if (dyn.phase === 'ext' && t > T(18)) label('8TH FLOOR?', 300 * s, (t - T(18)) / .25, '#ffd84a', 84);
+  if (dyn.phase === 'flash') label('1 WEEK AGO', 260 * s, (t - T(282) - .1) / .3);
+  drawCaption(g, groups, t, Wd, H);
+  const t0 = TE(292) + .15;
+  if (t > t0) {
+    const k = Math.min(1, (t - t0) / .35), pop = k < 1 ? 1 + .25 * Math.sin(k * Math.PI) : 1 + .04 * Math.sin((t - t0) * 6);
+    const bw = 420 * s * pop, bh = 104 * s * pop, x = Wd / 2 - bw / 2, y = H * .82 - bh / 2;
+    g.save(); g.globalAlpha = Math.min(1, k * 1.5);
+    g.fillStyle = 'rgba(20,10,20,.45)'; g.beginPath(); g.roundRect(x + 6 * s, y + 8 * s, bw, bh, 20 * s); g.fill();
+    g.fillStyle = '#e8283a'; g.beginPath(); g.roundRect(x, y, bw, bh, 20 * s); g.fill();
+    g.strokeStyle = '#2a1a2c'; g.lineWidth = 6 * s; g.stroke();
+    g.fillStyle = '#ffffff'; g.font = `900 ${50 * s * pop}px "Segoe UI Black", "Arial Black", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SUBSCRIBE', Wd / 2, y + bh / 2 + 2 * s);
+    g.restore();
+  }
+}

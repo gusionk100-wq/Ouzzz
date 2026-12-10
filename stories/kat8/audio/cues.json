@@ -1,0 +1,217 @@
+{
+ "DUR": 92.06666666666666,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 3.75,
+   "type": "section",
+   "name": "ext"
+  },
+  {
+   "t": 7.08,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 12.68,
+   "type": "section",
+   "name": "roof"
+  },
+  {
+   "t": 19.78,
+   "type": "section",
+   "name": "hall"
+  },
+  {
+   "t": 23.68,
+   "type": "section",
+   "name": "photos"
+  },
+  {
+   "t": 37.64,
+   "type": "section",
+   "name": "slam"
+  },
+  {
+   "t": 45.64,
+   "type": "section",
+   "name": "scream"
+  },
+  {
+   "t": 49.37,
+   "type": "section",
+   "name": "phone"
+  },
+  {
+   "t": 59.02,
+   "type": "section",
+   "name": "truth"
+  },
+  {
+   "t": 67.35,
+   "type": "section",
+   "name": "spy"
+  },
+  {
+   "t": 72.18,
+   "type": "section",
+   "name": "last"
+  },
+  {
+   "t": 86.81,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 3.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.43,
+   "type": "whoosh"
+  },
+  {
+   "t": 12.58,
+   "type": "whoosh"
+  },
+  {
+   "t": 86.66,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.87,
+   "type": "drag",
+   "dur": 2.6100000000000003
+  },
+  {
+   "t": 8.4,
+   "type": "click"
+  },
+  {
+   "t": 13.08,
+   "type": "wind",
+   "dur": 8.3
+  },
+  {
+   "t": 18.88,
+   "type": "creak",
+   "dur": 1.2
+  },
+  {
+   "t": 20.98,
+   "type": "steps",
+   "dur": 4.18
+  },
+  {
+   "t": 23.68,
+   "type": "rise",
+   "dur": 1.9800000000000004,
+   "g": 0.5
+  },
+  {
+   "t": 28.74,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "t": 29.64,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "t": 30.32,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "t": 32.82,
+   "type": "rise",
+   "dur": 3.3599999999999994,
+   "g": 0.6
+  },
+  {
+   "t": 36.18,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 38.82,
+   "type": "slam"
+  },
+  {
+   "t": 40.67,
+   "type": "heart",
+   "dur": 4.969999999999999
+  },
+  {
+   "t": 42.26,
+   "type": "blade"
+  },
+  {
+   "t": 42.31,
+   "type": "boom",
+   "g": 0.7
+  },
+  {
+   "t": 46.01,
+   "type": "steps",
+   "dur": 1.4,
+   "g": 1.3
+  },
+  {
+   "t": 47.51,
+   "type": "scream",
+   "dur": 1.3
+  },
+  {
+   "t": 51.03,
+   "type": "ping"
+  },
+  {
+   "t": 53.66,
+   "type": "boom",
+   "g": 0.9
+  },
+  {
+   "t": 62.11,
+   "type": "rise",
+   "dur": 1.5200000000000031,
+   "g": 0.6
+  },
+  {
+   "t": 62.6,
+   "type": "boom",
+   "g": 0.7
+  },
+  {
+   "t": 68.12,
+   "type": "tape",
+   "dur": 4.060000000000002
+  },
+  {
+   "t": 76.16,
+   "type": "heart",
+   "dur": 10.650000000000006
+  },
+  {
+   "t": 79.58,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 86.14,
+   "type": "rise",
+   "dur": 0.9700000000000017,
+   "g": 0.8
+  },
+  {
+   "t": 88.06,
+   "type": "boom",
+   "g": 1.1
+  }
+ ]
+}
