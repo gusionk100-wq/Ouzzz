@@ -1,0 +1,1470 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.14,
+   "end": 0.21
+  },
+  {
+   "word": "man",
+   "start": 0.21,
+   "end": 0.56
+  },
+  {
+   "word": "kept",
+   "start": 0.56,
+   "end": 0.83
+  },
+  {
+   "word": "receiving",
+   "start": 0.83,
+   "end": 1.29
+  },
+  {
+   "word": "complaints",
+   "start": 1.29,
+   "end": 1.91
+  },
+  {
+   "word": "about",
+   "start": 1.91,
+   "end": 2.14
+  },
+  {
+   "word": "a",
+   "start": 2.14,
+   "end": 2.21
+  },
+  {
+   "word": "neighbor",
+   "start": 2.21,
+   "end": 2.64
+  },
+  {
+   "word": "living",
+   "start": 2.64,
+   "end": 2.94
+  },
+  {
+   "word": "on",
+   "start": 2.94,
+   "end": 3.05
+  },
+  {
+   "word": "the",
+   "start": 3.05,
+   "end": 3.19
+  },
+  {
+   "word": "8th",
+   "start": 3.26,
+   "end": 3.51
+  },
+  {
+   "word": "floor",
+   "start": 3.51,
+   "end": 3.87
+  },
+  {
+   "word": "of",
+   "start": 3.87,
+   "end": 3.94
+  },
+  {
+   "word": "his",
+   "start": 3.94,
+   "end": 4.05
+  },
+  {
+   "word": "seven-story",
+   "start": 4.05,
+   "end": 4.78
+  },
+  {
+   "word": "apartment",
+   "start": 4.78,
+   "end": 5.26
+  },
+  {
+   "word": "building.",
+   "start": 5.26,
+   "end": 5.63
+  },
+  {
+   "word": "But",
+   "start": 6.33,
+   "end": 6.47
+  },
+  {
+   "word": "there",
+   "start": 6.47,
+   "end": 6.61
+  },
+  {
+   "word": "was",
+   "start": 6.61,
+   "end": 7.0
+  },
+  {
+   "word": "no",
+   "start": 7.0,
+   "end": 7.23
+  },
+  {
+   "word": "8th",
+   "start": 7.23,
+   "end": 7.44
+  },
+  {
+   "word": "floor.",
+   "start": 7.44,
+   "end": 7.79
+  },
+  {
+   "word": "Every",
+   "start": 8.37,
+   "end": 8.68
+  },
+  {
+   "word": "night",
+   "start": 8.68,
+   "end": 9.05
+  },
+  {
+   "word": "at",
+   "start": 9.05,
+   "end": 9.2
+  },
+  {
+   "word": "exactly",
+   "start": 9.2,
+   "end": 9.74
+  },
+  {
+   "word": "2:40",
+   "start": 9.74,
+   "end": 10.45
+  },
+  {
+   "word": "AM,",
+   "start": 10.45,
+   "end": 10.96
+  },
+  {
+   "word": "he",
+   "start": 11.33,
+   "end": 11.46
+  },
+  {
+   "word": "heard",
+   "start": 11.46,
+   "end": 11.67
+  },
+  {
+   "word": "heavy",
+   "start": 11.67,
+   "end": 12.07
+  },
+  {
+   "word": "objects",
+   "start": 12.07,
+   "end": 12.6
+  },
+  {
+   "word": "being",
+   "start": 12.6,
+   "end": 12.84
+  },
+  {
+   "word": "dragged",
+   "start": 12.84,
+   "end": 13.23
+  },
+  {
+   "word": "across",
+   "start": 13.23,
+   "end": 13.6
+  },
+  {
+   "word": "the",
+   "start": 13.6,
+   "end": 13.66
+  },
+  {
+   "word": "ceiling.",
+   "start": 13.66,
+   "end": 14.19
+  },
+  {
+   "word": "One",
+   "start": 14.85,
+   "end": 15.04
+  },
+  {
+   "word": "night,",
+   "start": 15.04,
+   "end": 15.47
+  },
+  {
+   "word": "he",
+   "start": 15.61,
+   "end": 15.74
+  },
+  {
+   "word": "went",
+   "start": 15.74,
+   "end": 15.93
+  },
+  {
+   "word": "up",
+   "start": 15.93,
+   "end": 16.03
+  },
+  {
+   "word": "to",
+   "start": 16.03,
+   "end": 16.15
+  },
+  {
+   "word": "the",
+   "start": 16.15,
+   "end": 16.22
+  },
+  {
+   "word": "rooftop",
+   "start": 16.22,
+   "end": 16.89
+  },
+  {
+   "word": "and",
+   "start": 16.89,
+   "end": 17.0
+  },
+  {
+   "word": "discovered",
+   "start": 17.0,
+   "end": 17.47
+  },
+  {
+   "word": "a",
+   "start": 17.47,
+   "end": 17.54
+  },
+  {
+   "word": "door",
+   "start": 17.54,
+   "end": 17.93
+  },
+  {
+   "word": "he",
+   "start": 17.93,
+   "end": 18.07
+  },
+  {
+   "word": "had",
+   "start": 18.07,
+   "end": 18.21
+  },
+  {
+   "word": "never",
+   "start": 18.21,
+   "end": 18.58
+  },
+  {
+   "word": "seen",
+   "start": 18.58,
+   "end": 18.87
+  },
+  {
+   "word": "before.",
+   "start": 18.87,
+   "end": 19.29
+  },
+  {
+   "word": "There",
+   "start": 19.78,
+   "end": 19.91
+  },
+  {
+   "word": "was",
+   "start": 19.91,
+   "end": 20.11
+  },
+  {
+   "word": "a",
+   "start": 20.11,
+   "end": 20.15
+  },
+  {
+   "word": "number",
+   "start": 20.15,
+   "end": 20.6
+  },
+  {
+   "word": "8",
+   "start": 20.6,
+   "end": 20.87
+  },
+  {
+   "word": "written",
+   "start": 20.87,
+   "end": 21.14
+  },
+  {
+   "word": "on",
+   "start": 21.14,
+   "end": 21.34
+  },
+  {
+   "word": "it.",
+   "start": 21.34,
+   "end": 21.47
+  },
+  {
+   "word": "He",
+   "start": 22.05,
+   "end": 22.21
+  },
+  {
+   "word": "opened",
+   "start": 22.21,
+   "end": 22.49
+  },
+  {
+   "word": "the",
+   "start": 22.49,
+   "end": 22.57
+  },
+  {
+   "word": "door",
+   "start": 22.57,
+   "end": 23.0
+  },
+  {
+   "word": "and",
+   "start": 23.0,
+   "end": 23.15
+  },
+  {
+   "word": "found",
+   "start": 23.15,
+   "end": 23.42
+  },
+  {
+   "word": "a",
+   "start": 23.42,
+   "end": 23.48
+  },
+  {
+   "word": "narrow,",
+   "start": 23.48,
+   "end": 24.03
+  },
+  {
+   "word": "dark",
+   "start": 24.03,
+   "end": 24.41
+  },
+  {
+   "word": "hallway.",
+   "start": 24.41,
+   "end": 24.94
+  },
+  {
+   "word": "At",
+   "start": 25.47,
+   "end": 25.63
+  },
+  {
+   "word": "the",
+   "start": 25.63,
+   "end": 25.79
+  },
+  {
+   "word": "end",
+   "start": 25.79,
+   "end": 25.94
+  },
+  {
+   "word": "of",
+   "start": 25.94,
+   "end": 26.01
+  },
+  {
+   "word": "the",
+   "start": 26.01,
+   "end": 26.1
+  },
+  {
+   "word": "hallway",
+   "start": 26.1,
+   "end": 26.48
+  },
+  {
+   "word": "was",
+   "start": 26.48,
+   "end": 26.69
+  },
+  {
+   "word": "an",
+   "start": 26.69,
+   "end": 26.78
+  },
+  {
+   "word": "open",
+   "start": 26.78,
+   "end": 27.08
+  },
+  {
+   "word": "room.",
+   "start": 27.08,
+   "end": 27.47
+  },
+  {
+   "word": "Inside,",
+   "start": 27.94,
+   "end": 28.73
+  },
+  {
+   "word": "dozens",
+   "start": 29.0,
+   "end": 29.48
+  },
+  {
+   "word": "of",
+   "start": 29.48,
+   "end": 29.57
+  },
+  {
+   "word": "photographs",
+   "start": 29.57,
+   "end": 30.19
+  },
+  {
+   "word": "were",
+   "start": 30.19,
+   "end": 30.32
+  },
+  {
+   "word": "hanging",
+   "start": 30.32,
+   "end": 30.66
+  },
+  {
+   "word": "on",
+   "start": 30.66,
+   "end": 30.76
+  },
+  {
+   "word": "the",
+   "start": 30.76,
+   "end": 30.82
+  },
+  {
+   "word": "walls.",
+   "start": 30.82,
+   "end": 31.33
+  },
+  {
+   "word": "They",
+   "start": 31.82,
+   "end": 31.92
+  },
+  {
+   "word": "showed",
+   "start": 31.92,
+   "end": 32.26
+  },
+  {
+   "word": "the",
+   "start": 32.26,
+   "end": 32.36
+  },
+  {
+   "word": "apartment",
+   "start": 32.36,
+   "end": 32.8
+  },
+  {
+   "word": "residents.",
+   "start": 32.8,
+   "end": 33.41
+  },
+  {
+   "word": "Sleeping,",
+   "start": 33.72,
+   "end": 34.57
+  },
+  {
+   "word": "eating,",
+   "start": 34.67,
+   "end": 35.23
+  },
+  {
+   "word": "leaving",
+   "start": 35.38,
+   "end": 35.75
+  },
+  {
+   "word": "their",
+   "start": 35.75,
+   "end": 35.88
+  },
+  {
+   "word": "homes...",
+   "start": 35.88,
+   "end": 36.46
+  },
+  {
+   "word": "Then",
+   "start": 37.32,
+   "end": 37.53
+  },
+  {
+   "word": "he",
+   "start": 37.53,
+   "end": 37.69
+  },
+  {
+   "word": "spotted",
+   "start": 37.69,
+   "end": 38.14
+  },
+  {
+   "word": "a",
+   "start": 38.14,
+   "end": 38.18
+  },
+  {
+   "word": "photograph",
+   "start": 38.18,
+   "end": 38.76
+  },
+  {
+   "word": "of",
+   "start": 38.76,
+   "end": 38.9
+  },
+  {
+   "word": "himself.",
+   "start": 38.9,
+   "end": 39.56
+  },
+  {
+   "word": "But",
+   "start": 40.1,
+   "end": 40.24
+  },
+  {
+   "word": "there",
+   "start": 40.24,
+   "end": 40.36
+  },
+  {
+   "word": "was",
+   "start": 40.36,
+   "end": 40.53
+  },
+  {
+   "word": "a",
+   "start": 40.53,
+   "end": 40.59
+  },
+  {
+   "word": "date",
+   "start": 40.59,
+   "end": 40.97
+  },
+  {
+   "word": "written",
+   "start": 40.97,
+   "end": 41.26
+  },
+  {
+   "word": "underneath",
+   "start": 41.26,
+   "end": 41.72
+  },
+  {
+   "word": "it.",
+   "start": 41.72,
+   "end": 41.87
+  },
+  {
+   "word": "TOMORROW.",
+   "start": 42.32,
+   "end": 43.11
+  },
+  {
+   "word": "Suddenly,",
+   "start": 44.07,
+   "end": 44.76
+  },
+  {
+   "word": "a",
+   "start": 44.86,
+   "end": 44.92
+  },
+  {
+   "word": "door",
+   "start": 44.92,
+   "end": 45.24
+  },
+  {
+   "word": "slammed",
+   "start": 45.24,
+   "end": 45.65
+  },
+  {
+   "word": "shut",
+   "start": 45.65,
+   "end": 45.91
+  },
+  {
+   "word": "behind",
+   "start": 45.91,
+   "end": 46.27
+  },
+  {
+   "word": "him.",
+   "start": 46.27,
+   "end": 46.49
+  },
+  {
+   "word": "A",
+   "start": 46.91,
+   "end": 46.97
+  },
+  {
+   "word": "man",
+   "start": 46.97,
+   "end": 47.32
+  },
+  {
+   "word": "stepped",
+   "start": 47.32,
+   "end": 47.63
+  },
+  {
+   "word": "out",
+   "start": 47.63,
+   "end": 47.76
+  },
+  {
+   "word": "of",
+   "start": 47.76,
+   "end": 47.83
+  },
+  {
+   "word": "the",
+   "start": 47.83,
+   "end": 47.91
+  },
+  {
+   "word": "darkness,",
+   "start": 47.91,
+   "end": 48.49
+  },
+  {
+   "word": "holding",
+   "start": 48.6,
+   "end": 48.91
+  },
+  {
+   "word": "a",
+   "start": 48.91,
+   "end": 48.98
+  },
+  {
+   "word": "bloody",
+   "start": 48.98,
+   "end": 49.34
+  },
+  {
+   "word": "knife.",
+   "start": 49.34,
+   "end": 49.81
+  },
+  {
+   "word": "\"You're",
+   "start": 50.19,
+   "end": 50.34
+  },
+  {
+   "word": "finally",
+   "start": 50.34,
+   "end": 51.03
+  },
+  {
+   "word": "here,\"",
+   "start": 51.03,
+   "end": 51.5
+  },
+  {
+   "word": "he",
+   "start": 51.88,
+   "end": 52.0
+  },
+  {
+   "word": "said.",
+   "start": 52.0,
+   "end": 52.43
+  },
+  {
+   "word": "The",
+   "start": 52.95,
+   "end": 53.02
+  },
+  {
+   "word": "man",
+   "start": 53.02,
+   "end": 53.33
+  },
+  {
+   "word": "tried",
+   "start": 53.33,
+   "end": 53.61
+  },
+  {
+   "word": "to",
+   "start": 53.61,
+   "end": 53.73
+  },
+  {
+   "word": "escape,",
+   "start": 53.73,
+   "end": 54.45
+  },
+  {
+   "word": "but",
+   "start": 54.45,
+   "end": 54.62
+  },
+  {
+   "word": "a",
+   "start": 54.62,
+   "end": 54.65
+  },
+  {
+   "word": "woman",
+   "start": 54.65,
+   "end": 54.99
+  },
+  {
+   "word": "screamed",
+   "start": 54.99,
+   "end": 55.56
+  },
+  {
+   "word": "from",
+   "start": 55.56,
+   "end": 55.7
+  },
+  {
+   "word": "the",
+   "start": 55.7,
+   "end": 55.81
+  },
+  {
+   "word": "other",
+   "start": 55.81,
+   "end": 56.03
+  },
+  {
+   "word": "end",
+   "start": 56.03,
+   "end": 56.13
+  },
+  {
+   "word": "of",
+   "start": 56.13,
+   "end": 56.19
+  },
+  {
+   "word": "the",
+   "start": 56.19,
+   "end": 56.27
+  },
+  {
+   "word": "hallway.",
+   "start": 56.27,
+   "end": 56.72
+  },
+  {
+   "word": "Just",
+   "start": 57.28,
+   "end": 57.63
+  },
+  {
+   "word": "then,",
+   "start": 57.63,
+   "end": 58.06
+  },
+  {
+   "word": "the",
+   "start": 58.2,
+   "end": 58.28
+  },
+  {
+   "word": "killer's",
+   "start": 58.28,
+   "end": 58.71
+  },
+  {
+   "word": "phone",
+   "start": 58.71,
+   "end": 58.97
+  },
+  {
+   "word": "received",
+   "start": 58.97,
+   "end": 59.37
+  },
+  {
+   "word": "a",
+   "start": 59.37,
+   "end": 59.41
+  },
+  {
+   "word": "notification.",
+   "start": 59.41,
+   "end": 60.3
+  },
+  {
+   "word": "The",
+   "start": 60.74,
+   "end": 60.82
+  },
+  {
+   "word": "screen",
+   "start": 60.82,
+   "end": 61.22
+  },
+  {
+   "word": "displayed:",
+   "start": 61.22,
+   "end": 61.87
+  },
+  {
+   "word": "TARGET",
+   "start": 62.2,
+   "end": 62.68
+  },
+  {
+   "word": "8:",
+   "start": 62.68,
+   "end": 63.05
+  },
+  {
+   "word": "HAS",
+   "start": 63.33,
+   "end": 63.63
+  },
+  {
+   "word": "ENTERED.",
+   "start": 63.63,
+   "end": 64.14
+  },
+  {
+   "word": "The",
+   "start": 64.57,
+   "end": 64.66
+  },
+  {
+   "word": "man",
+   "start": 64.66,
+   "end": 65.05
+  },
+  {
+   "word": "realized",
+   "start": 65.05,
+   "end": 65.58
+  },
+  {
+   "word": "the",
+   "start": 65.58,
+   "end": 65.66
+  },
+  {
+   "word": "killer",
+   "start": 65.66,
+   "end": 66.0
+  },
+  {
+   "word": "had",
+   "start": 66.0,
+   "end": 66.18
+  },
+  {
+   "word": "been",
+   "start": 66.18,
+   "end": 66.41
+  },
+  {
+   "word": "watching",
+   "start": 66.41,
+   "end": 66.76
+  },
+  {
+   "word": "him",
+   "start": 66.76,
+   "end": 66.94
+  },
+  {
+   "word": "for",
+   "start": 66.94,
+   "end": 67.13
+  },
+  {
+   "word": "a",
+   "start": 67.13,
+   "end": 67.16
+  },
+  {
+   "word": "long",
+   "start": 67.16,
+   "end": 67.57
+  },
+  {
+   "word": "time.",
+   "start": 67.57,
+   "end": 68.01
+  },
+  {
+   "word": "But",
+   "start": 68.62,
+   "end": 68.76
+  },
+  {
+   "word": "the",
+   "start": 68.76,
+   "end": 68.83
+  },
+  {
+   "word": "real",
+   "start": 68.83,
+   "end": 69.24
+  },
+  {
+   "word": "horror",
+   "start": 69.24,
+   "end": 69.65
+  },
+  {
+   "word": "was",
+   "start": 69.65,
+   "end": 69.88
+  },
+  {
+   "word": "yet",
+   "start": 69.88,
+   "end": 70.07
+  },
+  {
+   "word": "to",
+   "start": 70.07,
+   "end": 70.15
+  },
+  {
+   "word": "come.",
+   "start": 70.15,
+   "end": 70.63
+  },
+  {
+   "word": "The",
+   "start": 71.07,
+   "end": 71.15
+  },
+  {
+   "word": "photographs",
+   "start": 71.15,
+   "end": 71.87
+  },
+  {
+   "word": "belonged",
+   "start": 71.87,
+   "end": 72.29
+  },
+  {
+   "word": "to",
+   "start": 72.29,
+   "end": 72.39
+  },
+  {
+   "word": "missing",
+   "start": 72.39,
+   "end": 72.85
+  },
+  {
+   "word": "people.",
+   "start": 72.85,
+   "end": 73.31
+  },
+  {
+   "word": "And",
+   "start": 73.84,
+   "end": 73.97
+  },
+  {
+   "word": "the",
+   "start": 73.97,
+   "end": 74.04
+  },
+  {
+   "word": "last",
+   "start": 74.04,
+   "end": 74.46
+  },
+  {
+   "word": "place",
+   "start": 74.46,
+   "end": 74.82
+  },
+  {
+   "word": "each",
+   "start": 74.82,
+   "end": 75.15
+  },
+  {
+   "word": "of",
+   "start": 75.15,
+   "end": 75.26
+  },
+  {
+   "word": "them",
+   "start": 75.26,
+   "end": 75.45
+  },
+  {
+   "word": "had",
+   "start": 75.45,
+   "end": 75.61
+  },
+  {
+   "word": "been",
+   "start": 75.61,
+   "end": 75.77
+  },
+  {
+   "word": "seen",
+   "start": 75.77,
+   "end": 76.23
+  },
+  {
+   "word": "was",
+   "start": 76.23,
+   "end": 76.5
+  },
+  {
+   "word": "this",
+   "start": 76.5,
+   "end": 76.68
+  },
+  {
+   "word": "apartment",
+   "start": 76.68,
+   "end": 77.17
+  },
+  {
+   "word": "building.",
+   "start": 77.17,
+   "end": 77.56
+  },
+  {
+   "word": "The",
+   "start": 78.14,
+   "end": 78.23
+  },
+  {
+   "word": "killer",
+   "start": 78.23,
+   "end": 78.6
+  },
+  {
+   "word": "had",
+   "start": 78.6,
+   "end": 78.76
+  },
+  {
+   "word": "been",
+   "start": 78.76,
+   "end": 78.91
+  },
+  {
+   "word": "using",
+   "start": 78.91,
+   "end": 79.32
+  },
+  {
+   "word": "the",
+   "start": 79.32,
+   "end": 79.4
+  },
+  {
+   "word": "secret",
+   "start": 79.4,
+   "end": 79.88
+  },
+  {
+   "word": "floor",
+   "start": 79.88,
+   "end": 80.19
+  },
+  {
+   "word": "for",
+   "start": 80.19,
+   "end": 80.36
+  },
+  {
+   "word": "years",
+   "start": 80.36,
+   "end": 80.88
+  },
+  {
+   "word": "to",
+   "start": 80.88,
+   "end": 81.0
+  },
+  {
+   "word": "spy",
+   "start": 81.0,
+   "end": 81.46
+  },
+  {
+   "word": "on",
+   "start": 81.46,
+   "end": 81.77
+  },
+  {
+   "word": "and",
+   "start": 81.77,
+   "end": 81.95
+  },
+  {
+   "word": "abduct",
+   "start": 81.95,
+   "end": 82.36
+  },
+  {
+   "word": "his",
+   "start": 82.36,
+   "end": 82.52
+  },
+  {
+   "word": "neighbors.",
+   "start": 82.52,
+   "end": 83.01
+  },
+  {
+   "word": "Just",
+   "start": 83.41,
+   "end": 83.75
+  },
+  {
+   "word": "as",
+   "start": 83.75,
+   "end": 83.88
+  },
+  {
+   "word": "the",
+   "start": 83.88,
+   "end": 83.96
+  },
+  {
+   "word": "man",
+   "start": 83.96,
+   "end": 84.26
+  },
+  {
+   "word": "was",
+   "start": 84.26,
+   "end": 84.39
+  },
+  {
+   "word": "about",
+   "start": 84.39,
+   "end": 84.68
+  },
+  {
+   "word": "to",
+   "start": 84.68,
+   "end": 84.82
+  },
+  {
+   "word": "escape,",
+   "start": 84.82,
+   "end": 85.43
+  },
+  {
+   "word": "the",
+   "start": 85.65,
+   "end": 85.73
+  },
+  {
+   "word": "killer",
+   "start": 85.73,
+   "end": 86.07
+  },
+  {
+   "word": "said",
+   "start": 86.07,
+   "end": 86.28
+  },
+  {
+   "word": "one",
+   "start": 86.28,
+   "end": 86.59
+  },
+  {
+   "word": "last",
+   "start": 86.59,
+   "end": 86.95
+  },
+  {
+   "word": "thing:",
+   "start": 86.95,
+   "end": 87.35
+  },
+  {
+   "word": "\"Your",
+   "start": 87.86,
+   "end": 88.22
+  },
+  {
+   "word": "photograph",
+   "start": 88.85,
+   "end": 89.53
+  },
+  {
+   "word": "has",
+   "start": 89.53,
+   "end": 89.69
+  },
+  {
+   "word": "been",
+   "start": 89.69,
+   "end": 89.81
+  },
+  {
+   "word": "hanging",
+   "start": 89.81,
+   "end": 90.18
+  },
+  {
+   "word": "here",
+   "start": 90.18,
+   "end": 90.35
+  },
+  {
+   "word": "for",
+   "start": 90.35,
+   "end": 90.58
+  },
+  {
+   "word": "a",
+   "start": 90.58,
+   "end": 90.61
+  },
+  {
+   "word": "week.\"",
+   "start": 90.61,
+   "end": 91.02
+  },
+  {
+   "word": "The",
+   "start": 91.35,
+   "end": 91.45
+  },
+  {
+   "word": "man",
+   "start": 91.45,
+   "end": 91.77
+  },
+  {
+   "word": "froze.",
+   "start": 91.77,
+   "end": 92.45
+  },
+  {
+   "word": "He",
+   "start": 92.95,
+   "end": 93.09
+  },
+  {
+   "word": "had",
+   "start": 93.09,
+   "end": 93.21
+  },
+  {
+   "word": "moved",
+   "start": 93.21,
+   "end": 93.55
+  },
+  {
+   "word": "into",
+   "start": 93.55,
+   "end": 93.76
+  },
+  {
+   "word": "this",
+   "start": 93.76,
+   "end": 93.93
+  },
+  {
+   "word": "building",
+   "start": 93.93,
+   "end": 94.28
+  },
+  {
+   "word": "only",
+   "start": 94.28,
+   "end": 94.6
+  },
+  {
+   "word": "a",
+   "start": 94.6,
+   "end": 94.63
+  },
+  {
+   "word": "week",
+   "start": 94.63,
+   "end": 94.93
+  },
+  {
+   "word": "ago.",
+   "start": 94.93,
+   "end": 95.29
+  },
+  {
+   "word": "So",
+   "start": 95.83,
+   "end": 96.02
+  },
+  {
+   "word": "how",
+   "start": 96.02,
+   "end": 96.32
+  },
+  {
+   "word": "had",
+   "start": 96.32,
+   "end": 96.5
+  },
+  {
+   "word": "the",
+   "start": 96.5,
+   "end": 96.56
+  },
+  {
+   "word": "killer",
+   "start": 96.56,
+   "end": 96.89
+  },
+  {
+   "word": "found",
+   "start": 96.89,
+   "end": 97.29
+  },
+  {
+   "word": "him",
+   "start": 97.29,
+   "end": 97.48
+  },
+  {
+   "word": "before",
+   "start": 97.48,
+   "end": 97.78
+  },
+  {
+   "word": "he",
+   "start": 97.78,
+   "end": 97.89
+  },
+  {
+   "word": "even",
+   "start": 97.89,
+   "end": 98.13
+  },
+  {
+   "word": "moved",
+   "start": 98.13,
+   "end": 98.39
+  },
+  {
+   "word": "in?",
+   "start": 98.39,
+   "end": 98.73
+  },
+  {
+   "word": "The",
+   "start": 99.18,
+   "end": 99.28
+  },
+  {
+   "word": "killer",
+   "start": 99.28,
+   "end": 99.61
+  },
+  {
+   "word": "smiled.",
+   "start": 99.61,
+   "end": 100.14
+  },
+  {
+   "word": "\"Because",
+   "start": 100.44,
+   "end": 100.88
+  },
+  {
+   "word": "I'm",
+   "start": 100.88,
+   "end": 101.2
+  },
+  {
+   "word": "the",
+   "start": 101.2,
+   "end": 101.28
+  },
+  {
+   "word": "one",
+   "start": 101.28,
+   "end": 101.55
+  },
+  {
+   "word": "who",
+   "start": 101.55,
+   "end": 101.74
+  },
+  {
+   "word": "rented",
+   "start": 101.74,
+   "end": 102.08
+  },
+  {
+   "word": "you",
+   "start": 102.08,
+   "end": 102.26
+  },
+  {
+   "word": "this",
+   "start": 102.26,
+   "end": 102.43
+  },
+  {
+   "word": "apartment.\"",
+   "start": 102.43,
+   "end": 103.04
+  },
+  {
+   "word": "Thats",
+   "start": 103.32,
+   "end": 103.83
+  },
+  {
+   "word": "why?",
+   "start": 103.83,
+   "end": 104.36
+  }
+ ],
+ "duration": 104.673
+}

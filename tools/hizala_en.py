@@ -14,7 +14,7 @@ y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1'
 dur = len(y) / SR
 words = open(script, encoding='utf-8').read().split()
 
-NUM = {'500': 'five hundred', '9:43': 'nine forty three', 'am': 'a m', '47': 'forty seven', '48': 'forty eight', '2': 'two'}
+NUM = {'500': 'five hundred', '9:43': 'nine forty three', 'am': 'a m', '47': 'forty seven', '48': 'forty eight', '2': 'two', '8th': 'eighth', '2:40': 'two forty', '8': 'eight', 'seven-story': 'seven story', 'thats': "that's"}
 def say(w):                       # script word -> dictionary words
     w = w.lower().strip('"\'.,:;!?…').replace('…', '').replace('’', "'")
     w = re.sub(r"\.+$", '', w)

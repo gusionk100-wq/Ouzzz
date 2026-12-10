@@ -112,6 +112,13 @@ const PROPS = {
     g.fillStyle = '#5a3a2a'; g.beginPath(); g.roundRect(-9, -14, 18, 50, 6); g.fill(); g.stroke();
     g.fillStyle = '#dfe4f2'; g.beginPath(); g.moveTo(-9, -14); g.lineTo(9, -14); g.lineTo(6, -96); g.quadraticCurveTo(-2, -112, -9, -100); g.closePath(); g.fill(); g.stroke();
     g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.beginPath(); g.moveTo(3, -22); g.lineTo(2, -88); g.stroke(); g.restore(); },
+  knifeB(g, x, y, s) { PROPS.knife(g, x, y, s); g.save(); g.translate(x, y); g.rotate(-.25 * s); g.fillStyle = '#c8102e';      // the knife, bloody
+    g.beginPath(); g.moveTo(-8, -60); g.quadraticCurveTo(0, -48, 7, -64); g.lineTo(6, -96); g.quadraticCurveTo(-2, -112, -9, -100); g.closePath(); g.fill();
+    g.beginPath(); g.ellipse(-4, -40, 3.5, 7, 0, 0, 6.29); g.fill(); g.beginPath(); g.ellipse(3, -30, 2.5, 5, 0, 0, 6.29); g.fill(); g.restore(); },
+  keys(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.3 * s); g.strokeStyle = PLUM; g.lineWidth = 5;            // a ring with two keys and a tag
+    g.beginPath(); g.arc(0, -10, 14, 0, 6.29); g.stroke(); g.fillStyle = '#e8c048';
+    for (const [dx, a] of [[-6, -.4], [8, .5]]) { g.save(); g.translate(dx, 0); g.rotate(a); g.beginPath(); g.roundRect(-5, 0, 10, 44, 3); g.fill(); g.stroke(); g.fillRect(4, 26, 8, 5); g.fillRect(4, 36, 6, 5); g.restore(); }
+    g.fillStyle = '#f4efe2'; g.beginPath(); g.roundRect(-30, -40, 26, 18, 3); g.fill(); g.stroke(); g.restore(); },
   shovel(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.35 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#8a5a3a'; g.beginPath(); g.roundRect(-6, -120, 12, 190, 5); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(-18, -132, 36, 14, 6); g.fill(); g.stroke();
