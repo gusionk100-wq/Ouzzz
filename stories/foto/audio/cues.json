@@ -1,0 +1,144 @@
+{
+ "DUR": 35.833333333333336,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 3.71,
+   "type": "section",
+   "name": "memory"
+  },
+  {
+   "t": 16.95,
+   "type": "section",
+   "name": "born"
+  },
+  {
+   "t": 19.57,
+   "type": "section",
+   "name": "years"
+  },
+  {
+   "t": 25.44,
+   "type": "section",
+   "name": "selfie"
+  },
+  {
+   "t": 28.02,
+   "type": "section",
+   "name": "reveal"
+  },
+  {
+   "t": 33.44,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 1.2,
+   "type": "whoosh"
+  },
+  {
+   "t": 2.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.56,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.29,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.29,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.24,
+   "type": "rise",
+   "dur": 0.5,
+   "g": 0.4
+  },
+  {
+   "t": 10.89,
+   "type": "rise",
+   "dur": 0.5,
+   "g": 0.4
+  },
+  {
+   "t": 13.44,
+   "type": "rise",
+   "dur": 0.5,
+   "g": 0.4
+  },
+  {
+   "t": 19.57,
+   "type": "rise",
+   "dur": 0.5,
+   "g": 0.4
+  },
+  {
+   "t": 22.57,
+   "type": "rise",
+   "dur": 0.5,
+   "g": 0.4
+  },
+  {
+   "t": 0,
+   "type": "fire",
+   "dur": 4.01
+  },
+  {
+   "t": 33.34,
+   "type": "fire",
+   "dur": 2.2
+  },
+  {
+   "t": 9.22,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 12.63,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 17.24,
+   "type": "boom",
+   "g": 0.9
+  },
+  {
+   "t": 17.04,
+   "type": "heart",
+   "dur": 2.530000000000001
+  },
+  {
+   "t": 26.5,
+   "type": "click"
+  },
+  {
+   "t": 28.02,
+   "type": "rise",
+   "dur": 1.4099999999999995
+  },
+  {
+   "t": 29.18,
+   "type": "boom",
+   "g": 1
+  },
+  {
+   "t": 31.27,
+   "type": "heart",
+   "dur": 2.169999999999998
+  },
+  {
+   "t": 33.74,
+   "type": "boom",
+   "g": 1.1
+  }
+ ]
+}

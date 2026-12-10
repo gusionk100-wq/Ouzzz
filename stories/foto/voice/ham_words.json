@@ -1,0 +1,515 @@
+{
+ "words": [
+  {
+   "word": "This",
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "word": "woman",
+   "start": 0.28,
+   "end": 0.68
+  },
+  {
+   "word": "burned",
+   "start": 0.68,
+   "end": 1.08
+  },
+  {
+   "word": "every",
+   "start": 1.08,
+   "end": 1.38
+  },
+  {
+   "word": "photo",
+   "start": 1.38,
+   "end": 1.78
+  },
+  {
+   "word": "of",
+   "start": 1.78,
+   "end": 1.88
+  },
+  {
+   "word": "herself,",
+   "start": 1.88,
+   "end": 2.45
+  },
+  {
+   "word": "one",
+   "start": 2.81,
+   "end": 3.04
+  },
+  {
+   "word": "by",
+   "start": 3.04,
+   "end": 3.19
+  },
+  {
+   "word": "one.",
+   "start": 3.19,
+   "end": 3.68
+  },
+  {
+   "word": "Last",
+   "start": 4.35,
+   "end": 4.69
+  },
+  {
+   "word": "month,",
+   "start": 4.69,
+   "end": 5.13
+  },
+  {
+   "word": "while",
+   "start": 5.13,
+   "end": 5.4
+  },
+  {
+   "word": "looking",
+   "start": 5.4,
+   "end": 5.7
+  },
+  {
+   "word": "through",
+   "start": 5.7,
+   "end": 5.88
+  },
+  {
+   "word": "an",
+   "start": 5.88,
+   "end": 5.94
+  },
+  {
+   "word": "old",
+   "start": 5.94,
+   "end": 6.14
+  },
+  {
+   "word": "album,",
+   "start": 6.14,
+   "end": 6.61
+  },
+  {
+   "word": "she",
+   "start": 6.74,
+   "end": 6.94
+  },
+  {
+   "word": "noticed",
+   "start": 6.94,
+   "end": 7.28
+  },
+  {
+   "word": "something.",
+   "start": 7.28,
+   "end": 7.71
+  },
+  {
+   "word": "In",
+   "start": 8.29,
+   "end": 8.39
+  },
+  {
+   "word": "a",
+   "start": 8.39,
+   "end": 8.45
+  },
+  {
+   "word": "childhood",
+   "start": 8.45,
+   "end": 8.96
+  },
+  {
+   "word": "photo,",
+   "start": 8.96,
+   "end": 9.55
+  },
+  {
+   "word": "a",
+   "start": 9.75,
+   "end": 9.84
+  },
+  {
+   "word": "tall",
+   "start": 9.84,
+   "end": 10.22
+  },
+  {
+   "word": "figure",
+   "start": 10.22,
+   "end": 10.65
+  },
+  {
+   "word": "stood",
+   "start": 10.65,
+   "end": 10.9
+  },
+  {
+   "word": "in",
+   "start": 10.9,
+   "end": 10.97
+  },
+  {
+   "word": "the",
+   "start": 10.97,
+   "end": 11.05
+  },
+  {
+   "word": "background.",
+   "start": 11.05,
+   "end": 11.65
+  },
+  {
+   "word": "She",
+   "start": 12.2,
+   "end": 12.38
+  },
+  {
+   "word": "checked",
+   "start": 12.38,
+   "end": 12.67
+  },
+  {
+   "word": "another",
+   "start": 12.67,
+   "end": 12.97
+  },
+  {
+   "word": "photo.",
+   "start": 12.97,
+   "end": 13.37
+  },
+  {
+   "word": "The",
+   "start": 13.86,
+   "end": 13.93
+  },
+  {
+   "word": "same",
+   "start": 13.93,
+   "end": 14.36
+  },
+  {
+   "word": "figure.",
+   "start": 14.36,
+   "end": 14.85
+  },
+  {
+   "word": "She",
+   "start": 15.51,
+   "end": 15.68
+  },
+  {
+   "word": "found",
+   "start": 15.68,
+   "end": 16.0
+  },
+  {
+   "word": "her",
+   "start": 16.0,
+   "end": 16.19
+  },
+  {
+   "word": "very",
+   "start": 16.19,
+   "end": 16.54
+  },
+  {
+   "word": "first",
+   "start": 16.54,
+   "end": 16.9
+  },
+  {
+   "word": "photo.",
+   "start": 16.9,
+   "end": 17.33
+  },
+  {
+   "word": "Taken",
+   "start": 17.87,
+   "end": 18.2
+  },
+  {
+   "word": "the",
+   "start": 18.2,
+   "end": 18.29
+  },
+  {
+   "word": "day",
+   "start": 18.29,
+   "end": 18.52
+  },
+  {
+   "word": "she",
+   "start": 18.52,
+   "end": 18.68
+  },
+  {
+   "word": "was",
+   "start": 18.68,
+   "end": 18.89
+  },
+  {
+   "word": "born.",
+   "start": 18.89,
+   "end": 19.35
+  },
+  {
+   "word": "The",
+   "start": 19.94,
+   "end": 20.03
+  },
+  {
+   "word": "figure...",
+   "start": 20.03,
+   "end": 20.65
+  },
+  {
+   "word": "was",
+   "start": 21.12,
+   "end": 21.28
+  },
+  {
+   "word": "holding",
+   "start": 21.28,
+   "end": 21.69
+  },
+  {
+   "word": "her",
+   "start": 21.69,
+   "end": 21.91
+  },
+  {
+   "word": "in",
+   "start": 21.91,
+   "end": 21.99
+  },
+  {
+   "word": "its",
+   "start": 21.99,
+   "end": 22.16
+  },
+  {
+   "word": "arms.",
+   "start": 22.16,
+   "end": 22.63
+  },
+  {
+   "word": "In",
+   "start": 23.36,
+   "end": 23.48
+  },
+  {
+   "word": "the",
+   "start": 23.48,
+   "end": 23.55
+  },
+  {
+   "word": "photos",
+   "start": 23.55,
+   "end": 23.98
+  },
+  {
+   "word": "after",
+   "start": 23.98,
+   "end": 24.26
+  },
+  {
+   "word": "that,",
+   "start": 24.26,
+   "end": 24.6
+  },
+  {
+   "word": "it",
+   "start": 24.78,
+   "end": 24.89
+  },
+  {
+   "word": "was",
+   "start": 24.89,
+   "end": 25.07
+  },
+  {
+   "word": "a",
+   "start": 25.07,
+   "end": 25.11
+  },
+  {
+   "word": "little",
+   "start": 25.11,
+   "end": 25.42
+  },
+  {
+   "word": "farther",
+   "start": 25.42,
+   "end": 25.87
+  },
+  {
+   "word": "away.",
+   "start": 25.87,
+   "end": 26.28
+  },
+  {
+   "word": "But",
+   "start": 26.86,
+   "end": 27.1
+  },
+  {
+   "word": "every",
+   "start": 27.1,
+   "end": 27.47
+  },
+  {
+   "word": "year...",
+   "start": 27.47,
+   "end": 27.96
+  },
+  {
+   "word": "it",
+   "start": 28.4,
+   "end": 28.52
+  },
+  {
+   "word": "came",
+   "start": 28.52,
+   "end": 28.79
+  },
+  {
+   "word": "closer",
+   "start": 28.79,
+   "end": 29.3
+  },
+  {
+   "word": "again.",
+   "start": 29.3,
+   "end": 29.79
+  },
+  {
+   "word": "Shaking,",
+   "start": 30.47,
+   "end": 31.17
+  },
+  {
+   "word": "she",
+   "start": 31.3,
+   "end": 31.52
+  },
+  {
+   "word": "opened",
+   "start": 31.52,
+   "end": 31.84
+  },
+  {
+   "word": "yesterday's",
+   "start": 31.84,
+   "end": 32.34
+  },
+  {
+   "word": "selfie.",
+   "start": 32.34,
+   "end": 32.86
+  },
+  {
+   "word": "It",
+   "start": 33.34,
+   "end": 33.45
+  },
+  {
+   "word": "was",
+   "start": 33.45,
+   "end": 33.59
+  },
+  {
+   "word": "standing",
+   "start": 33.59,
+   "end": 34.16
+  },
+  {
+   "word": "right",
+   "start": 34.16,
+   "end": 34.46
+  },
+  {
+   "word": "behind",
+   "start": 34.46,
+   "end": 34.88
+  },
+  {
+   "word": "her.",
+   "start": 34.88,
+   "end": 35.09
+  },
+  {
+   "word": "Arms",
+   "start": 35.55,
+   "end": 35.97
+  },
+  {
+   "word": "wide",
+   "start": 35.97,
+   "end": 36.37
+  },
+  {
+   "word": "open.",
+   "start": 36.37,
+   "end": 36.79
+  },
+  {
+   "word": "As",
+   "start": 37.2,
+   "end": 37.41
+  },
+  {
+   "word": "if",
+   "start": 37.41,
+   "end": 37.55
+  },
+  {
+   "word": "it",
+   "start": 37.55,
+   "end": 37.64
+  },
+  {
+   "word": "was",
+   "start": 37.64,
+   "end": 37.83
+  },
+  {
+   "word": "ready",
+   "start": 37.83,
+   "end": 38.14
+  },
+  {
+   "word": "to",
+   "start": 38.14,
+   "end": 38.25
+  },
+  {
+   "word": "hold",
+   "start": 38.25,
+   "end": 38.53
+  },
+  {
+   "word": "her",
+   "start": 38.53,
+   "end": 38.71
+  },
+  {
+   "word": "again.",
+   "start": 38.71,
+   "end": 39.1
+  },
+  {
+   "word": "That's",
+   "start": 39.68,
+   "end": 39.98
+  },
+  {
+   "word": "why...",
+   "start": 39.98,
+   "end": 40.46
+  }
+ ],
+ "duration": 40.673
+}

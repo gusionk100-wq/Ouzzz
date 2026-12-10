@@ -72,3 +72,7 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   `flip: true` at the man's mirrored z). A reflection only shows through the hole if the man stands square in front of it
   (x = hole centre); film side views at ~25° with fov 54-56. "Tonight": frame hidden, a pale tile patch fades to reveal it.
   Toon addition: `shush` (0..1, with `noArmR`) raises a finger to the lips, drawn over the face. Words by index (`T(i)`).
+- `foto` (English horror, 36 s, no hard cuts): one HOUSE set (same living room) with a table, an open album and a row of
+  prints lying flat (`screenCard` planes, drawn canvases 360x480: tiny egg-head people + the dark `figure()` with poses
+  stand / hold / open), a burning metal bin (HDR cones, flickering `pointKey`, embers + smoke) and the selfie on a phone.
+  Close-ups of a flat print: camera ~.4-.5 m above, .14 m toward the viewer, fov 34-36. Phases by time: fire / lamp / phone.
