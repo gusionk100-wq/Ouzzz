@@ -28,733 +28,733 @@
   {
    "word": "tonight?",
    "start": 1.44,
-   "end": 1.79
+   "end": 1.89
   },
   {
    "word": "At",
-   "start": 2.13,
-   "end": 2.27
+   "start": 1.89,
+   "end": 2.08
   },
   {
    "word": "first,",
-   "start": 2.76,
-   "end": 3.6
+   "start": 2.08,
+   "end": 2.69
   },
   {
    "word": "nothing",
-   "start": 3.74,
-   "end": 4.83
+   "start": 2.69,
+   "end": 3.06
   },
   {
    "word": "would",
-   "start": 4.83,
-   "end": 4.94
+   "start": 3.06,
+   "end": 3.17
   },
   {
    "word": "happen.",
-   "start": 4.94,
-   "end": 5.35
+   "start": 3.17,
+   "end": 3.58
   },
   {
    "word": "You",
-   "start": 5.55,
-   "end": 5.66
+   "start": 3.78,
+   "end": 3.89
   },
   {
    "word": "wouldn't",
-   "start": 5.66,
-   "end": 5.91
+   "start": 3.89,
+   "end": 4.14
   },
   {
    "word": "even",
-   "start": 5.91,
-   "end": 6.09
+   "start": 4.14,
+   "end": 4.32
   },
   {
    "word": "notice,",
-   "start": 6.09,
-   "end": 6.56
+   "start": 4.32,
+   "end": 4.79
   },
   {
    "word": "until",
-   "start": 6.7,
-   "end": 7.04
+   "start": 4.93,
+   "end": 5.27
   },
   {
    "word": "you",
-   "start": 7.04,
-   "end": 7.19
+   "start": 5.27,
+   "end": 5.42
   },
   {
    "word": "looked",
-   "start": 7.19,
-   "end": 7.39
+   "start": 5.42,
+   "end": 5.62
   },
   {
    "word": "at",
-   "start": 7.39,
-   "end": 7.47
+   "start": 5.62,
+   "end": 5.7
   },
   {
    "word": "the",
-   "start": 7.47,
-   "end": 7.61
+   "start": 5.7,
+   "end": 5.84
   },
   {
    "word": "ocean.",
-   "start": 7.61,
-   "end": 8.02
+   "start": 5.84,
+   "end": 6.25
   },
   {
    "word": "The",
-   "start": 8.19,
-   "end": 8.27
+   "start": 6.42,
+   "end": 6.5
   },
   {
    "word": "tides",
-   "start": 8.27,
-   "end": 8.7
+   "start": 6.5,
+   "end": 6.93
   },
   {
    "word": "would",
-   "start": 8.7,
-   "end": 8.82
+   "start": 6.93,
+   "end": 7.05
   },
   {
    "word": "stop.",
-   "start": 8.82,
-   "end": 9.28
+   "start": 7.05,
+   "end": 7.51
   },
   {
    "word": "The",
-   "start": 9.46,
-   "end": 9.53
+   "start": 7.69,
+   "end": 7.76
   },
   {
    "word": "water",
-   "start": 9.53,
-   "end": 9.88
+   "start": 7.76,
+   "end": 8.11
   },
   {
    "word": "wouldn't",
-   "start": 9.88,
-   "end": 10.21
+   "start": 8.11,
+   "end": 8.44
   },
   {
    "word": "rise",
-   "start": 10.21,
-   "end": 10.54
+   "start": 8.44,
+   "end": 8.77
   },
   {
    "word": "or",
-   "start": 10.54,
-   "end": 10.63
+   "start": 8.77,
+   "end": 8.86
   },
   {
    "word": "fall",
-   "start": 10.63,
-   "end": 10.96
+   "start": 8.86,
+   "end": 9.19
   },
   {
    "word": "anymore.",
-   "start": 10.96,
-   "end": 11.39
+   "start": 9.19,
+   "end": 9.62
   },
   {
    "word": "But",
-   "start": 11.5,
-   "end": 11.65
+   "start": 9.73,
+   "end": 9.88
   },
   {
    "word": "that's",
-   "start": 11.65,
-   "end": 11.89
+   "start": 9.88,
+   "end": 10.12
   },
   {
    "word": "not",
-   "start": 11.89,
-   "end": 12.06
+   "start": 10.12,
+   "end": 10.29
   },
   {
    "word": "the",
-   "start": 12.06,
-   "end": 12.13
+   "start": 10.29,
+   "end": 10.36
   },
   {
    "word": "scary",
-   "start": 12.13,
-   "end": 12.49
+   "start": 10.36,
+   "end": 10.72
   },
   {
    "word": "part.",
-   "start": 12.49,
-   "end": 12.88
+   "start": 10.72,
+   "end": 11.11
   },
   {
    "word": "The",
-   "start": 12.88,
-   "end": 13.02
+   "start": 11.11,
+   "end": 11.25
   },
   {
    "word": "Moon",
-   "start": 13.02,
-   "end": 13.33
+   "start": 11.25,
+   "end": 11.56
   },
   {
    "word": "has",
-   "start": 13.33,
-   "end": 13.49
+   "start": 11.56,
+   "end": 11.72
   },
   {
    "word": "been",
-   "start": 13.49,
-   "end": 13.61
+   "start": 11.72,
+   "end": 11.84
   },
   {
    "word": "holding",
-   "start": 13.61,
-   "end": 14.0
+   "start": 11.84,
+   "end": 12.23
   },
   {
    "word": "Earth",
-   "start": 14.0,
-   "end": 14.22
+   "start": 12.23,
+   "end": 12.45
   },
   {
    "word": "steady",
-   "start": 14.22,
-   "end": 14.65
+   "start": 12.45,
+   "end": 12.88
   },
   {
    "word": "for",
-   "start": 14.65,
-   "end": 14.8
+   "start": 12.88,
+   "end": 13.03
   },
   {
    "word": "billions",
-   "start": 14.8,
-   "end": 15.31
+   "start": 13.03,
+   "end": 13.54
   },
   {
    "word": "of",
-   "start": 15.31,
-   "end": 15.38
+   "start": 13.54,
+   "end": 13.61
   },
   {
    "word": "years.",
-   "start": 15.38,
-   "end": 15.88
+   "start": 13.61,
+   "end": 14.11
   },
   {
    "word": "Without",
-   "start": 16.04,
-   "end": 16.47
+   "start": 14.27,
+   "end": 14.7
   },
   {
    "word": "it,",
-   "start": 16.47,
-   "end": 16.62
+   "start": 14.7,
+   "end": 14.85
   },
   {
    "word": "our",
-   "start": 16.74,
-   "end": 16.86
+   "start": 14.97,
+   "end": 15.09
   },
   {
    "word": "planet",
-   "start": 16.86,
-   "end": 17.24
+   "start": 15.09,
+   "end": 15.47
   },
   {
    "word": "would",
-   "start": 17.24,
-   "end": 17.38
+   "start": 15.47,
+   "end": 15.61
   },
   {
    "word": "start",
-   "start": 17.38,
-   "end": 17.64
+   "start": 15.61,
+   "end": 15.87
   },
   {
    "word": "to",
-   "start": 17.64,
-   "end": 17.7
+   "start": 15.87,
+   "end": 15.93
   },
   {
    "word": "wobble.",
-   "start": 17.7,
-   "end": 18.16
+   "start": 15.93,
+   "end": 16.4
   },
   {
    "word": "Slowly",
-   "start": 18.36,
-   "end": 18.86
+   "start": 16.59,
+   "end": 17.09
   },
   {
    "word": "at",
-   "start": 18.86,
-   "end": 18.95
+   "start": 17.09,
+   "end": 17.18
   },
   {
    "word": "first.",
-   "start": 18.95,
-   "end": 19.39
+   "start": 17.18,
+   "end": 17.62
   },
   {
    "word": "Then",
-   "start": 19.57,
-   "end": 19.83
+   "start": 17.8,
+   "end": 18.06
   },
   {
    "word": "more",
-   "start": 19.83,
-   "end": 20.1
+   "start": 18.06,
+   "end": 18.33
   },
   {
    "word": "and",
-   "start": 20.1,
-   "end": 20.19
+   "start": 18.33,
+   "end": 18.42
   },
   {
    "word": "more.",
-   "start": 20.19,
-   "end": 20.58
+   "start": 18.42,
+   "end": 18.81
   },
   {
    "word": "Seasons",
-   "start": 20.75,
-   "end": 21.3
+   "start": 18.98,
+   "end": 19.53
   },
   {
    "word": "would",
-   "start": 21.3,
-   "end": 21.42
+   "start": 19.53,
+   "end": 19.65
   },
   {
    "word": "go",
-   "start": 21.42,
-   "end": 21.6
+   "start": 19.65,
+   "end": 19.83
   },
   {
    "word": "crazy.",
-   "start": 21.6,
-   "end": 22.19
+   "start": 19.83,
+   "end": 20.41
   },
   {
    "word": "One",
-   "start": 22.41,
-   "end": 22.61
+   "start": 20.64,
+   "end": 20.84
   },
   {
    "word": "year,",
-   "start": 22.61,
-   "end": 23.01
+   "start": 20.84,
+   "end": 21.24
   },
   {
    "word": "your",
-   "start": 23.05,
-   "end": 23.19
+   "start": 21.28,
+   "end": 21.42
   },
   {
    "word": "city",
-   "start": 23.19,
-   "end": 23.46
+   "start": 21.42,
+   "end": 21.69
   },
   {
    "word": "could",
-   "start": 23.46,
-   "end": 23.61
+   "start": 21.69,
+   "end": 21.84
   },
   {
    "word": "freeze.",
-   "start": 23.61,
-   "end": 24.21
+   "start": 21.84,
+   "end": 22.44
   },
   {
    "word": "The",
-   "start": 24.35,
-   "end": 24.47
+   "start": 22.58,
+   "end": 22.7
   },
   {
    "word": "next,",
-   "start": 24.47,
-   "end": 24.99
+   "start": 22.7,
+   "end": 23.22
   },
   {
    "word": "it",
-   "start": 25.06,
-   "end": 25.15
+   "start": 23.29,
+   "end": 23.38
   },
   {
    "word": "could",
-   "start": 25.15,
-   "end": 25.36
+   "start": 23.38,
+   "end": 23.59
   },
   {
    "word": "burn.",
-   "start": 25.36,
-   "end": 25.82
+   "start": 23.59,
+   "end": 24.05
   },
   {
    "word": "And",
-   "start": 25.98,
-   "end": 26.11
+   "start": 24.21,
+   "end": 24.34
   },
   {
    "word": "the",
-   "start": 26.11,
-   "end": 26.17
+   "start": 24.34,
+   "end": 24.4
   },
   {
    "word": "nights?",
-   "start": 26.17,
-   "end": 26.66
+   "start": 24.4,
+   "end": 24.89
   },
   {
    "word": "They",
-   "start": 26.82,
-   "end": 26.94
+   "start": 25.05,
+   "end": 25.17
   },
   {
    "word": "would",
-   "start": 26.94,
-   "end": 27.11
+   "start": 25.17,
+   "end": 25.34
   },
   {
    "word": "be",
-   "start": 27.11,
-   "end": 27.24
+   "start": 25.34,
+   "end": 25.47
   },
   {
    "word": "darker",
-   "start": 27.24,
-   "end": 27.71
+   "start": 25.47,
+   "end": 25.94
   },
   {
    "word": "than",
-   "start": 27.71,
-   "end": 27.88
+   "start": 25.94,
+   "end": 26.11
   },
   {
    "word": "anything",
-   "start": 27.88,
-   "end": 28.38
+   "start": 26.11,
+   "end": 26.61
   },
   {
    "word": "humans",
-   "start": 28.38,
-   "end": 28.79
+   "start": 26.61,
+   "end": 27.02
   },
   {
    "word": "have",
-   "start": 28.79,
-   "end": 28.95
+   "start": 27.02,
+   "end": 27.17
   },
   {
    "word": "ever",
-   "start": 29.03,
-   "end": 29.28
+   "start": 27.26,
+   "end": 27.51
   },
   {
    "word": "seen.",
-   "start": 29.28,
-   "end": 29.72
+   "start": 27.51,
+   "end": 27.95
   },
   {
    "word": "No",
-   "start": 29.88,
-   "end": 30.13
+   "start": 28.11,
+   "end": 28.36
   },
   {
    "word": "moonlight.",
-   "start": 30.13,
-   "end": 30.7
+   "start": 28.36,
+   "end": 28.93
   },
   {
    "word": "Only",
-   "start": 30.85,
-   "end": 31.14
+   "start": 29.08,
+   "end": 29.37
   },
   {
    "word": "black.",
-   "start": 31.14,
-   "end": 31.62
+   "start": 29.37,
+   "end": 29.85
   },
   {
    "word": "Animals",
-   "start": 31.79,
-   "end": 32.26
+   "start": 30.02,
+   "end": 30.49
   },
   {
    "word": "that",
-   "start": 32.26,
-   "end": 32.4
+   "start": 30.49,
+   "end": 30.63
   },
   {
    "word": "hunt",
-   "start": 32.4,
-   "end": 32.65
+   "start": 30.63,
+   "end": 30.88
   },
   {
    "word": "by",
-   "start": 32.65,
-   "end": 32.79
+   "start": 30.88,
+   "end": 31.02
   },
   {
    "word": "the",
-   "start": 32.79,
-   "end": 32.89
+   "start": 31.02,
+   "end": 31.12
   },
   {
    "word": "Moon",
-   "start": 32.89,
-   "end": 33.21
+   "start": 31.12,
+   "end": 31.44
   },
   {
    "word": "would",
-   "start": 33.21,
-   "end": 33.31
+   "start": 31.44,
+   "end": 31.54
   },
   {
    "word": "get",
-   "start": 33.31,
-   "end": 33.48
+   "start": 31.54,
+   "end": 31.71
   },
   {
    "word": "lost.",
-   "start": 33.48,
-   "end": 34.03
+   "start": 31.71,
+   "end": 32.26
   },
   {
    "word": "Birds",
-   "start": 34.03,
-   "end": 34.46
+   "start": 32.26,
+   "end": 32.69
   },
   {
    "word": "would",
-   "start": 34.46,
-   "end": 34.59
+   "start": 32.69,
+   "end": 32.82
   },
   {
    "word": "fly",
-   "start": 34.59,
-   "end": 34.87
+   "start": 32.82,
+   "end": 33.1
   },
   {
    "word": "in",
-   "start": 34.87,
-   "end": 34.97
+   "start": 33.1,
+   "end": 33.2
   },
   {
    "word": "circles.",
-   "start": 34.97,
-   "end": 35.5
+   "start": 33.2,
+   "end": 33.73
   },
   {
    "word": "Turtles",
-   "start": 35.67,
-   "end": 36.16
+   "start": 33.9,
+   "end": 34.39
   },
   {
    "word": "would",
-   "start": 36.16,
-   "end": 36.3
+   "start": 34.39,
+   "end": 34.53
   },
   {
    "word": "crawl",
-   "start": 36.3,
-   "end": 36.59
+   "start": 34.53,
+   "end": 34.82
   },
   {
    "word": "the",
-   "start": 36.59,
-   "end": 36.65
+   "start": 34.82,
+   "end": 34.88
   },
   {
    "word": "wrong",
-   "start": 36.65,
-   "end": 36.93
+   "start": 34.88,
+   "end": 35.16
   },
   {
    "word": "way.",
-   "start": 36.93,
-   "end": 37.24
+   "start": 35.16,
+   "end": 35.47
   },
   {
    "word": "And",
-   "start": 37.54,
-   "end": 37.75
+   "start": 35.77,
+   "end": 35.98
   },
   {
    "word": "millions",
-   "start": 37.75,
-   "end": 38.19
+   "start": 35.98,
+   "end": 36.42
   },
   {
    "word": "of",
-   "start": 38.19,
-   "end": 38.26
+   "start": 36.42,
+   "end": 36.49
   },
   {
    "word": "years",
-   "start": 38.26,
-   "end": 38.55
+   "start": 36.49,
+   "end": 36.78
   },
   {
    "word": "from",
-   "start": 38.55,
-   "end": 38.73
+   "start": 36.78,
+   "end": 36.96
   },
   {
    "word": "now,",
-   "start": 38.73,
-   "end": 39.0
+   "start": 36.96,
+   "end": 37.23
   },
   {
    "word": "Earth",
-   "start": 39.18,
-   "end": 39.38
+   "start": 37.41,
+   "end": 37.61
   },
   {
    "word": "might",
-   "start": 39.38,
-   "end": 39.64
+   "start": 37.61,
+   "end": 37.87
   },
   {
    "word": "tilt",
-   "start": 39.64,
-   "end": 39.93
+   "start": 37.87,
+   "end": 38.16
   },
   {
    "word": "so",
-   "start": 39.93,
-   "end": 40.25
+   "start": 38.16,
+   "end": 38.48
   },
   {
    "word": "far",
-   "start": 40.25,
-   "end": 40.76
+   "start": 38.48,
+   "end": 38.99
   },
   {
    "word": "that",
-   "start": 40.81,
-   "end": 40.96
+   "start": 39.04,
+   "end": 39.19
   },
   {
    "word": "the",
-   "start": 40.96,
-   "end": 41.05
+   "start": 39.19,
+   "end": 39.28
   },
   {
    "word": "sun",
-   "start": 41.05,
-   "end": 41.44
+   "start": 39.28,
+   "end": 39.67
   },
   {
    "word": "never",
-   "start": 41.44,
-   "end": 41.76
+   "start": 39.67,
+   "end": 39.99
   },
   {
    "word": "sets",
-   "start": 41.76,
-   "end": 42.08
+   "start": 39.99,
+   "end": 40.31
   },
   {
    "word": "on",
-   "start": 42.08,
-   "end": 42.22
+   "start": 40.31,
+   "end": 40.45
   },
   {
    "word": "one",
-   "start": 42.22,
-   "end": 42.42
+   "start": 40.45,
+   "end": 40.65
   },
   {
    "word": "side.",
-   "start": 42.42,
-   "end": 42.89
+   "start": 40.65,
+   "end": 41.12
   },
   {
    "word": "And",
-   "start": 43.06,
-   "end": 43.29
+   "start": 41.29,
+   "end": 41.52
   },
   {
    "word": "never",
-   "start": 43.29,
-   "end": 43.56
+   "start": 41.52,
+   "end": 41.79
   },
   {
    "word": "rises",
-   "start": 43.56,
-   "end": 44.04
+   "start": 41.79,
+   "end": 42.27
   },
   {
    "word": "on",
-   "start": 44.04,
-   "end": 44.14
+   "start": 42.27,
+   "end": 42.37
   },
   {
    "word": "the",
-   "start": 44.14,
-   "end": 44.27
+   "start": 42.37,
+   "end": 42.5
   },
   {
    "word": "other.",
-   "start": 44.27,
-   "end": 44.58
+   "start": 42.5,
+   "end": 42.81
   },
   {
    "word": "So",
-   "start": 44.74,
-   "end": 44.93
+   "start": 42.97,
+   "end": 43.16
   },
   {
    "word": "next",
-   "start": 44.93,
-   "end": 45.23
+   "start": 43.16,
+   "end": 43.46
   },
   {
    "word": "time",
-   "start": 45.23,
-   "end": 45.45
+   "start": 43.46,
+   "end": 43.68
   },
   {
    "word": "you",
-   "start": 45.45,
-   "end": 45.55
+   "start": 43.68,
+   "end": 43.78
   },
   {
    "word": "see",
-   "start": 45.55,
-   "end": 45.74
+   "start": 43.78,
+   "end": 43.97
   },
   {
    "word": "the",
-   "start": 45.74,
-   "end": 45.82
+   "start": 43.97,
+   "end": 44.05
   },
   {
    "word": "Moon,",
-   "start": 45.82,
-   "end": 46.22
+   "start": 44.05,
+   "end": 44.45
   },
   {
    "word": "say",
-   "start": 46.35,
-   "end": 46.6
+   "start": 44.58,
+   "end": 44.83
   },
   {
    "word": "thank",
-   "start": 46.6,
-   "end": 46.99
+   "start": 44.83,
+   "end": 45.22
   },
   {
    "word": "you.",
-   "start": 46.99,
-   "end": 47.2
+   "start": 45.22,
+   "end": 45.43
   }
  ],
- "duration": 47.401
+ "duration": 45.631
 }
