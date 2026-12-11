@@ -82,3 +82,11 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   `roadDist(t)`, they stop at the brake). Seated man = standing card placed at y -.12, hands on the wheel by `Arm3D`s.
   Lessons: a solid lower-body box filled the cabin and hid the seat prop; roof/header must hide when the camera is above
   them (`dyn.top`); long holds need low `creep` (.08-.15) or the zoom piles up.
+- `kat8` (English horror, 92 s): APT (x 0, notes on the front door, a red "2:40" clock, a swinging pendant + dust; also the
+  sepia "1 WEEK AGO") and BUILDING (x 200: a seven-storey block below y 0 with floor numbers, the roof at y 0 and on it the
+  penthouse "8th floor": door marked 8, hallway with a barred cell, the photo room = one 2240x840 `drawWall` canvas with
+  MISSING / LAST SEEN stamps, a side wall of his photos, a spy desk with CCTV `screenCard`s). Toon props `knifeB`, `keys`.
+  Lessons: a 180-degree turn in a narrow corridor shows a black wall mid-glide, use a whip; a camera glide from one room
+  to another cuts through walls, keep the path inside. Long videos: render in parts (`--from/--to --name=x_p1`), a
+  container restart kills background work; join with the ffmpeg concat demuxer and mux `audio/mix.wav`.
+
