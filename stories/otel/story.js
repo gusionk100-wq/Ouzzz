@@ -467,10 +467,11 @@ export function frame(t, ctx) {
   const gd = { expr: 'stare', look: 0, lookY: 0, armL: [150, 25], armR: [150, 25], blink: 0, lit: -1, shade: '#c8d4f0', rim: { color: '#ffb070', a: .25 } };
   if (!inLobby && t > T(62) + .3 && t < T(107)) {
     if (t > T(80) && t < TE(91)) gd.mouth = flap(env, t) * .35;
+    if (THUMB) gd.red = 1;
     const hov = .015 * Math.sin(t * 1.7);
     girl.show(); girl.place(GO.x, GO.y + hov, GO.z, cam, [.72, .78, .94]); girl.draw(gd); girl.castFrom(V(-.3, 3.8, ZB + .5));
   }
-  if (!inLobby && (t > T(143) + .2 || THUMB)) {
+  if (!inLobby && (t > T(143) + .2 || (THUMB && t > T(140)))) {
     const k = THUMB ? 1 : ramp(t, T(143) + .2, T(147));
     Object.assign(gd, { red: THUMB ? 1 : ramp(t, T(151) - .1, T(152)), armL: [14, 20], armR: [14, 20], lit: 1, shade: '#b8c0e8', rim: { color: '#ffc880', a: .25 } });
     girl.show(); girl.place(GR.x, 0, GR.z, cam, [.55 + .3 * k, .6 + .3 * k, .75 + .3 * k]); girl.draw(gd); girl.castFrom(LAMP);
