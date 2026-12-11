@@ -1,0 +1,950 @@
+{
+ "words": [
+  {
+   "word": "They",
+   "start": 0.0,
+   "end": 0.15
+  },
+  {
+   "word": "sent",
+   "start": 0.15,
+   "end": 0.56
+  },
+  {
+   "word": "him",
+   "start": 0.56,
+   "end": 0.73
+  },
+  {
+   "word": "to",
+   "start": 0.73,
+   "end": 0.84
+  },
+  {
+   "word": "the",
+   "start": 0.84,
+   "end": 0.95
+  },
+  {
+   "word": "deepest",
+   "start": 0.95,
+   "end": 1.45
+  },
+  {
+   "word": "point",
+   "start": 1.45,
+   "end": 1.72
+  },
+  {
+   "word": "of",
+   "start": 1.72,
+   "end": 1.79
+  },
+  {
+   "word": "the",
+   "start": 1.79,
+   "end": 1.94
+  },
+  {
+   "word": "ocean.",
+   "start": 1.94,
+   "end": 2.39
+  },
+  {
+   "word": "Eleven",
+   "start": 2.58,
+   "end": 3.06
+  },
+  {
+   "word": "kilometers",
+   "start": 3.06,
+   "end": 3.64
+  },
+  {
+   "word": "down.",
+   "start": 3.64,
+   "end": 4.08
+  },
+  {
+   "word": "Where",
+   "start": 4.31,
+   "end": 4.55
+  },
+  {
+   "word": "the",
+   "start": 4.55,
+   "end": 4.64
+  },
+  {
+   "word": "pressure",
+   "start": 4.64,
+   "end": 5.03
+  },
+  {
+   "word": "can",
+   "start": 5.03,
+   "end": 5.22
+  },
+  {
+   "word": "crush",
+   "start": 5.22,
+   "end": 5.55
+  },
+  {
+   "word": "a",
+   "start": 5.55,
+   "end": 5.61
+  },
+  {
+   "word": "car",
+   "start": 5.61,
+   "end": 5.93
+  },
+  {
+   "word": "like",
+   "start": 5.93,
+   "end": 6.1
+  },
+  {
+   "word": "a",
+   "start": 6.1,
+   "end": 6.14
+  },
+  {
+   "word": "soda",
+   "start": 6.14,
+   "end": 6.51
+  },
+  {
+   "word": "can.",
+   "start": 6.51,
+   "end": 6.86
+  },
+  {
+   "word": "Why",
+   "start": 7.07,
+   "end": 7.25
+  },
+  {
+   "word": "send",
+   "start": 7.25,
+   "end": 7.52
+  },
+  {
+   "word": "a",
+   "start": 7.52,
+   "end": 7.55
+  },
+  {
+   "word": "man",
+   "start": 7.55,
+   "end": 7.85
+  },
+  {
+   "word": "there?",
+   "start": 7.85,
+   "end": 8.12
+  },
+  {
+   "word": "Because",
+   "start": 8.26,
+   "end": 8.62
+  },
+  {
+   "word": "the",
+   "start": 8.62,
+   "end": 8.7
+  },
+  {
+   "word": "cameras",
+   "start": 8.7,
+   "end": 9.23
+  },
+  {
+   "word": "kept",
+   "start": 9.23,
+   "end": 9.49
+  },
+  {
+   "word": "dying",
+   "start": 9.49,
+   "end": 9.84
+  },
+  {
+   "word": "at",
+   "start": 9.84,
+   "end": 9.93
+  },
+  {
+   "word": "the",
+   "start": 9.93,
+   "end": 10.0
+  },
+  {
+   "word": "same",
+   "start": 10.0,
+   "end": 10.32
+  },
+  {
+   "word": "spot.",
+   "start": 10.32,
+   "end": 10.79
+  },
+  {
+   "word": "Every",
+   "start": 10.94,
+   "end": 11.28
+  },
+  {
+   "word": "single",
+   "start": 11.28,
+   "end": 11.69
+  },
+  {
+   "word": "time.",
+   "start": 11.69,
+   "end": 12.07
+  },
+  {
+   "word": "So",
+   "start": 12.31,
+   "end": 12.48
+  },
+  {
+   "word": "they",
+   "start": 12.48,
+   "end": 12.62
+  },
+  {
+   "word": "built",
+   "start": 12.62,
+   "end": 12.92
+  },
+  {
+   "word": "a",
+   "start": 12.92,
+   "end": 12.97
+  },
+  {
+   "word": "steel",
+   "start": 12.97,
+   "end": 13.36
+  },
+  {
+   "word": "ball",
+   "start": 13.36,
+   "end": 13.85
+  },
+  {
+   "word": "and",
+   "start": 13.85,
+   "end": 14.04
+  },
+  {
+   "word": "lowered",
+   "start": 14.04,
+   "end": 14.4
+  },
+  {
+   "word": "him",
+   "start": 14.4,
+   "end": 14.52
+  },
+  {
+   "word": "into",
+   "start": 14.52,
+   "end": 14.73
+  },
+  {
+   "word": "the",
+   "start": 14.73,
+   "end": 14.83
+  },
+  {
+   "word": "dark.",
+   "start": 14.83,
+   "end": 15.23
+  },
+  {
+   "word": "At",
+   "start": 15.39,
+   "end": 15.59
+  },
+  {
+   "word": "six",
+   "start": 15.59,
+   "end": 15.91
+  },
+  {
+   "word": "kilometers,",
+   "start": 15.91,
+   "end": 16.55
+  },
+  {
+   "word": "the",
+   "start": 16.55,
+   "end": 16.72
+  },
+  {
+   "word": "lights",
+   "start": 16.72,
+   "end": 17.02
+  },
+  {
+   "word": "started",
+   "start": 17.02,
+   "end": 17.28
+  },
+  {
+   "word": "to",
+   "start": 17.28,
+   "end": 17.35
+  },
+  {
+   "word": "flicker.",
+   "start": 17.35,
+   "end": 17.8
+  },
+  {
+   "word": "At",
+   "start": 17.98,
+   "end": 18.13
+  },
+  {
+   "word": "eleven,",
+   "start": 18.13,
+   "end": 18.68
+  },
+  {
+   "word": "right",
+   "start": 18.81,
+   "end": 19.08
+  },
+  {
+   "word": "at",
+   "start": 19.08,
+   "end": 19.16
+  },
+  {
+   "word": "the",
+   "start": 19.16,
+   "end": 19.23
+  },
+  {
+   "word": "bottom,",
+   "start": 19.23,
+   "end": 19.69
+  },
+  {
+   "word": "something",
+   "start": 19.82,
+   "end": 20.33
+  },
+  {
+   "word": "hit",
+   "start": 20.33,
+   "end": 20.51
+  },
+  {
+   "word": "the",
+   "start": 20.51,
+   "end": 20.58
+  },
+  {
+   "word": "glass.",
+   "start": 20.58,
+   "end": 21.14
+  },
+  {
+   "word": "A",
+   "start": 21.39,
+   "end": 21.44
+  },
+  {
+   "word": "black",
+   "start": 21.44,
+   "end": 21.78
+  },
+  {
+   "word": "creature,",
+   "start": 21.78,
+   "end": 22.37
+  },
+  {
+   "word": "with",
+   "start": 22.41,
+   "end": 22.54
+  },
+  {
+   "word": "long",
+   "start": 22.54,
+   "end": 22.93
+  },
+  {
+   "word": "fingers",
+   "start": 22.93,
+   "end": 23.46
+  },
+  {
+   "word": "and",
+   "start": 23.46,
+   "end": 23.61
+  },
+  {
+   "word": "glowing",
+   "start": 23.61,
+   "end": 23.98
+  },
+  {
+   "word": "red",
+   "start": 23.98,
+   "end": 24.17
+  },
+  {
+   "word": "eyes.",
+   "start": 24.17,
+   "end": 24.65
+  },
+  {
+   "word": "He",
+   "start": 24.98,
+   "end": 25.12
+  },
+  {
+   "word": "screamed",
+   "start": 25.12,
+   "end": 25.67
+  },
+  {
+   "word": "and",
+   "start": 25.67,
+   "end": 25.81
+  },
+  {
+   "word": "pushed",
+   "start": 25.81,
+   "end": 26.07
+  },
+  {
+   "word": "himself",
+   "start": 26.07,
+   "end": 26.44
+  },
+  {
+   "word": "back",
+   "start": 26.44,
+   "end": 26.67
+  },
+  {
+   "word": "against",
+   "start": 26.67,
+   "end": 26.95
+  },
+  {
+   "word": "the",
+   "start": 26.95,
+   "end": 27.01
+  },
+  {
+   "word": "wall.",
+   "start": 27.01,
+   "end": 27.36
+  },
+  {
+   "word": "Then",
+   "start": 27.57,
+   "end": 27.7
+  },
+  {
+   "word": "the",
+   "start": 27.7,
+   "end": 27.84
+  },
+  {
+   "word": "outside",
+   "start": 27.84,
+   "end": 28.24
+  },
+  {
+   "word": "microphone",
+   "start": 28.24,
+   "end": 28.81
+  },
+  {
+   "word": "picked",
+   "start": 28.81,
+   "end": 29.02
+  },
+  {
+   "word": "up",
+   "start": 29.02,
+   "end": 29.15
+  },
+  {
+   "word": "a",
+   "start": 29.15,
+   "end": 29.22
+  },
+  {
+   "word": "voice.",
+   "start": 29.22,
+   "end": 29.66
+  },
+  {
+   "word": "His",
+   "start": 29.89,
+   "end": 30.18
+  },
+  {
+   "word": "own",
+   "start": 30.18,
+   "end": 30.46
+  },
+  {
+   "word": "voice,",
+   "start": 30.46,
+   "end": 30.88
+  },
+  {
+   "word": "coming",
+   "start": 31.0,
+   "end": 31.34
+  },
+  {
+   "word": "from",
+   "start": 31.34,
+   "end": 31.5
+  },
+  {
+   "word": "the",
+   "start": 31.5,
+   "end": 31.56
+  },
+  {
+   "word": "creature.",
+   "start": 31.56,
+   "end": 32.11
+  },
+  {
+   "word": "\"Everything",
+   "start": 32.25,
+   "end": 32.69
+  },
+  {
+   "word": "is",
+   "start": 32.69,
+   "end": 32.85
+  },
+  {
+   "word": "fine.",
+   "start": 32.85,
+   "end": 33.29
+  },
+  {
+   "word": "Bring",
+   "start": 33.54,
+   "end": 33.73
+  },
+  {
+   "word": "me",
+   "start": 33.73,
+   "end": 33.89
+  },
+  {
+   "word": "up.\"",
+   "start": 33.89,
+   "end": 34.11
+  },
+  {
+   "word": "He",
+   "start": 34.37,
+   "end": 34.48
+  },
+  {
+   "word": "grabbed",
+   "start": 34.48,
+   "end": 34.81
+  },
+  {
+   "word": "the",
+   "start": 34.81,
+   "end": 34.87
+  },
+  {
+   "word": "radio,",
+   "start": 34.87,
+   "end": 35.42
+  },
+  {
+   "word": "shouting,",
+   "start": 35.42,
+   "end": 35.99
+  },
+  {
+   "word": "\"No!",
+   "start": 36.17,
+   "end": 36.61
+  },
+  {
+   "word": "That's",
+   "start": 36.61,
+   "end": 36.95
+  },
+  {
+   "word": "not",
+   "start": 36.95,
+   "end": 37.19
+  },
+  {
+   "word": "me!",
+   "start": 37.19,
+   "end": 37.58
+  },
+  {
+   "word": "Don't",
+   "start": 37.69,
+   "end": 38.01
+  },
+  {
+   "word": "bring",
+   "start": 38.01,
+   "end": 38.16
+  },
+  {
+   "word": "me",
+   "start": 38.16,
+   "end": 38.33
+  },
+  {
+   "word": "up!\"",
+   "start": 38.33,
+   "end": 38.7
+  },
+  {
+   "word": "But",
+   "start": 38.83,
+   "end": 38.98
+  },
+  {
+   "word": "his",
+   "start": 38.98,
+   "end": 39.12
+  },
+  {
+   "word": "radio",
+   "start": 39.12,
+   "end": 39.5
+  },
+  {
+   "word": "was",
+   "start": 39.5,
+   "end": 39.72
+  },
+  {
+   "word": "dead.",
+   "start": 39.72,
+   "end": 40.14
+  },
+  {
+   "word": "Only",
+   "start": 40.32,
+   "end": 40.58
+  },
+  {
+   "word": "static.",
+   "start": 40.58,
+   "end": 41.17
+  },
+  {
+   "word": "The",
+   "start": 41.35,
+   "end": 41.44
+  },
+  {
+   "word": "crew",
+   "start": 41.44,
+   "end": 41.75
+  },
+  {
+   "word": "heard",
+   "start": 41.75,
+   "end": 41.97
+  },
+  {
+   "word": "the",
+   "start": 41.97,
+   "end": 42.08
+  },
+  {
+   "word": "other",
+   "start": 42.08,
+   "end": 42.27
+  },
+  {
+   "word": "voice,",
+   "start": 42.27,
+   "end": 42.77
+  },
+  {
+   "word": "and",
+   "start": 42.85,
+   "end": 42.96
+  },
+  {
+   "word": "they",
+   "start": 42.96,
+   "end": 43.06
+  },
+  {
+   "word": "pulled",
+   "start": 43.06,
+   "end": 43.33
+  },
+  {
+   "word": "him",
+   "start": 43.33,
+   "end": 43.47
+  },
+  {
+   "word": "up.",
+   "start": 43.47,
+   "end": 43.69
+  },
+  {
+   "word": "On",
+   "start": 43.93,
+   "end": 44.09
+  },
+  {
+   "word": "the",
+   "start": 44.09,
+   "end": 44.19
+  },
+  {
+   "word": "deck,",
+   "start": 44.19,
+   "end": 44.66
+  },
+  {
+   "word": "they",
+   "start": 44.66,
+   "end": 44.8
+  },
+  {
+   "word": "opened",
+   "start": 44.8,
+   "end": 45.12
+  },
+  {
+   "word": "the",
+   "start": 45.12,
+   "end": 45.18
+  },
+  {
+   "word": "hatch.",
+   "start": 45.18,
+   "end": 45.68
+  },
+  {
+   "word": "He",
+   "start": 45.85,
+   "end": 45.99
+  },
+  {
+   "word": "jumped",
+   "start": 45.99,
+   "end": 46.39
+  },
+  {
+   "word": "out",
+   "start": 46.39,
+   "end": 46.65
+  },
+  {
+   "word": "and",
+   "start": 46.65,
+   "end": 46.76
+  },
+  {
+   "word": "ran",
+   "start": 46.76,
+   "end": 47.08
+  },
+  {
+   "word": "to",
+   "start": 47.08,
+   "end": 47.18
+  },
+  {
+   "word": "the",
+   "start": 47.18,
+   "end": 47.28
+  },
+  {
+   "word": "two",
+   "start": 47.28,
+   "end": 47.48
+  },
+  {
+   "word": "men,",
+   "start": 47.48,
+   "end": 47.81
+  },
+  {
+   "word": "screaming,",
+   "start": 47.81,
+   "end": 48.37
+  },
+  {
+   "word": "\"Run!\"",
+   "start": 48.57,
+   "end": 49.12
+  },
+  {
+   "word": "But",
+   "start": 49.12,
+   "end": 49.34
+  },
+  {
+   "word": "when",
+   "start": 49.34,
+   "end": 49.5
+  },
+  {
+   "word": "they",
+   "start": 49.5,
+   "end": 49.61
+  },
+  {
+   "word": "turned",
+   "start": 49.61,
+   "end": 49.92
+  },
+  {
+   "word": "around,",
+   "start": 49.92,
+   "end": 50.42
+  },
+  {
+   "word": "it",
+   "start": 50.57,
+   "end": 50.67
+  },
+  {
+   "word": "was",
+   "start": 50.67,
+   "end": 50.83
+  },
+  {
+   "word": "already",
+   "start": 50.83,
+   "end": 51.34
+  },
+  {
+   "word": "standing",
+   "start": 51.34,
+   "end": 51.74
+  },
+  {
+   "word": "behind",
+   "start": 51.74,
+   "end": 52.11
+  },
+  {
+   "word": "them.",
+   "start": 52.11,
+   "end": 52.33
+  },
+  {
+   "word": "Black.",
+   "start": 52.46,
+   "end": 52.99
+  },
+  {
+   "word": "Dripping",
+   "start": 53.19,
+   "end": 53.69
+  },
+  {
+   "word": "wet.",
+   "start": 53.69,
+   "end": 53.96
+  },
+  {
+   "word": "Red",
+   "start": 54.13,
+   "end": 54.48
+  },
+  {
+   "word": "eyes.",
+   "start": 54.48,
+   "end": 55.0
+  },
+  {
+   "word": "It",
+   "start": 55.16,
+   "end": 55.33
+  },
+  {
+   "word": "tilted",
+   "start": 55.33,
+   "end": 55.75
+  },
+  {
+   "word": "its",
+   "start": 55.75,
+   "end": 55.91
+  },
+  {
+   "word": "head",
+   "start": 55.91,
+   "end": 56.18
+  },
+  {
+   "word": "and",
+   "start": 56.18,
+   "end": 56.31
+  },
+  {
+   "word": "said,",
+   "start": 56.31,
+   "end": 56.69
+  },
+  {
+   "word": "in",
+   "start": 56.85,
+   "end": 56.98
+  },
+  {
+   "word": "his",
+   "start": 56.98,
+   "end": 57.31
+  },
+  {
+   "word": "voice,",
+   "start": 57.31,
+   "end": 57.74
+  },
+  {
+   "word": "\"Where",
+   "start": 58.67,
+   "end": 59.27
+  },
+  {
+   "word": "are",
+   "start": 59.27,
+   "end": 59.3
+  },
+  {
+   "word": "you",
+   "start": 59.3,
+   "end": 59.54
+  },
+  {
+   "word": "running?\"",
+   "start": 59.54,
+   "end": 60.12
+  }
+ ],
+ "duration": 60.256
+}

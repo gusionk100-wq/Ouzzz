@@ -110,3 +110,11 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   group, the Moon on a glowing tether, wobble, the 90-degree tilt with a scorched/ice texture fading in).
   Lessons: DirectionalLights light every set, so switch them per set; keep far sets (x 300+) apart so a sky dome never
   sits inside another; anything past the sky sphere's radius vanishes; sprites need `alphaTest` or their box shows.
+- `deniz` (English horror, 62.8 s, "They sent him to the deepest point of the ocean"): ONE world: the SHIP floats at sea level
+  (deck y 0, sea y -2, an A-frame `dyn.aframe` hinged at the stern lowers the ball, winch, console with 3 monitors) and the
+  DEEP is straight below it (ball at y -38.5, seabed y -40), so the lowering is a glide down through the surface. The ball =
+  `holedSphere()` shells with a REAL window hole (outer faces out, inner faces in): the character pass's depth copy ignores
+  alphaTest and BackSide, so alpha holes / BackSide shells hid the man. Hide the outer shell (and the window group) for
+  cutaways. The creature = a drawn canvas card (`Creature`: poses stand / glass / slap, tilt, mouth, wet) + eye glows.
+  Lesson: a 9:16 frame is narrow (half-width ≈ 0.27 x distance at fov 50); "missing" characters were just out of frame.
+  The script's last line "Then it started to laugh" was not in the voice: a `claugh` effect plays after the last word.
