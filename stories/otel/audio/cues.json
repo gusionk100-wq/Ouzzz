@@ -1,0 +1,176 @@
+{
+ "DUR": 47.56666666666667,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 8.85,
+   "type": "section",
+   "name": "room"
+  },
+  {
+   "t": 12.2,
+   "type": "section",
+   "name": "knock"
+  },
+  {
+   "t": 15.65,
+   "type": "section",
+   "name": "outside"
+  },
+  {
+   "t": 18.34,
+   "type": "section",
+   "name": "girl"
+  },
+  {
+   "t": 26.24,
+   "type": "section",
+   "name": "fog"
+  },
+  {
+   "t": 30.05,
+   "type": "section",
+   "name": "call"
+  },
+  {
+   "t": 32.41,
+   "type": "section",
+   "name": "lobby"
+  },
+  {
+   "t": 36.73,
+   "type": "section",
+   "name": "silence"
+  },
+  {
+   "t": 41.14,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 8.45,
+   "type": "whoosh"
+  },
+  {
+   "t": 15.25,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.99,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.01,
+   "type": "whoosh"
+  },
+  {
+   "t": 36.33,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.45,
+   "type": "paper",
+   "dur": 0.6,
+   "g": 0.5
+  },
+  {
+   "t": 12.02,
+   "type": "curtain",
+   "dur": 1.2
+  },
+  {
+   "t": 14.4,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 14.7,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 15,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 15.65,
+   "type": "wind",
+   "dur": 3.1899999999999995,
+   "g": 0.7
+  },
+  {
+   "t": 18.42,
+   "type": "curtain",
+   "dur": 0.9,
+   "g": 0.7
+  },
+  {
+   "t": 20.53,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 26.24,
+   "type": "heart",
+   "dur": 3.8100000000000023
+  },
+  {
+   "t": 28.96,
+   "type": "rise",
+   "dur": 0.6599999999999995,
+   "g": 0.7
+  },
+  {
+   "t": 29.62,
+   "type": "boom",
+   "g": 0.9
+  },
+  {
+   "t": 30.15,
+   "type": "curtain",
+   "dur": 1
+  },
+  {
+   "t": 31.51,
+   "type": "click",
+   "g": 0.7
+  },
+  {
+   "t": 32.51,
+   "type": "ring",
+   "dur": 1.3700000000000045
+  },
+  {
+   "t": 34.22,
+   "type": "click",
+   "g": 0.7
+  },
+  {
+   "t": 38.75,
+   "type": "drone",
+   "dur": 2.3900000000000006,
+   "g": 0.8
+  },
+  {
+   "t": 41.47,
+   "type": "whisper",
+   "dur": 3.2700000000000005
+  },
+  {
+   "t": 42.4,
+   "type": "rise",
+   "dur": 0.840000000000002,
+   "g": 1
+  },
+  {
+   "t": 43.24,
+   "type": "boom",
+   "g": 1.2
+  }
+ ]
+}

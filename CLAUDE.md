@@ -96,3 +96,11 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   close-up needs ~1 m distance at fov 46-58. POV shots: the camera just in front of his card, looking away, hides him.
   `tools/hizala_cumle.py voice.wav script.txt out.json ham_words.json` aligns per sentence using the raw take's timings
   when `hizala_en.py` fails after the pause trim.
+- `otel` (English horror, 47.6 s): ROOM 412 (x 0: striped hotel room, bed, nightstand with lamp / red LED clock / beige
+  phone, a window in the back wall with sliding curtains, glass + a breath-fog patch on layer 1; outside it the brick
+  facade, the wall across the gap `dyn.across` (hidden when the camera is behind it, for the "four floors up" view
+  from the air) and the alley 11 m below) and LOBBY (x 100: desk, key rack, the "412" key sliding by an `Arm3D`).
+  The girl = a small robe Toon (1.15 m) floating at y .46 outside the glass; at the end inside with `red`.
+  Lessons: face shots need ~1.7-2 m distance (1 m filled the frame); a glide key that starts (t - dur) before the
+  previous hold ends steals that shot; a phone held to the ear by `propR` hides behind the big head, use a 3D handset
+  at `toWorld(122, 260, .12)` held by an `Arm3D`.

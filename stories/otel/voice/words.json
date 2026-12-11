@@ -1,0 +1,770 @@
+{
+ "words": [
+  {
+   "word": "The",
+   "start": 0.0,
+   "end": 0.11
+  },
+  {
+   "word": "receptionist",
+   "start": 0.11,
+   "end": 0.86
+  },
+  {
+   "word": "made",
+   "start": 0.86,
+   "end": 1.06
+  },
+  {
+   "word": "me",
+   "start": 1.06,
+   "end": 1.18
+  },
+  {
+   "word": "promise",
+   "start": 1.18,
+   "end": 1.61
+  },
+  {
+   "word": "one",
+   "start": 1.61,
+   "end": 1.96
+  },
+  {
+   "word": "thing:",
+   "start": 1.96,
+   "end": 2.41
+  },
+  {
+   "word": "never",
+   "start": 2.59,
+   "end": 3.1
+  },
+  {
+   "word": "open",
+   "start": 3.1,
+   "end": 3.36
+  },
+  {
+   "word": "the",
+   "start": 3.36,
+   "end": 3.43
+  },
+  {
+   "word": "window",
+   "start": 3.43,
+   "end": 3.89
+  },
+  {
+   "word": "after",
+   "start": 3.89,
+   "end": 4.14
+  },
+  {
+   "word": "midnight.",
+   "start": 4.14,
+   "end": 4.6
+  },
+  {
+   "word": "I",
+   "start": 4.8,
+   "end": 4.95
+  },
+  {
+   "word": "asked",
+   "start": 4.95,
+   "end": 5.18
+  },
+  {
+   "word": "her",
+   "start": 5.18,
+   "end": 5.28
+  },
+  {
+   "word": "why,",
+   "start": 5.28,
+   "end": 5.8
+  },
+  {
+   "word": "but",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "word": "she",
+   "start": 6.08,
+   "end": 6.23
+  },
+  {
+   "word": "just",
+   "start": 6.23,
+   "end": 6.45
+  },
+  {
+   "word": "slid",
+   "start": 6.45,
+   "end": 6.73
+  },
+  {
+   "word": "the",
+   "start": 6.73,
+   "end": 6.81
+  },
+  {
+   "word": "key",
+   "start": 6.81,
+   "end": 7.03
+  },
+  {
+   "word": "across",
+   "start": 7.03,
+   "end": 7.4
+  },
+  {
+   "word": "the",
+   "start": 7.4,
+   "end": 7.47
+  },
+  {
+   "word": "desk",
+   "start": 7.47,
+   "end": 7.91
+  },
+  {
+   "word": "and",
+   "start": 7.91,
+   "end": 8.07
+  },
+  {
+   "word": "looked",
+   "start": 8.07,
+   "end": 8.27
+  },
+  {
+   "word": "away.",
+   "start": 8.27,
+   "end": 8.59
+  },
+  {
+   "word": "My",
+   "start": 8.85,
+   "end": 8.97
+  },
+  {
+   "word": "room",
+   "start": 8.97,
+   "end": 9.24
+  },
+  {
+   "word": "was",
+   "start": 9.24,
+   "end": 9.41
+  },
+  {
+   "word": "on",
+   "start": 9.41,
+   "end": 9.51
+  },
+  {
+   "word": "the",
+   "start": 9.51,
+   "end": 9.58
+  },
+  {
+   "word": "fourth",
+   "start": 9.58,
+   "end": 9.93
+  },
+  {
+   "word": "floor,",
+   "start": 9.93,
+   "end": 10.41
+  },
+  {
+   "word": "and",
+   "start": 10.53,
+   "end": 10.64
+  },
+  {
+   "word": "the",
+   "start": 10.64,
+   "end": 10.7
+  },
+  {
+   "word": "window",
+   "start": 10.7,
+   "end": 11.06
+  },
+  {
+   "word": "faced",
+   "start": 11.06,
+   "end": 11.37
+  },
+  {
+   "word": "a",
+   "start": 11.37,
+   "end": 11.41
+  },
+  {
+   "word": "brick",
+   "start": 11.41,
+   "end": 11.62
+  },
+  {
+   "word": "wall.",
+   "start": 11.62,
+   "end": 12.0
+  },
+  {
+   "word": "At",
+   "start": 12.2,
+   "end": 12.4
+  },
+  {
+   "word": "three",
+   "start": 12.4,
+   "end": 12.66
+  },
+  {
+   "word": "minutes",
+   "start": 12.66,
+   "end": 12.95
+  },
+  {
+   "word": "past",
+   "start": 12.95,
+   "end": 13.33
+  },
+  {
+   "word": "midnight,",
+   "start": 13.33,
+   "end": 13.94
+  },
+  {
+   "word": "someone",
+   "start": 13.94,
+   "end": 14.4
+  },
+  {
+   "word": "knocked",
+   "start": 14.4,
+   "end": 14.74
+  },
+  {
+   "word": "on",
+   "start": 14.74,
+   "end": 14.84
+  },
+  {
+   "word": "the",
+   "start": 14.84,
+   "end": 14.91
+  },
+  {
+   "word": "glass.",
+   "start": 14.91,
+   "end": 15.43
+  },
+  {
+   "word": "Four",
+   "start": 15.65,
+   "end": 15.98
+  },
+  {
+   "word": "floors",
+   "start": 15.98,
+   "end": 16.41
+  },
+  {
+   "word": "up,",
+   "start": 16.41,
+   "end": 16.68
+  },
+  {
+   "word": "with",
+   "start": 16.83,
+   "end": 17.0
+  },
+  {
+   "word": "nothing",
+   "start": 17.0,
+   "end": 17.45
+  },
+  {
+   "word": "to",
+   "start": 17.45,
+   "end": 17.51
+  },
+  {
+   "word": "stand",
+   "start": 17.51,
+   "end": 17.9
+  },
+  {
+   "word": "on.",
+   "start": 17.9,
+   "end": 18.15
+  },
+  {
+   "word": "I",
+   "start": 18.34,
+   "end": 18.42
+  },
+  {
+   "word": "pulled",
+   "start": 18.42,
+   "end": 18.7
+  },
+  {
+   "word": "the",
+   "start": 18.7,
+   "end": 18.76
+  },
+  {
+   "word": "curtain",
+   "start": 18.76,
+   "end": 19.13
+  },
+  {
+   "word": "open",
+   "start": 19.13,
+   "end": 19.43
+  },
+  {
+   "word": "a",
+   "start": 19.43,
+   "end": 19.47
+  },
+  {
+   "word": "few",
+   "start": 19.47,
+   "end": 19.74
+  },
+  {
+   "word": "inches.",
+   "start": 19.74,
+   "end": 20.14
+  },
+  {
+   "word": "A",
+   "start": 20.33,
+   "end": 20.38
+  },
+  {
+   "word": "little",
+   "start": 20.38,
+   "end": 20.66
+  },
+  {
+   "word": "girl",
+   "start": 20.66,
+   "end": 20.91
+  },
+  {
+   "word": "was",
+   "start": 20.91,
+   "end": 21.1
+  },
+  {
+   "word": "outside,",
+   "start": 21.1,
+   "end": 21.77
+  },
+  {
+   "word": "pressing",
+   "start": 21.77,
+   "end": 22.14
+  },
+  {
+   "word": "her",
+   "start": 22.14,
+   "end": 22.26
+  },
+  {
+   "word": "hands",
+   "start": 22.26,
+   "end": 22.57
+  },
+  {
+   "word": "against",
+   "start": 22.57,
+   "end": 22.84
+  },
+  {
+   "word": "the",
+   "start": 22.84,
+   "end": 22.9
+  },
+  {
+   "word": "window.",
+   "start": 22.9,
+   "end": 23.32
+  },
+  {
+   "word": "She",
+   "start": 23.54,
+   "end": 23.69
+  },
+  {
+   "word": "said",
+   "start": 23.69,
+   "end": 23.92
+  },
+  {
+   "word": "she",
+   "start": 23.92,
+   "end": 24.06
+  },
+  {
+   "word": "was",
+   "start": 24.06,
+   "end": 24.22
+  },
+  {
+   "word": "cold,",
+   "start": 24.22,
+   "end": 24.88
+  },
+  {
+   "word": "and",
+   "start": 24.88,
+   "end": 25.03
+  },
+  {
+   "word": "asked",
+   "start": 25.03,
+   "end": 25.29
+  },
+  {
+   "word": "me",
+   "start": 25.29,
+   "end": 25.37
+  },
+  {
+   "word": "to",
+   "start": 25.37,
+   "end": 25.43
+  },
+  {
+   "word": "let",
+   "start": 25.43,
+   "end": 25.62
+  },
+  {
+   "word": "her",
+   "start": 25.62,
+   "end": 25.78
+  },
+  {
+   "word": "in.",
+   "start": 25.78,
+   "end": 26.07
+  },
+  {
+   "word": "I",
+   "start": 26.24,
+   "end": 26.39
+  },
+  {
+   "word": "almost",
+   "start": 26.39,
+   "end": 26.88
+  },
+  {
+   "word": "did,",
+   "start": 26.88,
+   "end": 27.25
+  },
+  {
+   "word": "until",
+   "start": 27.41,
+   "end": 27.72
+  },
+  {
+   "word": "I",
+   "start": 27.72,
+   "end": 27.79
+  },
+  {
+   "word": "noticed",
+   "start": 27.79,
+   "end": 28.21
+  },
+  {
+   "word": "her",
+   "start": 28.21,
+   "end": 28.31
+  },
+  {
+   "word": "breath",
+   "start": 28.31,
+   "end": 28.68
+  },
+  {
+   "word": "didn't",
+   "start": 28.68,
+   "end": 28.96
+  },
+  {
+   "word": "fog",
+   "start": 28.96,
+   "end": 29.26
+  },
+  {
+   "word": "the",
+   "start": 29.26,
+   "end": 29.32
+  },
+  {
+   "word": "glass.",
+   "start": 29.32,
+   "end": 29.87
+  },
+  {
+   "word": "I",
+   "start": 30.05,
+   "end": 30.15
+  },
+  {
+   "word": "closed",
+   "start": 30.15,
+   "end": 30.52
+  },
+  {
+   "word": "the",
+   "start": 30.52,
+   "end": 30.59
+  },
+  {
+   "word": "curtain",
+   "start": 30.59,
+   "end": 31.12
+  },
+  {
+   "word": "and",
+   "start": 31.12,
+   "end": 31.28
+  },
+  {
+   "word": "called",
+   "start": 31.28,
+   "end": 31.51
+  },
+  {
+   "word": "the",
+   "start": 31.51,
+   "end": 31.57
+  },
+  {
+   "word": "front",
+   "start": 31.57,
+   "end": 31.84
+  },
+  {
+   "word": "desk.",
+   "start": 31.84,
+   "end": 32.26
+  },
+  {
+   "word": "The",
+   "start": 32.41,
+   "end": 32.52
+  },
+  {
+   "word": "receptionist",
+   "start": 32.52,
+   "end": 33.25
+  },
+  {
+   "word": "answered",
+   "start": 33.25,
+   "end": 33.61
+  },
+  {
+   "word": "on",
+   "start": 33.61,
+   "end": 33.71
+  },
+  {
+   "word": "the",
+   "start": 33.71,
+   "end": 33.78
+  },
+  {
+   "word": "first",
+   "start": 33.78,
+   "end": 34.12
+  },
+  {
+   "word": "ring",
+   "start": 34.12,
+   "end": 34.36
+  },
+  {
+   "word": "and",
+   "start": 34.36,
+   "end": 34.46
+  },
+  {
+   "word": "asked:",
+   "start": 34.46,
+   "end": 34.85
+  },
+  {
+   "word": "\"Which",
+   "start": 34.99,
+   "end": 35.34
+  },
+  {
+   "word": "window",
+   "start": 35.34,
+   "end": 35.72
+  },
+  {
+   "word": "did",
+   "start": 35.72,
+   "end": 35.91
+  },
+  {
+   "word": "you",
+   "start": 35.91,
+   "end": 36.09
+  },
+  {
+   "word": "open?\"",
+   "start": 36.09,
+   "end": 36.5
+  },
+  {
+   "word": "I",
+   "start": 36.73,
+   "end": 36.86
+  },
+  {
+   "word": "told",
+   "start": 36.86,
+   "end": 37.17
+  },
+  {
+   "word": "her",
+   "start": 37.17,
+   "end": 37.29
+  },
+  {
+   "word": "I",
+   "start": 37.29,
+   "end": 37.37
+  },
+  {
+   "word": "hadn't",
+   "start": 37.37,
+   "end": 37.66
+  },
+  {
+   "word": "opened",
+   "start": 37.66,
+   "end": 37.97
+  },
+  {
+   "word": "any",
+   "start": 37.97,
+   "end": 38.15
+  },
+  {
+   "word": "window.",
+   "start": 38.15,
+   "end": 38.56
+  },
+  {
+   "word": "There",
+   "start": 38.75,
+   "end": 38.85
+  },
+  {
+   "word": "was",
+   "start": 38.85,
+   "end": 39.0
+  },
+  {
+   "word": "a",
+   "start": 39.0,
+   "end": 39.04
+  },
+  {
+   "word": "long",
+   "start": 39.04,
+   "end": 39.47
+  },
+  {
+   "word": "silence.",
+   "start": 39.47,
+   "end": 40.14
+  },
+  {
+   "word": "Then",
+   "start": 41.14,
+   "end": 41.3
+  },
+  {
+   "word": "she",
+   "start": 41.3,
+   "end": 41.47
+  },
+  {
+   "word": "whispered:",
+   "start": 41.47,
+   "end": 41.99
+  },
+  {
+   "word": "\"Then",
+   "start": 42.12,
+   "end": 42.4
+  },
+  {
+   "word": "why",
+   "start": 42.4,
+   "end": 42.65
+  },
+  {
+   "word": "is",
+   "start": 42.82,
+   "end": 42.93
+  },
+  {
+   "word": "she",
+   "start": 42.93,
+   "end": 43.14
+  },
+  {
+   "word": "standing",
+   "start": 43.14,
+   "end": 43.8
+  },
+  {
+   "word": "in",
+   "start": 43.8,
+   "end": 43.88
+  },
+  {
+   "word": "your",
+   "start": 43.88,
+   "end": 44.12
+  },
+  {
+   "word": "room?\"",
+   "start": 44.19,
+   "end": 44.54
+  },
+  {
+   "word": "That's",
+   "start": 45.25,
+   "end": 45.54
+  },
+  {
+   "word": "why.",
+   "start": 45.54,
+   "end": 45.95
+  }
+ ],
+ "duration": 46.155
+}
