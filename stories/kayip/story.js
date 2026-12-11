@@ -415,7 +415,7 @@ function cameraPath() {
     { t: T(128) + .3, dur: 1.4, pos: [-3.7, 1.58, -1.4], look: OUT, fov: 54, creep: .08, drift: .003 },
     // "They've been looking for me too." — then every one of them turns
     { t: T(130), dur: .4, move: 'whip', pos: [-3.4, 1.47, -1.2], look: [-2.45, 1.43, -1.75], fov: 40, creep: .12, drift: .003 },
-    { t: T(139), dur: 2.4, pos: [-3.1, 1.46, -1.38], look: [-2.45, 1.43, -1.75], fov: 36, creep: .12, drift: .002 },
+    { t: T(139), dur: 2.4, pos: [-3.25, 1.46, -1.3], look: [-2.45, 1.43, -1.75], fov: 40, creep: .12, drift: .002 },
     { t: T(140) + .1, dur: .4, move: 'whip', pos: [-3.5, 1.6, -1.4], look: OUT, fov: 52, creep: .08, drift: .003 },
     { t: TE(149) + 1.0, dur: 4.0, pos: [-3.85, 1.58, -1.4], look: OUT, fov: 46, creep: .05, drift: .002 },
   ];
@@ -530,7 +530,7 @@ export function frame(t, ctx) {
   if (t >= T(86) && t < T(90)) gd.mouth = flap(env, t) * .6;
   if (t >= T(95) - .2) gp = walkTo(t, T(95) - .2, T(97), GF, GF2);
   if (t >= T(80) && t < T(118)) { gd.look = 0; gd.gazeX = 0; }
-  if (t >= T(101) - .3) gp = walkTo(t, T(101) - .3, T(102), GF2, GF3), gd.lean = -4 * ramp(t, T(101) - .3, T(102));
+  if (t >= T(101) - .3) gp = walkTo(t, T(101) - .3, T(102), GF2, GF3);
   if (t > T(102) && t < TE(107) + .1) gd.mouth = flap(env, t) * .7;
   if (t >= T(118)) { gp = walkTo(t, T(118), T(124), GF3, GW); gd.lean = 0; gd.look = -.3; gd.gazeX = -.5; }
   if (t > T(129) && t < TE(139) + .1) { gd.mouth = t > T(134) ? flap(env, t) : 0; }
