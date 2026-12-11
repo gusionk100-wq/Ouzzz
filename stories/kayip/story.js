@@ -342,6 +342,7 @@ function buildYard(scene) {
   for (let i = 0; i < 330; i++) { const d = 3.2 + Math.pow(R(), .8) * 40, x = -4 - d, z = WIN.z + (R() - .5) * d * .95; if (Math.abs(x + 13) < .4) continue; add(x, z); }
   // far behind the porch, in the fog: a few, standing still (seen when the door opens)
   for (let i = 0; i < 9; i++) add(BD.x + (R() - .5) * 26, -26 - R() * 14, true);
+  if (THUMB) for (let i = 0; i < 70; i++) { const d = 3 + Math.pow(R(), .7) * 22; add(BD.x + (R() - .5) * d * .9, -4.7 - d, true); }
 }
 
 // ---------------------------------------------------------------- THE POSTER WALL (left of the door) and the extras
@@ -371,6 +372,7 @@ export const LOOK = {
 // 122 Hundreds 124 missing 125 people 127 standing 128 outside 129 Then 131 smiled 133 said 134 They've 136 looking
 // 139 too 140 And 141 every 143 person 144 outside 145 suddenly 146 turned 147 toward 149 window
 let T, TE;
+const THUMB = typeof location !== 'undefined' && /[?&]thumb=1/.test(location.search);
 const NOCAP = typeof location !== 'undefined' && /[?&]nocap=1/.test(location.search);
 
 // where they stand
@@ -473,7 +475,7 @@ export function frame(t, ctx) {
   dyn.arm.hide(); dyn.harm.hide(); dyn.phone.visible = false;
   dyn.candle.scale.set(1, 1 + .15 * Math.sin(t * 19) * Math.sin(t * 7.3), 1);
   dyn.moonBeam.material.uniforms.uT.value = t;
-  const red = lin(t, T(110), T(113) + .1);
+  const red = THUMB ? 1 : lin(t, T(110), T(113) + .1);
   // the lamp stutters when her eyes go red
   const stut = t > T(113) && t < T(113) + .5 ? (hash(fi, 5) < .5 ? .25 : 1) : 1;
   dyn.lampL.intensity = 8 * stut * (1 - .35 * red); dyn.lampGlow.visible = stut > .5;
@@ -487,10 +489,10 @@ export function frame(t, ctx) {
   // the missing: backs to the house, then they turn toward the window
   for (const f of dyn.folk) {
     f.m.lookAt(cam.position.x, f.m.position.y, cam.position.z);
-    const u = Math.min(1, Math.max(0, (t - T(145) - f.delay) / .32));
+    const u = THUMB && f.far ? 1 : Math.min(1, Math.max(0, (t - T(145) - f.delay) / .32));
     f.m.scale.x = Math.max(.04, Math.abs(Math.cos(u * Math.PI)));
     f.m.material = f.mats[u >= .5 ? 1 : 0]; f.e.visible = u >= .5;
-    if (u >= .5) { const d = f.m.position.distanceTo(cam.position), k = Math.min(1, (t - T(145) - f.delay - .16) / .4) * Math.max(.15, 1 - d / 50); f.em.color.copy(HDR(1.3 * k, 1.4 * k, 1.6 * k)); }
+    if (u >= .5) { const d = f.m.position.distanceTo(cam.position), k = (THUMB && f.far ? 1 : Math.min(1, (t - T(145) - f.delay - .16) / .4)) * Math.max(.15, 1 - d / 50); f.em.color.copy(HDR(1.3 * k, 1.4 * k, 1.6 * k)); }
   }
   const man = cast.man, her = cast.her;
   // ---- him
