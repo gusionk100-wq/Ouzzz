@@ -70,7 +70,8 @@ if not all(times):                # fall back: sentence by sentence between paus
         cuts.append(min((b for b in bounds if b > cuts[-1]), key=lambda b: abs(b - guess)))
     cuts.append(len(y)); idx = 0
     for si, s in enumerate(sents):
-        r = align(cuts[si], cuts[si + 1], s)
+        try: r = align(cuts[si], cuts[si + 1], s)
+        except Exception as ex: print('sentence', si, 'failed:', ' '.join(s)[:50]); r = [None] * len(s)
         for k, t in enumerate(r): times[idx + k] = t
         idx += len(s)
 

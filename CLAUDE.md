@@ -89,4 +89,10 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   Lessons: a 180-degree turn in a narrow corridor shows a black wall mid-glide, use a whip; a camera glide from one room
   to another cuts through walls, keep the path inside. Long videos: render in parts (`--from/--to --name=x_p1`), a
   container restart kills background work; join with the ffmpeg concat demuxer and mux `audio/mix.wav`.
-
+- `kayip` (English horror, 48.9 s): one HOUSE set (the same living room; the front door opens OUTWARD onto a porch, a
+  MISSING poster + clippings left of it; the left window is a real hole onto a foggy yard with ~330 crowd billboards:
+  back/front canvases swapped with a scale.x squash to "turn", additive eye planes). Toon additions: `necklace` (look,
+  drawn over long hair), expression `stare`, `red` (0..1, round eyes turn red and glow). The heads are big: a face
+  close-up needs ~1 m distance at fov 46-58. POV shots: the camera just in front of his card, looking away, hides him.
+  `tools/hizala_cumle.py voice.wav script.txt out.json ham_words.json` aligns per sentence using the raw take's timings
+  when `hizala_en.py` fails after the pause trim.

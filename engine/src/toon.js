@@ -233,6 +233,7 @@ function hat(g, kind, w, h, look, lit) {
 // ---------- face ----------
 //   lid 0..1 how far the lid bar sits into the eye · lt lid tilt (rad, + = inner end down)
 //   by brow height (× head h, from the face centre) · bt brow tilt (+ = inner end down) · bc how arched
+const mixHex = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
 const EXPR = {
   neutral:   { eye: 'lid', lid: .30, lt: 0,    by: -.27, bt: 0,    bc: .5,  mouth: 'flat' },
   smile:     { eye: 'lid', lid: .22, lt: -.03, by: -.29, bt: -.06, bc: .9,  mouth: 'smile' },
@@ -245,6 +246,7 @@ const EXPR = {
   laugh:     { eye: 'arc',  by: -.3,  bt: -.12, bc: 1.0, mouth: 'grin' },
   talk:      { eye: 'oval', by: -.31, bt: -.06, bc: .9, mouth: 'smile' },   // dot eyes, a smile that opens when she talks
   grin:      { eye: 'oval', by: -.33, bt: -.08, bc: 1.0, mouth: 'grin' },
+  stare:     { eye: 'round', r: .1, by: -.33, bt: -.02, bc: .8, mouth: 'smile' },   // wide, unblinking, a calm smile
 };
 function face(g, w, h, f, L) {
   const E = EXPR[f.expr] || EXPR.neutral;
@@ -278,8 +280,10 @@ function face(g, w, h, f, L) {
       g.restore();
     } else if (E.eye === 'round') {                                           // wide open: two white discs that touch
       const r = w * E.r * (1 - .1 * far), xr = fx + s * r * .98 + turn * w * .01;
-      g.fillStyle = '#ffffff'; g.lineWidth = lw * .8; g.beginPath(); g.arc(xr, ey, r, 0, 6.29); g.fill(); g.stroke();
-      g.fillStyle = PLUM; g.beginPath(); g.arc(xr + gx * 1.8, ey + gy * 1.8 + w * .004, w * .03, 0, 6.29); g.fill();
+      const red = clamp(f.red || 0, 0, 1);                                    // f.red 0..1: the whites turn blood red and glow
+      if (red > 0) { g.save(); g.globalAlpha = red * .55; const gr = g.createRadialGradient(xr, ey, r * .6, xr, ey, r * 2.1); gr.addColorStop(0, 'rgba(255,40,40,.9)'); gr.addColorStop(1, 'rgba(255,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(xr, ey, r * 2.1, 0, 6.29); g.fill(); g.restore(); }
+      g.fillStyle = red > 0 ? mixHex('#ffffff', '#e01020', red) : '#ffffff'; g.lineWidth = lw * .8; g.beginPath(); g.arc(xr, ey, r, 0, 6.29); g.fill(); g.stroke();
+      g.fillStyle = red > 0 ? mixHex(PLUM, '#3a0006', red) : PLUM; g.beginPath(); g.arc(xr + gx * 1.8, ey + gy * 1.8 + w * .004, w * .03 * (1 - .35 * red), 0, 6.29); g.fill();
     } else if (E.eye === 'arc') {                                             // squeezed shut by a laugh
       g.lineWidth = lw; g.beginPath(); g.moveTo(x - w * .062 * q, ey + w * .014); g.quadraticCurveTo(x, ey - w * .07, x + w * .062 * q, ey + w * .014); g.stroke();
     } else {                                                                  // tall open ovals
@@ -495,6 +499,11 @@ export class Toon {
     const asym = clamp(p.look || 0, -1, 1) * .08, hv = this.hv ||= variation(L);
     const hb = { cx: 0, cy: 0, w: hw, h: hh }, hp = () => headPath(g, hw, hh, asym, hv);
     if (L.hat && L.hatBack && L.hat !== 'wavy') hat(g, L.hat, hw, hh, L, lit);
+    if (L.necklace) {                                                         // a thin gold chain and a drop (look.necklace = its colour), over long hair
+      const y0 = 106 - bob * 0;
+      g.strokeStyle = '#e8c050'; g.lineWidth = 4; g.beginPath(); g.moveTo(-58, y0); g.quadraticCurveTo(0, y0 + 112, 58, y0); g.stroke();
+      g.fillStyle = L.necklace; g.strokeStyle = '#b08a30'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, y0 + 50); g.bezierCurveTo(24, y0 + 34, 26, y0 + 62, 0, y0 + 86); g.bezierCurveTo(-26, y0 + 62, -24, y0 + 34, 0, y0 + 50); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(-7, y0 + 58, 4, 6, -.5, 0, 6.29); g.fill(); }
     under(g, hp, lit);
     shaded(g, hp, hb, '#ffffff', p.shade || L.shade || '#e6e1f4', { lit, blur: 15, push: .09, lift: .08, grow: 1.02 });   // white; a lavender crescent (x0.89) at the far edge only
     if (L.hair) {                                                             // what shows under the hat: a patch at the back of the head

@@ -1,0 +1,755 @@
+{
+"words": [
+{
+"word": "My",
+"start": 0.3,
+"end": 0.47
+},
+{
+"word": "girlfriend",
+"start": 0.47,
+"end": 0.93
+},
+{
+"word": "disappeared",
+"start": 0.93,
+"end": 1.38
+},
+{
+"word": "for",
+"start": 1.38,
+"end": 1.52
+},
+{
+"word": "two",
+"start": 1.52,
+"end": 1.86
+},
+{
+"word": "years,",
+"start": 1.86,
+"end": 2.34
+},
+{
+"word": "but",
+"start": 2.74,
+"end": 2.89
+},
+{
+"word": "last",
+"start": 2.89,
+"end": 3.19
+},
+{
+"word": "night,",
+"start": 3.19,
+"end": 3.59
+},
+{
+"word": "she",
+"start": 3.75,
+"end": 3.95
+},
+{
+"word": "suddenly",
+"start": 3.95,
+"end": 4.4
+},
+{
+"word": "knocked",
+"start": 4.4,
+"end": 4.67
+},
+{
+"word": "on",
+"start": 4.67,
+"end": 4.73
+},
+{
+"word": "my",
+"start": 4.73,
+"end": 4.85
+},
+{
+"word": "door.",
+"start": 4.85,
+"end": 5.25
+},
+{
+"word": "The",
+"start": 5.78,
+"end": 5.87
+},
+{
+"word": "police",
+"start": 5.87,
+"end": 6.25
+},
+{
+"word": "had",
+"start": 6.25,
+"end": 6.37
+},
+{
+"word": "searched",
+"start": 6.37,
+"end": 6.76
+},
+{
+"word": "everywhere,",
+"start": 6.76,
+"end": 7.36
+},
+{
+"word": "but",
+"start": 7.47,
+"end": 7.61
+},
+{
+"word": "never",
+"start": 7.61,
+"end": 7.87
+},
+{
+"word": "found",
+"start": 7.87,
+"end": 8.19
+},
+{
+"word": "her.",
+"start": 8.19,
+"end": 8.46
+},
+{
+"word": "When",
+"start": 8.56,
+"end": 8.69
+},
+{
+"word": "I",
+"start": 8.69,
+"end": 8.8
+},
+{
+"word": "opened",
+"start": 8.8,
+"end": 9.06
+},
+{
+"word": "the",
+"start": 9.06,
+"end": 9.14
+},
+{
+"word": "door,",
+"start": 9.14,
+"end": 9.59
+},
+{
+"word": "she",
+"start": 9.73,
+"end": 9.92
+},
+{
+"word": "was",
+"start": 9.92,
+"end": 10.04
+},
+{
+"word": "standing",
+"start": 10.04,
+"end": 10.5
+},
+{
+"word": "there",
+"start": 10.5,
+"end": 10.64
+},
+{
+"word": "wearing",
+"start": 10.64,
+"end": 10.95
+},
+{
+"word": "the",
+"start": 10.95,
+"end": 11.02
+},
+{
+"word": "same",
+"start": 11.02,
+"end": 11.37
+},
+{
+"word": "necklace",
+"start": 11.37,
+"end": 11.84
+},
+{
+"word": "I",
+"start": 11.84,
+"end": 11.94
+},
+{
+"word": "had",
+"start": 11.94,
+"end": 12.03
+},
+{
+"word": "given",
+"start": 12.03,
+"end": 12.32
+},
+{
+"word": "her",
+"start": 12.32,
+"end": 12.46
+},
+{
+"word": "before",
+"start": 12.46,
+"end": 12.76
+},
+{
+"word": "she",
+"start": 12.76,
+"end": 12.89
+},
+{
+"word": "disappeared.",
+"start": 12.89,
+"end": 13.54
+},
+{
+"word": "I",
+"start": 13.74,
+"end": 13.83
+},
+{
+"word": "hugged",
+"start": 13.83,
+"end": 14.21
+},
+{
+"word": "her",
+"start": 14.21,
+"end": 14.35
+},
+{
+"word": "and",
+"start": 14.35,
+"end": 14.46
+},
+{
+"word": "asked",
+"start": 14.46,
+"end": 14.77
+},
+{
+"word": "where",
+"start": 14.77,
+"end": 14.87
+},
+{
+"word": "she'd",
+"start": 14.87,
+"end": 15.1
+},
+{
+"word": "been.",
+"start": 15.1,
+"end": 15.46
+},
+{
+"word": "She",
+"start": 15.64,
+"end": 15.86
+},
+{
+"word": "smiled",
+"start": 15.86,
+"end": 16.4
+},
+{
+"word": "and",
+"start": 16.4,
+"end": 16.51
+},
+{
+"word": "said,",
+"start": 16.51,
+"end": 16.87
+},
+{
+"word": "\"I",
+"start": 16.99,
+"end": 17.14
+},
+{
+"word": "was",
+"start": 17.14,
+"end": 17.32
+},
+{
+"word": "only",
+"start": 17.32,
+"end": 17.56
+},
+{
+"word": "gone",
+"start": 17.56,
+"end": 17.87
+},
+{
+"word": "for",
+"start": 17.87,
+"end": 18.08
+},
+{
+"word": "one",
+"start": 18.08,
+"end": 18.36
+},
+{
+"word": "night.\"",
+"start": 18.36,
+"end": 18.99
+},
+{
+"word": "I",
+"start": 19.08,
+"end": 19.21
+},
+{
+"word": "thought",
+"start": 19.21,
+"end": 19.4
+},
+{
+"word": "she",
+"start": 19.4,
+"end": 19.52
+},
+{
+"word": "was",
+"start": 19.52,
+"end": 19.69
+},
+{
+"word": "confused.",
+"start": 19.69,
+"end": 20.56
+},
+{
+"word": "But",
+"start": 20.56,
+"end": 20.75
+},
+{
+"word": "something",
+"start": 20.75,
+"end": 21.18
+},
+{
+"word": "strange",
+"start": 21.18,
+"end": 21.66
+},
+{
+"word": "happened",
+"start": 21.66,
+"end": 22.05
+},
+{
+"word": "when",
+"start": 22.05,
+"end": 22.15
+},
+{
+"word": "I",
+"start": 22.15,
+"end": 22.23
+},
+{
+"word": "checked",
+"start": 22.23,
+"end": 22.5
+},
+{
+"word": "the",
+"start": 22.5,
+"end": 22.58
+},
+{
+"word": "date",
+"start": 22.58,
+"end": 22.79
+},
+{
+"word": "on",
+"start": 22.79,
+"end": 22.86
+},
+{
+"word": "my",
+"start": 22.86,
+"end": 23.0
+},
+{
+"word": "phone.",
+"start": 23.0,
+"end": 23.41
+},
+{
+"word": "She",
+"start": 24.02,
+"end": 24.29
+},
+{
+"word": "hadn't",
+"start": 24.29,
+"end": 24.64
+},
+{
+"word": "aged",
+"start": 24.64,
+"end": 25.0
+},
+{
+"word": "a",
+"start": 25.0,
+"end": 25.03
+},
+{
+"word": "single",
+"start": 25.03,
+"end": 25.49
+},
+{
+"word": "day.",
+"start": 25.49,
+"end": 25.95
+},
+{
+"word": "We",
+"start": 26.0,
+"end": 26.21
+},
+{
+"word": "talked",
+"start": 26.21,
+"end": 26.6
+},
+{
+"word": "until",
+"start": 26.6,
+"end": 26.88
+},
+{
+"word": "I",
+"start": 26.88,
+"end": 26.94
+},
+{
+"word": "noticed",
+"start": 26.94,
+"end": 27.31
+},
+{
+"word": "she",
+"start": 27.31,
+"end": 27.44
+},
+{
+"word": "hadn't",
+"start": 27.44,
+"end": 27.72
+},
+{
+"word": "blinked",
+"start": 27.72,
+"end": 28.01
+},
+{
+"word": "once.",
+"start": 28.01,
+"end": 28.49
+},
+{
+"word": "Then",
+"start": 28.7,
+"end": 28.85
+},
+{
+"word": "she",
+"start": 28.85,
+"end": 29.02
+},
+{
+"word": "grabbed",
+"start": 29.02,
+"end": 29.35
+},
+{
+"word": "my",
+"start": 29.35,
+"end": 29.46
+},
+{
+"word": "hand",
+"start": 29.46,
+"end": 29.77
+},
+{
+"word": "and",
+"start": 29.77,
+"end": 29.91
+},
+{
+"word": "whispered:",
+"start": 29.91,
+"end": 30.33
+},
+{
+"word": "\"You",
+"start": 30.56,
+"end": 30.71
+},
+{
+"word": "shouldn't",
+"start": 30.71,
+"end": 31.08
+},
+{
+"word": "have",
+"start": 31.08,
+"end": 31.25
+},
+{
+"word": "let",
+"start": 31.25,
+"end": 31.45
+},
+{
+"word": "me",
+"start": 31.45,
+"end": 31.62
+},
+{
+"word": "in.\"",
+"start": 31.84,
+"end": 32.05
+},
+{
+"word": "Suddenly,",
+"start": 32.28,
+"end": 32.94
+},
+{
+"word": "her",
+"start": 33.07,
+"end": 33.27
+},
+{
+"word": "eyes",
+"start": 33.27,
+"end": 33.58
+},
+{
+"word": "turned",
+"start": 33.58,
+"end": 33.84
+},
+{
+"word": "completely",
+"start": 33.84,
+"end": 34.43
+},
+{
+"word": "red.",
+"start": 34.43,
+"end": 34.86
+},
+{
+"word": "I",
+"start": 35.19,
+"end": 35.28
+},
+{
+"word": "stumbled",
+"start": 35.28,
+"end": 35.7
+},
+{
+"word": "backward",
+"start": 35.7,
+"end": 36.13
+},
+{
+"word": "and",
+"start": 36.13,
+"end": 36.23
+},
+{
+"word": "looked",
+"start": 36.23,
+"end": 36.41
+},
+{
+"word": "through",
+"start": 36.41,
+"end": 36.53
+},
+{
+"word": "the",
+"start": 36.53,
+"end": 36.59
+},
+{
+"word": "window.",
+"start": 36.59,
+"end": 37.0
+},
+{
+"word": "Hundreds",
+"start": 37.37,
+"end": 37.9
+},
+{
+"word": "of",
+"start": 37.9,
+"end": 37.98
+},
+{
+"word": "missing",
+"start": 37.98,
+"end": 38.34
+},
+{
+"word": "people",
+"start": 38.34,
+"end": 38.67
+},
+{
+"word": "were",
+"start": 38.67,
+"end": 38.79
+},
+{
+"word": "standing",
+"start": 38.79,
+"end": 39.14
+},
+{
+"word": "outside.",
+"start": 39.14,
+"end": 39.74
+},
+{
+"word": "Then",
+"start": 39.9,
+"end": 40.09
+},
+{
+"word": "she",
+"start": 40.09,
+"end": 40.28
+},
+{
+"word": "smiled",
+"start": 40.28,
+"end": 40.86
+},
+{
+"word": "and",
+"start": 40.86,
+"end": 40.97
+},
+{
+"word": "said:",
+"start": 40.97,
+"end": 41.33
+},
+{
+"word": "\"They've",
+"start": 41.44,
+"end": 41.79
+},
+{
+"word": "been",
+"start": 41.79,
+"end": 41.98
+},
+{
+"word": "looking",
+"start": 41.98,
+"end": 42.28
+},
+{
+"word": "for",
+"start": 42.28,
+"end": 42.46
+},
+{
+"word": "me",
+"start": 42.46,
+"end": 42.7
+},
+{
+"word": "too.\"",
+"start": 42.7,
+"end": 43.16
+},
+{
+"word": "And",
+"start": 43.92,
+"end": 44.14
+},
+{
+"word": "every",
+"start": 44.14,
+"end": 44.43
+},
+{
+"word": "single",
+"start": 44.43,
+"end": 44.78
+},
+{
+"word": "person",
+"start": 44.78,
+"end": 45.17
+},
+{
+"word": "outside",
+"start": 45.17,
+"end": 45.67
+},
+{
+"word": "suddenly",
+"start": 45.67,
+"end": 46.13
+},
+{
+"word": "turned",
+"start": 46.13,
+"end": 46.44
+},
+{
+"word": "toward",
+"start": 46.44,
+"end": 46.66
+},
+{
+"word": "my",
+"start": 46.66,
+"end": 46.77
+},
+{
+"word": "window.",
+"start": 46.77,
+"end": 47.28
+}
+],
+"duration": 47.48925
+}
