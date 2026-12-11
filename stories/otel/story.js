@@ -125,10 +125,10 @@ function buildRoom(scene) {
   box(4.4, .1, .03, skirt, 0, .05, ZW + .015, g); box(.03, .1, 5, skirt, -2.185, .05, 0, g); box(.03, .1, 5, skirt, 2.185, .05, 0, g);
   // the window: reveal (wall thickness), a white frame, the glass, a handle on the right
   const rev = flat('#d8d0b8'), fm = flat('#eeeae0');
-  box(1.1, .04, .16, rev, WX, WIN.y0 - .02, (ZW + ZF) / 2, g); box(1.1, .04, .16, rev, WX, WIN.y1 + .02, (ZW + ZF) / 2, g);
-  for (const s of [-1, 1]) box(.04, 1.3, .16, rev, WX + s * .57, 1.5, (ZW + ZF) / 2, g);
-  box(1.24, .07, .06, fm, WX, WIN.y0 - .02, ZW - .03, g); box(1.24, .07, .06, fm, WX, WIN.y1 + .02, ZW - .03, g);
-  for (const s of [-1, 1]) box(.07, 1.37, .06, fm, WX + s * .585, 1.5, ZW - .03, g);
+  box(1.1, .04, .15, rev, WX, WIN.y0 - .02, (ZW + ZF) / 2, g); box(1.1, .04, .15, rev, WX, WIN.y1 + .02, (ZW + ZF) / 2, g);
+  for (const s of [-1, 1]) box(.04, 1.3, .15, rev, WX + s * .57, 1.5, (ZW + ZF) / 2, g);
+  box(1.24, .07, .06, fm, WX, WIN.y0 - .02, ZW + .04, g); box(1.24, .07, .06, fm, WX, WIN.y1 + .02, ZW + .04, g);
+  for (const s of [-1, 1]) box(.07, 1.37, .06, fm, WX + s * .585, 1.5, ZW + .04, g);
   box(1.3, .05, .2, fm, WX, WIN.y0 - .06, ZW + .07, g);                                     // inner sill
   dyn.handle = box(.03, .14, .04, flat('#c8b070'), HANDLE.x, HANDLE.y, HANDLE.z, g);
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.3), new THREE.MeshBasicMaterial({ color: '#a8c0e8', transparent: true, opacity: .07, depthWrite: false }));
@@ -198,7 +198,7 @@ function buildOutside(scene) {
     box(1.3, .08, .14, flat('#9a8a7a'), x, y - .7, ZF - .07, g);
   }
   for (let fl = 0; fl < 6; fl++) for (const x of [-5, -2, 1, 4]) {          // across: a few windows too, high and low
-    if (R() < .45) continue; const y = 4.6 - fl * 3.2;
+    if (R() < .45) continue; const y = 4.6 - fl * 3.2; if (y > -.5 && y < 3) continue;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.2), R() < .25 ? new THREE.MeshBasicMaterial({ color: HDR(.75, .58, .34) }) : flat('#1c2238'));
     m.position.set(x, y, ZB + .005); g.add(m); m.userData.noShadow = true;
   }
@@ -457,6 +457,7 @@ export function frame(t, ctx) {
       if (t > T(143)) { md.expr = 'surprised'; md.brow = 1; md.blink = 0; }
     }
   }
+  if (!inLobby && t > T(42) + .3 && t < T(46)) mp = null;   // the glide to the clock passes through him
   if (mp) {
     man.show(); man.place(mp.x, 0, mp.z, cam); man.draw(md); man.castFrom(inLobby ? V(LX + .3, 2.6, .4) : t < T(43) ? V(0, 2.5, 0) : LAMP);
     if (md.phone) { const hp = man.toWorld(122, 260, .12); dyn.handset.visible = true; dyn.handset.position.copy(hp); dyn.handset.rotation.set(0, 0, 1.25); dyn.arm.set(1, hp.clone().add(V(0, -.05, .01)), { sag: .04 }); }
