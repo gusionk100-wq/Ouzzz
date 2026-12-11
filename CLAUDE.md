@@ -104,3 +104,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   Lessons: face shots need ~1.7-2 m distance (1 m filled the frame); a glide key that starts (t - dur) before the
   previous hold ends steals that shot; a phone held to the ear by `propR` hides behind the big head, use a 3D handset
   at `toWorld(122, 260, .12)` held by an `Arm3D`.
+- `ay` ("What if the Moon disappeared tonight?", English, 49 s, an explainer, not horror): BEACH (x 0: night sea with
+  sped-up tides that freeze, a tide post, the Moon = a drawn sprite with a face version, wolf/bird sprites, flat turtle
+  cards), TOWN (x 300: freezes, then burns: sky/ground/caps swapped behind a whip) and SPACE (x 600: Earth with a tilt
+  group, the Moon on a glowing tether, wobble, the 90-degree tilt with a scorched/ice texture fading in).
+  Lessons: DirectionalLights light every set, so switch them per set; keep far sets (x 300+) apart so a sky dome never
+  sits inside another; anything past the sky sphere's radius vanishes; sprites need `alphaTest` or their box shows.

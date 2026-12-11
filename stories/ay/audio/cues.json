@@ -1,0 +1,162 @@
+{
+ "DUR": 49,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 6.7,
+   "type": "section",
+   "name": "tides"
+  },
+  {
+   "t": 12.88,
+   "type": "section",
+   "name": "space"
+  },
+  {
+   "t": 16.04,
+   "type": "section",
+   "name": "wobble"
+  },
+  {
+   "t": 22.41,
+   "type": "section",
+   "name": "town"
+  },
+  {
+   "t": 24.35,
+   "type": "section",
+   "name": "burn"
+  },
+  {
+   "t": 25.98,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 31.79,
+   "type": "section",
+   "name": "animals"
+  },
+  {
+   "t": 37.54,
+   "type": "section",
+   "name": "future"
+  },
+  {
+   "t": 44.74,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 12.48,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.01,
+   "type": "whoosh"
+  },
+  {
+   "t": 24.05,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.58,
+   "type": "whoosh"
+  },
+  {
+   "t": 37.14,
+   "type": "whoosh"
+  },
+  {
+   "t": 44.34,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "wind",
+   "dur": 12.88,
+   "g": 0.35
+  },
+  {
+   "t": 0.87,
+   "type": "rise",
+   "dur": 0.6699999999999999,
+   "g": 0.7
+  },
+  {
+   "t": 1.39,
+   "type": "boom",
+   "g": 0.9
+  },
+  {
+   "t": 8.27,
+   "type": "thud",
+   "g": 0.5
+  },
+  {
+   "t": 16.04,
+   "type": "rise",
+   "dur": 0.7,
+   "g": 0.7
+  },
+  {
+   "t": 16.47,
+   "type": "boom",
+   "g": 1
+  },
+  {
+   "t": 19.57,
+   "type": "drone",
+   "dur": 2.84,
+   "g": 0.8
+  },
+  {
+   "t": 22.41,
+   "type": "wind",
+   "dur": 1.9400000000000013,
+   "g": 1
+  },
+  {
+   "t": 24.45,
+   "type": "fire",
+   "dur": 1.629999999999999,
+   "g": 0.8
+  },
+  {
+   "t": 25.98,
+   "type": "heart",
+   "dur": 5.809999999999999
+  },
+  {
+   "t": 30.85,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 31.79,
+   "type": "wind",
+   "dur": 5.75,
+   "g": 0.35
+  },
+  {
+   "t": 39.18,
+   "type": "rise",
+   "dur": 1.0700000000000003,
+   "g": 0.8
+  },
+  {
+   "t": 40.25,
+   "type": "boom",
+   "g": 0.9
+  },
+  {
+   "t": 45.14,
+   "type": "ping",
+   "g": 0.6
+  }
+ ]
+}
