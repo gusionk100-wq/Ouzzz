@@ -1,8 +1,8 @@
 // Kat 8 (The 8th Floor) — an English horror short in the egg-head style. Fiction, the user's own script.
 // Neighbours complain about the 8th floor of a seven-storey building. At 2:40 AM something is dragged across his
 // ceiling. On the roof: a door marked 8, a narrow hallway, a room of photographs of the residents, his own with
-// "TOMORROW" under it. The door slams, a man with a bloody knife: "You're finally here." A woman screams from a cell,
-// the killer's phone: TARGET 8: HAS ENTERED. The photos are the missing. "Your photograph has been hanging here for a
+// "TOMORROW" under it. The door slams, a man with a bloody knife: "You're finally here." The killer's phone:
+//: TARGET 8: HAS ENTERED. The photos are the missing. "Your photograph has been hanging here for a
 // week." He moved in a week ago. "Because I'm the one who rented you this apartment."
 // Sets: APT (x 0: the living room of bodrum/ayna/foto/gazete at night, his front door; also a sepia "1 WEEK AGO")
 //       BUILDING (x 200: a seven-storey block from the street; on its roof the "8th floor": a long penthouse with a
@@ -513,7 +513,7 @@ export const LOOK = {
 // 83 room 84 Inside 85 dozens 87 photographs 93 They 97 residents 98 Sleeping 99 eating 100 leaving 103 Then 105 spotted
 // 107 photograph 109 himself 110 But 114 date 116 underneath 118 TOMORROW 119 Suddenly 122 slammed 124 behind 126 A
 // 128 stepped 132 darkness 133 holding 135 bloody 136 knife 137 You're 139 here 142 The 144 tried 146 escape 147 but
-// 149 woman 150 screamed 157 hallway 158 Just 161 killer's 162 phone 165 notification 166 The 169 TARGET 172 ENTERED
+// 146 escape. 147 Just 150 killer's 151 phone 154 notification 155 The 158 TARGET 161 ENTERED (from here on: the old index - 11)
 // 173 The 175 realized 180 watching 186 But 189 horror 194 The 195 photographs 198 missing 200 And 203 place 211 this
 // 214 The 218 using 220 secret 225 spy 228 abduct 231 Just 238 escape 239 the 241 said 245 Your 246 photograph 249 hanging
 // 254 The 256 froze 257 He 259 moved 265 week 267 So 272 found 279 The 281 smiled 282 Because 287 rented 290 apartment
@@ -528,7 +528,7 @@ const P = (x, y, z) => [B0.x + x, y, z];
 
 // ---------------------------------------------------------------- CAMERA (glides; whip pans between the sets)
 const MR = V(199.4, 0, -14.6), MS = V(200.3, 0, -13.3), MH2 = V(200, 0, -6.7), MD = V(200.05, 0, -2.75);
-const KH2 = V(200, 0, -6.0), PHK = V(200.2, 1.2, -10.48), LL = V(-1.55, 0, -3.55), ML = V(-.55, 0, -3.0);
+const KH2 = V(200, 0, -6.0), PHK = V(201.12, 1.2, -14.62), LL = V(-1.55, 0, -3.55), ML = V(-.55, 0, -3.0);
 function cameraPath() {
   const keys = [
     // his front door, covered in notes; him with one in his hand
@@ -558,38 +558,37 @@ function cameraPath() {
     { t: T(122) + .1, dur: .45, move: 'whip', pos: P(.9, 1.55, -15.4), look: P(-.1, 1.45, -2), fov: 46, creep: .12, drift: .01 },
     { t: T(128), dur: .8, pos: P(.2, 1.6, -12.3), look: P(1.45, 1.35, -15.5), fov: 48, creep: .12, drift: .01 },
     { t: T(137), dur: .7, pos: P(.75, 1.72, -13.55), look: [K1.x, 1.66, K1.z], fov: 40, creep: .15, drift: .005 },
-    // he runs; a woman screams from the cell at the other end
+    // he runs for the door
     { t: T(143) + .2, dur: .45, move: 'whip', pos: P(0, 1.6, -12.6), look: P(0, 1.3, -3), fov: 50, creep: .1, drift: .01 },
-    { t: T(150), dur: .6, pos: P(-.55, 1.5, -3.9), look: [CELL.x, 1.45, CELL.z], fov: 44, creep: .15, drift: .006 },
     // the killer's phone: TARGET 8: HAS ENTERED
-    { t: T(162), dur: 1.1, pos: P(.25, 1.45, -9.95), look: PHK.toArray(), fov: 42, creep: .12, drift: .004 },
-    { t: T(169), dur: .6, pos: P(.19, 1.3, -10.24), look: PHK.toArray(), fov: 38, creep: .15, drift: .002 },
+    { t: T(151), dur: 1.1, pos: P(.75, 1.45, -13.85), look: PHK.toArray(), fov: 42, creep: .12, drift: .004 },
+    { t: T(158), dur: .6, pos: P(.95, 1.3, -14.15), look: PHK.toArray(), fov: 38, creep: .15, drift: .002 },
     // he understands: watched for a long time
-    { t: T(175), dur: .8, pos: P(.3, 1.6, -8.1), look: P(0, 1.55, -6.7), fov: 42, creep: .1, drift: .006 },
-    { t: T(186) + .2, dur: 1.2, pos: P(.15, 1.6, -7.55), look: P(0, 1.55, -6.7), fov: 40, creep: .12, drift: .004 },
+    { t: T(164), dur: .8, pos: P(.3, 1.6, -8.1), look: P(0, 1.55, -6.7), fov: 42, creep: .1, drift: .006 },
+    { t: T(175) + .2, dur: 1.2, pos: P(.15, 1.6, -7.55), look: P(0, 1.55, -6.7), fov: 40, creep: .12, drift: .004 },
     // the photos: the missing; last seen at Elm Tower
-    { t: T(196) + .1, dur: .5, move: 'whip', pos: P(.4, 1.55, -13.2), look: P(0, 1.4, -17), fov: 52, creep: .1, drift: .01 },
-    { t: T(203), dur: .9, ...cuP(17, 1.05), creep: .15, drift: .005 },
+    { t: T(185) + .1, dur: .5, move: 'whip', pos: P(.4, 1.55, -13.2), look: P(0, 1.4, -17), fov: 52, creep: .1, drift: .01 },
+    { t: T(192), dur: .9, ...cuP(17, 1.05), creep: .15, drift: .005 },
     // the spy desk: monitors on every flat
-    { t: T(218), dur: 1.0, pos: P(1.3, 1.45, -14.3), look: P(2.9, 1.15, -14.3), fov: 50, creep: .12, drift: .006 },
-    { t: T(228), dur: .8, pos: P(.9, 1.35, -14.3), look: P(2.9, 1.15, -14.3), fov: 36, creep: .15, drift: .004 },
+    { t: T(207), dur: 1.0, pos: P(1.3, 1.45, -14.3), look: P(2.9, 1.15, -14.3), fov: 50, creep: .12, drift: .006 },
+    { t: T(217), dur: .8, pos: P(.9, 1.35, -14.3), look: P(2.9, 1.15, -14.3), fov: 36, creep: .15, drift: .004 },
     // at the door, about to escape; the killer behind him: "Your photograph has been hanging here for a week."
-    { t: T(234), dur: .5, move: 'whip', pos: P(-.5, 1.6, -3.65), look: [MD.x, 1.5, MD.z], fov: 48, creep: .1, drift: .006 },
-    { t: T(245), dur: .6, pos: P(.3, 1.72, -4.4), look: [KH2.x, 1.66, KH2.z], fov: 40, creep: .12, drift: .004 },
-    { t: T(256), dur: .5, pos: P(-.25, 1.6, -3.75), look: [MD.x, 1.55, MD.z], fov: 38, creep: .12, drift: .004 },
-    { t: T(265), dur: 2.0, pos: P(-.15, 1.58, -3.45), look: [MD.x, 1.55, MD.z], fov: 36, creep: .1, drift: .003 },
-    { t: T(281), dur: .6, pos: P(.25, 1.72, -4.7), look: [KH2.x, 1.66, KH2.z], fov: 38, creep: .15, drift: .003 },
+    { t: T(223), dur: .5, move: 'whip', pos: P(-.5, 1.6, -3.65), look: [MD.x, 1.5, MD.z], fov: 48, creep: .1, drift: .006 },
+    { t: T(234), dur: .6, pos: P(.3, 1.72, -4.4), look: [KH2.x, 1.66, KH2.z], fov: 40, creep: .12, drift: .004 },
+    { t: T(245), dur: .5, pos: P(-.25, 1.6, -3.75), look: [MD.x, 1.55, MD.z], fov: 38, creep: .12, drift: .004 },
+    { t: T(254), dur: 2.0, pos: P(-.15, 1.58, -3.45), look: [MD.x, 1.55, MD.z], fov: 36, creep: .1, drift: .003 },
+    { t: T(270), dur: .6, pos: P(.25, 1.72, -4.7), look: [KH2.x, 1.66, KH2.z], fov: 38, creep: .15, drift: .003 },
     // "Because I'm the one who rented you this apartment." — one week ago, at his front door
-    { t: T(282) + .25, dur: .4, move: 'whip', pos: [-1.0, 1.5, -.6], look: [-1.0, 1.35, -3.3], fov: 52, creep: .12, drift: .01 },
-    { t: T(291), dur: 1.0, pos: [-1.15, 1.72, -2.5], look: [LL.x, 1.68, LL.z], fov: 38, creep: .12, drift: .004 },
+    { t: T(271) + .25, dur: .4, move: 'whip', pos: [-1.0, 1.5, -.6], look: [-1.0, 1.35, -3.3], fov: 52, creep: .12, drift: .01 },
+    { t: T(280), dur: 1.0, pos: [-1.15, 1.72, -2.5], look: [LL.x, 1.68, LL.z], fov: 38, creep: .12, drift: .004 },
   ];
   for (let i = 1; i < keys.length; i++) if (keys[i].t <= keys[i - 1].t) throw new Error('camera keys out of order at ' + i);
   const cp = new CamPath(keys, { fps: FPS });
-  cp.kick(T(35) + .1, .5); cp.kick(T(37) + .2, .4); cp.kick(T(118), .6); cp.kick(T(122) + .05, 1.0); cp.kick(T(135), .5); cp.kick(T(150), .5); cp.kick(T(169), .6); cp.kick(T(256), .6);
+  cp.kick(T(35) + .1, .5); cp.kick(T(37) + .2, .4); cp.kick(T(118), .6); cp.kick(T(122) + .05, 1.0); cp.kick(T(135), .5); cp.kick(T(158), .6); cp.kick(T(245), .6);
   return cp;
 }
 // whip midpoints: the phase changes there
-const WHIPS = () => [T(15) - .05, T(26) - .1, T(39) + .1, T(282) + .05];
+const WHIPS = () => [T(15) - .05, T(26) - .1, T(39) + .1, T(271) + .05];
 
 // ---------------------------------------------------------------- SETUP
 export async function setup(ctx) {
@@ -608,8 +607,8 @@ export async function setup(ctx) {
     [MC.x + (hash(i, 1) - .5) * 2.4, 2.88 - u * 2.6, MC.z + (hash(i, 2) - .5) * 2.0 + Math.sin(u * 4 + i) * .03] });
   dyn.cam = cameraPath();
   const cue = (t, type, extra = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...extra });
-  for (const [n, i] of [['hook', -1], ['ext', 15], ['night', 24], ['roof', 39], ['hall', 69], ['photos', 84], ['slam', 119], ['scream', 142], ['phone', 158],
-    ['truth', 186], ['spy', 214], ['last', 231], ['end', 282]]) cue(i < 0 ? 0 : T(i), 'section', { name: n });
+  for (const [n, i] of [['hook', -1], ['ext', 15], ['night', 24], ['roof', 39], ['hall', 69], ['photos', 84], ['slam', 119], ['run', 142], ['phone', 147],
+    ['truth', 175], ['spy', 203], ['last', 220], ['end', 271]]) cue(i < 0 ? 0 : T(i), 'section', { name: n });
   for (const w of WHIPS()) cue(w - .2, 'whoosh');
   cue(T(31), 'drag', { dur: T(39) - T(31) - .2 }); cue(T(28), 'click');
   cue(T(39) + .4, 'wind', { dur: T(73) - T(39) }); cue(T(65), 'creak', { dur: 1.2 });
@@ -617,12 +616,12 @@ export async function setup(ctx) {
   for (const i of [98, 99, 100]) cue(T(i), 'click', { g: .6 });
   cue(T(107), 'rise', { dur: T(118) - T(107), g: .6 }); cue(T(118), 'boom', { g: .8 });
   cue(T(122) + .05, 'slam'); cue(T(128), 'heart', { dur: T(142) - T(128) }); cue(T(135), 'blade'); cue(T(135) + .05, 'boom', { g: .7 });
-  cue(T(144), 'steps', { dur: 1.4, g: 1.3 }); cue(T(150), 'scream', { dur: 1.3 });
-  cue(T(162) + .3, 'ping'); cue(T(169), 'boom', { g: .9 });
-  cue(T(196), 'rise', { dur: T(200) - T(196), g: .6 }); cue(T(198), 'boom', { g: .7 });
-  cue(T(218), 'tape', { dur: T(231) - T(218) });
-  cue(T(245), 'heart', { dur: T(282) - T(245) }); cue(T(256), 'boom', { g: .8 });
-  cue(T(281), 'rise', { dur: T(282) - T(281) + .3, g: .8 }); cue(T(287), 'boom', { g: 1.1 });
+  cue(T(144), 'steps', { dur: 1.4, g: 1.3 });
+  cue(T(151) + .3, 'ping'); cue(T(158), 'boom', { g: .9 });
+  cue(T(185), 'rise', { dur: T(189) - T(185), g: .6 }); cue(T(187), 'boom', { g: .7 });
+  cue(T(207), 'tape', { dur: T(220) - T(207) });
+  cue(T(234), 'heart', { dur: T(271) - T(234) }); cue(T(245), 'boom', { g: .8 });
+  cue(T(270), 'rise', { dur: T(271) - T(270) + .3, g: .8 }); cue(T(276), 'boom', { g: 1.1 });
 }
 
 // ---------------------------------------------------------------- PER FRAME
@@ -669,7 +668,7 @@ export function frame(t, ctx) {
   dyn.door8.rotation.y = t < T(122) + .05 ? 1.7 * S(lin(t, T(65), T(67) + .3)) : 1.7 * (1 - lin(t, T(122) + .05, T(122) + .2));
   dyn.floors.forEach((n, f) => { n.visible = phase === 'ext'; n.material.opacity = lin(t, T(16) + f * .3, T(16) + f * .3 + .25); });
   // the wall: TOMORROW ringed; MISSING stamps; LAST SEEN
-  const k = lin(t, T(198) - .2, T(200)), m = lin(t, T(209), T(211) + .3), hi = lin(t, T(117), T(118) + .3);
+  const k = lin(t, T(187) - .2, T(189)), m = lin(t, T(198), T(200) + .3), hi = lin(t, T(117), T(118) + .3);
   if (inside) { dyn.wall.paint(`${Math.round(k * 24)}-${Math.round(m * 8)}-${Math.round(hi * 8)}`, k, m, hi); dyn.mons.forEach(mn => mn.paint(fi >> 3, fi)); }
   let look;
   const man = cast.man, kil = cast.killer;
@@ -717,42 +716,35 @@ export function frame(t, ctx) {
       mp = t < T(83) + .2 ? walkTo(t, T(69), T(83) + .2, V(200.4, 0, -.45), V(200, 0, -10.4)) : walkTo(t, T(83) + .2, T(87), V(200, 0, -10.4), MR);
       md.bob = bob(t, T(69), T(87));
     } else if (t < T(144)) { mp = t < T(126) ? walkTo(t, T(119) - .3, T(119) + .3, MR, MS) : walkTo(t, T(126), T(128), MS, V(199.5, 0, -13.6)); }
-    else if (t < T(231)) { mp = walkTo(t, T(144), T(149), V(199.5, 0, -13.6), MH2); md.bob = bob(t, T(144), T(149), 14); back = t < T(173);
-      if (!back) Object.assign(md, { expr: 'surprised', look: 0, lookY: 0, sweat: 1, brow: 1, blink: bl(4, A(175), A(189)) }); }
-    else { mp = walkTo(t, T(231), T(234), MH2, MD); back = t < T(244); md.bob = bob(t, T(231), T(234), 14);
-      if (!back) Object.assign(md, { expr: t > A(256) ? 'surprised' : 'worried', look: 0, sweat: 1, brow: 1, lid: 0, blink: t > A(256) && t < T(279) ? 0 : bl(5, A(245), A(256), A(279)) }); }
+    else if (t < T(220)) { mp = walkTo(t, T(144), TE(146) + .5, V(199.5, 0, -13.6), MH2); md.bob = bob(t, T(144), TE(146) + .5, 14); back = t < T(162);
+      if (!back) Object.assign(md, { expr: 'surprised', look: 0, lookY: 0, sweat: 1, brow: 1, blink: bl(4, A(164), A(178)) }); }
+    else { mp = walkTo(t, T(220), T(223), MH2, MD); back = t < T(233); md.bob = bob(t, T(220), T(223), 14);
+      if (!back) Object.assign(md, { expr: t > A(245) ? 'surprised' : 'worried', look: 0, sweat: 1, brow: 1, lid: 0, blink: t > A(245) && t < T(268) ? 0 : bl(5, A(234), A(245), A(268)) }); }
     md.back = back;
     man.show(); man.place(mp.x, 0, mp.z, cam, tint); man.draw(md); man.castFrom(V(B0.x, 2.45, -13.8));
     // ---- the killer: out of the dark corner, then at the room's mouth with his phone, then behind the man
-    if (t > T(126) - .4 && !(t > T(194) && t < T(232))) {
-      let kp, kmd = { expr: 'smug', look: -.2, lookY: .1, brow: -.2, armL: [60, 70], propL: 'knifeB', armR: [14, 20], blink: bl(6, A(137), A(281)), lit: 1, shade: '#c8b8d0', rim: { color: '#ff5040', a: .5 } };
+    if (t > T(126) - .4 && !(t > T(183) && t < T(221))) {
+      let kp, kmd = { expr: 'smug', look: -.2, lookY: .1, brow: -.2, armL: [60, 70], propL: 'knifeB', armR: [14, 20], blink: bl(6, A(137), A(270)), lit: 1, shade: '#c8b8d0', rim: { color: '#ff5040', a: .5 } };
       let kt = tint;
-      if (t < T(150)) { kp = walkTo(t, T(127), T(132), KD, K1); const d = .2 + .8 * ramp(t, T(127), T(132)); kt = tint.map(v => v * d); kmd.bob = bob(t, T(127), T(132), 6); }
-      else if (t < T(232)) { kp = KH; kmd.noArmR = true; kmd.expr = t > A(169) ? 'smug' : 'neutral'; kmd.look = .1; kmd.lookY = .5; kmd.gazeY = .9; }
+      if (t < T(147)) { kp = walkTo(t, T(127), T(132), KD, K1); const d = .2 + .8 * ramp(t, T(127), T(132)); kt = tint.map(v => v * d); kmd.bob = bob(t, T(127), T(132), 6); }
+      else if (t < T(221)) { kp = K1; kmd.noArmR = true; kmd.expr = t > A(158) ? 'smug' : 'neutral'; kmd.look = .1; kmd.lookY = .5; kmd.gazeY = .9; }
       else kp = KH2;
-      if (t > T(137) && t < TE(139) + .1 || t > T(245) && t < TE(253) + .1) kmd.mouth = flap(env, t);
-      if (t > A(281)) { kmd.expr = 'grin'; kmd.mouth = t > T(282) ? flap(env, t) : 0; }
+      if (t > T(137) && t < TE(139) + .1 || t > T(234) && t < TE(242) + .1) kmd.mouth = flap(env, t);
+      if (t > A(270)) { kmd.expr = 'grin'; kmd.mouth = t > T(271) ? flap(env, t) : 0; }
       kil.show(); kil.place(kp.x, 0, kp.z, cam, kt); kil.draw(kmd); kil.castFrom(V(B0.x, 2.45, -13.8));
       if (kmd.noArmR) {
-        dyn.phoneK.visible = true; dyn.phoneK.position.copy(PHK); dyn.phoneK.lookAt(V(200.2, 1.45, -9.9)); dyn.phoneK.rotateX(.15);
-        dyn.phoneK.scr.paint(`${Math.round(Math.max(0, t - T(165) + .2) * 12)}`, 'target', Math.max(0, t - T(165) + .2));
+        dyn.phoneK.visible = true; dyn.phoneK.position.copy(PHK); dyn.phoneK.lookAt(V(200.85, 1.4, -14.0)); dyn.phoneK.rotateX(.15);
+        dyn.phoneK.scr.paint(`${Math.round(Math.max(0, t - T(154) + .2) * 12)}`, 'target', Math.max(0, t - T(154) + .2));
         dyn.karm.set(1, PHK.clone().add(V(0, -.085, -.01)), { sag: .05, tint });
       }
     }
-    // ---- the woman in the cell: she screams
-    if (t > T(146)) {
-      const w = cast.woman, scream = t > A(150) && t < T(158), sh = scream ? Math.sin(t * 47) * .012 : 0;
-      w.show(); w.place(CELL.x + sh, 0, CELL.z, cam, tint);
-      w.draw({ expr: scream ? 'surprised' : 'worried', mouth: scream ? 1 : 0, look: -.4, brow: 1, sweat: 1, armL: [80, 40], armR: [80, 40], blink: scream ? 0 : bl(7, A(158)), lit: 1, shade: '#c8d0f0', rim: { color: '#c8d0ff', a: .4 } });
-      w.castFrom(V(201.6, 2.2, -3.85));
-    }
-    const onWall = (t > T(98) - .2 && t < T(119)) || (t > T(200) && t < T(214));
-    look = onWall ? focusOn(cam, V(cam.position.x, cam.position.y, RM.z1), 4, .2) : (t > T(162) - .3 && t < T(173)) ? focusOn(cam, PHK, 5, .12) : { focus: 4, coc: 0, range: 8 };
+    const onWall = (t > T(98) - .2 && t < T(119)) || (t > T(189) && t < T(203));
+    look = onWall ? focusOn(cam, V(cam.position.x, cam.position.y, RM.z1), 4, .2) : (t > T(151) - .3 && t < T(162)) ? focusOn(cam, PHK, 5, .12) : { focus: 4, coc: 0, range: 8 };
     Object.assign(look, { sat: 1.12, lift: [.08, .05, .1], bloom: 1.0, vignette: .46 });
   } else {
     // one week ago: the landlord hands him the keys
     cast.landlord.show(); cast.landlord.place(LL.x, 0, LL.z, cam, tint);
-    cast.landlord.draw({ expr: t > A(291) ? 'grin' : 'smile', look: .35, gazeX: .5, mouth: t < TE(290) ? flap(env, t) : 0, armL: [14, 20], armR: [48, 40], propR: 'keys', blink: bl(8, A(291)), lit: 1, shade: '#e0d0c0', rim: { color: '#ffc880', a: .3 } });
+    cast.landlord.draw({ expr: t > A(280) ? 'grin' : 'smile', look: .35, gazeX: .5, mouth: t < TE(279) ? flap(env, t) : 0, armL: [14, 20], armR: [48, 40], propR: 'keys', blink: bl(8, A(280)), lit: 1, shade: '#e0d0c0', rim: { color: '#ffc880', a: .3 } });
     cast.landlord.castFrom(V(LAMP.x, 1.3, LAMP.z));
     man.show(); man.place(ML.x, 0, ML.z, cam, tint);
     man.draw({ expr: 'smile', look: -.5, gazeX: -.8, armL: [14, 20], armR: [40, 30], blink: bl(9), lit: 1, shade: '#e0d0c0', rim: { color: '#ffc880', a: .3 } });
@@ -763,7 +755,7 @@ export function frame(t, ctx) {
   for (const s of Object.values(smokes)) s.update(t);
   look.tint = grade;
   look.blur = cp.moving > .15 ? 16 : 0;
-  look.flash = (t >= T(122) + .05 && t < T(122) + .05 + 2 / FPS) ? .3 : (t >= T(287) && t < T(287) + 2 / FPS) ? .3 : 0;
+  look.flash = (t >= T(122) + .05 && t < T(122) + .05 + 2 / FPS) ? .3 : (t >= T(276) && t < T(276) + 2 / FPS) ? .3 : 0;
   look.captions = false;
   return look;
 }
@@ -777,9 +769,9 @@ export function overlay(g, t, ctx) {
     g.fillStyle = 'rgba(20,14,30,.6)'; g.fillText(txt, Wd / 2 + 4 * s, y + 4 * s); g.fillStyle = col; g.fillText(txt, Wd / 2, y); g.restore();
   };
   if (dyn.phase === 'ext' && t > T(18)) label('8TH FLOOR?', 300 * s, (t - T(18)) / .25, '#ffd84a', 84);
-  if (dyn.phase === 'flash') label('1 WEEK AGO', 260 * s, (t - T(282) - .1) / .3);
+  if (dyn.phase === 'flash') label('1 WEEK AGO', 260 * s, (t - T(271) - .1) / .3);
   drawCaption(g, groups, t, Wd, H);
-  const t0 = TE(292) + .15;
+  const t0 = TE(281) + .15;
   if (t > t0) {
     const k = Math.min(1, (t - t0) / .35), pop = k < 1 ? 1 + .25 * Math.sin(k * Math.PI) : 1 + .04 * Math.sin((t - t0) * 6);
     const bw = 420 * s * pop, bh = 104 * s * pop, x = Wd / 2 - bw / 2, y = H * .82 - bh / 2;

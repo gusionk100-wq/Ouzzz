@@ -43,7 +43,7 @@ def sub(f, dur=.3, amp=.6):
 HZ = lambda m: 440 * 2 ** ((m - 69) / 12)
 sec = sorted([(c['t'], c['name']) for c in cues if c['type'] == 'section'])
 music = np.zeros(N)
-roots = {'hook': 38, 'ext': 37, 'night': 36, 'roof': 37, 'hall': 35, 'photos': 34, 'slam': 33, 'scream': 34, 'phone': 33, 'truth': 35, 'spy': 34, 'last': 33, 'end': 32}
+roots = {'hook': 38, 'ext': 37, 'night': 36, 'roof': 37, 'hall': 35, 'photos': 34, 'slam': 33, 'run': 34, 'phone': 33, 'truth': 35, 'spy': 34, 'last': 33, 'end': 32}
 for i, (t0, n) in enumerate(sec):
     t1 = sec[i + 1][0] if i + 1 < len(sec) else DUR
     r = roots[n]; put(music, t0, drone(HZ(r), t1 - t0 + .8, .08 if n not in ('slam', 'phone', 'last', 'end') else .11))

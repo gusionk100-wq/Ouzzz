@@ -731,740 +731,685 @@
    "end": 46.4
   },
   {
-   "word": "escape,",
+   "word": "escape.",
    "start": 46.4,
-   "end": 47.0
-  },
-  {
-   "word": "but",
-   "start": 47.0,
-   "end": 47.16
-  },
-  {
-   "word": "a",
-   "start": 47.16,
-   "end": 47.19
-  },
-  {
-   "word": "woman",
-   "start": 47.19,
-   "end": 47.51
-  },
-  {
-   "word": "screamed",
-   "start": 47.51,
-   "end": 48.06
-  },
-  {
-   "word": "from",
-   "start": 48.06,
-   "end": 48.19
-  },
-  {
-   "word": "the",
-   "start": 48.19,
-   "end": 48.3
-  },
-  {
-   "word": "other",
-   "start": 48.3,
-   "end": 48.51
-  },
-  {
-   "word": "end",
-   "start": 48.51,
-   "end": 48.6
-  },
-  {
-   "word": "of",
-   "start": 48.6,
-   "end": 48.66
-  },
-  {
-   "word": "the",
-   "start": 48.66,
-   "end": 48.74
-  },
-  {
-   "word": "hallway.",
-   "start": 48.74,
-   "end": 49.17
+   "end": 46.9
   },
   {
    "word": "Just",
-   "start": 49.37,
-   "end": 49.71
+   "start": 47.35,
+   "end": 47.69
   },
   {
    "word": "then,",
-   "start": 49.71,
-   "end": 50.09
+   "start": 47.69,
+   "end": 48.07
   },
   {
    "word": "the",
-   "start": 50.23,
-   "end": 50.31
+   "start": 48.21,
+   "end": 48.29
   },
   {
    "word": "killer's",
-   "start": 50.31,
-   "end": 50.73
+   "start": 48.29,
+   "end": 48.71
   },
   {
    "word": "phone",
-   "start": 50.73,
-   "end": 50.99
+   "start": 48.71,
+   "end": 48.97
   },
   {
    "word": "received",
-   "start": 50.99,
-   "end": 51.35
+   "start": 48.97,
+   "end": 49.33
   },
   {
    "word": "a",
-   "start": 51.35,
-   "end": 51.4
+   "start": 49.33,
+   "end": 49.38
   },
   {
    "word": "notification.",
-   "start": 51.4,
-   "end": 52.23
+   "start": 49.38,
+   "end": 50.21
   },
   {
    "word": "The",
-   "start": 52.39,
-   "end": 52.46
+   "start": 50.37,
+   "end": 50.44
   },
   {
    "word": "screen",
-   "start": 52.46,
-   "end": 52.85
+   "start": 50.44,
+   "end": 50.83
   },
   {
    "word": "displayed:",
-   "start": 52.85,
-   "end": 53.45
+   "start": 50.83,
+   "end": 51.43
   },
   {
    "word": "TARGET",
-   "start": 53.66,
-   "end": 54.13
+   "start": 51.64,
+   "end": 52.11
   },
   {
    "word": "8:",
-   "start": 54.13,
-   "end": 54.5
+   "start": 52.11,
+   "end": 52.48
   },
   {
    "word": "HAS",
-   "start": 54.66,
-   "end": 54.95
+   "start": 52.64,
+   "end": 52.93
   },
   {
    "word": "ENTERED.",
-   "start": 54.95,
-   "end": 55.44
+   "start": 52.93,
+   "end": 53.42
   },
   {
    "word": "The",
-   "start": 55.61,
-   "end": 55.69
+   "start": 53.59,
+   "end": 53.67
   },
   {
    "word": "man",
-   "start": 55.69,
-   "end": 56.08
+   "start": 53.67,
+   "end": 54.06
   },
   {
    "word": "realized",
-   "start": 56.08,
-   "end": 56.58
+   "start": 54.06,
+   "end": 54.57
   },
   {
    "word": "the",
-   "start": 56.58,
-   "end": 56.66
+   "start": 54.57,
+   "end": 54.64
   },
   {
    "word": "killer",
-   "start": 56.66,
-   "end": 56.98
+   "start": 54.64,
+   "end": 54.96
   },
   {
    "word": "had",
-   "start": 56.98,
-   "end": 57.15
+   "start": 54.96,
+   "end": 55.13
   },
   {
    "word": "been",
-   "start": 57.15,
-   "end": 57.28
+   "start": 55.13,
+   "end": 55.26
   },
   {
    "word": "watching",
-   "start": 57.28,
-   "end": 57.72
+   "start": 55.26,
+   "end": 55.7
   },
   {
    "word": "him",
-   "start": 57.72,
-   "end": 57.88
+   "start": 55.7,
+   "end": 55.86
   },
   {
    "word": "for",
-   "start": 57.88,
-   "end": 58.06
+   "start": 55.86,
+   "end": 56.04
   },
   {
    "word": "a",
-   "start": 58.06,
-   "end": 58.09
+   "start": 56.04,
+   "end": 56.07
   },
   {
    "word": "long",
-   "start": 58.09,
-   "end": 58.48
+   "start": 56.07,
+   "end": 56.46
   },
   {
    "word": "time.",
-   "start": 58.48,
-   "end": 58.9
+   "start": 56.46,
+   "end": 56.88
   },
   {
    "word": "But",
-   "start": 59.02,
-   "end": 59.2
+   "start": 57.0,
+   "end": 57.18
   },
   {
    "word": "the",
-   "start": 59.2,
-   "end": 59.26
+   "start": 57.18,
+   "end": 57.24
   },
   {
    "word": "real",
-   "start": 59.26,
-   "end": 59.66
+   "start": 57.24,
+   "end": 57.64
   },
   {
    "word": "horror",
-   "start": 59.66,
-   "end": 60.05
+   "start": 57.64,
+   "end": 58.03
   },
   {
    "word": "was",
-   "start": 60.05,
-   "end": 60.27
+   "start": 58.03,
+   "end": 58.25
   },
   {
    "word": "yet",
-   "start": 60.27,
-   "end": 60.44
+   "start": 58.25,
+   "end": 58.42
   },
   {
    "word": "to",
-   "start": 60.44,
-   "end": 60.53
+   "start": 58.42,
+   "end": 58.51
   },
   {
    "word": "come.",
-   "start": 60.53,
-   "end": 60.98
+   "start": 58.51,
+   "end": 58.96
   },
   {
    "word": "The",
-   "start": 61.35,
-   "end": 61.42
+   "start": 59.33,
+   "end": 59.4
   },
   {
    "word": "photographs",
-   "start": 61.42,
-   "end": 62.11
+   "start": 59.4,
+   "end": 60.09
   },
   {
    "word": "belonged",
-   "start": 62.11,
-   "end": 62.52
+   "start": 60.09,
+   "end": 60.5
   },
   {
    "word": "to",
-   "start": 62.52,
-   "end": 62.6
+   "start": 60.5,
+   "end": 60.58
   },
   {
    "word": "missing",
-   "start": 62.6,
-   "end": 63.04
+   "start": 60.58,
+   "end": 61.02
   },
   {
    "word": "people.",
-   "start": 63.04,
-   "end": 63.48
+   "start": 61.02,
+   "end": 61.46
   },
   {
    "word": "And",
-   "start": 63.63,
-   "end": 63.77
+   "start": 61.61,
+   "end": 61.75
   },
   {
    "word": "the",
-   "start": 63.77,
-   "end": 63.84
+   "start": 61.75,
+   "end": 61.82
   },
   {
    "word": "last",
-   "start": 63.84,
-   "end": 64.24
+   "start": 61.82,
+   "end": 62.22
   },
   {
    "word": "place",
-   "start": 64.24,
-   "end": 64.59
+   "start": 62.22,
+   "end": 62.57
   },
   {
    "word": "each",
-   "start": 64.59,
-   "end": 64.9
+   "start": 62.57,
+   "end": 62.88
   },
   {
    "word": "of",
-   "start": 64.9,
-   "end": 65.0
+   "start": 62.88,
+   "end": 62.98
   },
   {
    "word": "them",
-   "start": 65.0,
-   "end": 65.19
+   "start": 62.98,
+   "end": 63.17
   },
   {
    "word": "had",
-   "start": 65.19,
-   "end": 65.34
+   "start": 63.17,
+   "end": 63.32
   },
   {
    "word": "been",
-   "start": 65.34,
-   "end": 65.49
+   "start": 63.32,
+   "end": 63.47
   },
   {
    "word": "seen",
-   "start": 65.49,
-   "end": 66.0
+   "start": 63.47,
+   "end": 63.98
   },
   {
    "word": "was",
-   "start": 66.0,
-   "end": 66.2
+   "start": 63.98,
+   "end": 64.18
   },
   {
    "word": "this",
-   "start": 66.2,
-   "end": 66.37
+   "start": 64.18,
+   "end": 64.35
   },
   {
    "word": "apartment",
-   "start": 66.37,
-   "end": 66.83
+   "start": 64.35,
+   "end": 64.81
   },
   {
    "word": "building.",
-   "start": 66.83,
-   "end": 67.2
+   "start": 64.81,
+   "end": 65.18
   },
   {
    "word": "The",
-   "start": 67.35,
-   "end": 67.45
+   "start": 65.33,
+   "end": 65.43
   },
   {
    "word": "killer",
-   "start": 67.45,
-   "end": 67.82
+   "start": 65.43,
+   "end": 65.8
   },
   {
    "word": "had",
-   "start": 67.82,
-   "end": 67.97
+   "start": 65.8,
+   "end": 65.95
   },
   {
    "word": "been",
-   "start": 67.97,
-   "end": 68.12
+   "start": 65.95,
+   "end": 66.1
   },
   {
    "word": "using",
-   "start": 68.12,
-   "end": 68.5
+   "start": 66.1,
+   "end": 66.48
   },
   {
    "word": "the",
-   "start": 68.5,
-   "end": 68.58
+   "start": 66.48,
+   "end": 66.56
   },
   {
    "word": "secret",
-   "start": 68.58,
-   "end": 69.03
+   "start": 66.56,
+   "end": 67.01
   },
   {
    "word": "floor",
-   "start": 69.03,
-   "end": 69.33
+   "start": 67.01,
+   "end": 67.31
   },
   {
    "word": "for",
-   "start": 69.33,
-   "end": 69.49
+   "start": 67.31,
+   "end": 67.47
   },
   {
    "word": "years",
-   "start": 69.49,
-   "end": 70.0
+   "start": 67.47,
+   "end": 67.98
   },
   {
    "word": "to",
-   "start": 70.0,
-   "end": 70.11
+   "start": 67.98,
+   "end": 68.09
   },
   {
    "word": "spy",
-   "start": 70.11,
-   "end": 70.54
+   "start": 68.09,
+   "end": 68.52
   },
   {
    "word": "on",
-   "start": 70.54,
-   "end": 70.83
+   "start": 68.52,
+   "end": 68.81
   },
   {
    "word": "and",
-   "start": 70.83,
-   "end": 71.02
+   "start": 68.81,
+   "end": 69.0
   },
   {
    "word": "abduct",
-   "start": 71.02,
-   "end": 71.39
+   "start": 69.0,
+   "end": 69.37
   },
   {
    "word": "his",
-   "start": 71.39,
-   "end": 71.55
+   "start": 69.37,
+   "end": 69.53
   },
   {
    "word": "neighbors.",
-   "start": 71.55,
-   "end": 72.02
+   "start": 69.53,
+   "end": 70.0
   },
   {
    "word": "Just",
-   "start": 72.18,
-   "end": 72.52
+   "start": 70.16,
+   "end": 70.5
   },
   {
    "word": "as",
-   "start": 72.52,
-   "end": 72.64
+   "start": 70.5,
+   "end": 70.62
   },
   {
    "word": "the",
-   "start": 72.64,
-   "end": 72.72
+   "start": 70.62,
+   "end": 70.7
   },
   {
    "word": "man",
-   "start": 72.72,
-   "end": 73.0
+   "start": 70.7,
+   "end": 70.98
   },
   {
    "word": "was",
-   "start": 73.0,
-   "end": 73.13
+   "start": 70.98,
+   "end": 71.11
   },
   {
    "word": "about",
-   "start": 73.13,
-   "end": 73.4
+   "start": 71.11,
+   "end": 71.38
   },
   {
    "word": "to",
-   "start": 73.4,
-   "end": 73.54
+   "start": 71.38,
+   "end": 71.52
   },
   {
    "word": "escape,",
-   "start": 73.54,
-   "end": 74.14
+   "start": 71.52,
+   "end": 72.12
   },
   {
    "word": "the",
-   "start": 74.14,
-   "end": 74.22
+   "start": 72.12,
+   "end": 72.2
   },
   {
    "word": "killer",
-   "start": 74.22,
-   "end": 74.55
+   "start": 72.2,
+   "end": 72.53
   },
   {
    "word": "said",
-   "start": 74.55,
-   "end": 74.75
+   "start": 72.53,
+   "end": 72.73
   },
   {
    "word": "one",
-   "start": 74.75,
-   "end": 75.04
+   "start": 72.73,
+   "end": 73.02
   },
   {
    "word": "last",
-   "start": 75.04,
-   "end": 75.38
+   "start": 73.02,
+   "end": 73.36
   },
   {
    "word": "thing:",
-   "start": 75.38,
-   "end": 75.77
+   "start": 73.36,
+   "end": 73.75
   },
   {
    "word": "\"Your",
-   "start": 76.16,
-   "end": 76.47
+   "start": 74.14,
+   "end": 74.45
   },
   {
    "word": "photograph",
-   "start": 76.95,
-   "end": 77.61
+   "start": 74.93,
+   "end": 75.59
   },
   {
    "word": "has",
-   "start": 77.61,
-   "end": 77.75
+   "start": 75.59,
+   "end": 75.73
   },
   {
    "word": "been",
-   "start": 77.75,
-   "end": 77.85
+   "start": 75.73,
+   "end": 75.83
   },
   {
    "word": "hanging",
-   "start": 77.85,
-   "end": 78.21
+   "start": 75.83,
+   "end": 76.19
   },
   {
    "word": "here",
-   "start": 78.21,
-   "end": 78.38
+   "start": 76.19,
+   "end": 76.36
   },
   {
    "word": "for",
-   "start": 78.38,
-   "end": 78.59
+   "start": 76.36,
+   "end": 76.57
   },
   {
    "word": "a",
-   "start": 78.59,
-   "end": 78.62
+   "start": 76.57,
+   "end": 76.6
   },
   {
    "word": "week.\"",
-   "start": 78.62,
-   "end": 79.02
+   "start": 76.6,
+   "end": 77.0
   },
   {
    "word": "The",
-   "start": 79.15,
-   "end": 79.26
+   "start": 77.0,
+   "end": 77.24
   },
   {
    "word": "man",
-   "start": 79.26,
-   "end": 79.58
+   "start": 77.24,
+   "end": 77.56
   },
   {
    "word": "froze.",
-   "start": 79.58,
-   "end": 80.23
+   "start": 77.56,
+   "end": 78.21
   },
   {
    "word": "He",
-   "start": 80.31,
-   "end": 80.54
+   "start": 78.29,
+   "end": 78.52
   },
   {
    "word": "had",
-   "start": 80.54,
-   "end": 80.67
+   "start": 78.52,
+   "end": 78.65
   },
   {
    "word": "moved",
-   "start": 80.67,
-   "end": 80.98
+   "start": 78.65,
+   "end": 78.96
   },
   {
    "word": "into",
-   "start": 80.98,
-   "end": 81.18
+   "start": 78.96,
+   "end": 79.16
   },
   {
    "word": "this",
-   "start": 81.18,
-   "end": 81.35
+   "start": 79.16,
+   "end": 79.33
   },
   {
    "word": "building",
-   "start": 81.35,
-   "end": 81.68
+   "start": 79.33,
+   "end": 79.66
   },
   {
    "word": "only",
-   "start": 81.68,
-   "end": 81.98
+   "start": 79.66,
+   "end": 79.96
   },
   {
    "word": "a",
-   "start": 81.98,
-   "end": 82.01
+   "start": 79.96,
+   "end": 79.99
   },
   {
    "word": "week",
-   "start": 82.01,
-   "end": 82.29
+   "start": 79.99,
+   "end": 80.27
   },
   {
    "word": "ago.",
-   "start": 82.29,
-   "end": 82.65
+   "start": 80.27,
+   "end": 80.63
   },
   {
    "word": "So",
-   "start": 82.82,
-   "end": 83.02
+   "start": 80.8,
+   "end": 81.01
   },
   {
    "word": "how",
-   "start": 83.02,
-   "end": 83.3
+   "start": 81.01,
+   "end": 81.28
   },
   {
    "word": "had",
-   "start": 83.3,
-   "end": 83.47
+   "start": 81.28,
+   "end": 81.45
   },
   {
    "word": "the",
-   "start": 83.47,
-   "end": 83.53
+   "start": 81.45,
+   "end": 81.51
   },
   {
    "word": "killer",
-   "start": 83.53,
-   "end": 83.85
+   "start": 81.51,
+   "end": 81.83
   },
   {
    "word": "found",
-   "start": 83.85,
-   "end": 84.24
+   "start": 81.83,
+   "end": 82.22
   },
   {
    "word": "him",
-   "start": 84.24,
-   "end": 84.41
+   "start": 82.22,
+   "end": 82.39
   },
   {
    "word": "before",
-   "start": 84.41,
-   "end": 84.7
+   "start": 82.39,
+   "end": 82.68
   },
   {
    "word": "he",
-   "start": 84.7,
-   "end": 84.81
+   "start": 82.68,
+   "end": 82.79
   },
   {
    "word": "even",
-   "start": 84.81,
-   "end": 85.03
+   "start": 82.79,
+   "end": 83.01
   },
   {
    "word": "moved",
-   "start": 85.03,
-   "end": 85.29
+   "start": 83.01,
+   "end": 83.27
   },
   {
    "word": "in?",
-   "start": 85.29,
-   "end": 85.6
+   "start": 83.27,
+   "end": 83.58
   },
   {
    "word": "The",
-   "start": 85.74,
-   "end": 85.83
+   "start": 83.72,
+   "end": 83.81
   },
   {
    "word": "killer",
-   "start": 85.83,
-   "end": 86.14
+   "start": 83.81,
+   "end": 84.12
   },
   {
    "word": "smiled.",
-   "start": 86.14,
-   "end": 86.65
+   "start": 84.12,
+   "end": 84.63
   },
   {
    "word": "\"Because",
-   "start": 86.81,
-   "end": 87.25
+   "start": 84.79,
+   "end": 85.23
   },
   {
    "word": "I'm",
-   "start": 87.25,
-   "end": 87.55
+   "start": 85.23,
+   "end": 85.53
   },
   {
    "word": "the",
-   "start": 87.55,
-   "end": 87.63
+   "start": 85.53,
+   "end": 85.61
   },
   {
    "word": "one",
-   "start": 87.63,
-   "end": 87.89
+   "start": 85.61,
+   "end": 85.87
   },
   {
    "word": "who",
-   "start": 87.89,
-   "end": 88.06
+   "start": 85.87,
+   "end": 86.04
   },
   {
    "word": "rented",
-   "start": 88.06,
-   "end": 88.4
+   "start": 86.04,
+   "end": 86.38
   },
   {
    "word": "you",
-   "start": 88.4,
-   "end": 88.56
+   "start": 86.38,
+   "end": 86.54
   },
   {
    "word": "this",
-   "start": 88.56,
-   "end": 88.72
+   "start": 86.54,
+   "end": 86.7
   },
   {
    "word": "apartment.\"",
-   "start": 88.72,
-   "end": 89.33
+   "start": 86.7,
+   "end": 87.31
   },
   {
    "word": "Thats",
-   "start": 89.46,
-   "end": 89.93
+   "start": 87.44,
+   "end": 87.91
   },
   {
    "word": "why?",
-   "start": 89.93,
-   "end": 90.44
+   "start": 87.91,
+   "end": 88.39
   }
  ],
- "duration": 90.74
+ "duration": 88.721
 }
