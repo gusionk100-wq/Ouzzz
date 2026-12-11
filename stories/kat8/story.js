@@ -163,7 +163,7 @@ function buildHouse(scene) {
   // the stairwell behind: dark navy walls, steps going down, a cold light from below
   const sw = new THREE.Group(); g.add(sw);
   const navy = flat('#2a2c56');
-  box(.06, 2.9, 3, navy, BD.x - .55, 1.45, -5.5, sw); box(.06, 2.9, 3, navy, BD.x + .55, 1.45, -5.5, sw); box(1.2, 2.9, .06, navy, BD.x, 1.45, -7, sw);
+  box(.06, 2.9, 2.95, navy, BD.x - .55, 1.45, -5.525, sw); box(.06, 2.9, 2.95, navy, BD.x + .55, 1.45, -5.525, sw);   // stop short of the wall plane (z-fighting) box(1.2, 2.9, .06, navy, BD.x, 1.45, -7, sw);
   for (let i = 0; i < 6; i++) box(1.04, .18, .3, flat(shade('#5a4a5a', 1 - i * .1)), BD.x, -.09 - i * .18, -4.25 - i * .28, sw);
   dyn.below = new THREE.PointLight('#6a8aff', 0, 4, 1.5); dyn.below.position.set(BD.x, -.6, -5.2); g.add(dyn.below);
   // the light under the door: a thin glowing strip on the floor
