@@ -123,17 +123,17 @@ function buildHouse(scene) {
   // the basement door: a frame, a hinged leaf (hinge on the left), a brass knob; behind it a dark stairwell going down
   const frameM = flat('#e8dcc0');
   box(.1, 2.2, .12, frameM, BD.x - .53, 1.1, -3.96, g); box(.1, 2.2, .12, frameM, BD.x + .53, 1.1, -3.96, g); box(1.16, .12, .12, frameM, BD.x, 2.18, -3.96, g);
-  const hinge = new THREE.Group(); hinge.position.set(BD.x - .47, 0, -3.99); g.add(hinge); dyn.door = hinge;
+  const hinge = new THREE.Group(); hinge.position.set(BD.x - .49, 0, -3.99); g.add(hinge); dyn.door = hinge;
   const leafM = painted(woodTex({ base: '#8a5a3e', plank: 128, vertical: true, rep: [1, 1] }));
-  const leaf = box(.93, 2.1, .05, leafM, .465, 1.05, 0, hinge);
-  for (const [y, hgt] of [[1.55, .8], [.55, .8]]) box(.7, hgt, .02, flat('#9a6a4a'), .465, y, .035, hinge);
-  dyn.knob = cyl(.035, .035, .08, flat('#e8b84a'), .82, 1.02, .06, hinge, 12); dyn.knob.rotation.x = Math.PI / 2;
+  const leaf = box(.98, 2.15, .05, leafM, .49, 1.075, 0, hinge);
+  for (const [y, hgt] of [[1.55, .8], [.55, .8]]) box(.7, hgt, .02, flat('#9a6a4a'), .49, y, .035, hinge);
+  dyn.knob = cyl(.035, .035, .08, flat('#e8b84a'), .86, 1.02, .06, hinge, 12); dyn.knob.rotation.x = Math.PI / 2;
   void leaf;
   // the porch behind the door: boards, two posts, a roof plank, a lamp; the yard and the fog beyond
   const por = new THREE.Group(); g.add(por);
   const pb = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.8), painted(woodTex({ base: '#6a5a5a', plank: 64, rep: [2, 2] }))); pb.rotation.x = -Math.PI / 2; pb.position.set(BD.x, .004, -4.9); por.add(pb);
   for (const x of [-1.15, 1.15]) box(.12, 2.6, .12, flat('#e8dcc0'), BD.x + x, 1.3, -5.75, por);
-  box(2.5, .14, 1.9, flat('#4a4458'), BD.x, 2.66, -4.95, por);
+  box(2.5, .14, 1.84, flat('#4a4458'), BD.x, 2.66, -4.98, por);
   { const b = cyl(.05, .07, .1, new THREE.MeshBasicMaterial({ color: HDR(2.6, 2.1, 1.3) }), BD.x, 2.54, -4.75, por, 12); b.userData.noShadow = true; }
   dyn.porchL = new THREE.PointLight('#ffd090', 3.2, 4.5, 1.6); dyn.porchL.position.set(BD.x, 2.4, -4.75); por.add(dyn.porchL);
   dyn.porchGlow = glow(scene, [BD.x, 2.5, -4.75], '#ffd090', .5, .6);
@@ -347,20 +347,20 @@ function cameraPath() {
     { t: T(52) + .2, dur: .4, move: 'whip', pos: [.7, 1.6, 1.3], look: [-.8, 1.3, -2.4], fov: 50, creep: .1, drift: .004 },
     { t: T(56), dur: .9, pos: p0.cam.toArray(), look: p0.ph.toArray(), fov: 42, creep: .1, drift: .002 },
     // 9 PM: the knock; the door
-    { t: T(63) + .2, dur: .8, pos: [.5, 1.62, -.4], look: [-1.3, 1.25, -3.8], fov: 50, creep: .1, drift: .004 },
+    { t: T(63) + .2, dur: .8, pos: [-2.6, 1.62, -.2], look: [-1.0, 1.25, -3.8], fov: 50, creep: .1, drift: .004 },
     { t: T(68), dur: .9, pos: [-.85, 1.66, -2.25], look: [-1.5, 1.55, -4], fov: 46, creep: .1, drift: .002 },
     // through the peephole: HIM, soaking wet, under the porch light
     { t: T(71), dur: .5, pos: [BD.x + .02, 1.6, -4.04], look: [CP.x, 1.38, CP.z], fov: 78, creep: .05, drift: .001 },
     { t: T(73) + .1, dur: .8, pos: [BD.x + .02, 1.6, -4.04], look: [CP.x, 1.42, CP.z], fov: 60, creep: .08, drift: .001 },
     // "I'm the one who sent the messages": his face inside
-    { t: T(79) + .1, dur: .35, move: 'whip', pos: [-.35, 1.55, -2.55], look: [MDOOR.x, 1.42, MDOOR.z], fov: 44, creep: .12, drift: .002 },
+    { t: T(79) + .1, dur: .35, move: 'whip', pos: [-2.75, 1.55, -2.1], look: [MDOOR.x, 1.42, MDOOR.z], fov: 46, creep: .12, drift: .002 },
     // the phone: "He's lying."
-    { t: T(86) + .2, dur: .7, pos: p1.cam.toArray(), look: p1.ph.toArray(), fov: 42, creep: .1, drift: .002 },
+    { t: T(86) + .2, dur: .35, move: 'whip', pos: p1.cam.toArray(), look: p1.ph.toArray(), fov: 42, creep: .1, drift: .002 },
     // who do you trust? wide; the phone; the door
     { t: T(91) + .1, dur: .9, pos: [.9, 1.72, .4], look: [-1.0, 1.2, -3.6], fov: 52, creep: .08, drift: .003 },
-    { t: T(97), dur: .7, pos: [-1.05, 1.45, -2.75], look: [MSIDE.x - .36, 1.3, MSIDE.z - .2], fov: 18, creep: .1, drift: .002 },
-    { t: T(100), dur: .8, pos: [-2.55, 1.6, -.9], look: [BD.x, 1.15, -4], fov: 56, creep: .1, drift: .002 },
-    { t: TE(113) + 1.4, dur: 3.2, pos: [-2.25, 1.55, -1.7], look: [BD.x, 1.15, -4], fov: 50, creep: .05, drift: .001 },
+    { t: T(96) + .05, dur: .5, pos: p1.cam.toArray(), look: p1.ph.clone().add(V(0, .06, 0)).toArray(), fov: 40, creep: .1, drift: .002 },
+    { t: T(100) + .2, dur: .55, pos: [-1.1, 1.5, -.6], look: [-1.05, 1.25, -3.9], fov: 56, creep: .1, drift: .002 },
+    { t: TE(113) + 1.4, dur: 3.2, pos: [-1.1, 1.45, -.75], look: [-1.05, 1.25, -3.9], fov: 55, creep: .05, drift: .001 },
   ];
   for (let i = 1; i < keys.length; i++) if (keys[i].t <= keys[i - 1].t) throw new Error('camera keys out of order at ' + i);
   const cp = new CamPath(keys, { fps: FPS });
@@ -368,7 +368,7 @@ function cameraPath() {
   cp.kick(T(39), .5); cp.kick(T(98) + .3, .25);
   return cp;
 }
-const WHIPS = () => [T(31) + .3, T(39) + .25, T(46) + .1, T(52) + .2];
+const WHIPS = () => [T(31) + .3, T(39) + .25, T(46) + .1, T(52) + .2, T(86) + .2];
 
 // ---------------------------------------------------------------- SETUP
 export async function setup(ctx) {
@@ -465,7 +465,7 @@ export function frame(t, ctx) {
   man.show(); man.place(mp.x, 0, mp.z, cam, tint); man.draw(md);
   man.castFrom(where === 'street' ? V(mp.x + 10, 20, mp.z + 8) : V(LAMP.x, 1.3, LAMP.z));
   if (holdPhone) {
-    const P = POVof(mp).ph, buzz = [T(3) - .1, T(55), T(86) - .1].some(b => t > b && t < b + .8) ? .004 * Math.sin(t * 90) : 0;
+    const P = POVof(mp).ph, buzz = 0;
     const p = P.clone().add(V(buzz, 0, 0));
     dyn.phone.visible = true; dyn.phone.position.copy(p); dyn.phone.lookAt(cam.position);
     const n = t < T(3) ? 0 : t < T(55) ? 1 : t < T(89) ? 2 : 3, hi = t > A(28) && t < T(52) ? 1 : 0, clock = t < T(52) ? '11:52 PM' : '9:04 PM';
@@ -518,6 +518,6 @@ export function overlay(g, t, ctx) {
   drawCta(g, t, TE(51) + .05, Wd, H, 'Follow, it gets worse');
   const hiP = t > T(96) && t < T(98) + .2 ? 1 : t > T(106) && t < T(107) ? 1 : 0, hiD = t > T(98) + .2 && t < T(104) ? 1 : t > T(108) && t < TE(108) + .3 ? 1 : 0;
   drawPoll(g, t, T(91), T(109) - .1, Wd, H, 'Who do you trust?', { a: 'PHONE', b: 'DOOR', icons: ['phone', 'door'], colors: ['#3a7bd5', '#8a5a3a'], hi: [hiP, hiD], arrow: t > T(104) });
-  drawPart2(g, t, T(109), Wd, H, { text: 'PART 2 = YOUR CHOICE', sub: 'FOLLOW' });
+  drawPart2(g, t, T(109), Wd, H, { text: 'PART 2 = YOUR CHOICE', sub: 'FOLLOW', y: .19 });
   drawCaption(g, groups, t, Wd, H);
 }

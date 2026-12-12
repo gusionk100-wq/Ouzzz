@@ -68,6 +68,10 @@
    "type": "whoosh"
   },
   {
+   "t": 29.81,
+   "type": "whoosh"
+  },
+  {
    "t": 0.3,
    "type": "buzz",
    "dur": 0.9
