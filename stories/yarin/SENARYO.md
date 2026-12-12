@@ -17,7 +17,7 @@ Through the peephole… it's you. Soaking wet.
 Your phone buzzes: "He's lying."
 So who do you trust?
 The phone… or the one at the door?
-Comment PHONE or DOOR.
+Comment below: PHONE or DOOR?
 You decide what happens next.
 
 On screen: DOOR / PHONE poll from "So who do you trust?" (buttons light up as each is said), "COMMENT" on the comment line,
