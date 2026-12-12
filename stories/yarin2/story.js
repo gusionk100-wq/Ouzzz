@@ -361,9 +361,9 @@ function cameraPath() {
     // "In Part 1, you chose the phone": the chat
     { t: T(9) + .5, dur: .6, pos: p1.cam.toArray(), look: up(p1.ph), fov: 40, creep: .1, drift: .002 },
     // "So I didn't open the door": he backs away
-    { t: T(16) + .3, dur: .6, pos: [.9, 1.6, -.6], look: [-.9, 1.3, -3.3], fov: 50, creep: .1, drift: .003 },
+    { t: T(16) + .3, dur: .6, pos: [-2.5, 1.6, -.6], look: [-.75, 1.3, -2.75], fov: 52, creep: .1, drift: .003 },
     // "But he didn't stop knocking": the door jumps
-    { t: T(22) + .2, dur: .5, pos: [-1.1, 1.35, -2.5], look: [BD.x + .25, 1.15, -4], fov: 46, creep: .1, drift: .002 },
+    { t: T(22) + .2, dur: .5, pos: [-2.2, 1.35, -2.4], look: [BD.x + .2, 1.15, -4], fov: 46, creep: .1, drift: .002 },
     // "Then the door broke": wide
     { t: T(27) + .1, dur: .45, pos: [-2.6, 1.55, -.9], look: [-1.3, 1.2, -3.8], fov: 54, creep: .08, drift: .002 },
     // "He walked in, holding something": toward HIM
@@ -387,7 +387,7 @@ function cameraPath() {
     // "Why didn't he chase me?": his face in the rain
     { t: T(86) + .05, dur: .4, move: 'whip', pos: [Y1.x + .3, 1.5, Y1.z + 1.8], look: [Y1.x, 1.4, Y1.z], fov: 44, creep: .1, drift: .002 },
     // "Then my phone buzzed again: We must meet. NOW!!"
-    { t: T(91) + .3, dur: .5, pos: py.cam.toArray(), look: up(py.ph), fov: 40, creep: .1, drift: .002 },
+    { t: T(91) + .3, dur: .35, move: 'whip', pos: py.cam.toArray(), look: up(py.ph), fov: 40, creep: .1, drift: .002 },
     // "So what do I do?": wide, the house behind him; the phone; the rod
     { t: T(100) + .1, dur: .8, ...WIDE, creep: .08, drift: .003 },
     { t: T(105) + .05, dur: .45, pos: py.cam.toArray(), look: up(py.ph), fov: 40, creep: .1, drift: .002 },
@@ -401,7 +401,7 @@ function cameraPath() {
   cp.kick(TB(), .7); for (const k of FIGHT()) cp.kick(k, .35); cp.kick(TF() + .25, .45);
   return cp;
 }
-const WHIPS = () => [T(79) + .05, T(86) + .05];
+const WHIPS = () => [T(79) + .05, T(86) + .05, T(91) + .3];
 
 // ---------------------------------------------------------------- SETUP
 export async function setup(ctx) {

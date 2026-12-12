@@ -70,6 +70,10 @@
    "type": "whoosh"
   },
   {
+   "t": 28.51,
+   "type": "whoosh"
+  },
+  {
    "t": 0.12,
    "type": "knock",
    "g": 0.9
