@@ -61,6 +61,9 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   (any `drawCaption` option). `--stills` sheets keep the video's aspect.
 - **Thumbnails:** `node render.mjs <story> --nocap --stills=<t>` passes `&nocap=1`; a story that reads it (`NOCAP` in
   `ayna`) skips captions and labels. Full-size PNGs land in `out/stills/`; add the title with PIL (Inter Display Black).
+  SAFE ZONE: the channel's Shorts grid crops a 9:16 thumbnail and prints the view count over its bottom, so the bottom
+  ~20 % (below y ~1540 of 1920) is NOT seen: keep the title, the red band and every key element above it (the user
+  showed `dusunce`'s and `deniz`'s bands hidden). The top-right corner holds the menu dots: keep it free too.
 - `voice/*.wav` and `out/` are git-ignored. Keep the user's voice out of commits unless they ask.
 
 ## Stories
