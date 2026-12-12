@@ -37,6 +37,9 @@ He grabs my arm. "The messages aren't from tomorrow."
 Then the knocking starts again.
 Through the peephole… it's me.
 A third one. Smiling.
+One of them is lying.
+The one inside… or the one smiling outside?
+Comment INSIDE or OUTSIDE.
 
 ## Part 2 — if PHONE wins
 You chose the phone. So I didn't open the door.
@@ -49,6 +52,13 @@ My phone buzzes one last time.
 "Thanks for letting me in."
 It was never sent from tomorrow.
 It was sent from inside my room.
+Do I run for the door… or look under the bed?
+Comment RUN or LOOK.
+
+## Series rule (the user's plan): every part ends on a new viewer choice
+Each part: opens with "You chose …" (recap + hook), gives one payoff, ends on a two-way choice asked IN THE VOICE
+("Comment X or Y") with the matching poll overlay. Only the winning branch is ever made, so production stays linear.
+Plan to close the story by Part 4-5 with a final twist (no choice) before viewers tire of it.
 
 ## Posting
 Part 1, then 24 h of voting, then the winning Part 2 titled like "You chose DOOR… (Part 2)"; set Part 1's related video to Part 2.
