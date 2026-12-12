@@ -1,0 +1,182 @@
+{
+ "DUR": 51.86666666666667,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "wake"
+  },
+  {
+   "t": 4.9,
+   "type": "section",
+   "name": "school"
+  },
+  {
+   "t": 10.3,
+   "type": "section",
+   "name": "problem"
+  },
+  {
+   "t": 14.66,
+   "type": "section",
+   "name": "mom"
+  },
+  {
+   "t": 18.25,
+   "type": "section",
+   "name": "friend"
+  },
+  {
+   "t": 21.71,
+   "type": "section",
+   "name": "city"
+  },
+  {
+   "t": 29.94,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 34.55,
+   "type": "section",
+   "name": "run"
+  },
+  {
+   "t": 39.96,
+   "type": "section",
+   "name": "silence"
+  },
+  {
+   "t": 44.14,
+   "type": "section",
+   "name": "fourth"
+  },
+  {
+   "t": 49.67,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 0.26,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.35,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.8,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.11,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.7,
+   "type": "whoosh"
+  },
+  {
+   "t": 21.16,
+   "type": "whoosh"
+  },
+  {
+   "t": 29.39,
+   "type": "whoosh"
+  },
+  {
+   "t": 34,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.66,
+   "type": "whoosh"
+  },
+  {
+   "t": 50.97,
+   "type": "whoosh"
+  },
+  {
+   "t": 1.93,
+   "type": "murmur",
+   "dur": 2.9700000000000006,
+   "g": 0.5
+  },
+  {
+   "t": 12.07,
+   "type": "murmur",
+   "dur": 2.59,
+   "g": 0.7
+  },
+  {
+   "t": 23.03,
+   "type": "murmur",
+   "dur": 6.91,
+   "g": 1.2
+  },
+  {
+   "t": 23.64,
+   "type": "rise",
+   "dur": 3.91,
+   "g": 0.6
+  },
+  {
+   "t": 27.55,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 28.25,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 29.03,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 29.94,
+   "type": "murmur",
+   "dur": 4.609999999999996,
+   "g": 0.55
+  },
+  {
+   "t": 29.94,
+   "type": "ring",
+   "dur": 4.609999999999996,
+   "g": 0.5
+  },
+  {
+   "t": 34.55,
+   "type": "steps",
+   "dur": 2.5900000000000034
+  },
+  {
+   "t": 37.14,
+   "type": "birds",
+   "dur": 2.8200000000000003
+  },
+  {
+   "t": 44.14,
+   "type": "crickets",
+   "dur": 7.726666666666667
+  },
+  {
+   "t": 45.77,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 47.35,
+   "type": "heart",
+   "dur": 4.516666666666666
+  },
+  {
+   "t": 49.67,
+   "type": "whisper",
+   "dur": 1.3199999999999974,
+   "g": 1
+  }
+ ]
+}
