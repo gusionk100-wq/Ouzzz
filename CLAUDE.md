@@ -118,3 +118,9 @@ Ask nothing unless the script is unclear; the user said "gerisi sende".
   cutaways. The creature = a drawn canvas card (`Creature`: poses stand / glass / slap, tilt, mouth, wet) + eye glows.
   Lesson: a 9:16 frame is narrow (half-width ≈ 0.27 x distance at fov 50); "missing" characters were just out of frame.
   The script's last line "Then it started to laugh" was not in the voice: a `claugh` effect plays after the last word.
+- `dusunce` ("What if you could hear everyone's thoughts?", English, 51.9 s, a SEAMLESS LOOP: no button, the last word "So"
+  leads back into "What if"): BEDROOM (x 0), KITCHEN (x 100), CLASSROOM (x 200), STREET (x 300, `folk` cut-out crowd),
+  CABIN (x 400, `holedWall` window + a lurking head) and FOREST (x 420). Thoughts = `Bubble` sprites (alphaTest, layer 1);
+  the last one is typed word by word. Loop: the first camera key `CU()` is also the last whip key, a `loopEnd` state
+  (t < first content word or t > last word) restores the opening pose, `DUR` = last word end + .04, and `mix.py` renders
+  4 s past the end and adds that tail onto the start (no fade). New effects there: murmur, birds, crickets.
