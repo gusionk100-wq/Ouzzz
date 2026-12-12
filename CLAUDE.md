@@ -9,6 +9,31 @@ Usually just a voice file (mp3/wav, often ElevenLabs) and the script text. From 
 new `stories/<name>/` folder, sets, cast, camera, sound, full render, then send the mp4.
 Ask nothing unless the script is unclear; the user said "gerisi sende".
 
+## Standard for every video (the user asked for this as a standing rule, Dec 2026)
+
+Goal: a Short nobody skips, that also turns views into likes, comments and follows.
+
+1. **Script check BEFORE the voice is recorded** (send it back to the user): the first sentence opens a mystery that is only
+   answered at the end; every line answers the last one and opens a new question (question chain); no lists of examples
+   (the viewer predicts them and swipes: `dusunce` lost viewers at 8-30 s that way); a small turn every 5-7 s; 30-40 s;
+   the last line leads back into the first (loop). Mark weak lines and suggest replacements.
+2. **Voice:** ~3 words/s, pauses trimmed, check for repeated lines before rendering.
+3. **Picture:** the strongest, moving image in the first second; something changes every 1.5-2 s; no hard cuts (glides
+   and whips); a counter or stamp that points at the ending ("NIGHT 4"); a sound effect on every turn; word captions.
+4. **Engagement overlays** from `engine/src/engage.js` (import into the story's overlay):
+   - `drawBadge(g, W, H, 'WHAT IF #n')` on every frame: the series badge (keep a running number per series).
+   - `drawCta(g, t, t0, W, H, text)` at ~70 % of the video, at peak curiosity, 1.8 s (e.g. "if you'd turn it off",
+     "Follow, night 5 is worse").
+   - `drawPoll(g, t, t0, t1, W, H, 'Would you want this power?')` near the end: a two-sided question that makes people
+     comment. In a loop video it ends >= .3 s before `DUR` so the last frame still equals the first.
+   - Rotation: about 1 video in 3 ends on a cliffhanger with `drawPart2(g, t, t0, W, H)` instead of looping (followers);
+     the others loop (reach).
+5. **Delivery:** the mp4, then a thumbnail (one moment, one face, 4-5 words, hides the payoff) and 3-5 titles that hide
+   the payoff and ask a question, plus a pinned-comment question for the user to post.
+6. **Measure:** ask the user for the retention graph and the views / likes / follows of each video; targets: >70 %
+   "viewed vs swiped", >90 % average view, likes 3-5 % of views, 2-5 follows per 1000 views. Fix the line where the
+   graph drops in the next script.
+
 ## Workflow notes learned in cloud sessions
 
 - **Chrome:** `engine/chrome.mjs` finds Playwright's Chromium under `/opt/pw-browsers/` by itself; `render.mjs` / `faces.mjs`
