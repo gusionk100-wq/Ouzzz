@@ -41,19 +41,27 @@ One of them is lying.
 The one inside… or the one smiling outside?
 Comment INSIDE or OUTSIDE.
 
-## Part 2 — if PHONE wins
-You chose the phone. So I didn't open the door.
-He knocks for an hour. Then he begs. Then… silence.
-The phone buzzes: "Good. Now go to bed."
-Why does it want me in bed?
-At 3 AM, I wake up. The front door is wide open.
-Wet footprints lead from the door… to my bed.
-My phone buzzes one last time.
+## Part 2 — if PHONE wins (FINAL, Dec 12 2026: PHONE led 8-0 after 3 h)
+Part 1 numbers: 90 % average view, 56-57.5 % viewed vs swiped (rising), ~1000 views in 3 h. The weak spot is the first
+second, so Part 2 opens on motion + danger, the first line is short, and a big on-screen line explains it with the sound off.
+
+You chose the phone. That was a mistake.
+I didn't open the door. He knocked until midnight… then stopped.
+My phone buzzed: "Good. Now go to sleep."
+Why would it want me asleep?
+At 3 AM, a sound woke me. The front door was wide open.
+Wet footprints. From the door… to my bed.
+Then my phone buzzed one last time:
 "Thanks for letting me in."
-It was never sent from tomorrow.
-It was sent from inside my room.
-Do I run for the door… or look under the bed?
-Comment RUN or LOOK.
+The messages were never from tomorrow.
+They came from under my bed.
+So do I run… or do I look?
+Comment below: RUN or LOOK.
+You decide what happens next.
+
+First frame: the phone screen flashing red "YOU CHOSE 📱", the door shaking under the knocks (no talking face).
+Stamps: MIDNIGHT, 3:00 AM. New set: BEDROOM (reuse dusunce's bedroom style inside the yarin HOUSE, same LOOK).
+Poll RUN / LOOK, badge "WHAT IF #4 · PART 2", CTA "Follow, Part 3 is decided by you" at ~70 %.
 
 ## Series rule (the user's plan): every part ends on a new viewer choice
 Each part: opens with "You chose …" (recap + hook), gives one payoff, ends on a two-way choice asked IN THE VOICE
