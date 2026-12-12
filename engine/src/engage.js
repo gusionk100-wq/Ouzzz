@@ -41,9 +41,19 @@ export function drawCta(g, t, t0, W, H, text, { dur = 1.8, y = .25, heart: withH
   g.fillStyle = '#14101c'; g.textBaseline = 'middle'; g.fillText(text, x0 + hw, 3 * s); g.restore();
 }
 
+// Small white icons for poll buttons: icons: ['door', 'phone'] (others: 'yes', 'no').
+const ICON = {
+  door(g, x, y, r, s) { g.save(); g.translate(x, y); g.fillStyle = '#fff'; g.fillRect(-r * .55, -r, r * 1.1, r * 2); g.fillStyle = 'rgba(0,0,0,.35)';
+    g.fillRect(-r * .38, -r * .8, r * .76, r * .6); g.fillRect(-r * .38, -r * .05, r * .76, r * .75); g.fillStyle = '#14101c'; g.beginPath(); g.arc(r * .32, r * .1, r * .1, 0, 7); g.fill(); g.restore(); },
+  phone(g, x, y, r, s) { g.save(); g.translate(x, y); pill(g, -r * .55, -r, r * 1.1, r * 2, r * .22); g.fillStyle = '#fff'; g.fill(); g.fillStyle = 'rgba(0,0,0,.35)';
+    g.fillRect(-r * .4, -r * .78, r * .8, r * 1.35); g.fillStyle = '#14101c'; g.beginPath(); g.arc(0, r * .78, r * .1, 0, 7); g.fill(); g.restore(); },
+  yes(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .6, y); g.lineTo(x - r * .1, y + r * .5); g.lineTo(x + r * .7, y - r * .6); g.stroke(); g.restore(); },
+  no(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .55, y - r * .55); g.lineTo(x + r * .55, y + r * .55); g.moveTo(x + r * .55, y - r * .55); g.lineTo(x - r * .55, y + r * .55); g.stroke(); g.restore(); },
+};
+
 // The comment question: a card with two answers, shown from t0 to t1. In a LOOP video end it >= .3 s before DUR
 // so the last frame still equals the first. e.g. drawPoll(g, t, a, b, W, H, 'Would you want this power?').
-export function drawPoll(g, t, t0, t1, W, H, question, { a = 'YES', b = 'NO', y = .2 } = {}) {
+export function drawPoll(g, t, t0, t1, W, H, question, { a = 'YES', b = 'NO', y = .2, icons = null, colors = ['#2ecc71', '#ff4757'] } = {}) {
   if (t < t0 || t > t1) return;
   const s = k(W, H), al = clamp((t - t0) * 6) * clamp((t1 - t) * 6), sc = pop(clamp((t - t0) * 3.5));
   g.save(); g.globalAlpha = al; g.translate(W / 2, H * y); g.scale(sc, sc);
@@ -54,11 +64,13 @@ export function drawPoll(g, t, t0, t1, W, H, question, { a = 'YES', b = 'NO', y 
   while (g.measureText(question).width > cw - 80 * s && fs > 30) { fs -= 2; g.font = `900 ${fs * s}px ${FONT}`; }
   g.fillText(question, 0, -ch / 2 + 80 * s);
   const bw = 360 * s, bh = 100 * s, by = ch / 2 - bh - 34 * s;
-  [[a, '#2ecc71', -bw / 2 - 25 * s], [b, '#ff4757', bw / 2 + 25 * s]].forEach(([txt, col, cx], i) => {
+  [[a, colors[0], -bw / 2 - 25 * s], [b, colors[1], bw / 2 + 25 * s]].forEach(([txt, col, cx], i) => {
     const wob = 1 + .04 * Math.sin((t - t0) * 7 + i * 2);
     g.save(); g.translate(cx, by + bh / 2); g.scale(wob, wob);
     pill(g, -bw / 2, -bh / 2, bw, bh, bh / 2); g.fillStyle = col; g.fill(); g.lineWidth = 6 * s; g.strokeStyle = '#14101c'; g.stroke();
-    g.fillStyle = '#fff'; g.font = `900 ${50 * s}px ${FONT}`; g.fillText(txt, 0, 3 * s); g.restore();
+    const ic = icons && ICON[icons[i]]; g.fillStyle = '#fff'; g.font = `900 ${50 * s}px ${FONT}`;
+    if (ic) { const tw = g.measureText(txt).width; ic(g, -tw / 2 - 12 * s, 0, 34 * s, s); g.fillStyle = '#fff'; g.fillText(txt, 26 * s, 3 * s); } else g.fillText(txt, 0, 3 * s);
+    g.restore();
   });
   g.font = `900 ${40 * s}px ${FONT}`; g.fillStyle = '#ffffff'; g.lineWidth = 7 * s; g.strokeStyle = '#14101c';
   g.strokeText('COMMENT BELOW', 0, ch / 2 + 44 * s); g.fillText('COMMENT BELOW', 0, ch / 2 + 44 * s);
