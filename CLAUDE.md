@@ -152,3 +152,11 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   the last one is typed word by word. Loop: the first camera key `CU()` is also the last whip key, a `loopEnd` state
   (t < first content word or t > last word) restores the opening pose, `DUR` = last word end + .04, and `mix.py` renders
   4 s past the end and adds that tail onto the start (no fade). New effects there: murmur, birds, crickets.
+- `yarin` (English, What If #4 Part 1, 40.4 s, viewers vote PHONE/DOOR) and `yarin2` (Part 2, PHONE won, 41.6 s, vote MEET/CHECK):
+  the HOUSE copied verbatim from kayip/yarin (front door BD, porch, rain on layer 1); Part 2 adds the yard outside the door
+  (a siding facade = `holedWall` rotated PI at z -4.08 so the house front exists from outside, fence, trees, a lamp), the
+  door breaking inward (`backOut` swing + ballistic splinters) and a "rod" prop (shaft + lens + glow + SpotLight + additive
+  beam cone, held by an `Arm3D` via `setRod(t, grip, aim)`). A close-up of a moving prop: after `cp.apply`, blend the
+  camera's aim onto the prop (`cam.lookAt`). A fallen card: rotate `mesh.rotation.z` about the soles (y lift .2) and fall
+  TOWARD the camera's frame, not out of it. Chase through a doorway: keep the camera's x inside the hole for the whole glide.
+  New `engage.js` poll icon `rod`; `mix.py` effect `hum`. Part 1 numbers: 90 % average view, 56-57.5 % viewed vs swiped.
