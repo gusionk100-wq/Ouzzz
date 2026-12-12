@@ -58,7 +58,9 @@ Comment RUN or LOOK.
 ## Series rule (the user's plan): every part ends on a new viewer choice
 Each part: opens with "You chose …" (recap + hook), gives one payoff, ends on a two-way choice asked IN THE VOICE
 ("Comment X or Y") with the matching poll overlay. Only the winning branch is ever made, so production stays linear.
-Plan to close the story by Part 4-5 with a final twist (no choice) before viewers tire of it.
+No fixed end (the user, Dec 12, 2026): the story keeps growing as long as the parts get watched; new parts are added on
+top. Keep the big questions open across parts (who sends the messages? how many copies are there? what happens at 8:14
+tomorrow?) and answer only a small one per part, so there is always room for more. End only when the numbers drop.
 
 ## Posting
 Part 1, then 24 h of voting, then the winning Part 2 titled like "You chose DOOR… (Part 2)"; set Part 1's related video to Part 2.
