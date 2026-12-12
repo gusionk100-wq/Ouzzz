@@ -1,0 +1,575 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.0,
+   "end": 0.3
+  },
+  {
+   "word": "if",
+   "start": 0.3,
+   "end": 0.41
+  },
+  {
+   "word": "your",
+   "start": 0.41,
+   "end": 0.52
+  },
+  {
+   "word": "phone",
+   "start": 0.52,
+   "end": 0.98
+  },
+  {
+   "word": "buzzed…",
+   "start": 0.98,
+   "end": 1.53
+  },
+  {
+   "word": "and",
+   "start": 1.85,
+   "end": 1.97
+  },
+  {
+   "word": "the",
+   "start": 1.97,
+   "end": 2.03
+  },
+  {
+   "word": "message",
+   "start": 2.03,
+   "end": 2.47
+  },
+  {
+   "word": "was",
+   "start": 2.47,
+   "end": 2.65
+  },
+  {
+   "word": "from",
+   "start": 2.65,
+   "end": 2.86
+  },
+  {
+   "word": "you,",
+   "start": 2.86,
+   "end": 3.24
+  },
+  {
+   "word": "sent",
+   "start": 3.57,
+   "end": 3.88
+  },
+  {
+   "word": "tomorrow?",
+   "start": 3.88,
+   "end": 4.45
+  },
+  {
+   "word": "It",
+   "start": 5.05,
+   "end": 5.17
+  },
+  {
+   "word": "says:",
+   "start": 5.17,
+   "end": 5.69
+  },
+  {
+   "word": "\"Don't",
+   "start": 5.97,
+   "end": 6.29
+  },
+  {
+   "word": "take",
+   "start": 6.29,
+   "end": 6.59
+  },
+  {
+   "word": "the",
+   "start": 6.59,
+   "end": 6.69
+  },
+  {
+   "word": "bus.\"",
+   "start": 6.69,
+   "end": 7.37
+  },
+  {
+   "word": "You",
+   "start": 7.72,
+   "end": 7.9
+  },
+  {
+   "word": "laugh.",
+   "start": 7.9,
+   "end": 8.42
+  },
+  {
+   "word": "Until",
+   "start": 8.9,
+   "end": 9.23
+  },
+  {
+   "word": "you",
+   "start": 9.23,
+   "end": 9.38
+  },
+  {
+   "word": "see",
+   "start": 9.38,
+   "end": 9.64
+  },
+  {
+   "word": "when",
+   "start": 9.64,
+   "end": 9.79
+  },
+  {
+   "word": "it",
+   "start": 9.79,
+   "end": 9.85
+  },
+  {
+   "word": "was",
+   "start": 9.85,
+   "end": 9.99
+  },
+  {
+   "word": "sent.",
+   "start": 9.99,
+   "end": 10.53
+  },
+  {
+   "word": "8:14",
+   "start": 11.0,
+   "end": 11.74
+  },
+  {
+   "word": "AM.",
+   "start": 11.74,
+   "end": 12.29
+  },
+  {
+   "word": "Tomorrow.",
+   "start": 12.61,
+   "end": 13.19
+  },
+  {
+   "word": "So",
+   "start": 13.86,
+   "end": 14.03
+  },
+  {
+   "word": "the",
+   "start": 14.03,
+   "end": 14.11
+  },
+  {
+   "word": "next",
+   "start": 14.11,
+   "end": 14.36
+  },
+  {
+   "word": "morning,",
+   "start": 14.36,
+   "end": 14.86
+  },
+  {
+   "word": "you",
+   "start": 14.95,
+   "end": 15.13
+  },
+  {
+   "word": "walk.",
+   "start": 15.13,
+   "end": 15.63
+  },
+  {
+   "word": "At",
+   "start": 16.05,
+   "end": 16.26
+  },
+  {
+   "word": "8:14,",
+   "start": 16.26,
+   "end": 17.2
+  },
+  {
+   "word": "sirens.",
+   "start": 17.43,
+   "end": 18.19
+  },
+  {
+   "word": "The",
+   "start": 19.33,
+   "end": 19.42
+  },
+  {
+   "word": "bus",
+   "start": 19.42,
+   "end": 19.76
+  },
+  {
+   "word": "never",
+   "start": 19.76,
+   "end": 20.14
+  },
+  {
+   "word": "reaches",
+   "start": 20.14,
+   "end": 20.5
+  },
+  {
+   "word": "the",
+   "start": 20.5,
+   "end": 20.57
+  },
+  {
+   "word": "bridge.",
+   "start": 20.57,
+   "end": 21.09
+  },
+  {
+   "word": "You",
+   "start": 21.59,
+   "end": 21.73
+  },
+  {
+   "word": "just",
+   "start": 21.73,
+   "end": 21.97
+  },
+  {
+   "word": "saved",
+   "start": 21.97,
+   "end": 22.22
+  },
+  {
+   "word": "your",
+   "start": 22.22,
+   "end": 22.42
+  },
+  {
+   "word": "own",
+   "start": 22.42,
+   "end": 22.56
+  },
+  {
+   "word": "life.",
+   "start": 22.56,
+   "end": 22.98
+  },
+  {
+   "word": "That",
+   "start": 23.58,
+   "end": 23.79
+  },
+  {
+   "word": "night,",
+   "start": 23.79,
+   "end": 24.17
+  },
+  {
+   "word": "a",
+   "start": 24.38,
+   "end": 24.44
+  },
+  {
+   "word": "second",
+   "start": 24.44,
+   "end": 24.85
+  },
+  {
+   "word": "message:",
+   "start": 24.85,
+   "end": 25.29
+  },
+  {
+   "word": "\"Don't",
+   "start": 25.56,
+   "end": 25.85
+  },
+  {
+   "word": "open",
+   "start": 25.85,
+   "end": 26.15
+  },
+  {
+   "word": "the",
+   "start": 26.15,
+   "end": 26.26
+  },
+  {
+   "word": "door",
+   "start": 26.26,
+   "end": 26.56
+  },
+  {
+   "word": "for",
+   "start": 26.56,
+   "end": 26.74
+  },
+  {
+   "word": "me.\"",
+   "start": 26.74,
+   "end": 27.11
+  },
+  {
+   "word": "At",
+   "start": 27.38,
+   "end": 27.54
+  },
+  {
+   "word": "9",
+   "start": 27.54,
+   "end": 27.86
+  },
+  {
+   "word": "PM,",
+   "start": 27.86,
+   "end": 28.41
+  },
+  {
+   "word": "someone",
+   "start": 28.47,
+   "end": 28.86
+  },
+  {
+   "word": "knocks.",
+   "start": 28.86,
+   "end": 29.34
+  },
+  {
+   "word": "Through",
+   "start": 29.77,
+   "end": 30.0
+  },
+  {
+   "word": "the",
+   "start": 30.0,
+   "end": 30.1
+  },
+  {
+   "word": "peephole…",
+   "start": 30.1,
+   "end": 30.66
+  },
+  {
+   "word": "it's",
+   "start": 31.09,
+   "end": 31.27
+  },
+  {
+   "word": "you.",
+   "start": 31.27,
+   "end": 31.67
+  },
+  {
+   "word": "Soaking",
+   "start": 32.0,
+   "end": 32.67
+  },
+  {
+   "word": "wet.",
+   "start": 32.67,
+   "end": 33.05
+  },
+  {
+   "word": "\"Please.",
+   "start": 33.27,
+   "end": 33.88
+  },
+  {
+   "word": "Let",
+   "start": 34.28,
+   "end": 34.45
+  },
+  {
+   "word": "me",
+   "start": 34.45,
+   "end": 34.65
+  },
+  {
+   "word": "in.",
+   "start": 34.65,
+   "end": 34.9
+  },
+  {
+   "word": "I'm",
+   "start": 35.46,
+   "end": 35.66
+  },
+  {
+   "word": "the",
+   "start": 35.66,
+   "end": 35.72
+  },
+  {
+   "word": "one",
+   "start": 35.72,
+   "end": 35.97
+  },
+  {
+   "word": "who",
+   "start": 35.97,
+   "end": 36.06
+  },
+  {
+   "word": "sent",
+   "start": 36.06,
+   "end": 36.3
+  },
+  {
+   "word": "the",
+   "start": 36.3,
+   "end": 36.37
+  },
+  {
+   "word": "messages.\"",
+   "start": 36.37,
+   "end": 37.15
+  },
+  {
+   "word": "Your",
+   "start": 37.4,
+   "end": 37.55
+  },
+  {
+   "word": "phone",
+   "start": 37.55,
+   "end": 37.9
+  },
+  {
+   "word": "buzzes:",
+   "start": 37.9,
+   "end": 38.37
+  },
+  {
+   "word": "\"He's",
+   "start": 38.59,
+   "end": 38.82
+  },
+  {
+   "word": "lying.\"",
+   "start": 38.82,
+   "end": 39.22
+  },
+  {
+   "word": "So",
+   "start": 39.73,
+   "end": 40.0
+  },
+  {
+   "word": "who",
+   "start": 40.0,
+   "end": 40.16
+  },
+  {
+   "word": "do",
+   "start": 40.16,
+   "end": 40.22
+  },
+  {
+   "word": "you",
+   "start": 40.22,
+   "end": 40.34
+  },
+  {
+   "word": "trust?",
+   "start": 40.34,
+   "end": 40.96
+  },
+  {
+   "word": "The",
+   "start": 41.3,
+   "end": 41.4
+  },
+  {
+   "word": "phone…",
+   "start": 41.4,
+   "end": 41.98
+  },
+  {
+   "word": "or",
+   "start": 42.28,
+   "end": 42.42
+  },
+  {
+   "word": "the",
+   "start": 42.42,
+   "end": 42.49
+  },
+  {
+   "word": "one",
+   "start": 42.49,
+   "end": 42.69
+  },
+  {
+   "word": "at",
+   "start": 42.69,
+   "end": 42.77
+  },
+  {
+   "word": "the",
+   "start": 42.77,
+   "end": 42.86
+  },
+  {
+   "word": "door?",
+   "start": 42.86,
+   "end": 43.3
+  },
+  {
+   "word": "Comment",
+   "start": 43.66,
+   "end": 44.12
+  },
+  {
+   "word": "below:",
+   "start": 44.12,
+   "end": 44.64
+  },
+  {
+   "word": "PHONE",
+   "start": 44.84,
+   "end": 45.32
+  },
+  {
+   "word": "or",
+   "start": 45.32,
+   "end": 45.54
+  },
+  {
+   "word": "DOOR?",
+   "start": 45.54,
+   "end": 46.03
+  },
+  {
+   "word": "You",
+   "start": 46.42,
+   "end": 46.62
+  },
+  {
+   "word": "decide",
+   "start": 46.62,
+   "end": 47.04
+  },
+  {
+   "word": "what",
+   "start": 47.04,
+   "end": 47.16
+  },
+  {
+   "word": "happens",
+   "start": 47.16,
+   "end": 47.54
+  },
+  {
+   "word": "next.",
+   "start": 47.54,
+   "end": 48.11
+  }
+ ],
+ "duration": 48.118
+}

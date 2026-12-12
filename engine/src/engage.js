@@ -53,7 +53,7 @@ const ICON = {
 
 // The comment question: a card with two answers, shown from t0 to t1. In a LOOP video end it >= .3 s before DUR
 // so the last frame still equals the first. e.g. drawPoll(g, t, a, b, W, H, 'Would you want this power?').
-export function drawPoll(g, t, t0, t1, W, H, question, { a = 'YES', b = 'NO', y = .2, icons = null, colors = ['#2ecc71', '#ff4757'] } = {}) {
+export function drawPoll(g, t, t0, t1, W, H, question, { a = 'YES', b = 'NO', y = .2, icons = null, colors = ['#2ecc71', '#ff4757'], hi = [0, 0], arrow = false } = {}) {
   if (t < t0 || t > t1) return;
   const s = k(W, H), al = clamp((t - t0) * 6) * clamp((t1 - t) * 6), sc = pop(clamp((t - t0) * 3.5));
   g.save(); g.globalAlpha = al; g.translate(W / 2, H * y); g.scale(sc, sc);
@@ -65,8 +65,9 @@ export function drawPoll(g, t, t0, t1, W, H, question, { a = 'YES', b = 'NO', y 
   g.fillText(question, 0, -ch / 2 + 80 * s);
   const bw = 360 * s, bh = 100 * s, by = ch / 2 - bh - 34 * s;
   [[a, colors[0], -bw / 2 - 25 * s], [b, colors[1], bw / 2 + 25 * s]].forEach(([txt, col, cx], i) => {
-    const wob = 1 + .04 * Math.sin((t - t0) * 7 + i * 2);
+    const wob = (1 + .04 * Math.sin((t - t0) * 7 + i * 2)) * (1 + .14 * hi[i]);
     g.save(); g.translate(cx, by + bh / 2); g.scale(wob, wob);
+    if (hi[i] > 0) { g.save(); g.shadowColor = '#ffffff'; g.shadowBlur = 40 * s * hi[i]; pill(g, -bw / 2, -bh / 2, bw, bh, bh / 2); g.fillStyle = col; g.fill(); g.restore(); }
     pill(g, -bw / 2, -bh / 2, bw, bh, bh / 2); g.fillStyle = col; g.fill(); g.lineWidth = 6 * s; g.strokeStyle = '#14101c'; g.stroke();
     const ic = icons && ICON[icons[i]]; g.fillStyle = '#fff'; g.font = `900 ${50 * s}px ${FONT}`;
     if (ic) { const tw = g.measureText(txt).width; ic(g, -tw / 2 - 12 * s, 0, 34 * s, s); g.fillStyle = '#fff'; g.fillText(txt, 26 * s, 3 * s); } else g.fillText(txt, 0, 3 * s);
@@ -74,11 +75,13 @@ export function drawPoll(g, t, t0, t1, W, H, question, { a = 'YES', b = 'NO', y 
   });
   g.font = `900 ${40 * s}px ${FONT}`; g.fillStyle = '#ffffff'; g.lineWidth = 7 * s; g.strokeStyle = '#14101c';
   g.strokeText('COMMENT BELOW', 0, ch / 2 + 44 * s); g.fillText('COMMENT BELOW', 0, ch / 2 + 44 * s);
+  if (arrow) { const ay = ch / 2 + 110 * s + 16 * s * Math.sin(t * 9);   // a bouncing arrow down to the comments
+    g.beginPath(); g.moveTo(-50 * s, ay - 34 * s); g.lineTo(50 * s, ay - 34 * s); g.lineTo(0, ay + 34 * s); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 6 * s; g.stroke(); }
   g.restore();
 }
 
 // The Part-2 ending (for the follower videos, not the loops): a big card from t0 to the end.
-export function drawPart2(g, t, t0, W, H, { text = 'FOLLOW FOR PART 2', y = .3 } = {}) {
+export function drawPart2(g, t, t0, W, H, { text = 'FOLLOW FOR PART 2', y = .3, sub = null } = {}) {
   if (t < t0) return;
   const s = k(W, H), u = t - t0, sc = pop(clamp(u * 3));
   g.save(); g.globalAlpha = clamp(u * 6); g.translate(W / 2, H * y); g.scale(sc, sc);
@@ -87,5 +90,7 @@ export function drawPart2(g, t, t0, W, H, { text = 'FOLLOW FOR PART 2', y = .3 }
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, 4 * s);
   const ay = ph / 2 + 90 * s + 14 * s * Math.sin(u * 8);                // a bouncing arrow toward the follow button
   g.beginPath(); g.moveTo(-55 * s, ay - 40 * s); g.lineTo(55 * s, ay - 40 * s); g.lineTo(0, ay + 40 * s); g.closePath();
-  g.fillStyle = '#fff'; g.fill(); g.lineWidth = 6 * s; g.stroke(); g.restore();
+  g.fillStyle = '#fff'; g.fill(); g.lineWidth = 6 * s; g.stroke();
+  if (sub) { g.font = `900 ${54 * s}px ${FONT}`; g.lineWidth = 10 * s; g.strokeStyle = '#14101c'; g.strokeText(sub, 0, ay + 90 * s); g.fillStyle = '#fff'; g.fillText(sub, 0, ay + 90 * s); }
+  g.restore();
 }

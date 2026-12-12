@@ -1,0 +1,155 @@
+{
+ "DUR": 40.4,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 6.77,
+   "type": "section",
+   "name": "tomorrow"
+  },
+  {
+   "t": 10.42,
+   "type": "section",
+   "name": "street"
+  },
+  {
+   "t": 13.35,
+   "type": "section",
+   "name": "crash"
+  },
+  {
+   "t": 18.26,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 21.4,
+   "type": "section",
+   "name": "knock"
+  },
+  {
+   "t": 23.43,
+   "type": "section",
+   "name": "peep"
+  },
+  {
+   "t": 29.86,
+   "type": "section",
+   "name": "lying"
+  },
+  {
+   "t": 31.93,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 37.37,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 10.47,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.35,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.65,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.21,
+   "type": "whoosh"
+  },
+  {
+   "t": 0.3,
+   "type": "buzz",
+   "dur": 0.9
+  },
+  {
+   "t": 8.38,
+   "type": "boom",
+   "g": 0.4
+  },
+  {
+   "t": 10.72,
+   "type": "birds",
+   "dur": 2.9299999999999997
+  },
+  {
+   "t": 10.67,
+   "type": "engine",
+   "dur": 5.5,
+   "g": 1.4
+  },
+  {
+   "t": 12.36,
+   "type": "siren",
+   "dur": 5.900000000000002,
+   "g": 1.6
+  },
+  {
+   "t": 13.55,
+   "type": "crash"
+  },
+  {
+   "t": 18.46,
+   "type": "rain",
+   "dur": 22.139999999999997
+  },
+  {
+   "t": 18.91,
+   "type": "buzz",
+   "dur": 0.9
+  },
+  {
+   "t": 22.4,
+   "type": "knock"
+  },
+  {
+   "t": 22.7,
+   "type": "knock"
+  },
+  {
+   "t": 23,
+   "type": "knock"
+  },
+  {
+   "t": 23.69,
+   "type": "heart",
+   "dur": 8.239999999999998
+  },
+  {
+   "t": 29.76,
+   "type": "buzz",
+   "dur": 0.9
+  },
+  {
+   "t": 30.94,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 34.13,
+   "type": "knock",
+   "g": 0.7
+  },
+  {
+   "t": 35.11,
+   "type": "rise",
+   "dur": 2.259999999999998,
+   "g": 0.6
+  },
+  {
+   "t": 37.37,
+   "type": "boom",
+   "g": 0.7
+  }
+ ]
+}
