@@ -41,27 +41,31 @@ One of them is lying.
 The one inside… or the one smiling outside?
 Comment INSIDE or OUTSIDE.
 
-## Part 2 — if PHONE wins (FINAL, Dec 12 2026: PHONE led 8-0 after 3 h)
-Part 1 numbers: 90 % average view, 56-57.5 % viewed vs swiped (rising), ~1000 views in 3 h. The weak spot is the first
-second, so Part 2 opens on motion + danger, the first line is short, and a big on-screen line explains it with the sound off.
+## Part 2 — PHONE won (8-0); the user's own plot, Dec 12 2026 (replaces the earlier PHONE draft)
+Plot: the copy keeps knocking, breaks the door, comes in holding a rod with a light on the tip (it secretly ERASES MEMORY:
+never say or show this, the viewer must not know what it does). A message: get away from him. They fight, the man wins,
+takes the rod and runs. A new message: "We must meet. NOW!!" Choice: MEET or CHECK (what the rod does).
 
-You chose the phone. That was a mistake.
-I didn't open the door. He knocked until midnight… then stopped.
-My phone buzzed: "Good. Now go to sleep."
-Why would it want me asleep?
-At 3 AM, a sound woke me. The front door was wide open.
-Wet footprints. From the door… to my bed.
-Then my phone buzzed one last time:
-"Thanks for letting me in."
-The messages were never from tomorrow.
-They came from under my bed.
-So do I run… or do I look?
-Comment below: RUN or LOOK.
+What if you were the one controlling this story?
+In Part 1, you chose the phone. So I didn't open the door.
+But he didn't stop knocking.
+Then the door broke.
+He walked in, holding something. A metal rod… with some kind of flashlight on the tip.
+My phone buzzed: "Get away from him. NOW."
+He pointed it at my head. I grabbed it.
+We fought.
+Somehow… I won.
+I took the rod and ran out into the rain.
+He didn't chase me. He just smiled.
+Why didn't he chase me?
+Then my phone buzzed again: "We must meet. NOW!!"
+So what do I do?
+Meet whoever's texting me… or find out what this thing does?
+Comment below: MEET or CHECK.
 You decide what happens next.
 
-First frame: the phone screen flashing red "YOU CHOSE 📱", the door shaking under the knocks (no talking face).
-Stamps: MIDNIGHT, 3:00 AM. New set: BEDROOM (reuse dusunce's bedroom style inside the yarin HOUSE, same LOOK).
-Poll RUN / LOOK, badge "WHAT IF #4 · PART 2", CTA "Follow, Part 3 is decided by you" at ~70 %.
+On screen: "▼ WATCH PART 1" + arrow to the related-video link in the first 3 s; badge "WHAT IF #4 · PART 2";
+CTA at ~70 %; poll MEET / CHECK. The user sets Part 1 as Part 2's related video (and the other way round).
 
 ## Series rule (the user's plan): every part ends on a new viewer choice
 Each part: opens with "You chose …" (recap + hook), gives one payoff, ends on a two-way choice asked IN THE VOICE
