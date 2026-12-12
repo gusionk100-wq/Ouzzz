@@ -227,9 +227,16 @@ function buildCabin(scene) {
   // outside the window: dark trees, ground, a sky plane
   const og = new THREE.Group(); g.add(og);
   { const gr = new THREE.Mesh(new THREE.PlaneGeometry(30, 20), flat('#1a2a1a')); gr.rotation.x = -Math.PI / 2; gr.position.set(CX, 0, -12); og.add(gr); }
-  dyn.cabSky = plane(30, 14, new THREE.MeshBasicMaterial({ color: '#101a34', fog: false }), CX, 5, -16, 0, og);
+  og.visible = false;                       // the 3D yard read as broken blocks through the small window: a drawn backdrop instead
+  { const c = document.createElement('canvas'); c.width = 512; c.height = 400; const x2 = c.getContext('2d');
+    x2.fillStyle = '#fff'; x2.fillRect(0, 0, 512, 400);
+    const R2 = rng(9); x2.fillStyle = '#2a3a30';
+    for (let k = 0; k < 22; k++) { const tx0 = R2() * 540 - 14, w = 40 + R2() * 50, top = 70 + R2() * 120; x2.beginPath(); x2.moveTo(tx0, top); x2.lineTo(tx0 + w / 2, 400); x2.lineTo(tx0 - w / 2, 400); x2.fill(); }
+    x2.fillStyle = '#1c2a22'; x2.fillRect(0, 330, 512, 70);
+    dyn.cabSky = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.03), new THREE.MeshBasicMaterial({ map: tx(c), color: '#101a34', fog: false }));
+    dyn.cabSky.position.set(WIN.x, WIN.y + .1, -2.7); g.add(dyn.cabSky); }
   const R = rng(5);
-  for (let k = 0; k < 26; k++) { const x = CX + (R() - .5) * 14, z = -3.2 - R() * 10, h = 3 + R() * 3; cyl(.08, .12, h * .4, flat('#2a1a14'), x, h * .2, z, og, 8);
+  for (let k = 0; k < 26; k++) { const x = CX + (R() - .5) * 14, z = -6 - R() * 10, h = 3 + R() * 3; cyl(.08, .12, h * .4, flat('#2a1a14'), x, h * .2, z, og, 8);
     const c = new THREE.Mesh(new THREE.ConeGeometry(.9 + R() * .5, h, 10), flat('#1e3a26')); c.position.set(x, h * .4 + h / 2 - .2, z); og.add(c); }
   // whoever is outside: a dark head just above the sill, two faint eyes
   dyn.lurk = new THREE.Group(); g.add(dyn.lurk);
@@ -319,7 +326,7 @@ function cameraPath() {
     { t: T(111) + .1, dur: 1.0, pos: [FX + 5, 3.2, 8], look: [FX, 1.3, -5], fov: 54, creep: .05, drift: .003 },
     { t: T(119), dur: 2.0, pos: [FX + 7, 15, 15], look: [FX, 0, -5], fov: 60, creep: .04, drift: .002 },
     // inside: finally silence; three days pass at the window
-    { t: T(120) + .3, dur: .45, move: 'whip', pos: [CX + 1.1, 1.55, 1.35], look: [CX - .6, 1.1, -.4], fov: 56, creep: .06, drift: .002 },
+    { t: T(120) + .3, dur: .45, move: 'whip', pos: [MC.x + .55, 1.5, MC.z + 1.75], look: [MC.x, 1.25, MC.z], fov: 50, creep: .06, drift: .002 },
     { t: T(123) + .2, dur: 1.0, pos: [CX + 1.2, 1.45, 1.3], look: [WIN.x - .2, 1.35, -1.6], fov: 58, creep: .05, drift: .002 },
     // the fourth night: he hears one thought; the window
     { t: T(127) + .3, dur: .9, pos: [CX + 1.05, 1.6, -.95], look: [MC.x, 1.35, MC.z], fov: 52, creep: .08, drift: .002 },
@@ -411,6 +418,7 @@ export function frame(t, ctx) {
   const loopEnd = t < T(3) + .05 || t > T(149);                     // the cabin at night, as at the very end
   // ---- lights and world per set
   for (const [k, s] of Object.entries({ bed: dyn.bed, kit: dyn.kitchen, cls: dyn.cls, st: dyn.street, cab: dyn.cabin, for: dyn.forest })) s.L.visible = k === where;
+  dyn.cabin.g.visible = where === 'cab'; dyn.forest.g.visible = where === 'for';   // the two sets are only 20 m apart: never let one show inside the other
   const night = where === 'bed' && t > T(91);
   dyn.bWinM.material.map = night ? dyn.bSkyN : dyn.bSkyM; dyn.bSun.intensity = night ? 0 : 10; dyn.bFill.color.set(night ? '#4a5aa0' : '#c8d8ff'); dyn.bFill.intensity = night ? 2.2 : 3;
   dyn.clockB.paint(night ? 'n' : 'm', night ? '3:12' : '7:00');
@@ -418,13 +426,13 @@ export function frame(t, ctx) {
   let day = 0;
   if (t > T(122) && t < T(127) + .2) day = Math.max(0, Math.sin((t - T(122) + .2) / (T(127) + .2 - T(122)) * Math.PI * 3)) ;
   if (t > T(120) && t < T(122)) day = .6;
-  dyn.cDay.intensity = 6 * day; dyn.cLamp.intensity = 6 * (1 - day) * (1 + .06 * Math.sin(t * 17) * hash(Math.floor(t * 8))); dyn.cabSky.material.color.set(day > .3 ? '#7aa8d8' : '#101a34');
-  dyn.lampGlow.visible = where === 'cab' && day < .3; dyn.lampGlass.material.color.setRGB(2.4 * (1 - day) + .3, 1.6 * (1 - day) + .3, .7 * (1 - day) + .3);
+  dyn.cDay.intensity = 6 * day; dyn.cLamp.intensity = 6 * (1 - day) * (1 + .06 * Math.sin(t * 17) * hash(Math.floor(t * 8))); dyn.cabSky.material.color.set('#101a34').lerp(new THREE.Color('#7aa8d8'), day);
+  dyn.lampGlow.visible = where === 'cab' && day < .5; dyn.lampGlass.material.color.setRGB(2.4 * (1 - day) + .3, 1.6 * (1 - day) + .3, .7 * (1 - day) + .3);
   const lurkK = loopEnd ? 0 : ramp(t, T(141), T(143));
   dyn.lurk.visible = lurkK > .01; dyn.lurk.position.y = WIN.y - .75 + .18 * lurkK;
   for (const e of dyn.lurkEyes) e.visible = t > T(144);
   // hemisphere + fog per set
-  const H = { bed: night ? ['#3a4a80', '#1a1a30', .55] : ['#fff4e0', '#8a7a6a', 1.0], kit: ['#fff4e0', '#8a7a6a', 1.0], cls: ['#fff8ec', '#8a7a6a', 1.0], st: ['#d8e4ff', '#8a8a7a', 1.1], cab: day > .3 ? ['#d8e4ff', '#6a5a4a', .8] : ['#3a4a7a', '#1a1420', .45], for: ['#d8ecff', '#6a8a4a', 1.0] }[where];
+  const H = { bed: night ? ['#3a4a80', '#1a1a30', .55] : ['#fff4e0', '#8a7a6a', 1.0], kit: ['#fff4e0', '#8a7a6a', 1.0], cls: ['#fff8ec', '#8a7a6a', 1.0], st: ['#d8e4ff', '#8a8a7a', 1.1], cab: ['#' + new THREE.Color('#3a4a7a').lerp(new THREE.Color('#d8e4ff'), day).getHexString(), '#' + new THREE.Color('#1a1420').lerp(new THREE.Color('#6a5a4a'), day).getHexString(), lerpN(.45, .8, day)], for: ['#d8ecff', '#6a8a4a', 1.0] }[where];
   dyn.hemi.color.set(H[0]); dyn.hemi.groundColor.set(H[1]); dyn.hemi.intensity = H[2];
   ctx.scene.fog.color.set(where === 'for' ? '#c8dcec' : where === 'cab' ? '#0a1020' : '#c8d8ec'); ctx.scene.fog.near = where === 'cab' ? 4 : 30; ctx.scene.fog.far = where === 'cab' ? 18 : 120;
   ctx.scene.background.set(where === 'for' ? '#9ac4ec' : where === 'st' ? '#a8c8ec' : '#0a0e1c');
@@ -436,7 +444,7 @@ export function frame(t, ctx) {
   if (where === 'cab' && (loopEnd || t > T(120))) {
     mp = MC.clone(); md.shade = '#c8c4e8'; md.rim = { color: '#ffb060', a: .4 }; md.lit = 1;
     if (loopEnd) { md.expr = 'surprised'; md.blink = 0; md.look = .05; md.lookY = .05; md.brow = 1; md.sweat = 1; }
-    else if (t < T(127)) { mp = V(CX - .75, 0, -.1); md.expr = 'smile'; md.blink = t < T(123) ? 1 : bl(1); md.look = .3; }
+    else if (t < T(127)) { md.expr = 'smile'; md.blink = t < T(123) ? 1 : bl(1); md.look = .3; }
     else { md.expr = t > T(132) ? 'surprised' : 'neutral'; md.look = t > T(132) ? .15 : -.3; md.blink = t > T(132) ? 0 : md.blink; md.sweat = t > T(139) ? 1 : 0; md.brow = t > T(132) ? 1 : 0;
       if (t > T(137) - .3 && t < T(149)) md.back = true; }
   } else if (where === 'bed') {
@@ -489,8 +497,8 @@ export function frame(t, ctx) {
   else if (where === 'st') look = t > T(80) && t < T(87) ? { focus: 6, coc: 1, range: 30 } : focusOn(cam, V(TX, 1.5, mp ? mp.z : 0), 2, 1.5);
   else if (where === 'for') look = { focus: 8, coc: .5, range: 40 };
   else look = focusOn(cam, mp ? V(mp.x, 1.3, mp.z) : V(cx, 1.2, 0), 2, 1.5);
-  Object.assign(look, { sat: 1.08, lift: where === 'cab' && day < .3 ? [.03, .03, .08] : [.06, .05, .08], bloom: .9, vignette: where === 'cab' ? .5 : .32 });
-  look.tint = where === 'cab' && day < .3 ? [.95, .97, 1.06] : [1, 1, 1];
+  Object.assign(look, { sat: 1.08, lift: where === 'cab' ? [lerpN(.03, .06, day), lerpN(.03, .05, day), .08] : [.06, .05, .08], bloom: .9, vignette: where === 'cab' ? .5 : .32 });
+  look.tint = where === 'cab' ? [lerpN(.95, 1, day), lerpN(.97, 1, day), lerpN(1.06, 1, day)] : [1, 1, 1];
   look.blur = cp.moving > .15 ? 16 : 0;
   look.captions = false;
   return look;
