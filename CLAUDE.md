@@ -162,3 +162,17 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   camera's aim onto the prop (`cam.lookAt`). A fallen card: rotate `mesh.rotation.z` about the soles (y lift .2) and fall
   TOWARD the camera's frame, not out of it. Chase through a doorway: keep the camera's x inside the hole for the whole glide.
   New `engage.js` poll icon `rod`; `mix.py` effect `hum`. Part 1 numbers: 90 % average view, 56-57.5 % viewed vs swiped.
+- `misir` ("What If You Ruled Ancient Egypt?", English LONG video, 16:9, 368.9 s, 979 words): nine sets side by side
+  (`sets.js`, X = pal 0 / tem 200 / val 400 / nil 600 / bat 800 / lab 1000 / emb 1200 / jud 1400 / tmb 1600; only the
+  set the camera is in is visible, with its own lights): PALACE (columns, dais + throne, bier, the king's bed with a
+  canopy, magicians' table), TEMPLE (Ma'at and Kadesh walls, altar, basin, Ra), VALLEY (tomb door, workers, pyramids,
+  robbers at night, procession), NILE (kiosk, fields wet/dry, water level animates, rising columns, gold heap, crowds),
+  BATTLE (chariot + horse cards, armies, arrows; the camera FOLLOWS the chariot in frame()), LAB (CT scanner, monitor
+  `scanCard`), EMBALM (lion bed, jars, salt, hook), JUDGE (scale, heart, feather, Ammit), TOMB 1922 (sealed wall hole,
+  gold room, mask). `lib.js`: painted cut-out crowds (`crowdCard`, poses stand/kneel/cheer/sad/angry/march/dig/carry/plot).
+  Toon additions: hats `nemes`, `pschent`, `bob` (+`hatBack`), `fedora`, `anubis` (+`hatBack`, profile by `look` sign);
+  `usekh` collar, `fbeard`. Cues by word index; chapter title bars in the overlay; `mix.py` = Hicaz oud/drum/ney per
+  section + ~30 synthesized effects. Lessons: a camera line that passes a column (radius .46) shows a black frame, check
+  palace shots against the column grid (x ±2.8/±5.2, z -4.6/-1.2/2.2/5.6); `toWorld` ignores `rotation.z`, so lying
+  cards need their own mapping (`lieW`); `lit` cards (MeshLambert) go black by firelight, use unlit cards there.
+  `bosluk_kes.py` reads `BOSLUK="end=.42,comma=.2,dots=.34"` to override pause targets.

@@ -222,6 +222,77 @@ function hat(g, kind, w, h, look, lit) {
     g.fillStyle = shade(col, .55); g.beginPath(); g.roundRect(-w * .47, -h * .5, w * .94, h * .1, 10); g.fill(); g.stroke();
     g.fillStyle = '#2a2436'; g.beginPath(); g.moveTo(-w * .46, -h * .41); g.quadraticCurveTo(0, -h * .3, w * .46, -h * .41); g.lineTo(w * .4, -h * .44); g.lineTo(-w * .4, -h * .44); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = '#f0c455'; g.beginPath(); g.moveTo(0, -h * .76); g.lineTo(w * .07, -h * .66); g.lineTo(0, -h * .56); g.lineTo(-w * .07, -h * .66); g.closePath(); g.fill(); g.lineWidth = 4; g.stroke();
+  } else if (kind === 'nemes') {                       // a pharaoh's striped head-cloth: a cap, a gold brow band, lappets down to the shoulders, a cobra
+    const gold = look.hatGold || '#efc24a', blue = look.hatColor || '#2e56b0';
+    const stripes = (path, x0, y0, x1, y1, step) => { path(); g.save(); g.clip(); g.fillStyle = gold; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+      g.fillStyle = blue; for (let y = y0; y < y1; y += step * 2) g.fillRect(x0, y, x1 - x0, step); g.restore(); };
+    for (const s of [-1, 1]) {
+      const lap = () => { g.beginPath(); g.moveTo(s * w * .45, -h * .3); g.lineTo(s * w * .6, -h * .26); g.quadraticCurveTo(s * w * .66, h * .2, s * w * .76, h * .62);
+        g.lineTo(s * w * .5, h * .72); g.quadraticCurveTo(s * w * .45, h * .3, s * w * .43, h * .02); g.closePath(); };
+      stripes(lap, -w, -h * .4, w, h * .8, h * .07); g.strokeStyle = PLUM; g.lineWidth = OUT - 1; lap(); g.stroke();
+    }
+    const cap = () => { g.beginPath(); g.moveTo(-w * .58, -h * .2); g.bezierCurveTo(-w * .62, -h * .8, w * .62, -h * .8, w * .58, -h * .2);
+      g.quadraticCurveTo(0, -h * .36, -w * .58, -h * .2); g.closePath(); };
+    stripes(cap, -w, -h, w, -h * .1, h * .065); g.strokeStyle = PLUM; g.lineWidth = OUT - 1; cap(); g.stroke();
+    g.fillStyle = gold; g.beginPath(); g.moveTo(-w * .58, -h * .2); g.quadraticCurveTo(0, -h * .36, w * .58, -h * .2); g.lineTo(w * .56, -h * .27);
+    g.quadraticCurveTo(0, -h * .44, -w * .56, -h * .27); g.closePath(); g.fill(); g.lineWidth = 6; g.stroke();
+    g.fillStyle = gold; g.beginPath(); g.moveTo(0, -h * .58); g.quadraticCurveTo(w * .07, -h * .5, w * .03, -h * .36); g.lineTo(-w * .03, -h * .36); g.quadraticCurveTo(-w * .07, -h * .5, 0, -h * .58); g.fill(); g.lineWidth = 5; g.stroke();
+    g.fillStyle = '#d8323a'; g.beginPath(); g.arc(0, -h * .47, w * .018, 0, 6.29); g.fill();
+  } else if (kind === 'pschent') {                     // the double crown: the white crown of the south inside the red crown of the north
+    const white = () => { g.beginPath(); g.moveTo(-w * .26, -h * .5); g.bezierCurveTo(-w * .3, -h * .9, -w * .16, -h * 1.12, -w * .06, -h * 1.3);
+      g.quadraticCurveTo(0, -h * 1.42, w * .06, -h * 1.3); g.bezierCurveTo(w * .16, -h * 1.12, w * .3, -h * .9, w * .26, -h * .5); g.closePath(); };
+    shaded(g, white, { cx: 0, cy: -h * .9, w: w * .6, h: h * .9 }, '#ffffff', '#d4cce0', { lit, blur: 12, push: .14, lift: .1 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; white(); g.stroke();
+    const red = () => { g.beginPath(); g.moveTo(-w * .54, -h * .22); g.lineTo(-w * .5, -h * .7); g.lineTo(-w * .22, -h * .7); g.lineTo(-w * .2, -h * .62);
+      g.quadraticCurveTo(0, -h * .56, w * .2, -h * .62); g.lineTo(w * .3, -h * .66); g.lineTo(w * .38, -h * 1.12); g.lineTo(w * .5, -h * 1.12); g.lineTo(w * .54, -h * .22);
+      g.quadraticCurveTo(0, -h * .34, -w * .54, -h * .22); g.closePath(); };
+    shaded(g, red, { cx: 0, cy: -h * .55, w: w * 1.1, h: h * .8 }, '#d8384a', '#8e1e34', { lit, blur: 12, push: .14, lift: .1 });
+    g.strokeStyle = PLUM; red(); g.stroke();
+    g.strokeStyle = '#efc24a'; g.lineWidth = 7; g.beginPath(); g.moveTo(-w * .3, -h * .6); g.bezierCurveTo(-w * .44, -h * .84, -w * .2, -h * 1.0, -w * .22, -h * .82); g.stroke();
+    g.fillStyle = '#efc24a'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -h * .62); g.quadraticCurveTo(w * .07, -h * .52, w * .03, -h * .38); g.lineTo(-w * .03, -h * .38); g.quadraticCurveTo(-w * .07, -h * .52, 0, -h * .62); g.fill(); g.stroke();
+  } else if (kind === 'bob') {                         // an Egyptian wig, straight-cut at the jaw (look.hatBack = true; 'bobFront' adds the fringe)
+    const col = look.hairColor || '#1e1a2c';
+    const mass = () => { g.beginPath(); g.moveTo(-w * .6, h * .5); g.bezierCurveTo(-w * .7, -h * .2, -w * .5, -h * .72, 0, -h * .7);
+      g.bezierCurveTo(w * .5, -h * .72, w * .7, -h * .2, w * .6, h * .5); g.closePath(); };
+    shaded(g, mass, { cx: 0, cy: 0, w: w * 1.3, h: h * 1.3 }, shade(col, 1.5), shade(col, .8), { lit, blur: 14, push: .12, lift: .1 });
+    g.strokeStyle = shade(col, 2.2); g.lineWidth = 3; for (let x = -.5; x <= .5; x += .125) { g.beginPath(); g.moveTo(w * x * .9, -h * .3); g.lineTo(w * x * 1.15, h * .48); g.stroke(); }
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; mass(); g.stroke();
+  } else if (kind === 'bobFront') {
+    const col = look.hairColor || '#1e1a2c';
+    const cap = () => { g.beginPath(); g.moveTo(-w * .55, -h * .02); g.bezierCurveTo(-w * .6, -h * .66, w * .6, -h * .66, w * .55, -h * .02);
+      g.lineTo(w * .4, -h * .04); g.lineTo(w * .4, -h * .3); g.lineTo(-w * .4, -h * .3); g.lineTo(-w * .4, -h * .04); g.closePath(); };
+    shaded(g, cap, { cx: 0, cy: -h * .3, w: w * 1.1, h: h * .7 }, shade(col, 1.5), shade(col, .8), { lit, blur: 12, push: .12, lift: .1 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; cap(); g.stroke();
+    if (look.hatColor) { g.fillStyle = look.hatColor; g.beginPath(); g.moveTo(-w * .52, -h * .32); g.quadraticCurveTo(0, -h * .5, w * .52, -h * .32); g.lineTo(w * .5, -h * .4); g.quadraticCurveTo(0, -h * .58, -w * .5, -h * .4); g.closePath(); g.fill(); g.lineWidth = 5; g.stroke();
+      g.beginPath(); g.arc(0, -h * .47, w * .04, 0, 6.29); g.fillStyle = '#3ab0c8'; g.fill(); g.stroke(); }
+  } else if (kind === 'fedora') {                      // a 1920s felt hat with a band and a wide brim
+    const col = look.hatColor || '#c8b48a';
+    const crown = () => { g.beginPath(); g.moveTo(-w * .4, -h * .36); g.bezierCurveTo(-w * .42, -h * .8, -w * .2, -h * .86, 0, -h * .74); g.bezierCurveTo(w * .2, -h * .86, w * .42, -h * .8, w * .4, -h * .36); g.closePath(); };
+    shaded(g, crown, { cx: 0, cy: -h * .58, w: w * .8, h: h * .5 }, shade(col, 1.1), shade(col, .7), { lit, blur: 12, push: .14, lift: .12 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; crown(); g.stroke();
+    g.fillStyle = shade(col, .5); g.beginPath(); g.roundRect(-w * .41, -h * .46, w * .82, h * .1, 6); g.fill(); g.stroke();
+    g.fillStyle = shade(col, .95); g.beginPath(); g.ellipse(0, -h * .36, w * .66, h * .08, 0, 0, 6.29); g.fill(); g.stroke();
+  } else if (kind === 'anubis' || kind === 'anubisFront') {   // a jackal mask in profile, drawn OVER the face (the embalmer, the judge)
+    if (kind === 'anubis') return;
+    const dir = look._dir || 1, gold = '#efc24a', blue = '#2e56b0', blk = '#2a2440';
+    g.save(); g.scale(dir, 1);
+    for (const s of [-1, 1]) { const lap = () => { g.beginPath(); g.moveTo(s * w * .4, -h * .1); g.lineTo(s * w * .56, -h * .06); g.lineTo(s * w * .62, h * .66); g.lineTo(s * w * .4, h * .7); g.closePath(); };
+      lap(); g.save(); g.clip(); g.fillStyle = gold; g.fillRect(-w, -h, w * 2, h * 2); g.fillStyle = blue; for (let y = -h * .1; y < h * .8; y += h * .14) g.fillRect(-w, y, w * 2, h * .07); g.restore(); g.strokeStyle = PLUM; g.lineWidth = OUT - 1; lap(); g.stroke(); }
+    const head = () => { g.beginPath(); g.moveTo(-w * .46, h * .36);
+      g.bezierCurveTo(-w * .62, -h * .1, -w * .4, -h * .5, -w * .12, -h * .52);
+      g.lineTo(-w * .2, -h * 1.12); g.lineTo(w * .06, -h * .62);                   // the back ear
+      g.lineTo(w * .1, -h * 1.18); g.lineTo(w * .3, -h * .5);                       // the front ear
+      g.quadraticCurveTo(w * .46, -h * .3, w * .62, -h * .16); g.lineTo(w * .98, -h * .02);   // brow ridge down the long muzzle
+      g.quadraticCurveTo(w * 1.04, h * .1, w * .9, h * .14); g.lineTo(w * .52, h * .2);
+      g.quadraticCurveTo(w * .3, h * .5, -w * .46, h * .36); g.closePath(); };
+    shaded(g, head, { cx: w * .2, cy: -h * .2, w: w * 1.5, h: h * 1.4 }, shade(blk, 1.5), blk, { lit: lit * dir, blur: 14, push: .12, lift: .1 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; head(); g.stroke();
+    g.strokeStyle = '#4a4070'; g.lineWidth = 4; for (const [x0, x1] of [[-.12, .02], [.12, .24]]) { g.beginPath(); g.moveTo(w * x0, -h * .6); g.lineTo(w * (x0 + x1) / 2 - w * .02, -h * .92); g.stroke(); }
+    g.fillStyle = '#ffffff'; g.strokeStyle = gold; g.lineWidth = 6; g.beginPath(); g.moveTo(w * .22, -h * .2); g.quadraticCurveTo(w * .36, -h * .3, w * .5, -h * .18); g.quadraticCurveTo(w * .36, -h * .12, w * .22, -h * .2); g.fill(); g.stroke();
+    g.fillStyle = PLUM; g.beginPath(); g.arc(w * .38, -h * .19, w * .035, 0, 6.29); g.fill();
+    g.strokeStyle = gold; g.lineWidth = 7; g.beginPath(); g.moveTo(w * .5, -h * .18); g.lineTo(w * .62, -h * .1); g.stroke();
+    g.fillStyle = gold; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(-w * .5, h * .32); g.quadraticCurveTo(0, h * .5, w * .46, h * .24); g.lineTo(w * .44, h * .34); g.quadraticCurveTo(0, h * .62, -w * .5, h * .44); g.closePath(); g.fill(); g.stroke();
+    g.restore();
   } else if (kind === 'hood') {                        // a hood seen from the front: drawn BEHIND the head (look.hatBack = true)
     const col = look.hatColor || '#2f5f6a';
     const hood = () => { g.beginPath(); g.ellipse(0, -h * .02, w * .64, h * .66, 0, 0, 6.29); };
@@ -483,6 +554,10 @@ export class Toon {
     g.restore();
     rimLight(g, bodyPath, bb, p.rim, lit);
     ink(g, bodyPath);
+    if (L.usekh) {                                                            // a broad Egyptian collar: gold, turquoise and lapis bands over the shoulders
+      for (const [r, col] of [[tw * .66, '#efc24a'], [tw * .55, '#3aa8a0'], [tw * .44, '#2e56b0'], [tw * .33, '#efc24a']]) {
+        g.fillStyle = col; g.strokeStyle = PLUM; g.lineWidth = 4; g.beginPath(); g.ellipse(cx, bodyTop - 4, r, r * .66, 0, 0, Math.PI); g.closePath(); g.fill(); g.stroke(); }
+    }
     // arms (behind the head, over the body)
     const sh = bodyTop + 50;
     const aL = p.armL || [12, 8], aR = p.armR || [12, 8];
@@ -517,6 +592,7 @@ export class Toon {
     if (L.beard) beard(g, hw, hh, L, lit);
     if (L.hat && !L.hatBack) hat(g, L.hat, hw, hh, L, lit);
     if (L.hat === 'long') hat(g, 'hair', hw, hh, L, lit);
+    if (L.hat === 'bob') hat(g, 'bobFront', hw, hh, L, lit);
     if (L.hat === 'wavy') hat(g, 'wavyFront', hw, hh, L, lit);
     if (L.earrings) for (const s of [-1, 1]) {                                  // gold hoops hanging under the hair
       g.strokeStyle = PLUM; g.lineWidth = 9; g.beginPath(); g.arc(s * hw * .47, hh * .3, hw * .055, 0, 6.29); g.stroke();
@@ -526,6 +602,12 @@ export class Toon {
       g.strokeStyle = shade(L.hairColor || '#3a2630', 1.6); g.lineWidth = 4; for (const x of [-.25, -.05, .15, .3]) { g.beginPath(); g.moveTo(hw * x, -hh * .5); g.quadraticCurveTo(hw * (x + .06), 0, hw * (x - .02), hh * .5); g.stroke(); }
       g.restore(); ink(g, hp);
     } else face(g, hw, hh, p, L);                                              // after the hat: raised brows stay visible on its edge
+    if (L.fbeard && !p.back) {                                                // a pharaoh's false beard: a narrow plaited block under the chin
+      const fx2 = clamp(p.look || 0, -1, 1) * hw * .1, bw2 = hw * .085;
+      g.fillStyle = '#2e56b0'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.roundRect(fx2 - bw2, hh * .44, bw2 * 2, hh * .36, 6); g.fill(); g.stroke();
+      g.strokeStyle = '#efc24a'; g.lineWidth = 4; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(fx2 - bw2, hh * (.44 + k * .07)); g.lineTo(fx2 + bw2, hh * (.44 + k * .07)); g.stroke(); }
+    }
+    if (L.hat === 'anubis') { L._dir = (p.look ?? 1) < 0 ? -1 : 1; hat(g, 'anubisFront', hw, hh, L, lit); }
     if (p.shush && !p.back) {                                                  // a finger raised to the lips (0..1: from the chest up to the mouth); use with noArmR
       const k = clamp(p.shush, 0, 1), turn = clamp(p.look || 0, -1, 1), mx = turn * hw * .13, my = (L.hat ? hh * .035 : 0) + hh * .2;
       const fy = my + hh * .34 + (1 - k) * hh * .9, sx = bw * .36, sy = sh - 200 - bob;

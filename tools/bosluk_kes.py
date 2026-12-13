@@ -1,7 +1,8 @@
 # bosluk_kes.py — shorten the pauses in a voice take, then (optionally) speed it up.
 #   python bosluk_kes.py <in.wav> <words.json> <out.wav> [tempo=1.0]
 # words.json = kelime_saat.py output for <in.wav>; it tells which pause follows a sentence end, a comma or nothing.
-# Pause targets (before tempo): sentence end .22 s, comma .14 s, inside a phrase .09 s. Lead-in .03 s.
+# Pause targets (before tempo): sentence end .22 s, comma .14 s, after '…' .14 s, inside a phrase .09 s. Lead-in .03 s.
+# Override with the env BOSLUK="end=.42,comma=.2,dots=.32" (long-form narration).
 import sys, json, subprocess
 import numpy as np
 
@@ -29,9 +30,13 @@ def kind(t):          # punctuation of the last word that started before this pa
     w = [x for x in words if x['start'] < t]
     if not w: return 'lead'
     p = w[-1]['word'].rstrip('"\'')
-    return 'end' if p[-1:] in '.:?!' else 'comma' if p[-1:] in ',;' else 'mid'
+    return 'dots' if p[-1:] == '…' else 'end' if p[-1:] in '.:?!' else 'comma' if p[-1:] in ',;' else 'mid'
 
-TARGET = {'lead': .03, 'end': .22, 'comma': .14, 'mid': .09}
+TARGET = {'lead': .03, 'end': .22, 'comma': .14, 'mid': .09, 'dots': .14}
+# long-form narration keeps more air: BOSLUK="end=.42,comma=.2,dots=.32"
+import os
+for kv in filter(None, os.environ.get('BOSLUK', '').split(',')):
+    k, v = kv.split('='); TARGET[k] = float(v)
 keep, cur, log = [], 0, []
 for a, b in runs:
     dur = (b - a) / SR
