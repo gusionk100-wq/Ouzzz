@@ -1,0 +1,171 @@
+{
+ "DUR": 37,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "plot"
+  },
+  {
+   "t": 16.67,
+   "type": "section",
+   "name": "scale"
+  },
+  {
+   "t": 31.65,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 1.28,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.18,
+   "type": "whoosh"
+  },
+  {
+   "t": 5.05,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.97,
+   "type": "whoosh"
+  },
+  {
+   "t": 11.92,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.1,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.47,
+   "type": "whoosh"
+  },
+  {
+   "t": 21.49,
+   "type": "whoosh"
+  },
+  {
+   "t": 24.78,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.94,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.25,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.58,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.4,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "drone",
+   "dur": 6
+  },
+  {
+   "t": 1.97,
+   "type": "sting"
+  },
+  {
+   "t": 4.08,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 5.86,
+   "type": "ping"
+  },
+  {
+   "t": 7.75,
+   "type": "steps",
+   "dur": 1.2
+  },
+  {
+   "t": 9.2,
+   "type": "shimmer"
+  },
+  {
+   "t": 10.64,
+   "type": "drone",
+   "dur": 3
+  },
+  {
+   "t": 13.38,
+   "type": "stab"
+  },
+  {
+   "t": 13.38,
+   "type": "boom",
+   "g": 0.7
+  },
+  {
+   "t": 14.91,
+   "type": "lock"
+  },
+  {
+   "t": 15.67,
+   "type": "gong"
+  },
+  {
+   "t": 16.67,
+   "type": "pen"
+  },
+  {
+   "t": 18.98,
+   "type": "rise",
+   "dur": 2.460000000000001
+  },
+  {
+   "t": 21.64,
+   "type": "beep",
+   "dur": 6
+  },
+  {
+   "t": 26.73,
+   "type": "sting"
+  },
+  {
+   "t": 27.19,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 29.14,
+   "type": "drone",
+   "dur": 5
+  },
+  {
+   "t": 30.89,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 31.8,
+   "type": "roar"
+  },
+  {
+   "t": 32.88,
+   "type": "shimmer"
+  },
+  {
+   "t": 33.7,
+   "type": "gong"
+  },
+  {
+   "t": 34.37,
+   "type": "rise",
+   "dur": 1.2
+  }
+ ]
+}

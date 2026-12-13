@@ -1,0 +1,545 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.0,
+   "end": 0.3
+  },
+  {
+   "word": "if",
+   "start": 0.3,
+   "end": 0.45
+  },
+  {
+   "word": "you",
+   "start": 0.45,
+   "end": 0.6
+  },
+  {
+   "word": "were",
+   "start": 0.6,
+   "end": 0.74
+  },
+  {
+   "word": "Pharaoh…",
+   "start": 0.74,
+   "end": 1.51
+  },
+  {
+   "word": "and",
+   "start": 1.94,
+   "end": 2.06
+  },
+  {
+   "word": "your",
+   "start": 2.06,
+   "end": 2.28
+  },
+  {
+   "word": "own",
+   "start": 2.28,
+   "end": 2.56
+  },
+  {
+   "word": "wife",
+   "start": 2.56,
+   "end": 2.96
+  },
+  {
+   "word": "wanted",
+   "start": 2.96,
+   "end": 3.23
+  },
+  {
+   "word": "you",
+   "start": 3.23,
+   "end": 3.35
+  },
+  {
+   "word": "dead?",
+   "start": 3.35,
+   "end": 3.89
+  },
+  {
+   "word": "That's",
+   "start": 4.56,
+   "end": 4.79
+  },
+  {
+   "word": "what",
+   "start": 4.79,
+   "end": 4.93
+  },
+  {
+   "word": "happened",
+   "start": 4.93,
+   "end": 5.24
+  },
+  {
+   "word": "to",
+   "start": 5.24,
+   "end": 5.3
+  },
+  {
+   "word": "Ramesses",
+   "start": 5.3,
+   "end": 5.82
+  },
+  {
+   "word": "the",
+   "start": 5.82,
+   "end": 5.9
+  },
+  {
+   "word": "Third.",
+   "start": 5.9,
+   "end": 6.37
+  },
+  {
+   "word": "She",
+   "start": 6.81,
+   "end": 7.02
+  },
+  {
+   "word": "wanted",
+   "start": 7.02,
+   "end": 7.32
+  },
+  {
+   "word": "her",
+   "start": 7.32,
+   "end": 7.46
+  },
+  {
+   "word": "son",
+   "start": 7.46,
+   "end": 7.8
+  },
+  {
+   "word": "on",
+   "start": 7.8,
+   "end": 7.91
+  },
+  {
+   "word": "the",
+   "start": 7.91,
+   "end": 8.0
+  },
+  {
+   "word": "throne.",
+   "start": 8.0,
+   "end": 8.46
+  },
+  {
+   "word": "So",
+   "start": 8.97,
+   "end": 9.17
+  },
+  {
+   "word": "she",
+   "start": 9.17,
+   "end": 9.36
+  },
+  {
+   "word": "gathered",
+   "start": 9.36,
+   "end": 9.78
+  },
+  {
+   "word": "guards,",
+   "start": 9.78,
+   "end": 10.42
+  },
+  {
+   "word": "servants…",
+   "start": 10.58,
+   "end": 11.29
+  },
+  {
+   "word": "even",
+   "start": 11.67,
+   "end": 11.93
+  },
+  {
+   "word": "magicians.",
+   "start": 11.93,
+   "end": 12.75
+  },
+  {
+   "word": "They",
+   "start": 13.17,
+   "end": 13.26
+  },
+  {
+   "word": "made",
+   "start": 13.26,
+   "end": 13.49
+  },
+  {
+   "word": "wax",
+   "start": 13.49,
+   "end": 13.88
+  },
+  {
+   "word": "figures",
+   "start": 13.88,
+   "end": 14.28
+  },
+  {
+   "word": "of",
+   "start": 14.28,
+   "end": 14.36
+  },
+  {
+   "word": "the",
+   "start": 14.36,
+   "end": 14.43
+  },
+  {
+   "word": "king.",
+   "start": 14.43,
+   "end": 14.92
+  },
+  {
+   "word": "Then,",
+   "start": 15.44,
+   "end": 16.08
+  },
+  {
+   "word": "one",
+   "start": 16.08,
+   "end": 16.27
+  },
+  {
+   "word": "night…",
+   "start": 16.27,
+   "end": 16.56
+  },
+  {
+   "word": "they",
+   "start": 16.97,
+   "end": 17.13
+  },
+  {
+   "word": "struck.",
+   "start": 17.13,
+   "end": 17.7
+  },
+  {
+   "word": "The",
+   "start": 18.29,
+   "end": 18.38
+  },
+  {
+   "word": "plotters",
+   "start": 18.38,
+   "end": 18.83
+  },
+  {
+   "word": "were",
+   "start": 18.83,
+   "end": 18.95
+  },
+  {
+   "word": "caught",
+   "start": 18.95,
+   "end": 19.35
+  },
+  {
+   "word": "and",
+   "start": 19.35,
+   "end": 19.49
+  },
+  {
+   "word": "put",
+   "start": 19.49,
+   "end": 19.63
+  },
+  {
+   "word": "on",
+   "start": 19.63,
+   "end": 19.76
+  },
+  {
+   "word": "trial.",
+   "start": 19.76,
+   "end": 20.22
+  },
+  {
+   "word": "But",
+   "start": 21.17,
+   "end": 21.51
+  },
+  {
+   "word": "no",
+   "start": 21.51,
+   "end": 21.79
+  },
+  {
+   "word": "record",
+   "start": 21.79,
+   "end": 22.13
+  },
+  {
+   "word": "says",
+   "start": 22.13,
+   "end": 22.41
+  },
+  {
+   "word": "if",
+   "start": 22.41,
+   "end": 22.5
+  },
+  {
+   "word": "the",
+   "start": 22.5,
+   "end": 22.58
+  },
+  {
+   "word": "king",
+   "start": 22.58,
+   "end": 22.84
+  },
+  {
+   "word": "survived.",
+   "start": 22.84,
+   "end": 23.5
+  },
+  {
+   "word": "For",
+   "start": 24.07,
+   "end": 24.18
+  },
+  {
+   "word": "three",
+   "start": 24.18,
+   "end": 24.58
+  },
+  {
+   "word": "thousand",
+   "start": 24.58,
+   "end": 25.09
+  },
+  {
+   "word": "years,",
+   "start": 25.09,
+   "end": 25.63
+  },
+  {
+   "word": "nobody",
+   "start": 25.76,
+   "end": 26.26
+  },
+  {
+   "word": "knew.",
+   "start": 26.26,
+   "end": 26.64
+  },
+  {
+   "word": "Then,",
+   "start": 26.99,
+   "end": 27.52
+  },
+  {
+   "word": "in",
+   "start": 27.52,
+   "end": 27.8
+  },
+  {
+   "word": "2012,",
+   "start": 27.8,
+   "end": 28.63
+  },
+  {
+   "word": "scientists",
+   "start": 28.88,
+   "end": 29.57
+  },
+  {
+   "word": "scanned",
+   "start": 29.57,
+   "end": 29.9
+  },
+  {
+   "word": "his",
+   "start": 29.9,
+   "end": 30.07
+  },
+  {
+   "word": "mummy.",
+   "start": 30.07,
+   "end": 30.54
+  },
+  {
+   "word": "Under",
+   "start": 31.04,
+   "end": 31.26
+  },
+  {
+   "word": "the",
+   "start": 31.26,
+   "end": 31.35
+  },
+  {
+   "word": "bandages",
+   "start": 31.35,
+   "end": 31.9
+  },
+  {
+   "word": "around",
+   "start": 31.9,
+   "end": 32.19
+  },
+  {
+   "word": "his",
+   "start": 32.19,
+   "end": 32.38
+  },
+  {
+   "word": "neck…",
+   "start": 32.38,
+   "end": 32.81
+  },
+  {
+   "word": "a",
+   "start": 33.63,
+   "end": 33.71
+  },
+  {
+   "word": "deep",
+   "start": 33.71,
+   "end": 34.12
+  },
+  {
+   "word": "cut.",
+   "start": 34.12,
+   "end": 34.48
+  },
+  {
+   "word": "Straight",
+   "start": 34.93,
+   "end": 35.41
+  },
+  {
+   "word": "across",
+   "start": 35.41,
+   "end": 35.78
+  },
+  {
+   "word": "his",
+   "start": 35.78,
+   "end": 35.95
+  },
+  {
+   "word": "throat.",
+   "start": 35.95,
+   "end": 36.4
+  },
+  {
+   "word": "A",
+   "start": 36.89,
+   "end": 36.97
+  },
+  {
+   "word": "god…",
+   "start": 36.97,
+   "end": 37.69
+  },
+  {
+   "word": "murdered",
+   "start": 38.0,
+   "end": 38.45
+  },
+  {
+   "word": "by",
+   "start": 38.45,
+   "end": 38.6
+  },
+  {
+   "word": "his",
+   "start": 38.6,
+   "end": 38.79
+  },
+  {
+   "word": "own",
+   "start": 38.79,
+   "end": 38.95
+  },
+  {
+   "word": "family.",
+   "start": 38.95,
+   "end": 39.63
+  },
+  {
+   "word": "But",
+   "start": 40.23,
+   "end": 40.39
+  },
+  {
+   "word": "what",
+   "start": 40.39,
+   "end": 40.58
+  },
+  {
+   "word": "happens",
+   "start": 40.58,
+   "end": 41.02
+  },
+  {
+   "word": "next",
+   "start": 41.02,
+   "end": 41.34
+  },
+  {
+   "word": "will",
+   "start": 41.34,
+   "end": 41.45
+  },
+  {
+   "word": "surprise",
+   "start": 41.45,
+   "end": 41.95
+  },
+  {
+   "word": "you.",
+   "start": 41.95,
+   "end": 42.15
+  },
+  {
+   "word": "Watch",
+   "start": 42.57,
+   "end": 42.86
+  },
+  {
+   "word": "the",
+   "start": 42.86,
+   "end": 42.99
+  },
+  {
+   "word": "full",
+   "start": 42.99,
+   "end": 43.4
+  },
+  {
+   "word": "video",
+   "start": 43.4,
+   "end": 43.76
+  },
+  {
+   "word": "on",
+   "start": 43.76,
+   "end": 43.88
+  },
+  {
+   "word": "my",
+   "start": 43.88,
+   "end": 44.02
+  },
+  {
+   "word": "channel.",
+   "start": 44.02,
+   "end": 44.5
+  }
+ ],
+ "duration": 44.669
+}
