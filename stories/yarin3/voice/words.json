@@ -1,0 +1,980 @@
+{
+"words": [
+{
+"word": "What",
+"start": 0.0,
+"end": 0.22
+},
+{
+"word": "if",
+"start": 0.22,
+"end": 0.36
+},
+{
+"word": "you",
+"start": 0.36,
+"end": 0.62
+},
+{
+"word": "were",
+"start": 0.62,
+"end": 0.75
+},
+{
+"word": "the",
+"start": 0.75,
+"end": 0.82
+},
+{
+"word": "one",
+"start": 0.82,
+"end": 1.06
+},
+{
+"word": "controlling",
+"start": 1.06,
+"end": 1.52
+},
+{
+"word": "this",
+"start": 1.52,
+"end": 1.68
+},
+{
+"word": "story?",
+"start": 1.68,
+"end": 2.06
+},
+{
+"word": "In",
+"start": 2.33,
+"end": 2.48
+},
+{
+"word": "Part",
+"start": 2.48,
+"end": 2.74
+},
+{
+"word": "2,",
+"start": 2.74,
+"end": 3.11
+},
+{
+"word": "you",
+"start": 3.31,
+"end": 3.54
+},
+{
+"word": "chose",
+"start": 3.54,
+"end": 3.91
+},
+{
+"word": "MEET.",
+"start": 3.91,
+"end": 4.37
+},
+{
+"word": "So",
+"start": 4.61,
+"end": 4.88
+},
+{
+"word": "I",
+"start": 4.88,
+"end": 4.96
+},
+{
+"word": "went.",
+"start": 4.96,
+"end": 5.39
+},
+{
+"word": "\"Old",
+"start": 5.62,
+"end": 5.91
+},
+{
+"word": "house",
+"start": 5.91,
+"end": 6.29
+},
+{
+"word": "on",
+"start": 6.29,
+"end": 6.49
+},
+{
+"word": "Miller",
+"start": 6.49,
+"end": 6.78
+},
+{
+"word": "Road.",
+"start": 6.78,
+"end": 7.22
+},
+{
+"word": "Come",
+"start": 7.42,
+"end": 7.62
+},
+{
+"word": "alone.\"",
+"start": 7.62,
+"end": 8.12
+},
+{
+"word": "I",
+"start": 8.93,
+"end": 9.12
+},
+{
+"word": "drove",
+"start": 9.12,
+"end": 9.44
+},
+{
+"word": "there",
+"start": 9.44,
+"end": 9.6
+},
+{
+"word": "in",
+"start": 9.6,
+"end": 9.67
+},
+{
+"word": "the",
+"start": 9.67,
+"end": 9.73
+},
+{
+"word": "rain.",
+"start": 9.73,
+"end": 10.16
+},
+{
+"word": "The",
+"start": 10.53,
+"end": 10.63
+},
+{
+"word": "door",
+"start": 10.63,
+"end": 10.93
+},
+{
+"word": "was",
+"start": 10.93,
+"end": 11.07
+},
+{
+"word": "already",
+"start": 11.07,
+"end": 11.39
+},
+{
+"word": "open.",
+"start": 11.39,
+"end": 11.78
+},
+{
+"word": "He",
+"start": 12.72,
+"end": 12.87
+},
+{
+"word": "was",
+"start": 12.87,
+"end": 13.06
+},
+{
+"word": "waiting",
+"start": 13.06,
+"end": 13.34
+},
+{
+"word": "inside.",
+"start": 13.34,
+"end": 13.91
+},
+{
+"word": "My",
+"start": 14.18,
+"end": 14.38
+},
+{
+"word": "face",
+"start": 14.38,
+"end": 14.74
+},
+{
+"word": "again\u2026",
+"start": 14.74,
+"end": 15.18
+},
+{
+"word": "but",
+"start": 15.29,
+"end": 15.48
+},
+{
+"word": "worse.",
+"start": 15.48,
+"end": 15.99
+},
+{
+"word": "His",
+"start": 16.25,
+"end": 16.44
+},
+{
+"word": "hands",
+"start": 16.44,
+"end": 16.72
+},
+{
+"word": "were",
+"start": 16.72,
+"end": 16.81
+},
+{
+"word": "cut",
+"start": 16.81,
+"end": 17.02
+},
+{
+"word": "open.",
+"start": 17.02,
+"end": 17.4
+},
+{
+"word": "One",
+"start": 17.68,
+"end": 17.85
+},
+{
+"word": "ear",
+"start": 17.85,
+"end": 18.02
+},
+{
+"word": "was",
+"start": 18.02,
+"end": 18.25
+},
+{
+"word": "nothing",
+"start": 18.25,
+"end": 18.69
+},
+{
+"word": "but",
+"start": 18.69,
+"end": 18.82
+},
+{
+"word": "wounds.",
+"start": 18.82,
+"end": 19.36
+},
+{
+"word": "\"Who",
+"start": 19.61,
+"end": 19.85
+},
+{
+"word": "are",
+"start": 19.85,
+"end": 20.0
+},
+{
+"word": "you?",
+"start": 20.0,
+"end": 20.37
+},
+{
+"word": "Why",
+"start": 20.56,
+"end": 20.86
+},
+{
+"word": "do",
+"start": 20.86,
+"end": 20.93
+},
+{
+"word": "you",
+"start": 20.93,
+"end": 21.06
+},
+{
+"word": "look",
+"start": 21.06,
+"end": 21.26
+},
+{
+"word": "like",
+"start": 21.26,
+"end": 21.43
+},
+{
+"word": "me?\"",
+"start": 21.43,
+"end": 21.74
+},
+{
+"word": "\"Because",
+"start": 21.94,
+"end": 22.42
+},
+{
+"word": "you",
+"start": 22.42,
+"end": 22.56
+},
+{
+"word": "made",
+"start": 22.56,
+"end": 22.93
+},
+{
+"word": "me.\"",
+"start": 22.93,
+"end": 23.29
+},
+{
+"word": "\"You",
+"start": 23.49,
+"end": 23.64
+},
+{
+"word": "were",
+"start": 23.64,
+"end": 23.72
+},
+{
+"word": "one",
+"start": 23.72,
+"end": 23.88
+},
+{
+"word": "of",
+"start": 23.88,
+"end": 23.97
+},
+{
+"word": "the",
+"start": 23.97,
+"end": 24.03
+},
+{
+"word": "scientists.",
+"start": 24.03,
+"end": 24.84
+},
+{
+"word": "The",
+"start": 25.03,
+"end": 25.13
+},
+{
+"word": "experiment",
+"start": 25.13,
+"end": 25.64
+},
+{
+"word": "was",
+"start": 25.64,
+"end": 25.75
+},
+{
+"word": "simple:",
+"start": 25.75,
+"end": 26.27
+},
+{
+"word": "build",
+"start": 26.37,
+"end": 26.77
+},
+{
+"word": "healthier",
+"start": 26.77,
+"end": 27.24
+},
+{
+"word": "humans.\"",
+"start": 27.24,
+"end": 27.8
+},
+{
+"word": "\"But",
+"start": 29.07,
+"end": 29.16
+},
+{
+"word": "one",
+"start": 29.16,
+"end": 29.34
+},
+{
+"word": "of",
+"start": 29.34,
+"end": 29.43
+},
+{
+"word": "us",
+"start": 29.43,
+"end": 29.56
+},
+{
+"word": "escaped.",
+"start": 29.56,
+"end": 30.15
+},
+{
+"word": "And",
+"start": 30.36,
+"end": 30.49
+},
+{
+"word": "it's",
+"start": 30.49,
+"end": 30.59
+},
+{
+"word": "worse",
+"start": 30.59,
+"end": 31.0
+},
+{
+"word": "than",
+"start": 31.0,
+"end": 31.15
+},
+{
+"word": "all",
+"start": 31.15,
+"end": 31.44
+},
+{
+"word": "of",
+"start": 31.44,
+"end": 31.53
+},
+{
+"word": "us.\"",
+"start": 31.53,
+"end": 31.81
+},
+{
+"word": "\"It",
+"start": 32.06,
+"end": 32.13
+},
+{
+"word": "can",
+"start": 32.13,
+"end": 32.28
+},
+{
+"word": "become",
+"start": 32.28,
+"end": 32.6
+},
+{
+"word": "your",
+"start": 32.6,
+"end": 32.71
+},
+{
+"word": "mother.",
+"start": 32.71,
+"end": 33.14
+},
+{
+"word": "Your",
+"start": 33.49,
+"end": 33.59
+},
+{
+"word": "girlfriend.",
+"start": 33.59,
+"end": 34.31
+},
+{
+"word": "Anyone.",
+"start": 34.53,
+"end": 35.08
+},
+{
+"word": "And",
+"start": 35.08,
+"end": 35.25
+},
+{
+"word": "it",
+"start": 35.25,
+"end": 35.31
+},
+{
+"word": "copies",
+"start": 35.31,
+"end": 35.82
+},
+{
+"word": "itself.\"",
+"start": 35.82,
+"end": 36.33
+},
+{
+"word": "\"The",
+"start": 36.98,
+"end": 37.08
+},
+{
+"word": "one",
+"start": 37.08,
+"end": 37.23
+},
+{
+"word": "who",
+"start": 37.23,
+"end": 37.31
+},
+{
+"word": "broke",
+"start": 37.31,
+"end": 37.52
+},
+{
+"word": "your",
+"start": 37.52,
+"end": 37.61
+},
+{
+"word": "door?",
+"start": 37.61,
+"end": 38.03
+},
+{
+"word": "That",
+"start": 38.21,
+"end": 38.35
+},
+{
+"word": "wasn't",
+"start": 38.35,
+"end": 38.63
+},
+{
+"word": "me.\"",
+"start": 38.63,
+"end": 38.99
+},
+{
+"word": "\"Then",
+"start": 39.13,
+"end": 39.58
+},
+{
+"word": "why",
+"start": 39.58,
+"end": 39.78
+},
+{
+"word": "don't",
+"start": 39.78,
+"end": 39.92
+},
+{
+"word": "I",
+"start": 39.92,
+"end": 40.0
+},
+{
+"word": "remember",
+"start": 40.0,
+"end": 40.46
+},
+{
+"word": "any",
+"start": 40.46,
+"end": 40.61
+},
+{
+"word": "of",
+"start": 40.61,
+"end": 40.71
+},
+{
+"word": "this?\"",
+"start": 40.71,
+"end": 41.18
+},
+{
+"word": "He",
+"start": 41.36,
+"end": 41.48
+},
+{
+"word": "pointed",
+"start": 41.48,
+"end": 41.86
+},
+{
+"word": "at",
+"start": 41.86,
+"end": 41.98
+},
+{
+"word": "the",
+"start": 41.98,
+"end": 42.04
+},
+{
+"word": "rod",
+"start": 42.04,
+"end": 42.33
+},
+{
+"word": "in",
+"start": 42.33,
+"end": 42.39
+},
+{
+"word": "my",
+"start": 42.39,
+"end": 42.55
+},
+{
+"word": "hand.",
+"start": 42.55,
+"end": 42.99
+},
+{
+"word": "\"One",
+"start": 43.3,
+"end": 43.55
+},
+{
+"word": "button.",
+"start": 43.55,
+"end": 43.9
+},
+{
+"word": "It",
+"start": 43.9,
+"end": 43.99
+},
+{
+"word": "erases",
+"start": 43.99,
+"end": 44.59
+},
+{
+"word": "memories.\"",
+"start": 44.59,
+"end": 45.15
+},
+{
+"word": "Then",
+"start": 45.35,
+"end": 45.75
+},
+{
+"word": "he",
+"start": 45.75,
+"end": 45.84
+},
+{
+"word": "reached",
+"start": 45.84,
+"end": 46.04
+},
+{
+"word": "into",
+"start": 46.04,
+"end": 46.43
+},
+{
+"word": "his",
+"start": 46.66,
+"end": 46.84
+},
+{
+"word": "coat",
+"start": 46.84,
+"end": 47.14
+},
+{
+"word": "and",
+"start": 47.14,
+"end": 47.53
+},
+{
+"word": "pulled",
+"start": 47.53,
+"end": 47.83
+},
+{
+"word": "out",
+"start": 48.27,
+"end": 48.37
+},
+{
+"word": "a",
+"start": 48.37,
+"end": 48.41
+},
+{
+"word": "small",
+"start": 48.41,
+"end": 48.82
+},
+{
+"word": "glass",
+"start": 48.82,
+"end": 49.15
+},
+{
+"word": "prism.",
+"start": 49.15,
+"end": 49.61
+},
+{
+"word": "Three",
+"start": 49.81,
+"end": 50.12
+},
+{
+"word": "sharp",
+"start": 50.12,
+"end": 50.47
+},
+{
+"word": "sides.",
+"start": 50.47,
+"end": 51.04
+},
+{
+"word": "Something",
+"start": 51.32,
+"end": 51.79
+},
+{
+"word": "was",
+"start": 51.79,
+"end": 51.92
+},
+{
+"word": "moving",
+"start": 51.92,
+"end": 52.26
+},
+{
+"word": "inside",
+"start": 52.26,
+"end": 52.66
+},
+{
+"word": "it.",
+"start": 52.66,
+"end": 52.77
+},
+{
+"word": "\"This",
+"start": 52.77,
+"end": 53.14
+},
+{
+"word": "is",
+"start": 53.14,
+"end": 53.28
+},
+{
+"word": "all",
+"start": 53.28,
+"end": 53.53
+},
+{
+"word": "I",
+"start": 53.53,
+"end": 53.6
+},
+{
+"word": "could",
+"start": 53.6,
+"end": 53.76
+},
+{
+"word": "steal",
+"start": 53.76,
+"end": 54.1
+},
+{
+"word": "from",
+"start": 54.1,
+"end": 54.27
+},
+{
+"word": "the",
+"start": 54.27,
+"end": 54.35
+},
+{
+"word": "lab.\"",
+"start": 54.35,
+"end": 54.78
+},
+{
+"word": "The",
+"start": 55.08,
+"end": 55.16
+},
+{
+"word": "moment",
+"start": 55.16,
+"end": 55.52
+},
+{
+"word": "it",
+"start": 55.52,
+"end": 55.61
+},
+{
+"word": "touched",
+"start": 55.61,
+"end": 55.89
+},
+{
+"word": "the",
+"start": 55.89,
+"end": 56.04
+},
+{
+"word": "air,",
+"start": 56.04,
+"end": 56.42
+},
+{
+"word": "it",
+"start": 56.51,
+"end": 56.61
+},
+{
+"word": "started",
+"start": 56.61,
+"end": 56.96
+},
+{
+"word": "to",
+"start": 56.96,
+"end": 57.05
+},
+{
+"word": "glow.",
+"start": 57.05,
+"end": 57.44
+},
+{
+"word": "You",
+"start": 57.72,
+"end": 57.94
+},
+{
+"word": "decide",
+"start": 57.94,
+"end": 58.48
+},
+{
+"word": "Part",
+"start": 58.48,
+"end": 58.74
+},
+{
+"word": "4.",
+"start": 58.74,
+"end": 59.16
+},
+{
+"word": "Don't",
+"start": 59.4,
+"end": 59.64
+},
+{
+"word": "trust",
+"start": 59.64,
+"end": 60.03
+},
+{
+"word": "him\u2026",
+"start": 60.03,
+"end": 60.31
+},
+{
+"word": "and",
+"start": 60.45,
+"end": 60.59
+},
+{
+"word": "use",
+"start": 60.59,
+"end": 60.81
+},
+{
+"word": "the",
+"start": 60.81,
+"end": 60.89
+},
+{
+"word": "rod?",
+"start": 60.89,
+"end": 61.29
+},
+{
+"word": "Or",
+"start": 61.56,
+"end": 61.7
+},
+{
+"word": "touch",
+"start": 61.7,
+"end": 62.01
+},
+{
+"word": "the",
+"start": 62.01,
+"end": 62.09
+},
+{
+"word": "prism?",
+"start": 62.09,
+"end": 62.57
+},
+{
+"word": "Comment",
+"start": 62.74,
+"end": 63.2
+},
+{
+"word": "ROD",
+"start": 63.2,
+"end": 63.76
+},
+{
+"word": "or",
+"start": 63.76,
+"end": 63.97
+},
+{
+"word": "PRISM.",
+"start": 63.97,
+"end": 64.44
+}
+],
+"duration": 64.636125
+}

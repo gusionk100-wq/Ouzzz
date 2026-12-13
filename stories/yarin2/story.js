@@ -594,3 +594,6 @@ export function overlay(g, t, ctx) {
   drawPart2(g, t, T(121), Wd, H, { text: 'PART 3 = YOUR CHOICE', sub: 'FOLLOW', y: .19 });
   drawCaption(g, groups, t, Wd, H);
 }
+
+// shared with PART 3 (stories/yarin3): the same house, yard, rain, rod and phone, built into this module's dyn / sets
+export { buildHouse, buildYard, buildRain, rainAt, buildRod, setRod, phone, drawChat, MSG, dyn as y2dyn, sets as y2sets, BD, LAMP, WIN, nightWindowTex, screenCard, keySpot, pointKey, shadows, cv, tx, box, cyl, HDR };

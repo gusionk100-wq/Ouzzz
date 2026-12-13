@@ -3,7 +3,9 @@ import sys,json,re,subprocess,numpy as np
 from pocketsphinx import Decoder
 wav,script,out=sys.argv[1:4];SR=16000
 y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',wav,'-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True,check=True).stdout,np.int16)
-def say(w):return w.lower().strip('"\'.,:;!?…').replace('’',"'").split()
+NUM={'2':'two','4':'four'}
+def say(w):
+    w=w.lower().strip('"\'.,:;!?…').replace('’',"'").replace('…','');return NUM.get(w,w).split()
 def align(lo,hi,ws):
     d=Decoder(samprate=SR,bestpath=False,loglevel='FATAL');d.set_align_text(' '.join(t for w in ws for t in say(w)))
     d.start_utt();d.process_raw(y[int(lo*SR):int(hi*SR)].tobytes(),full_utt=True);d.end_utt()

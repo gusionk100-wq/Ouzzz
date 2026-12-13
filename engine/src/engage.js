@@ -41,7 +41,7 @@ export function drawCta(g, t, t0, W, H, text, { dur = 1.8, y = .25, heart: withH
   g.fillStyle = '#14101c'; g.textBaseline = 'middle'; g.fillText(text, x0 + hw, 3 * s); g.restore();
 }
 
-// Small white icons for poll buttons: icons: ['door', 'phone'] (others: 'rod' (a flashlight rod), 'yes', 'no').
+// Small white icons for poll buttons: icons: ['door', 'phone'] (others: 'rod' (a flashlight rod), 'prism' (a glowing glass prism), 'yes', 'no').
 const ICON = {
   door(g, x, y, r, s) { g.save(); g.translate(x, y); g.fillStyle = '#fff'; g.fillRect(-r * .55, -r, r * 1.1, r * 2); g.fillStyle = 'rgba(0,0,0,.35)';
     g.fillRect(-r * .38, -r * .8, r * .76, r * .6); g.fillRect(-r * .38, -r * .05, r * .76, r * .75); g.fillStyle = '#14101c'; g.beginPath(); g.arc(r * .32, r * .1, r * .1, 0, 7); g.fill(); g.restore(); },
@@ -49,6 +49,9 @@ const ICON = {
     g.fillRect(-r * .4, -r * .78, r * .8, r * 1.35); g.fillStyle = '#14101c'; g.beginPath(); g.arc(0, r * .78, r * .1, 0, 7); g.fill(); g.restore(); },
   rod(g, x, y, r, s) { g.save(); g.translate(x, y); g.rotate(-.7); g.fillStyle = '#fff'; g.fillRect(-r * .12, -r * .2, r * .24, r * 1.2);
     g.fillRect(-r * .26, -r * .55, r * .52, r * .38); g.globalAlpha = .55; g.beginPath(); g.moveTo(-r * .26, -r * .55); g.lineTo(-r * .7, -r * 1.25); g.lineTo(r * .7, -r * 1.25); g.lineTo(r * .26, -r * .55); g.fill(); g.restore(); },
+  prism(g, x, y, r, s) { g.save(); g.translate(x, y); g.globalAlpha = .4; g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, r * 1.15, 0, 7); g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.moveTo(0, -r * .95); g.lineTo(r * .85, r * .7); g.lineTo(-r * .85, r * .7); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.moveTo(0, -r * .95); g.lineTo(r * .85, r * .7); g.lineTo(r * .1, r * .7); g.closePath(); g.fill(); g.restore(); },
   yes(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .6, y); g.lineTo(x - r * .1, y + r * .5); g.lineTo(x + r * .7, y - r * .6); g.stroke(); g.restore(); },
   no(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .55, y - r * .55); g.lineTo(x + r * .55, y + r * .55); g.moveTo(x + r * .55, y - r * .55); g.lineTo(x - r * .55, y + r * .55); g.stroke(); g.restore(); },
 };

@@ -567,6 +567,8 @@ export class Toon {
       if (!h) continue;
       if (prop && PROPS[prop]) PROPS[prop](g, h[0], h[1], s, p);
       mitten(g, h[0], h[1], s);
+      if (L.wounds) { g.strokeStyle = '#c8304a'; g.lineWidth = 5; g.lineCap = 'round'; for (const [a, b] of [[-12, -8], [-4, 6], [8, -2]]) { g.beginPath(); g.moveTo(h[0] + a - 7, h[1] + b - 6); g.lineTo(h[0] + a + 7, h[1] + b + 6); g.stroke(); }
+        g.fillStyle = '#8a1e30'; g.beginPath(); g.arc(h[0] + 2, h[1] + 16, 5, 0, 6.29); g.fill(); }
     }
     this.hands = { L: hL, R: hR }; this.shY = sh;
     // head
@@ -619,6 +621,16 @@ export class Toon {
       const fx = clamp(p.look || 0, -1, 1) * hw * .1, x0 = fx - hw * .3, y0 = hh * .02;
       g.strokeStyle = '#c86a7a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + hw * .12, y0 + hh * .2); g.stroke();
       g.strokeStyle = PLUM; g.lineWidth = 3.5; for (let k = 0; k < 3; k++) { const u = .2 + k * .3, cx2 = x0 + hw * .12 * u, cy2 = y0 + hh * .2 * u; g.beginPath(); g.moveTo(cx2 - 10, cy2 + 5); g.lineTo(cx2 + 10, cy2 - 5); g.stroke(); }
+    }
+    if (L.wounds && !p.back) {                                                 // the ear on one side torn and crusted: ragged dark-red scabs at the head's edge, blood running down
+      const sd = (p.look || 0) < 0 ? 1 : -1, ex = sd * hw * .46, ey = hh * .04;
+      g.save(); hp(); g.clip();
+      const blob = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); for (let k = 0; k <= 12; k++) { const a = k / 12 * 6.283, rr = r * (.7 + .3 * Math.abs(Math.sin(k * 2.3 + x))); g[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr * 1.3); } g.closePath(); g.fill(); };
+      blob(ex, ey, hw * .1, '#6a1626'); blob(ex - sd * 8, ey - 26, hw * .05, '#9a2436'); blob(ex - sd * 4, ey + 30, hw * .06, '#8a1e30'); blob(ex - sd * 14, ey + 4, hw * .035, '#c8384a');
+      g.fillStyle = '#9a2436'; for (const [dx, len] of [[-sd * 22, 70], [-sd * 36, 44]]) { g.beginPath(); g.roundRect(ex + dx - 4, ey + 20, 8, len, 4); g.fill(); g.beginPath(); g.arc(ex + dx, ey + 20 + len, 6, 0, 6.29); g.fill(); }
+      g.fillStyle = '#3a0c16'; for (const [a, b, r] of [[-10, -14, 6], [6, 12, 5], [-4, 34, 4]]) { g.beginPath(); g.arc(ex + sd * a, ey + b, r, 0, 6.29); g.fill(); }
+      g.restore();
+      g.strokeStyle = '#8a2234'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(-hw * .05, -hh * .38); g.lineTo(hw * .08, -hh * .3); g.stroke();
     }
     if (p.sweat) { g.globalAlpha = Math.min(1, p.sweat); g.fillStyle = '#9fd4ff'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(hw * .44, -hh * .3); g.quadraticCurveTo(hw * .58, -hh * .08, hw * .47, -hh * .04); g.quadraticCurveTo(hw * .35, -hh * .08, hw * .44, -hh * .3); g.fill(); g.stroke(); g.globalAlpha = 1; }
     if (p.laughMarks) { g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round'; g.globalAlpha = p.laughMarks; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const a = (-40 + k * 25) * D2R; g.beginPath(); g.moveTo(s * (hw * .62 + 6), -hh * .1 + Math.sin(a) * 60); g.lineTo(s * (hw * .62 + 36), -hh * .1 + Math.sin(a) * 80); g.stroke(); } g.globalAlpha = 1; }
