@@ -64,6 +64,8 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   SAFE ZONE: the channel's Shorts grid crops a 9:16 thumbnail and prints the view count over its bottom, so the bottom
   ~20 % (below y ~1540 of 1920) is NOT seen: keep the title, the red band and every key element above it (the user
   showed `dusunce`'s and `deniz`'s bands hidden). The top-right corner holds the menu dots: keep it free too.
+  The Studio list also crops the TOP (~12 %: `yarin2`'s "HE DIDN'T" line vanished). NO SPOILERS on the cover (the
+  user's rule): show the setup / danger from the start, never a later twist, reveal or ending.
 - `voice/*.wav` and `out/` are git-ignored. Keep the user's voice out of commits unless they ask.
 
 ## Stories
