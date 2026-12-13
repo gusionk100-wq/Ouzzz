@@ -19,6 +19,7 @@ export const CAPTION = { y: .86, size: 62 };
 export let DUR = 366;
 export const CUES = [];
 const NOCAP = new URLSearchParams(location.search).has('nocap');
+const THUMB = new URLSearchParams(location.search).has('thumb');
 const S = smoother;
 const lin = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const ramp = (t, a, b) => S(lin(t, a, b));
@@ -272,6 +273,7 @@ function lieW(toon, dx, y, lift = .004) { const s = toon.px * toon.mesh.scale.x,
 const walk = (t, t0, t1, a, b) => a.clone().lerp(b, ramp(t, t0, t1));
 export function frame(t, ctx) {
   const { cam } = ctx;
+  if (THUMB) return thumbFrame(t, ctx);
   const cp = dyn.cam.apply(cam, t);
   const set = setAt(cam.position.x);
   for (const k of SETS) { const P = sets[k]; const on = k === set; P.g.visible = on; for (const l of P.lights) l.visible = on; if (P.bow) P.bow.visible = false; if (P.hook) P.hook.visible = false; if (P.candle) { P.candle.visible = false; } }
@@ -625,4 +627,33 @@ export function overlay(g, t, ctx) {
   }
   drawCaption(g, groups, t, Wd, H, CAPTION);
   void D;
+}
+
+// ---------------------------------------------------------------- THUMBNAILS (render.mjs --thumb --nocap --stills=0.5,1.5,2.5)
+//  t < 1: the crowned boy, scared, and the hooded man with the knife right behind him (gold day light)
+//  t < 2: the same, tighter, from the other side;  t >= 2: the boy on the throne, the knife man in the dark pillar shadow
+function thumbFrame(t, ctx) {
+  const { cam } = ctx, v = t < 1 ? 0 : t < 2 ? 1 : 2;
+  for (const k of SETS) { const P = sets[k]; const on = k === 'pal'; P.g.visible = on; for (const l of P.lights) l.visible = on; }
+  for (const c of Object.values(cast)) c.hide();
+  for (const a of [dyn.armA, dyn.armB, dyn.armK, dyn.armE, dyn.armC]) a.hide();
+  for (const c of [...dyn.court, dyn.wives, dyn.sons, dyn.plot, dyn.soldiers]) c.visible = false;
+  dyn.crown.visible = false; dyn.fill.intensity = 0;
+  const P = sets.pal; P.sunL.intensity = 3.0; P.moon.intensity = 0; P.hemi.intensity = .8; P.candleL.intensity = 0;
+  for (const b of P.braz) b.light.intensity = b.base;
+  const key = P.sunL.position;
+  const kid = [0, 0, -2.2], man = v === 0 ? [.72, 0, -3.05] : v === 1 ? [.8, 0, -3.3] : [.6, 0, -3.0];
+  stand(cast.kidCrown, kid[0], kid[1], kid[2], cam, [1, 1, 1], v < 2 ? 1.0 : 1);
+  stand(cast.plotter, man[0], man[1], man[2], cam, [.62, .58, .78], 1);
+  const camP = v === 0 ? [-.2, 1.05, -.9] : v === 1 ? [-.3, .95, -.35] : [-.2, 1.05, -.9];
+  const lookP = v === 0 ? [-.25, 1.2, -2.6] : v === 1 ? [.45, 1.25, -2.8] : [.02, 1.2, -2.6];
+  cam.position.set(camP[0], camP[1], camP[2]); cam.lookAt(lookP[0], lookP[1], lookP[2]); cam.fov = v === 0 ? 36 : v === 1 ? 46 : 37; cam.updateProjectionMatrix();
+  stand(cast.kidCrown, kid[0], kid[1], kid[2], cam, [1, 1, 1], 1);
+  stand(cast.plotter, man[0], man[1], man[2], cam, [.62, .58, .78], 1.12);
+  cast.kidCrown.show(); cast.plotter.show();
+  cast.kidCrown.draw({ expr: 'surprised', blink: 0, look: v === 1 ? 0 : .75, sweat: 1, lit: -1, rim: { color: '#ffd890', a: .5 } });
+  cast.plotter.draw({ expr: 'angry', blink: 0, look: -.6, lid: .35, armR: [160, -70], propR: 'knife', lit: -1, shade: '#8a7ab8', rim: { color: '#ff5040', a: .55 } });
+  cast.kidCrown.castFrom(key); cast.plotter.castFrom(key);
+  dyn.dust.update(-1); dyn.drops.update(-1);
+  return { focus: cam.position.distanceTo(V(kid[0], kid[1] + 1, kid[2])), coc: 3.2, range: .7, sat: 1.25, lift: [.04, .03, .06], bloom: 1.1, vignette: .5, tint: [1.1, 1.0, .9], captions: false };
 }
