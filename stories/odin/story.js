@@ -767,6 +767,7 @@ export function overlay(g, t, ctx) {
 
 // ---------------------------------------------------------------- THUMBNAIL (render.mjs --thumb --nocap --stills=0.5)
 // The stranger at the door in the snow: one eye, the wide hat, two ravens; the warm doorway with the baby. No spoiler.
+const TH = Object.assign({ cx: 1.3, cy: 1.45, cz: 2.4, lx: -.1, ly: 2.1, lz: -1.6, fov: 44, ox: -.55, oz: -.2 }, JSON.parse(Q.get('th') || '{}'));
 function thumbFrame(t, ctx) {
   const { cam } = ctx;
   for (const k of SETS) { const P = sets[k]; const on = k === 'vil'; P.g.visible = on; for (const l of P.lights) l.visible = on; }
@@ -774,10 +775,14 @@ function thumbFrame(t, ctx) {
   for (const m of [...dyn.rav, ...dyn.wolves, dyn.horse, dyn.fen, dyn.baby, dyn.slate, ...dyn.float, dyn.eyeRune, ...dyn.shards]) m.visible = false;
   dyn.chain.visible = dyn.chainBroken.visible = false; dyn.set = 'vil';
   const P = sets.vil; P.doorPivot.rotation.y = 1.6; P.doorL.intensity = 3; P.rune.set(0);
-  cam.position.set(X.vil + .9, 1.55, .9); cam.lookAt(X.vil - .25, 1.62, -2.4); cam.fov = 40; cam.updateProjectionMatrix();
-  const odin = cast.odin; odin.show(); stand(odin, X.vil - .55, 0, -1.2, cam, [1, 1, 1]);
-  odin.draw({ expr: 'focused', look: .35, lid: .05, lit: 1, shade: '#c8ccf0', rim: { color: '#ffb070', a: .4 }, blink: 0 }); odin.castFrom(P.torch.position);
+  // he carries you away from the open door; your mother in the doorway behind him
+  cam.position.set(X.vil + TH.cx, TH.cy, TH.cz); cam.lookAt(X.vil + TH.lx, TH.ly, TH.lz); cam.fov = TH.fov; cam.updateProjectionMatrix();
+  const odin = cast.odin; odin.show(); stand(odin, X.vil + TH.ox, 0, TH.oz, cam, [1, 1, 1]);
+  odin.draw({ expr: 'focused', look: -.45, lid: .05, lit: 1, shade: '#c8ccf0', rim: { color: '#ffb070', a: .4 }, blink: 0 }); odin.castFrom(P.torch.position);
   ravenOn(dyn.rav[0], odin, -1, cam, { open: .8, head: .2 }); ravenOn(dyn.rav[1], odin, 1, cam, { head: -.3 });
+  const bp = odin.toWorld(30, 470, .12); dyn.baby.position.copy(bp); face(dyn.baby, cam); dyn.baby.visible = true; dyn.baby.set(1);
+  const mom = cast.mom; mom.show(); stand(mom, X.vil + .02, .02, -3.55, cam, [1, 1, 1]);
+  mom.draw({ expr: 'worried', look: -.4, lookY: .1, sweat: .9, noArmL: true, noArmR: true, lit: 1, shade: '#e0c8b0', rim: { color: '#ffb070', a: .4 }, blink: 0 });
   dyn.snow.update(3);
-  return { focus: cam.position.distanceTo(V(X.vil - .55, 1.7, -1.2)), coc: 3.4, range: .8, sat: 1.25, lift: [.04, .04, .1], bloom: 1.15, vignette: .5, tint: [.98, .98, 1.08], captions: false };
+  return { focus: cam.position.distanceTo(V(X.vil + TH.ox, 1.7, TH.oz)), coc: 3.4, range: .8, sat: 1.25, lift: [.04, .04, .1], bloom: 1.15, vignette: .5, tint: [.98, .98, 1.08], captions: false };
 }
