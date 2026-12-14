@@ -18,6 +18,7 @@ export const SIZE = [1920, 1080];
 export const CAPTION = { y: .86, size: 62 };
 export let DUR = 362;
 export const CUES = [];
+export const OPT = { bars: true, title: true, camHook: null, front: false };   // camHook(t, cam, cp): a cut-down video may re-frame a shot            // a Short cut from this story turns the chapter bars off
 const Q = new URLSearchParams(location.search);
 const NOCAP = Q.has('nocap'), THUMB = Q.has('thumb');
 const S = smoother;
@@ -304,6 +305,7 @@ export function frame(t, ctx) {
   const { cam } = ctx;
   if (THUMB) return thumbFrame(t, ctx);
   const cp = dyn.cam.apply(cam, t);
+  if (OPT.camHook) OPT.camHook(t, cam, cp);
   const set = setAt(cam.position.x); dyn.set = set;
   for (const k of SETS) { const P = sets[k]; const on = k === set; P.g.visible = on; for (const l of P.lights) l.visible = on; }
   for (const c of Object.values(cast)) c.hide();
@@ -338,7 +340,7 @@ export function frame(t, ctx) {
     if (leaving) { const k = ramp(t, T(56), T(63)); ox = lerp(-.02, -1.9, k); oz = lerp(-2.25, 1.3, k); }
     const knocking = t > tKnock - .1 && t < tKnock + 1.0;
     const camInside = cam.position.z < X[set] * 0 - 3.0;
-    const backView = !camInside && cam.position.z < -.1 && Math.abs(cam.position.x - X.vil) < 1.4 && !leaving;
+    const backView = !OPT.front && !camInside && cam.position.z < -.1 && Math.abs(cam.position.x - X.vil) < 1.4 && !leaving;
     const pointing = epi ? t > T(986) : (t > T(26) && t < T(36) + .4);
     const talk = epi ? 0 : say(t, T(32), TE(35));
     const odin = put(who, ox, 0, oz, {
@@ -681,10 +683,10 @@ export function overlay(g, t, ctx) {
     g.save(); g.translate(Wd * x, H * y); g.scale(sc, sc); txt(text, 0, 0, size, col, a); g.restore();
   };
   // the title in the first seconds
-  if (t < T(5) + .3) { const a = Math.min(1, t * 5, (T(5) + .3 - t) * 4);
+  if (OPT.title && t < T(5) + .3) { const a = Math.min(1, t * 5, (T(5) + .3 - t) * 4);
     txt('WHAT IF', Wd * .5, H * .2, 64, '#ffffff', a); txt('ODIN RAISED YOU?', Wd * .5, H * .31, 112, '#ffd23a', a); }
   // chapter bars: dark band, cold silver edges, rune dots
-  for (const [i, name] of CHAP) {
+  if (OPT.bars) for (const [i, name] of CHAP) {
     const t0 = T(i) + .15, u = (t - t0) / 2.4; if (u < 0 || u > 1) continue;
     const a = Math.min(1, u * 8, (1 - u) * 6); g.save(); g.globalAlpha = a; g.font = `900 ${54 * s}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
     const tw = g.measureText(name).width + 140 * s, y = H * .1;

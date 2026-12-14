@@ -1,0 +1,217 @@
+{
+ "DUR": 40.63333333333333,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 22.05,
+   "type": "section",
+   "name": "wander"
+  },
+  {
+   "t": 29.55,
+   "type": "section",
+   "name": "fenrir"
+  },
+  {
+   "t": 34.25,
+   "type": "section",
+   "name": "eye"
+  },
+  {
+   "t": 1.63,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.63,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.18,
+   "type": "whoosh"
+  },
+  {
+   "t": 11.33,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.38,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.58,
+   "type": "whoosh"
+  },
+  {
+   "t": 20.43,
+   "type": "whoosh"
+  },
+  {
+   "t": 21.93,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.88,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.63,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.08,
+   "type": "whoosh"
+  },
+  {
+   "t": 29.43,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.03,
+   "type": "whoosh"
+  },
+  {
+   "t": 34.13,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "wind",
+   "dur": 22,
+   "g": 0.5
+  },
+  {
+   "t": 3.66,
+   "type": "knock"
+  },
+  {
+   "t": 3.96,
+   "type": "knock"
+  },
+  {
+   "t": 4.26,
+   "type": "knock"
+  },
+  {
+   "t": 4.8,
+   "type": "creak"
+  },
+  {
+   "t": 6.69,
+   "type": "caw",
+   "g": 0.6
+  },
+  {
+   "t": 10.1,
+   "type": "sting"
+  },
+  {
+   "t": 11.98,
+   "type": "heart",
+   "dur": 2.4
+  },
+  {
+   "t": 15.1,
+   "type": "thunder"
+  },
+  {
+   "t": 18.78,
+   "type": "shimmer"
+  },
+  {
+   "t": 20.64,
+   "type": "heart",
+   "dur": 1.6
+  },
+  {
+   "t": 24.36,
+   "type": "caw",
+   "g": 0.5
+  },
+  {
+   "t": 24.99,
+   "type": "howl"
+  },
+  {
+   "t": 25.75,
+   "type": "fire",
+   "dur": 3.8
+  },
+  {
+   "t": 29.62,
+   "type": "cave",
+   "dur": 4.7
+  },
+  {
+   "t": 30.51,
+   "type": "breath",
+   "dur": 2.4
+  },
+  {
+   "t": 31.29,
+   "type": "growl",
+   "g": 0.8
+  },
+  {
+   "t": 34.34,
+   "type": "shimmer"
+  },
+  {
+   "t": 36.55,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 36.67,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 36.79,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 36.91,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 37.03,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 37.15,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 37.27,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 37.39,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 37.51,
+   "type": "bell",
+   "g": 0.35
+  },
+  {
+   "t": 38.48,
+   "type": "sting"
+  },
+  {
+   "t": 38.53,
+   "type": "drone",
+   "dur": 2.2
+  }
+ ]
+}
