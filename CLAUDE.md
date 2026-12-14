@@ -176,3 +176,19 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   palace shots against the column grid (x ±2.8/±5.2, z -4.6/-1.2/2.2/5.6); `toWorld` ignores `rotation.z`, so lying
   cards need their own mapping (`lieW`); `lit` cards (MeshLambert) go black by firelight, use unlit cards there.
   `bosluk_kes.py` reads `BOSLUK="end=.42,comma=.2,dots=.34"` to override pause targets.
+- `odin` ("What If Odin Raised You?", English LONG video, 16:9, 362.7 s, 1057 words, interactive): seven sets (`sets.js`,
+  X = vil 0 / cab 100 / edg 200 / wel 300 / jot 400 / cav 500 / rag 600): VILLAGE (log house, door opening inward, torch),
+  CABIN (fireplace, table, rune chart on the wall, door on the right wall), EDGE (lone cabin on a cliff, Yggdrasil painted
+  on the sky), WELL (trunk + roots, Mimir's pool, the branch of the nine nights), JOTUNHEIM (ice, giants' fire), CAVE
+  (Fenrir chained, Gleipnir = glowing tubes), RAGNAROK (burning field that turns green). `creatures.js`: raven, wolf,
+  sleipnir (8 legs), fenrir, baby cards; the 24 runes (`FUTHARK`, `drawRune`, `runeGlow`, `chartCanvas`).
+  Interactive: "9 RUNES ARE HIDDEN" (one glowing rune per chapter, collected in slots at the end), three PAUSE choices
+  (A/B cards + 3-2-1 countdown in silences inserted into the voice), a full-screen "SCREENSHOT THIS" rune chart.
+  The "you" grows: kid (1.0) -> kidM -> kidHat -> teen -> adult -> allfather (one eye). Toon additions: `hat: 'wide'`,
+  `look.oneEye = 1|-1` (closed scarred lid), prop `spear`, `shushTo: 'eye'`; beards are not drawn in back views.
+  Voice: the user edits the script after it is written; `tools/tani_en.py voice.wav script.txt out.json` recognises the
+  take with a trigram LM built from the script (Norse names added by PRON) and diffs it against the script; use it when
+  `hizala_en.py` fails. `nightSky()` centre (u .5) must face -z: `rotation.y = +PI/2` (with -PI/2 the seam was in front).
+  The WELL trunk (radius ~4.4 at y 3, centre z -9) swallowed a card at z -5.5; keep cards at z > -4.7 there.
+  `mix.py`: quiet Nordic score (drone, frame drum, harp, bowed string, horn, "ah" choir) per section; ~45 soft effects;
+  `voice` cue = a growl that follows the narrator's loudness under Fenrir's lines. The user wants subtle effects (sfx -19 dB).

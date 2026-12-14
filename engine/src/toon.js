@@ -90,6 +90,11 @@ function mitten(g, x, y, s) {            // a round hand with a thumb nub on the
 
 // ---------- props held in a hand (drawn in design units around the hand point) ----------
 const PROPS = {
+  spear(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.06 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // a tall ash spear (Gungnir): shaft through the fist, leaf blade on top
+    g.fillStyle = '#8a6a4a'; g.beginPath(); g.roundRect(-8, -560, 16, 860, 7); g.fill(); g.stroke();
+    g.strokeStyle = '#c8a050'; g.lineWidth = 5; for (const yy of [-548, -530]) { g.beginPath(); g.moveTo(-9, yy); g.lineTo(9, yy); g.stroke(); }
+    g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#dfe6f0'; g.beginPath(); g.moveTo(0, -720); g.quadraticCurveTo(30, -640, 14, -566); g.lineTo(-14, -566); g.quadraticCurveTo(-30, -640, 0, -720); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = '#9aa6b8'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -704); g.lineTo(0, -574); g.stroke(); g.restore(); },
   brush(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.5 * s); g.fillStyle = '#9a6a3a'; g.strokeStyle = PLUM; g.lineWidth = 6;
     g.beginPath(); g.roundRect(-6, -70, 12, 90, 5); g.fill(); g.stroke(); g.fillStyle = '#f2e6c8'; g.beginPath(); g.roundRect(-14, -112, 28, 46, 8); g.fill(); g.stroke(); g.restore(); },
   trowel(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.9 * s); g.fillStyle = '#7a5a3a'; g.strokeStyle = PLUM; g.lineWidth = 6;
@@ -265,6 +270,18 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = PLUM; g.lineWidth = OUT - 1; cap(); g.stroke();
     if (look.hatColor) { g.fillStyle = look.hatColor; g.beginPath(); g.moveTo(-w * .52, -h * .32); g.quadraticCurveTo(0, -h * .5, w * .52, -h * .32); g.lineTo(w * .5, -h * .4); g.quadraticCurveTo(0, -h * .58, -w * .5, -h * .4); g.closePath(); g.fill(); g.lineWidth = 5; g.stroke();
       g.beginPath(); g.arc(0, -h * .47, w * .04, 0, 6.29); g.fillStyle = '#3ab0c8'; g.fill(); g.stroke(); }
+  } else if (kind === 'wide') {                        // the wanderer's hat: a dented, slouched crown and a very wide drooping brim
+    const col = look.hatColor || '#5a5f70';
+    const crown = () => { g.beginPath(); g.moveTo(-w * .4, -h * .34); g.bezierCurveTo(-w * .46, -h * .78, -w * .26, -h * 1.02, -w * .02, -h * .98);
+      g.quadraticCurveTo(w * .06, -h * .88, w * .14, -h * .97); g.bezierCurveTo(w * .36, -h * .96, w * .46, -h * .74, w * .4, -h * .34); g.closePath(); };
+    shaded(g, crown, { cx: 0, cy: -h * .64, w: w * .86, h: h * .66 }, shade(col, 1.12), shade(col, .68), { lit, blur: 12, push: .14, lift: .12 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; crown(); g.stroke();
+    g.fillStyle = shade(col, .55); g.beginPath(); g.roundRect(-w * .41, -h * .46, w * .82, h * .1, 6); g.fill(); g.stroke();
+    const brim = () => { g.beginPath(); g.moveTo(-w * .92, -h * .2); g.bezierCurveTo(-w * .78, -h * .44, -w * .3, -h * .46, 0, -h * .45);
+      g.bezierCurveTo(w * .3, -h * .46, w * .78, -h * .44, w * .92, -h * .2); g.bezierCurveTo(w * .7, -h * .3, w * .3, -h * .34, 0, -h * .33);
+      g.bezierCurveTo(-w * .3, -h * .34, -w * .7, -h * .3, -w * .92, -h * .2); g.closePath(); };
+    shaded(g, brim, { cx: 0, cy: -h * .36, w: w * 1.84, h: h * .26 }, shade(col, 1.02), shade(col, .62), { lit, blur: 10, push: .12, lift: .1 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; brim(); g.stroke();
   } else if (kind === 'fedora') {                      // a 1920s felt hat with a band and a wide brim
     const col = look.hatColor || '#c8b48a';
     const crown = () => { g.beginPath(); g.moveTo(-w * .4, -h * .36); g.bezierCurveTo(-w * .42, -h * .8, -w * .2, -h * .86, 0, -h * .74); g.bezierCurveTo(w * .2, -h * .86, w * .42, -h * .8, w * .4, -h * .36); g.closePath(); };
@@ -338,6 +355,13 @@ function face(g, w, h, f, L) {
     g.strokeStyle = PLUM; g.lineWidth = lw * .75; g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(cxm, cym, xo, yo); g.stroke();
     g.lineWidth = lw * 1.3; g.beginPath(); for (let k = 0; k <= 6; k++) { const p = Q(.12 + k * .11); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
     // eye
+    if (L.oneEye === s && !f.twoEyes) {                                       // the eye he gave away: a closed, sunken lid and a scar through it
+      g.save(); g.translate(x, ey - w * .02); g.lineWidth = lw * .9;
+      g.fillStyle = 'rgba(120,100,150,.22)'; g.beginPath(); g.ellipse(0, w * .01, w * .085, w * .06, 0, 0, 6.29); g.fill();
+      g.beginPath(); g.moveTo(-w * .07, w * .0); g.quadraticCurveTo(0, w * .035, w * .07, w * .0); g.stroke();
+      g.strokeStyle = '#a8687a'; g.lineWidth = lw * .55; g.beginPath(); g.moveTo(-w * .025, -w * .09); g.lineTo(w * .02, w * .1); g.stroke();
+      g.restore(); g.strokeStyle = PLUM; continue;
+    }
     if (shut || E.eye === 'lid') {
       const lid = clamp((E.lid == null ? .3 : E.lid) + (f.lid || 0) + (half ? .38 : 0), 0, .95);
       const rx = w * .066 * q, ry = w * (.125 - .1 * lid), hl = w * .086 * q;      // the lid line is wider than the disc
@@ -591,7 +615,7 @@ export class Toon {
     rimLight(g, hp, hb, p.rim, lit);
     if (p.soot) { g.save(); hp(); g.clip(); g.fillStyle = '#3a3048'; g.globalAlpha = .4 * p.soot; g.beginPath(); g.ellipse(hw * .22, hh * .14, 30, 18, .4, 0, 6.29); g.ellipse(-hw * .3, -hh * .2, 22, 12, -.3, 0, 6.29); g.fill(); g.restore(); }
     ink(g, hp);
-    if (L.beard) beard(g, hw, hh, L, lit);
+    if (L.beard && !p.back) beard(g, hw, hh, L, lit);
     if (L.hat && !L.hatBack) hat(g, L.hat, hw, hh, L, lit);
     if (L.hat === 'long') hat(g, 'hair', hw, hh, L, lit);
     if (L.hat === 'bob') hat(g, 'bobFront', hw, hh, L, lit);
@@ -603,6 +627,7 @@ export class Toon {
       g.save(); hp(); g.clip(); g.fillStyle = L.hairColor || '#3a2630'; g.fillRect(-hw, -hh, hw * 2, hh * 2);
       g.strokeStyle = shade(L.hairColor || '#3a2630', 1.6); g.lineWidth = 4; for (const x of [-.25, -.05, .15, .3]) { g.beginPath(); g.moveTo(hw * x, -hh * .5); g.quadraticCurveTo(hw * (x + .06), 0, hw * (x - .02), hh * .5); g.stroke(); }
       g.restore(); ink(g, hp);
+      if (L.hat && !L.hatBack && L.hat !== 'long') hat(g, L.hat, hw, hh, L, lit);
     } else face(g, hw, hh, p, L);                                              // after the hat: raised brows stay visible on its edge
     if (L.fbeard && !p.back) {                                                // a pharaoh's false beard: a narrow plaited block under the chin
       const fx2 = clamp(p.look || 0, -1, 1) * hw * .1, bw2 = hw * .085;
@@ -612,7 +637,7 @@ export class Toon {
     if (L.hat === 'anubis') { L._dir = (p.look ?? 1) < 0 ? -1 : 1; hat(g, 'anubisFront', hw, hh, L, lit); }
     if (p.shush && !p.back) {                                                  // a finger raised to the lips (0..1: from the chest up to the mouth); use with noArmR
       const k = clamp(p.shush, 0, 1), turn = clamp(p.look || 0, -1, 1), mx = turn * hw * .13, my = (L.hat ? hh * .035 : 0) + hh * .2;
-      const fy = my + hh * .34 + (1 - k) * hh * .9, sx = bw * .36, sy = sh - 200 - bob;
+      const fy = (p.shushTo === 'eye' ? -hh * .02 : my + hh * .34) + (1 - k) * hh * .9, sx = bw * .36, sy = sh - 200 - bob;
       g.strokeStyle = PLUM; g.lineCap = 'round'; g.lineWidth = LIMB; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx + 40, fy + 60, mx + 14, fy + 10); g.stroke();
       g.fillStyle = PLUM; g.beginPath(); g.arc(mx + 8, fy, 19, 0, 6.29); g.fill();
       g.lineWidth = 15; g.beginPath(); g.moveTo(mx + 2, fy - 8); g.lineTo(mx + 2, fy - 8 - hh * .3 * Math.min(1, k * 1.4)); g.stroke();

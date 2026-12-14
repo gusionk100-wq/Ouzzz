@@ -1,0 +1,712 @@
+{
+ "DUR": 362.73333333333335,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 26.92,
+   "type": "section",
+   "name": "wander"
+  },
+  {
+   "t": 47.465,
+   "type": "section",
+   "name": "ravens"
+  },
+  {
+   "t": 74.765,
+   "type": "section",
+   "name": "wolves"
+  },
+  {
+   "t": 81.195,
+   "type": "section",
+   "name": "choice1"
+  },
+  {
+   "t": 90.345,
+   "type": "section",
+   "name": "wolves2"
+  },
+  {
+   "t": 117.06,
+   "type": "section",
+   "name": "eye"
+  },
+  {
+   "t": 148.98,
+   "type": "section",
+   "name": "nights"
+  },
+  {
+   "t": 183.985,
+   "type": "section",
+   "name": "sleipnir"
+  },
+  {
+   "t": 192.39,
+   "type": "section",
+   "name": "choice2"
+  },
+  {
+   "t": 203.93,
+   "type": "section",
+   "name": "giants"
+  },
+  {
+   "t": 226.775,
+   "type": "section",
+   "name": "fenrir"
+  },
+  {
+   "t": 264.81,
+   "type": "section",
+   "name": "choice3"
+  },
+  {
+   "t": 275.855,
+   "type": "section",
+   "name": "ragnarok"
+  },
+  {
+   "t": 297.49,
+   "type": "section",
+   "name": "speech"
+  },
+  {
+   "t": 318.09,
+   "type": "section",
+   "name": "green"
+  },
+  {
+   "t": 329.915,
+   "type": "section",
+   "name": "door"
+  },
+  {
+   "t": 339.285,
+   "type": "section",
+   "name": "outro"
+  },
+  {
+   "t": 26.645,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.745,
+   "type": "whoosh"
+  },
+  {
+   "t": 45.08,
+   "type": "whoosh"
+  },
+  {
+   "t": 47.09,
+   "type": "whoosh"
+  },
+  {
+   "t": 50.12,
+   "type": "whoosh"
+  },
+  {
+   "t": 52.64,
+   "type": "whoosh"
+  },
+  {
+   "t": 74.49,
+   "type": "whoosh"
+  },
+  {
+   "t": 79.23,
+   "type": "whoosh"
+  },
+  {
+   "t": 120.465,
+   "type": "whoosh"
+  },
+  {
+   "t": 148.705,
+   "type": "whoosh"
+  },
+  {
+   "t": 154.035,
+   "type": "whoosh"
+  },
+  {
+   "t": 160.375,
+   "type": "whoosh"
+  },
+  {
+   "t": 183.71,
+   "type": "whoosh"
+  },
+  {
+   "t": 204.865,
+   "type": "whoosh"
+  },
+  {
+   "t": 226.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 240.12,
+   "type": "whoosh"
+  },
+  {
+   "t": 244.445,
+   "type": "whoosh"
+  },
+  {
+   "t": 275.58,
+   "type": "whoosh"
+  },
+  {
+   "t": 282.06,
+   "type": "whoosh"
+  },
+  {
+   "t": 283.335,
+   "type": "whoosh"
+  },
+  {
+   "t": 329.64,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "wind",
+   "dur": 26.92,
+   "g": 0.5
+  },
+  {
+   "t": 3.52,
+   "type": "knock"
+  },
+  {
+   "t": 3.84,
+   "type": "knock"
+  },
+  {
+   "t": 4.16,
+   "type": "knock"
+  },
+  {
+   "t": 3.98,
+   "type": "creak"
+  },
+  {
+   "t": 6.89,
+   "type": "caw",
+   "g": 0.6
+  },
+  {
+   "t": 13.74,
+   "type": "thunder"
+  },
+  {
+   "t": 17.52,
+   "type": "heart",
+   "dur": 1.6
+  },
+  {
+   "t": 20.9,
+   "type": "shimmer"
+  },
+  {
+   "t": 26.92,
+   "type": "wind",
+   "dur": 6.149999999999999,
+   "g": 0.6
+  },
+  {
+   "t": 33.07,
+   "type": "fire",
+   "dur": 12.284999999999997
+  },
+  {
+   "t": 44.175,
+   "type": "whistle"
+  },
+  {
+   "t": 45.655,
+   "type": "flap",
+   "dur": 1.2
+  },
+  {
+   "t": 45.825,
+   "type": "caw",
+   "g": 0.7
+  },
+  {
+   "t": 47.465,
+   "type": "fire",
+   "dur": 27.299999999999997
+  },
+  {
+   "t": 47.465,
+   "type": "caw",
+   "g": 0.5
+  },
+  {
+   "t": 48.275,
+   "type": "caw",
+   "g": 0.45
+  },
+  {
+   "t": 50.495,
+   "type": "flap",
+   "dur": 2.4
+  },
+  {
+   "t": 53.785,
+   "type": "whisper",
+   "dur": 1.6
+  },
+  {
+   "t": 60.26,
+   "type": "shatter"
+  },
+  {
+   "t": 67.32,
+   "type": "flap",
+   "dur": 1
+  },
+  {
+   "t": 69.235,
+   "type": "whisper",
+   "dur": 1.2
+  },
+  {
+   "t": 70.565,
+   "type": "caw",
+   "g": 0.9
+  },
+  {
+   "t": 71.055,
+   "type": "flap",
+   "dur": 1.4
+  },
+  {
+   "t": 71.495,
+   "type": "caw",
+   "g": 1
+  },
+  {
+   "t": 72.555,
+   "type": "scratch",
+   "dur": 2
+  },
+  {
+   "t": 74.765,
+   "type": "wind",
+   "dur": 4.790000000000006,
+   "g": 0.8
+  },
+  {
+   "t": 75.045,
+   "type": "growl"
+  },
+  {
+   "t": 75.925,
+   "type": "howl"
+  },
+  {
+   "t": 79.555,
+   "type": "fire",
+   "dur": 71.16499999999999
+  },
+  {
+   "t": 81.195,
+   "type": "scratch",
+   "dur": 3
+  },
+  {
+   "t": 83.345,
+   "type": "lock"
+  },
+  {
+   "t": 85.805,
+   "type": "creak",
+   "g": 0.5
+  },
+  {
+   "t": 87.445,
+   "type": "tick",
+   "n": 3
+  },
+  {
+   "t": 90.445,
+   "type": "creak"
+  },
+  {
+   "t": 90.445,
+   "type": "wind",
+   "dur": 6,
+   "g": 0.7
+  },
+  {
+   "t": 91.355,
+   "type": "heart",
+   "dur": 2
+  },
+  {
+   "t": 93.555,
+   "type": "paws",
+   "dur": 2.5
+  },
+  {
+   "t": 100.05,
+   "type": "steps",
+   "dur": 1.4
+  },
+  {
+   "t": 107.59,
+   "type": "shimmer"
+  },
+  {
+   "t": 116.03,
+   "type": "drone",
+   "dur": 3
+  },
+  {
+   "t": 120.74,
+   "type": "drip",
+   "dur": 28.239999999999995
+  },
+  {
+   "t": 124.67,
+   "type": "bubble"
+  },
+  {
+   "t": 125.47,
+   "type": "shimmer"
+  },
+  {
+   "t": 133.74,
+   "type": "drone",
+   "dur": 3
+  },
+  {
+   "t": 140.21,
+   "type": "growl",
+   "g": 0.4
+  },
+  {
+   "t": 147.02,
+   "type": "heart",
+   "dur": 3
+  },
+  {
+   "t": 150.72,
+   "type": "chalk"
+  },
+  {
+   "t": 155.81,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 156.31,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 156.81,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 157.31,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 157.81,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 158.31,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 158.81,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 159.31,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 159.81,
+   "type": "bell",
+   "g": 0.4
+  },
+  {
+   "t": 159.42,
+   "type": "shimmer"
+  },
+  {
+   "t": 164.885,
+   "type": "shimmer"
+  },
+  {
+   "t": 169.545,
+   "type": "chalk",
+   "dur": 2
+  },
+  {
+   "t": 174.615,
+   "type": "carve",
+   "dur": 2.2
+  },
+  {
+   "t": 178.715,
+   "type": "sting"
+  },
+  {
+   "t": 182.945,
+   "type": "shimmer"
+  },
+  {
+   "t": 183.985,
+   "type": "wind",
+   "dur": 21.254999999999995,
+   "g": 0.5
+  },
+  {
+   "t": 184.785,
+   "type": "neigh"
+  },
+  {
+   "t": 188.335,
+   "type": "gallop",
+   "dur": 2
+  },
+  {
+   "t": 194.47,
+   "type": "shimmer"
+  },
+  {
+   "t": 197.11,
+   "type": "drone",
+   "dur": 3
+  },
+  {
+   "t": 201.03,
+   "type": "tick",
+   "n": 3
+  },
+  {
+   "t": 203.93,
+   "type": "gallop",
+   "dur": 4
+  },
+  {
+   "t": 205.24,
+   "type": "fire",
+   "dur": 21.534999999999997
+  },
+  {
+   "t": 205.74,
+   "type": "laugh"
+  },
+  {
+   "t": 209.5,
+   "type": "giants"
+  },
+  {
+   "t": 214.54,
+   "type": "giants",
+   "g": 0.5
+  },
+  {
+   "t": 223.055,
+   "type": "heart",
+   "dur": 2
+  },
+  {
+   "t": 224.945,
+   "type": "fall"
+  },
+  {
+   "t": 226.775,
+   "type": "cave",
+   "dur": 49.08000000000001
+  },
+  {
+   "t": 229.835,
+   "type": "breath",
+   "dur": 4
+  },
+  {
+   "t": 232.915,
+   "type": "shimmer"
+  },
+  {
+   "t": 243.965,
+   "type": "snap"
+  },
+  {
+   "t": 253.99,
+   "type": "growl",
+   "g": 0.8
+  },
+  {
+   "t": 259.13,
+   "type": "voice",
+   "t0": 259.13,
+   "t1": 264.56
+  },
+  {
+   "t": 272.735,
+   "type": "tick",
+   "n": 3
+  },
+  {
+   "t": 278.465,
+   "type": "wind",
+   "dur": 3.8700000000000045,
+   "g": 1.1
+  },
+  {
+   "t": 282.445,
+   "type": "chain"
+  },
+  {
+   "t": 283.66,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 283.66,
+   "type": "battle",
+   "dur": 34.42999999999995
+  },
+  {
+   "t": 289.23,
+   "type": "roar"
+  },
+  {
+   "t": 294.69,
+   "type": "cloth"
+  },
+  {
+   "t": 296.11,
+   "type": "shimmer"
+  },
+  {
+   "t": 315.61,
+   "type": "boom",
+   "g": 1
+  },
+  {
+   "t": 318.09,
+   "type": "wind",
+   "dur": 3,
+   "g": 0.4
+  },
+  {
+   "t": 320.73,
+   "type": "birds",
+   "dur": 9.185000000000002
+  },
+  {
+   "t": 322.44,
+   "type": "flap",
+   "dur": 1.2
+  },
+  {
+   "t": 324.695,
+   "type": "whisper",
+   "dur": 2
+  },
+  {
+   "t": 328.595,
+   "type": "shimmer",
+   "g": 1.2
+  },
+  {
+   "t": 329.915,
+   "type": "wind",
+   "dur": 9.370000000000005,
+   "g": 0.5
+  },
+  {
+   "t": 332.205,
+   "type": "knock"
+  },
+  {
+   "t": 332.505,
+   "type": "knock"
+  },
+  {
+   "t": 332.805,
+   "type": "knock"
+  },
+  {
+   "t": 332.675,
+   "type": "creak"
+  },
+  {
+   "t": 335.365,
+   "type": "caw",
+   "g": 0.6
+  },
+  {
+   "t": 339.855,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 340.135,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 340.415,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 340.695,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 340.975,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 341.255,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 341.535,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 341.815,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 342.095,
+   "type": "bell",
+   "g": 0.5
+  },
+  {
+   "t": 358.925,
+   "type": "click"
+  }
+ ]
+}
