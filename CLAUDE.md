@@ -53,6 +53,11 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   `python stories/<name>/mix.py stories/<name>` after `node render.mjs <name> --cues`.
 - **Speed in the cloud (software GL, 4 CPUs):** stills ~1 s each at `--scale=0.5`; full 1080x1920 about 1.4 s/frame,
   a 53 s video took 37 min. Run the full render in the background and send the file when it finishes.
+  The container is reclaimed a while after the turn ends, killing background renders (twice on `odin`). For long renders use
+  `node render.mjs <story> --from=a --to=b --frames=frames --scale=0.75` (one JPEG per frame in `out/frames/`, existing
+  frames skipped, so a restart resumes), run 4 such workers in parallel (one Chrome uses one core: ~4x faster), STAY IN
+  THE TURN (foreground waits of ~9 min) until all frames exist, then encode with ffmpeg (`-framerate 30 -i frames/%06d.jpg`,
+  `scale=1920:1080:flags=lanczos`, mux `audio/mix.wav`). A 6-min 16:9 video took ~55 min this way.
 - **Checks that paid off:** `node faces.mjs <name>` once, then 3-5 rounds of `--stills` at half scale covering every beat.
   Typical fixes: faces at 35-60 % height (captions at 70 %), props not in front of faces, characters not cut by the frame.
 - **Toon options added:** `hat: 'hair'` (with `hairColor`), `hat: 'hood'` + `hatBack: true` (with `hatColor`), `glasses: true`.

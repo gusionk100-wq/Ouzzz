@@ -49,6 +49,17 @@ if (args.stills) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', filt, '-q:v', '3', sheet]);
   console.log('sheet', sheet);
 } else {
+  if (args.frames) {                         // resumable: every frame saved as a JPEG; existing ones are skipped
+    const FPS = meta.FPS, from = +(args.from || 0), to = +(args.to || meta.DUR), N0 = Math.round(from * FPS), N1 = Math.round(to * FPS);
+    const dir = path.join(OUT, args.frames); fs.mkdirSync(dir, { recursive: true }); const t1 = Date.now(); let done = 0;
+    for (let i = N0; i < N1; i++) {
+      const f = path.join(dir, String(i).padStart(6, '0') + '.jpg'); if (fs.existsSync(f)) continue;
+      const url = await page.evaluate(t => { window.render(t); return document.getElementById('out').toDataURL('image/jpeg', .95); }, i / FPS);
+      fs.writeFileSync(f + '.tmp', Buffer.from(url.slice(url.indexOf(',') + 1), 'base64')); fs.renameSync(f + '.tmp', f);
+      if (++done % 30 === 0) console.log(`frame ${i - N0}/${N1 - N0}  ${((Date.now() - t1) / 1000).toFixed(0)} s`);
+    }
+    console.log('FRAMES DONE'); await browser.close(); server.close(); process.exit(0);
+  }
   const FPS = meta.FPS, from = +(args.from || 0), to = +(args.to || meta.DUR), N = Math.round((to - from) * FPS);
   const name = args.name || meta.NAME + (scale !== 1 ? `_x${scale}` : '');
   const silent = path.join(OUT, name + '_video.mp4');
