@@ -633,6 +633,7 @@ export function overlay(g, t, ctx) {
 //  t < 1: the crowned boy, scared, and the hooded man with the knife right behind him (gold day light)
 //  t < 2: the same, tighter, from the other side;  t >= 2: the boy on the throne, the knife man in the dark pillar shadow
 function thumbFrame(t, ctx) {
+  if (t >= 3) return thumbWives(t, ctx);
   const { cam } = ctx, v = t < 1 ? 0 : t < 2 ? 1 : 2;
   for (const k of SETS) { const P = sets[k]; const on = k === 'pal'; P.g.visible = on; for (const l of P.lights) l.visible = on; }
   for (const c of Object.values(cast)) c.hide();
@@ -657,3 +658,37 @@ function thumbFrame(t, ctx) {
   dyn.dust.update(-1); dyn.drops.update(-1);
   return { focus: cam.position.distanceTo(V(kid[0], kid[1] + 1, kid[2])), coc: 3.2, range: .7, sat: 1.25, lift: [.04, .03, .06], bloom: 1.1, vignette: .5, tint: [1.1, 1.0, .9], captions: false };
 }
+// t >= 3: "5 WIVES. 1 SECRET PLAN." The crowned boy in front (scared), five queens behind him in bright gold day light,
+// four smiling sweetly, one (Tiye, purple) with a sly smirk, half in shadow. The left third stays free for the title.
+const WIFE_LOOKS = [
+  { hat: 'bob', hatBack: true, hatColor: '#efc24a', cloth: '#f8f2e4', clothDark: '#d8ccb4', usekh: true, height: 1.62, body: 'robe', earrings: '#efc24a', collar: false },
+  { hat: 'bob', hatBack: true, hatColor: '#2a2236', cloth: '#e8c8d8', clothDark: '#c4a0b4', usekh: true, height: 1.6, body: 'robe', earrings: '#efc24a', collar: false },
+  { hat: 'bob', hatBack: true, hatColor: '#3a2a20', cloth: '#d8e8f0', clothDark: '#a8c0cc', usekh: true, height: 1.66, body: 'robe', earrings: '#efc24a', collar: false },
+  { hat: 'bob', hatBack: true, hatColor: '#c8a040', cloth: '#f0e0c0', clothDark: '#cdb890', usekh: true, height: 1.63, body: 'robe', earrings: '#efc24a', collar: false },
+];
+function thumbWives(t, ctx) {
+  const { cam, scene } = ctx;
+  for (const k of SETS) { const P = sets[k]; const on = k === 'pal'; P.g.visible = on; for (const l of P.lights) l.visible = on; }
+  for (const c of Object.values(cast)) c.hide();
+  for (const a of [dyn.armA, dyn.armB, dyn.armK, dyn.armE, dyn.armC]) a.hide();
+  for (const c of [...dyn.court, dyn.wives, dyn.sons, dyn.plot, dyn.soldiers]) c.visible = false;
+  dyn.crown.visible = false; dyn.fill.intensity = 0;
+  const P = sets.pal; P.sunL.intensity = 3.4; P.moon.intensity = 0; P.hemi.intensity = 1.05; P.candleL.intensity = 0;
+  for (const b of P.braz) b.light.intensity = b.base;
+  const key = P.sunL.position;
+  dyn.tw ||= WIFE_LOOKS.map(l => new Toon(l, scene));
+  const kid = [.7, 0, -1.6];
+  cam.position.set(-.35, 1.55, -.05); cam.lookAt(.35, 1.05, -3.0); cam.fov = 48; cam.updateProjectionMatrix();
+  stand(cast.kidCrown, ...kid, cam, [1, 1, 1], 1); cast.kidCrown.show();
+  cast.kidCrown.draw({ expr: 'surprised', blink: 0, look: -.35, sweat: 1, lit: -1, rim: { color: '#ffd890', a: .5 } });
+  cast.kidCrown.castFrom(key);
+  const W5 = [[.3, -3.45], [.85, -3.7], [1.45, -3.7], [2.0, -3.45]];
+  dyn.tw.forEach((w, i) => { stand(w, X.pal + W5[i][0], 0, W5[i][1], cam, [1, 1, 1], 1); w.show();
+    w.draw({ expr: 'smile', blink: 0, look: (kid[0] - W5[i][0]) * .4, lit: -1, rim: { color: '#ffe0a0', a: .35 } }); w.castFrom(key); });
+  stand(cast.tiye, X.pal + 2.0, 0, -2.3, cam, [.78, .7, .9], 1); cast.tiye.show();
+  cast.tiye.draw({ expr: 'smug', blink: 0, look: -.7, gazeX: -1, lid: .5, lit: -1, shade: '#8a6ab0', rim: { color: '#c060ff', a: .55 }, shush: 1, noArmR: true });
+  cast.tiye.castFrom(key);
+  dyn.dust.update(-1); dyn.drops.update(-1);
+  return { focus: cam.position.distanceTo(V(kid[0], 1, kid[2])), coc: 2.2, range: 1.4, sat: 1.25, lift: [.05, .04, .06], bloom: 1.0, vignette: .32, tint: [1.12, 1.03, .92], captions: false };
+}
+
