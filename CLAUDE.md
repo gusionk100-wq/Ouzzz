@@ -197,3 +197,14 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   The WELL trunk (radius ~4.4 at y 3, centre z -9) swallowed a card at z -5.5; keep cards at z > -4.7 there.
   `mix.py`: quiet Nordic score (drone, frame drum, harp, bowed string, horn, "ah" choir) per section; ~45 soft effects;
   `voice` cue = a growl that follows the narrator's loudness under Fenrir's lines. The user wants subtle effects (sfx -19 dB).
+- `odin_short` (vertical Short cut from `odin`, 40.6 s): imports `/stories/odin/story.js` and maps short time to odin time
+  (`SEGS`); odin's `OPT` flags (`bars`, `title`, `camHook(t, cam, cp)` called right after the camera is applied, `front`)
+  let a cut-down video re-frame shots without breaking the card facing. Sound: `python3 stories/odin/mix.py stories/odin_short`.
+- `dragon` ("What If a Dragon Raised You?", What If #6 Part 1, 44.5 s, viewers vote A DRAGON / B KNIGHTS): odin's VILLAGE
+  (x 0, set on fire: roof cones, red sky, embers) and CAVE (x 500: gold heaps `goldTex`, hot stones, a cake, a night entrance
+  arch at z 11.5, a painted back rank of knights `P.rank`). `creatures.js`: `dragon(w)` card (poses sit / curl / fly, expr
+  calm / soft / scared / angry, mouth, wing phase, throat glow, wingUp; `putDragon()` maps card px to world) and `basket()`.
+  Toon additions: `hat: 'helm'` (+ `plume`), props `torch`, `sword`; `engage.js` poll icons `dragon`, `shield`.
+  Lessons: a 180-degree camera turn inside the cave showed black mid-glide, use whips; a camera behind the rank card sees
+  its back (hide it when cam z > 9.4); `?thumb=1` sets the cover camera. Own `mix.py` (odin's score + wings, cry, crowd,
+  purr, sizzle, ignite, march, shout).

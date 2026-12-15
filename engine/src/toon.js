@@ -90,6 +90,16 @@ function mitten(g, x, y, s) {            // a round hand with a thumb nub on the
 
 // ---------- props held in a hand (drawn in design units around the hand point) ----------
 const PROPS = {
+  torch(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.12 * s); g.strokeStyle = PLUM; g.lineWidth = 6;      // a burning torch held up: a wooden stick, a wrapped head, a flame
+    g.fillStyle = '#7a5232'; g.beginPath(); g.roundRect(-9, -190, 18, 260, 7); g.fill(); g.stroke();
+    g.fillStyle = '#4a3a2e'; g.beginPath(); g.roundRect(-16, -236, 32, 56, 8); g.fill(); g.stroke();
+    const fl = (k, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(-34 * k, -236); g.bezierCurveTo(-46 * k, -300 * k - 30, -6, -330 * k - 30, 0, -380 * k - 20); g.bezierCurveTo(14, -330 * k - 30, 46 * k, -300 * k - 30, 34 * k, -236); g.closePath(); g.fill(); };
+    fl(1, '#ff7a2a'); fl(.8, '#ffb43a'); fl(.55, '#fff0a0'); g.restore(); },
+  sword(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // a raised longsword
+    g.fillStyle = '#dfe6f0'; g.beginPath(); g.moveTo(-14, -60); g.lineTo(-14, -420); g.lineTo(0, -470); g.lineTo(14, -420); g.lineTo(14, -60); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = '#9aa6b8'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -80); g.lineTo(0, -430); g.stroke(); g.strokeStyle = PLUM; g.lineWidth = 6;
+    g.fillStyle = '#c8a050'; g.beginPath(); g.roundRect(-60, -66, 120, 20, 8); g.fill(); g.stroke();
+    g.fillStyle = '#6a4a3a'; g.beginPath(); g.roundRect(-9, -46, 18, 70, 6); g.fill(); g.stroke(); g.fillStyle = '#c8a050'; g.beginPath(); g.arc(0, 32, 14, 0, 6.29); g.fill(); g.stroke(); g.restore(); },
   spear(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.06 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // a tall ash spear (Gungnir): shaft through the fist, leaf blade on top
     g.fillStyle = '#8a6a4a'; g.beginPath(); g.roundRect(-8, -560, 16, 860, 7); g.fill(); g.stroke();
     g.strokeStyle = '#c8a050'; g.lineWidth = 5; for (const yy of [-548, -530]) { g.beginPath(); g.moveTo(-9, yy); g.lineTo(9, yy); g.stroke(); }
@@ -310,6 +320,18 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = gold; g.lineWidth = 7; g.beginPath(); g.moveTo(w * .5, -h * .18); g.lineTo(w * .62, -h * .1); g.stroke();
     g.fillStyle = gold; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(-w * .5, h * .32); g.quadraticCurveTo(0, h * .5, w * .46, h * .24); g.lineTo(w * .44, h * .34); g.quadraticCurveTo(0, h * .62, -w * .5, h * .44); g.closePath(); g.fill(); g.stroke();
     g.restore();
+  } else if (kind === 'helm') {                        // a knight's steel helmet: a round dome, a rim band, a nose guard, a plume (look.plume)
+    const col = look.hatColor || '#a8b0c4';
+    if (look.plume) { const pl = () => { g.beginPath(); g.moveTo(-w * .04, -h * .9); g.bezierCurveTo(-w * .1, -h * 1.3, w * .36, -h * 1.36, w * .5, -h * 1.0); g.bezierCurveTo(w * .3, -h * 1.12, w * .14, -h * 1.0, w * .06, -h * .88); g.closePath(); };
+      g.fillStyle = look.plume; pl(); g.fill(); g.strokeStyle = PLUM; g.lineWidth = OUT - 3; pl(); g.stroke(); }
+    const dome = () => { g.beginPath(); g.moveTo(-w * .52, -h * .2); g.bezierCurveTo(-w * .6, -h * .96, w * .6, -h * .96, w * .52, -h * .2); g.closePath(); };
+    shaded(g, dome, { cx: 0, cy: -h * .55, w: w * 1.1, h: h * .76 }, shade(col, 1.3), shade(col, .62), { lit, blur: 12, push: .14, lift: .12 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; dome(); g.stroke();
+    g.strokeStyle = shade(col, 1.6); g.lineWidth = 6; g.beginPath(); g.moveTo(-w * .3, -h * .62); g.quadraticCurveTo(-w * .16, -h * .78, w * .02, -h * .8); g.stroke();
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1;
+    g.fillStyle = shade(col, .8); g.beginPath(); g.roundRect(-w * .55, -h * .3, w * 1.1, h * .12, 8); g.fill(); g.stroke();
+    g.fillStyle = shade(col, .9); g.beginPath(); g.roundRect(-w * .045, -h * .22, w * .09, h * .3, 6); g.fill(); g.stroke();
+    g.fillStyle = shade(col, 1.4); for (const x of [-.4, -.2, .2, .4]) { g.beginPath(); g.arc(w * x, -h * .24, w * .018, 0, 6.29); g.fill(); }
   } else if (kind === 'hood') {                        // a hood seen from the front: drawn BEHIND the head (look.hatBack = true)
     const col = look.hatColor || '#2f5f6a';
     const hood = () => { g.beginPath(); g.ellipse(0, -h * .02, w * .64, h * .66, 0, 0, 6.29); };

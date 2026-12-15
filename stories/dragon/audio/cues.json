@@ -1,0 +1,228 @@
+{
+ "DUR": 44.46666666666667,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 1.7,
+   "type": "section",
+   "name": "fire"
+  },
+  {
+   "t": 8.67,
+   "type": "section",
+   "name": "flight"
+  },
+  {
+   "t": 10.29,
+   "type": "section",
+   "name": "cave"
+  },
+  {
+   "t": 15.13,
+   "type": "section",
+   "name": "lessons"
+  },
+  {
+   "t": 20.21,
+   "type": "section",
+   "name": "glow"
+  },
+  {
+   "t": 28.54,
+   "type": "section",
+   "name": "knights"
+  },
+  {
+   "t": 35.7,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 1.325,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.915,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.805,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.885,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.265,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.485,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.475,
+   "type": "whoosh"
+  },
+  {
+   "t": 35.475,
+   "type": "whoosh"
+  },
+  {
+   "t": 36.705,
+   "type": "whoosh"
+  },
+  {
+   "t": 38.365,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.935,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "breath",
+   "dur": 1.6
+  },
+  {
+   "t": 1.7,
+   "type": "fire",
+   "dur": 8.59
+  },
+  {
+   "t": 4.07,
+   "type": "crowd",
+   "dur": 1.6
+  },
+  {
+   "t": 5.39,
+   "type": "cry",
+   "dur": 1.2
+  },
+  {
+   "t": 7.43,
+   "type": "wings",
+   "dur": 1.2
+  },
+  {
+   "t": 7.73,
+   "type": "boom",
+   "g": 0.8
+  },
+  {
+   "t": 8.87,
+   "type": "wings",
+   "dur": 3
+  },
+  {
+   "t": 10.29,
+   "type": "cave",
+   "dur": 34.17666666666667
+  },
+  {
+   "t": 10.29,
+   "type": "shimmer"
+  },
+  {
+   "t": 11.01,
+   "type": "growl",
+   "g": 0.6
+  },
+  {
+   "t": 12.07,
+   "type": "purr",
+   "dur": 2
+  },
+  {
+   "t": 13.19,
+   "type": "heart",
+   "dur": 1.4
+  },
+  {
+   "t": 15.13,
+   "type": "sizzle",
+   "dur": 1.6
+  },
+  {
+   "t": 16.93,
+   "type": "breath",
+   "dur": 1.6
+  },
+  {
+   "t": 19.19,
+   "type": "growl",
+   "g": 0.9
+  },
+  {
+   "t": 20.21,
+   "type": "shimmer"
+  },
+  {
+   "t": 22,
+   "type": "drone",
+   "dur": 1.6
+  },
+  {
+   "t": 23.42,
+   "type": "ignite"
+  },
+  {
+   "t": 23.42,
+   "type": "fire",
+   "dur": 5.119999999999997,
+   "g": 0.5
+  },
+  {
+   "t": 25.28,
+   "type": "heart",
+   "dur": 2
+  },
+  {
+   "t": 28.64,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 29.33,
+   "type": "march",
+   "dur": 2.4
+  },
+  {
+   "t": 30.75,
+   "type": "shout",
+   "dur": 1.6
+  },
+  {
+   "t": 31.81,
+   "type": "sting"
+  },
+  {
+   "t": 34.38,
+   "type": "drone",
+   "dur": 2
+  },
+  {
+   "t": 35.7,
+   "type": "heart",
+   "dur": 3
+  },
+  {
+   "t": 36.93,
+   "type": "click"
+  },
+  {
+   "t": 38.59,
+   "type": "click"
+  },
+  {
+   "t": 41.48,
+   "type": "sting"
+  }
+ ]
+}
