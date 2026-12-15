@@ -12,10 +12,11 @@ function fillShape(g, path, top, bot, y0, y1, lw = 12) {
 }
 
 // ------------------------------------------------------------------ THE DRAGON
+// cover 0..1 (sit only): the far wing swings down over the left side, a roof over whoever stands there
 // pose: 'sit' (upright, neck up) | 'curl' (lying, head low on the ground) | 'fly' (wings spread, wing = flap phase 0..1)
 // expr: 'calm' | 'soft' (eyes shut, content) | 'scared' (round eye, brow up) | 'angry' · mouth 0..1 · glow 0..1 (fire in the throat)
 export function dragon(w = 6) {
-  const m = card(w, w * .72, 1800, (g, W, H, pose = 'sit', expr = 'calm', mouth = 0, wing = 0, glow = 0, wingUp = 0) => {
+  const m = card(w, w * .72, 1800, (g, W, H, pose = 'sit', expr = 'calm', mouth = 0, wing = 0, glow = 0, wingUp = 0, cover = 0) => {
     const s = W / 1800; g.save(); g.scale(s, s); g.translate(900, 700);
     const red = '#d0453a', redD = '#7a2230', redL = '#ee6a4a', belly = '#f2c46a', bellyD = '#c88a3a', wingM = '#b83a3e', wingD = '#6a1e2e', horn = '#f2e6c8', lw = 14;
     const flyP = pose === 'fly', curl = pose === 'curl';
@@ -38,6 +39,7 @@ export function dragon(w = 6) {
     };
     let flapA = 0; if (flyP) flapA = Math.sin(wing * 6.283);
     if (flyP) wingShape(-40, -40, -1.9 - .5 * flapA, 1, .9);
+    else if (!curl && cover > 0) wingShape(-90, -60, (-2.1 + .18 - wingUp * .48) * (1 - cover) + -3.48 * cover, (.15 + wingUp * .85) * (1 - cover) + .95 * cover, .95 + .12 * cover);   // cover: the wing comes down over the left like a roof
     else if (!curl) wingShape(-90, -60, -2.1 + .9 * (1 - wingUp) * .2 - wingUp * .3, .15 + wingUp * .85, .95);
     // ---- tail ----
     const tail = curl
@@ -116,8 +118,8 @@ export function dragon(w = 6) {
     g.restore();
     g.restore();
   }, { layer: 1 });
-  m.set = (pose = 'sit', expr = 'calm', mouth = 0, wing = 0, glow = 0, wingUp = 0) =>
-    m.paint(`${pose}${expr}${Math.round(mouth * 8)}${Math.round(wing * 24) % 24}${Math.round(glow * 6)}${Math.round(wingUp * 8)}`, pose, expr, mouth, wing, glow, wingUp);
+  m.set = (pose = 'sit', expr = 'calm', mouth = 0, wing = 0, glow = 0, wingUp = 0, cover = 0) =>
+    m.paint(`${pose}${expr}${Math.round(mouth * 8)}${Math.round(wing * 24) % 24}${Math.round(glow * 6)}${Math.round(wingUp * 8)}c${Math.round(cover * 12)}`, pose, expr, mouth, wing, glow, wingUp, Math.round(cover * 12) / 12);
   return m;
 }
 

@@ -59,6 +59,9 @@ const ICON = {
   shield(g, x, y, r, s) { g.save(); g.translate(x, y); g.fillStyle = '#fff';            // a knight's shield with a cross
     g.beginPath(); g.moveTo(-r * .8, -r * .9); g.lineTo(r * .8, -r * .9); g.lineTo(r * .8, -r * .1); g.quadraticCurveTo(r * .7, r * .7, 0, r * 1.05); g.quadraticCurveTo(-r * .7, r * .7, -r * .8, -r * .1); g.closePath(); g.fill();
     g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-r * .12, -r * .75, r * .24, r * 1.5); g.fillRect(-r * .6, -r * .35, r * 1.2, r * .24); g.restore(); },
+  fire(g, x, y, r, s) { g.save(); g.translate(x, y); g.fillStyle = '#fff';               // a flame
+    g.beginPath(); g.moveTo(0, -r * 1.05); g.bezierCurveTo(r * .9, -r * .3, r * .85, r * .9, 0, r * .95); g.bezierCurveTo(-r * .85, r * .9, -r * .9, -r * .1, -r * .35, -r * .5);
+    g.quadraticCurveTo(-r * .2, -r * .05, 0, -r * 1.05); g.fill(); g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.moveTo(0, -r * .1); g.bezierCurveTo(r * .45, r * .3, r * .35, r * .8, 0, r * .8); g.bezierCurveTo(-r * .35, r * .8, -r * .4, r * .35, 0, -r * .1); g.fill(); g.restore(); },
   yes(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .6, y); g.lineTo(x - r * .1, y + r * .5); g.lineTo(x + r * .7, y - r * .6); g.stroke(); g.restore(); },
   no(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .55, y - r * .55); g.lineTo(x + r * .55, y + r * .55); g.moveTo(x + r * .55, y - r * .55); g.lineTo(x - r * .55, y + r * .55); g.stroke(); g.restore(); },
 };

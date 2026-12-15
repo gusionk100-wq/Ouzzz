@@ -208,3 +208,8 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   Lessons: a 180-degree camera turn inside the cave showed black mid-glide, use whips; a camera behind the rank card sees
   its back (hide it when cam z > 9.4); `?thumb=1` sets the cover camera. Own `mix.py` (odin's score + wings, cry, crowd,
   purr, sizzle, ignite, march, shout).
+- `dragon2` (What If #6 Part 2, 42.5 s, viewers picked A; vote DESTROY / ESCAPE for Part 3): only Part 1's CAVE (x 500), staged
+  SIDEWAYS: you left, the dragon in the middle facing +x, five knights + a painted rank on the right. Flying props in story.js:
+  `flight()` (arc, then bounce-and-fall or stick), spears, fire arrows (pool of 26 + glows, schedules in `arrowPlan`), two
+  chains of torus links (links near the knights hidden, they crossed their faces), spark glows. Dragon `set(..., cover)`
+  swings the far wing down over the left as a roof. Poll icon `fire` in engage.js. `hizala_en.py` NUM has '3'.
