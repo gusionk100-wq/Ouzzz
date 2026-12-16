@@ -227,3 +227,11 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   Toon additions: `pattern: 'fur'` (hide with tufts, strap, jagged hem), prop `meat`; poll icon `run`. `hizala_en.py` NUM has 'cavemen'.
   Lessons: a 9:16 frame is ~11 degrees half-wide at fov 40: a figure 0.5 m to the side at 1.6 m is out of frame; a glide whose look
   target swings from far to near leaves empty frames, use a whip.
+- `isinla` ("What If You Could Teleport Anywhere?", What If #8 Part 1, 43.8 s, vote STOP / JUMP): four small sets, only the one the
+  camera is in is visible with its lights (`SETS`): CLASS (x 0, desks, board, a wall clock card, the bag), BEACH (x 100, sunset `skyDome`,
+  sea texture that scrolls, foam strip, palms), BEDROOM (x 200, night, a TV `screenCard` with modes news / faces / boy / room, a world map
+  with pins that fill, a red LED "11:47") and the BOY'S ROOM (x 300, the blue "LAST NIGHT" flashback; you land, the boy vanishes).
+  Teleport = `tpState(t, segs)` (presence intervals [in, out, charge]): the card squashes in x / stretches in y, a cyan Smoke spiral
+  (`makeSwirl`) and a glow; keep `look.flash` low (.22) or the frame goes white. Poll icon `swirl` in engage.js.
+  Lessons: the big heads need ~2.1-2.3 m for a face shot; in a 4.2 m room that only fits if the character stands forward (z .6),
+  otherwise the camera ends up behind the back wall (black frames). A TV needs ~1.6 m at fov 50 to show its whole width.

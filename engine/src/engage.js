@@ -66,6 +66,11 @@ const ICON = {
     g.beginPath(); g.arc(r * .3, -r * .78, r * .24, 0, 7); g.fill();
     g.beginPath(); g.moveTo(r * .15, -r * .45); g.lineTo(-r * .15, r * .2); g.lineTo(r * .3, r * .5); g.lineTo(r * .2, r * .95); g.moveTo(-r * .15, r * .2); g.lineTo(-r * .55, r * .55); g.lineTo(-r * .85, r * .5);
     g.moveTo(r * .1, -r * .35); g.lineTo(r * .6, -r * .05); g.lineTo(r * .85, -r * .3); g.moveTo(r * .05, -r * .3); g.lineTo(-r * .45, -r * .2); g.lineTo(-r * .7, r * .1); g.stroke(); g.restore(); },
+  swirl(g, x, y, r, s) { g.save(); g.translate(x, y); g.strokeStyle = '#fff'; g.lineCap = 'round';          // a teleport swirl
+    for (let k = 0; k < 3; k++) { g.lineWidth = r * (.22 - k * .05); g.beginPath();
+      for (let a = 0; a < 5.2; a += .1) { const rr = r * (.15 + a / 5.2 * .85), aa = a + k * 2.09; a < .05 ? g.moveTo(Math.cos(aa) * rr, Math.sin(aa) * rr) : g.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); }
+      g.stroke(); }
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, r * .18, 0, 7); g.fill(); g.restore(); },
   yes(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .6, y); g.lineTo(x - r * .1, y + r * .5); g.lineTo(x + r * .7, y - r * .6); g.stroke(); g.restore(); },
   no(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .55, y - r * .55); g.lineTo(x + r * .55, y + r * .55); g.moveTo(x + r * .55, y - r * .55); g.lineTo(x - r * .55, y + r * .55); g.stroke(); g.restore(); },
 };
