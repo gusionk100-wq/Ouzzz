@@ -213,3 +213,9 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   `flight()` (arc, then bounce-and-fall or stick), spears, fire arrows (pool of 26 + glows, schedules in `arrowPlan`), two
   chains of torus links (links near the knights hidden, they crossed their faces), spark glows. Dragon `set(..., cover)`
   swings the far wing down over the left as a roof. Poll icon `fire` in engage.js. `hizala_en.py` NUM has '3'.
+- `dragon3` (What If #6 FINAL part, 35.2 s, A won: burn them; a SEAMLESS LOOP + subscribe button, no voiced vote): the village
+  (basket + a dark new dragon flying over the house) opens and closes it, the cave between. Loop: `loop` = t < T(6) - .47 or
+  t > T(113); camera and the dragon then follow `LOOPCAM(loopU(t))` (phase continuous across the seam); encode exactly
+  DUR*30 frames (`-frames:v`); `mix.py` renders a 4 s tail, ducks it under the opening line and wraps it onto the start.
+  Toon addition `scales` (0..1, red scales rise over the head; use with `red`). A rock wall + winged shadow card (`shadowWall`).
+  The series' Part 2 got the channel's best viewed-vs-swiped (65 %) and the most subscribers per view, but stopped at ~1000.

@@ -636,6 +636,14 @@ export class Toon {
     }
     rimLight(g, hp, hb, p.rim, lit);
     if (p.soot) { g.save(); hp(); g.clip(); g.fillStyle = '#3a3048'; g.globalAlpha = .4 * p.soot; g.beginPath(); g.ellipse(hw * .22, hh * .14, 30, 18, .4, 0, 6.29); g.ellipse(-hw * .3, -hh * .2, 22, 12, -.3, 0, 6.29); g.fill(); g.restore(); }
+    if (p.scales) {                                                           // p.scales 0..1: red dragon scales spread up from the jaw over the head
+      const k = clamp(p.scales, 0, 1); g.save(); hp(); g.clip();
+      g.globalAlpha = .85 * Math.min(1, k * 1.4); const gr = g.createLinearGradient(0, hh * .6, 0, -hh * .7); gr.addColorStop(0, '#d0453a'); gr.addColorStop(Math.max(.01, k * .9), '#b83a3e'); gr.addColorStop(Math.min(1, k * .9 + .08), 'rgba(208,69,58,0)');
+      g.fillStyle = gr; g.fillRect(-hw, -hh, hw * 2, hh * 2); g.globalAlpha = Math.min(1, k * 1.4);
+      g.strokeStyle = '#7a2230'; g.lineWidth = 4;
+      for (let r = 0; r < 9; r++) { const y = hh * .55 - r * hh * .15; if (y < hh * .6 - k * hh * 1.3) break;
+        for (let c = -6; c <= 6; c++) { const x = c * hw * .12 + (r % 2) * hw * .06; g.beginPath(); g.arc(x, y, hw * .06, 0, Math.PI); g.stroke(); } }
+      g.restore(); }
     ink(g, hp);
     if (L.beard && !p.back) beard(g, hw, hh, L, lit);
     if (L.hat && !L.hatBack) hat(g, L.hat, hw, hh, L, lit);

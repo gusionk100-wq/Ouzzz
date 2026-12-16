@@ -1,0 +1,580 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "word": "if",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "word": "a",
+   "start": 0.36,
+   "end": 0.43
+  },
+  {
+   "word": "dragon",
+   "start": 0.43,
+   "end": 0.96
+  },
+  {
+   "word": "raised",
+   "start": 0.96,
+   "end": 1.4
+  },
+  {
+   "word": "you?",
+   "start": 1.4,
+   "end": 1.59
+  },
+  {
+   "word": "The",
+   "start": 1.82,
+   "end": 1.95
+  },
+  {
+   "word": "dragon",
+   "start": 1.95,
+   "end": 2.35
+  },
+  {
+   "word": "hid",
+   "start": 2.35,
+   "end": 2.62
+  },
+  {
+   "word": "you",
+   "start": 2.62,
+   "end": 2.77
+  },
+  {
+   "word": "for",
+   "start": 2.77,
+   "end": 2.91
+  },
+  {
+   "word": "ten",
+   "start": 2.91,
+   "end": 3.24
+  },
+  {
+   "word": "years.",
+   "start": 3.24,
+   "end": 3.76
+  },
+  {
+   "word": "Then",
+   "start": 3.91,
+   "end": 4.05
+  },
+  {
+   "word": "a",
+   "start": 4.05,
+   "end": 4.11
+  },
+  {
+   "word": "hundred",
+   "start": 4.11,
+   "end": 4.54
+  },
+  {
+   "word": "knights",
+   "start": 4.54,
+   "end": 4.84
+  },
+  {
+   "word": "came",
+   "start": 4.84,
+   "end": 5.05
+  },
+  {
+   "word": "to",
+   "start": 5.05,
+   "end": 5.12
+  },
+  {
+   "word": "take",
+   "start": 5.12,
+   "end": 5.4
+  },
+  {
+   "word": "you.",
+   "start": 5.4,
+   "end": 5.59
+  },
+  {
+   "word": "You",
+   "start": 5.76,
+   "end": 5.91
+  },
+  {
+   "word": "chose",
+   "start": 5.91,
+   "end": 6.29
+  },
+  {
+   "word": "to",
+   "start": 6.29,
+   "end": 6.38
+  },
+  {
+   "word": "burn",
+   "start": 6.38,
+   "end": 6.7
+  },
+  {
+   "word": "them.",
+   "start": 6.7,
+   "end": 6.98
+  },
+  {
+   "word": "You",
+   "start": 7.33,
+   "end": 7.42
+  },
+  {
+   "word": "stepped",
+   "start": 7.42,
+   "end": 7.83
+  },
+  {
+   "word": "out",
+   "start": 7.83,
+   "end": 8.0
+  },
+  {
+   "word": "from",
+   "start": 8.0,
+   "end": 8.19
+  },
+  {
+   "word": "under",
+   "start": 8.19,
+   "end": 8.45
+  },
+  {
+   "word": "its",
+   "start": 8.45,
+   "end": 8.56
+  },
+  {
+   "word": "wing",
+   "start": 8.56,
+   "end": 8.99
+  },
+  {
+   "word": "and",
+   "start": 8.99,
+   "end": 9.16
+  },
+  {
+   "word": "opened",
+   "start": 9.16,
+   "end": 9.44
+  },
+  {
+   "word": "your",
+   "start": 9.44,
+   "end": 9.55
+  },
+  {
+   "word": "hands.",
+   "start": 9.55,
+   "end": 10.06
+  },
+  {
+   "word": "But",
+   "start": 10.06,
+   "end": 10.34
+  },
+  {
+   "word": "the",
+   "start": 10.34,
+   "end": 10.41
+  },
+  {
+   "word": "fire",
+   "start": 10.41,
+   "end": 10.82
+  },
+  {
+   "word": "didn't",
+   "start": 10.82,
+   "end": 11.05
+  },
+  {
+   "word": "stop",
+   "start": 11.05,
+   "end": 11.38
+  },
+  {
+   "word": "at",
+   "start": 11.38,
+   "end": 11.45
+  },
+  {
+   "word": "your",
+   "start": 11.45,
+   "end": 11.56
+  },
+  {
+   "word": "fingers.",
+   "start": 11.56,
+   "end": 12.09
+  },
+  {
+   "word": "It",
+   "start": 12.28,
+   "end": 12.42
+  },
+  {
+   "word": "ran",
+   "start": 12.42,
+   "end": 12.67
+  },
+  {
+   "word": "up",
+   "start": 12.67,
+   "end": 12.77
+  },
+  {
+   "word": "your",
+   "start": 12.77,
+   "end": 12.95
+  },
+  {
+   "word": "arms.",
+   "start": 12.95,
+   "end": 13.44
+  },
+  {
+   "word": "Your",
+   "start": 13.61,
+   "end": 13.75
+  },
+  {
+   "word": "skin",
+   "start": 13.75,
+   "end": 14.15
+  },
+  {
+   "word": "turned",
+   "start": 14.15,
+   "end": 14.42
+  },
+  {
+   "word": "hard.",
+   "start": 14.42,
+   "end": 14.92
+  },
+  {
+   "word": "Red.",
+   "start": 15.12,
+   "end": 15.61
+  },
+  {
+   "word": "Scales.",
+   "start": 15.77,
+   "end": 16.52
+  },
+  {
+   "word": "The",
+   "start": 16.69,
+   "end": 16.8
+  },
+  {
+   "word": "knights",
+   "start": 16.8,
+   "end": 17.09
+  },
+  {
+   "word": "stopped",
+   "start": 17.09,
+   "end": 17.34
+  },
+  {
+   "word": "shouting.",
+   "start": 17.34,
+   "end": 17.85
+  },
+  {
+   "word": "They",
+   "start": 17.99,
+   "end": 18.08
+  },
+  {
+   "word": "started",
+   "start": 18.08,
+   "end": 18.46
+  },
+  {
+   "word": "running.",
+   "start": 18.46,
+   "end": 18.85
+  },
+  {
+   "word": "The",
+   "start": 18.98,
+   "end": 19.09
+  },
+  {
+   "word": "dragon",
+   "start": 19.09,
+   "end": 19.51
+  },
+  {
+   "word": "didn't",
+   "start": 19.51,
+   "end": 19.74
+  },
+  {
+   "word": "look",
+   "start": 19.74,
+   "end": 19.91
+  },
+  {
+   "word": "proud.",
+   "start": 19.91,
+   "end": 20.38
+  },
+  {
+   "word": "It",
+   "start": 20.55,
+   "end": 20.69
+  },
+  {
+   "word": "looked",
+   "start": 20.69,
+   "end": 20.89
+  },
+  {
+   "word": "sad.",
+   "start": 20.89,
+   "end": 21.38
+  },
+  {
+   "word": "\"That's",
+   "start": 22.04,
+   "end": 22.24
+  },
+  {
+   "word": "what",
+   "start": 22.24,
+   "end": 22.37
+  },
+  {
+   "word": "happened",
+   "start": 22.37,
+   "end": 22.67
+  },
+  {
+   "word": "to",
+   "start": 22.67,
+   "end": 22.73
+  },
+  {
+   "word": "me,\"",
+   "start": 22.73,
+   "end": 23.1
+  },
+  {
+   "word": "it",
+   "start": 23.23,
+   "end": 23.31
+  },
+  {
+   "word": "said.",
+   "start": 23.31,
+   "end": 23.64
+  },
+  {
+   "word": "\"I",
+   "start": 23.83,
+   "end": 23.95
+  },
+  {
+   "word": "burned",
+   "start": 23.95,
+   "end": 24.24
+  },
+  {
+   "word": "them",
+   "start": 24.24,
+   "end": 24.43
+  },
+  {
+   "word": "too.\"",
+   "start": 24.43,
+   "end": 24.73
+  },
+  {
+   "word": "The",
+   "start": 24.92,
+   "end": 25.01
+  },
+  {
+   "word": "cave",
+   "start": 25.01,
+   "end": 25.3
+  },
+  {
+   "word": "went",
+   "start": 25.3,
+   "end": 25.47
+  },
+  {
+   "word": "quiet.",
+   "start": 25.47,
+   "end": 25.84
+  },
+  {
+   "word": "And",
+   "start": 26.0,
+   "end": 26.18
+  },
+  {
+   "word": "your",
+   "start": 26.18,
+   "end": 26.29
+  },
+  {
+   "word": "shadow",
+   "start": 26.29,
+   "end": 26.68
+  },
+  {
+   "word": "on",
+   "start": 26.68,
+   "end": 26.85
+  },
+  {
+   "word": "the",
+   "start": 26.85,
+   "end": 26.92
+  },
+  {
+   "word": "wall...",
+   "start": 26.92,
+   "end": 27.36
+  },
+  {
+   "word": "had",
+   "start": 27.6,
+   "end": 27.81
+  },
+  {
+   "word": "wings.",
+   "start": 27.81,
+   "end": 28.37
+  },
+  {
+   "word": "Now",
+   "start": 28.52,
+   "end": 28.8
+  },
+  {
+   "word": "you",
+   "start": 28.8,
+   "end": 28.97
+  },
+  {
+   "word": "know",
+   "start": 28.97,
+   "end": 29.24
+  },
+  {
+   "word": "how",
+   "start": 29.24,
+   "end": 29.44
+  },
+  {
+   "word": "a",
+   "start": 29.44,
+   "end": 29.48
+  },
+  {
+   "word": "dragon",
+   "start": 29.48,
+   "end": 29.88
+  },
+  {
+   "word": "is",
+   "start": 29.88,
+   "end": 30.0
+  },
+  {
+   "word": "made.",
+   "start": 30.0,
+   "end": 30.4
+  },
+  {
+   "word": "Somewhere",
+   "start": 30.6,
+   "end": 31.07
+  },
+  {
+   "word": "tonight,",
+   "start": 31.07,
+   "end": 31.54
+  },
+  {
+   "word": "a",
+   "start": 31.68,
+   "end": 31.79
+  },
+  {
+   "word": "village",
+   "start": 31.79,
+   "end": 32.1
+  },
+  {
+   "word": "is",
+   "start": 32.1,
+   "end": 32.24
+  },
+  {
+   "word": "burning,",
+   "start": 32.24,
+   "end": 32.7
+  },
+  {
+   "word": "and",
+   "start": 32.8,
+   "end": 32.93
+  },
+  {
+   "word": "a",
+   "start": 32.93,
+   "end": 32.97
+  },
+  {
+   "word": "baby",
+   "start": 32.97,
+   "end": 33.28
+  },
+  {
+   "word": "is",
+   "start": 33.28,
+   "end": 33.43
+  },
+  {
+   "word": "crying.",
+   "start": 33.43,
+   "end": 33.9
+  },
+  {
+   "word": "Your",
+   "start": 34.06,
+   "end": 34.27
+  },
+  {
+   "word": "turn.",
+   "start": 34.27,
+   "end": 34.64
+  }
+ ],
+ "duration": 34.827
+}
