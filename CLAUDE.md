@@ -219,3 +219,11 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   DUR*30 frames (`-frames:v`); `mix.py` renders a 4 s tail, ducks it under the opening line and wraps it onto the start.
   Toon addition `scales` (0..1, red scales rise over the head; use with `red`). A rock wall + winged shadow card (`shadowWall`).
   The series' Part 2 got the channel's best viewed-vs-swiped (65 %) and the most subscribers per view, but stopped at ~1000.
+- `magara` ("What If You Woke Up 40,000 Years Ago?", What If #7 Part 1, 45 s, vote ASK HER / RUN): ONE world at x 0: the snowy plain
+  where you wake (z 10, a drawn `mammoth()` card walks past, `creatures.js`), the camp (fire at z -8, a 120 m rock cliff with a cave-mouth
+  arch at z -14, pines). Ten caveman Toons + an old woman; kneeling = the Toon's `body: 'sit'` switched at runtime (`kneel()` resets `c.key`).
+  Phones = `phone3D()` slabs with drawn screens (nosig / bat / light / lock 11:11 / old cracked); close-ups use `insert()` (the phone held
+  in front of the camera, an `Arm3D` from its owner). The walk is a camera override (`WALKCAM`) so the camera rides beside you.
+  Toon additions: `pattern: 'fur'` (hide with tufts, strap, jagged hem), prop `meat`; poll icon `run`. `hizala_en.py` NUM has 'cavemen'.
+  Lessons: a 9:16 frame is ~11 degrees half-wide at fov 40: a figure 0.5 m to the side at 1.6 m is out of frame; a glide whose look
+  target swings from far to near leaves empty frames, use a whip.

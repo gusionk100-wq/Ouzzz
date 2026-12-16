@@ -120,6 +120,12 @@ const PROPS = {
     g.beginPath(); g.moveTo(-5, -60); g.lineTo(5, -60); g.lineTo(3, 24); g.lineTo(0, 34); g.lineTo(-3, 24); g.closePath(); g.fill(); g.stroke(); g.restore(); },
   spoon(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#a8763e';
     g.beginPath(); g.roundRect(-5, -10, 10, 80, 5); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, 84, 16, 22, 0, 0, 6.29); g.fill(); g.stroke(); g.restore(); },
+  meat(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.5 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // a huge roasted leg on a bone
+    g.fillStyle = '#f2ead8'; g.beginPath(); g.roundRect(-10, -10, 20, 70, 8); g.fill(); g.stroke();
+    for (const dx of [-12, 12]) { g.beginPath(); g.arc(dx, 62, 13, 0, 6.29); g.fill(); g.stroke(); }
+    const gr = g.createLinearGradient(0, -170, 0, 0); gr.addColorStop(0, '#c8703a'); gr.addColorStop(1, '#7a3a22'); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(-14, 0); g.bezierCurveTo(-80, -30, -78, -170, 0, -182); g.bezierCurveTo(78, -170, 80, -30, 14, 0); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = '#e8a060'; g.lineWidth = 5; g.beginPath(); g.moveTo(-36, -120); g.quadraticCurveTo(-30, -150, -8, -160); g.stroke(); g.restore(); },
   phone(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.15 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#2c3456'; g.beginPath(); g.roundRect(-20, -46, 40, 74, 8); g.fill(); g.stroke();
     g.fillStyle = '#bfefff'; g.beginPath(); g.roundRect(-13, -38, 26, 56, 4); g.fill(); g.restore(); },
@@ -576,6 +582,17 @@ export class Toon {
     if (L.neckTrim) { g.lineCap = 'round';
       for (const [col, wd] of [[shade(L.neckTrim, .6), 22], [L.neckTrim, 14], ['#e8d8c8', 4]]) { g.strokeStyle = col; g.lineWidth = wd;
         g.beginPath(); g.moveTo(cx - tw * .36, bodyTop - 4); g.lineTo(cx, bodyTop + 80); g.lineTo(cx + tw * .36, bodyTop - 4); g.moveTo(cx, bodyTop + 80); g.lineTo(cx, bodyBot - (L.skirtH || 120)); g.stroke(); } }
+    if (L.pattern === 'fur') {                                                // an animal hide: darker tufts, short fur strokes, a strap over one shoulder
+      const fd = shade(cloth, .62), fl = shade(cloth, 1.25);
+      for (let k = 0; k < 16; k++) { const x = cx - 150 + (k * 83) % 300, y = bodyTop + 40 + (k * 131) % Math.max(60, bodyBot - bodyTop - 60);
+        g.fillStyle = fd; g.globalAlpha = .45; g.beginPath(); g.ellipse(x, y, 26 + (k % 3) * 8, 16 + (k % 2) * 6, k, 0, 6.29); g.fill(); }
+      g.globalAlpha = .6; g.lineWidth = 4; g.lineCap = 'round';
+      for (let k = 0; k < 40; k++) { const x = cx - 160 + (k * 47) % 320, y = bodyTop + 20 + (k * 89) % Math.max(60, bodyBot - bodyTop - 30);
+        g.strokeStyle = k % 2 ? fd : fl; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6 - (k % 3) * 6, y + 18); g.stroke(); }
+      g.globalAlpha = 1; g.strokeStyle = shade(cloth, .45); g.lineWidth = 20; g.beginPath(); g.moveTo(cx - tw * .42, bodyTop + 4); g.lineTo(cx + bwid * .4, bodyTop + 230); g.stroke();
+      g.strokeStyle = PLUM; g.lineWidth = 4; g.beginPath(); g.moveTo(cx - tw * .42 - 10, bodyTop + 4); g.lineTo(cx + bwid * .4 - 10, bodyTop + 230); g.moveTo(cx - tw * .42 + 10, bodyTop - 6); g.lineTo(cx + bwid * .4 + 10, bodyTop + 220); g.stroke();
+      g.fillStyle = PLUM; for (let x = cx - bwid; x < cx + bwid; x += 30) { g.beginPath(); g.moveTo(x, bodyBot + 30); g.lineTo(x + 15, bodyBot - 22); g.lineTo(x + 30, bodyBot + 30); g.fill(); }
+    }
     if (L.pattern === 'stripes') { g.strokeStyle = shade(cloth, .6); g.lineWidth = 6; g.globalAlpha = .55; for (let x = cx - 160; x < cx + 160; x += 24) { g.beginPath(); g.moveTo(x, bodyTop); g.lineTo(x, bodyBot); g.stroke(); } g.globalAlpha = 1; }
     if (L.trim) {
       g.fillStyle = L.trim; g.fillRect(cx - 10, bodyTop, 20, bodyBot - bodyTop);

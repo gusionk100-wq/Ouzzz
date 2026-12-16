@@ -62,6 +62,10 @@ const ICON = {
   fire(g, x, y, r, s) { g.save(); g.translate(x, y); g.fillStyle = '#fff';               // a flame
     g.beginPath(); g.moveTo(0, -r * 1.05); g.bezierCurveTo(r * .9, -r * .3, r * .85, r * .9, 0, r * .95); g.bezierCurveTo(-r * .85, r * .9, -r * .9, -r * .1, -r * .35, -r * .5);
     g.quadraticCurveTo(-r * .2, -r * .05, 0, -r * 1.05); g.fill(); g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.moveTo(0, -r * .1); g.bezierCurveTo(r * .45, r * .3, r * .35, r * .8, 0, r * .8); g.bezierCurveTo(-r * .35, r * .8, -r * .4, r * .35, 0, -r * .1); g.fill(); g.restore(); },
+  run(g, x, y, r, s) { g.save(); g.translate(x, y); g.strokeStyle = '#fff'; g.fillStyle = '#fff'; g.lineWidth = r * .26; g.lineCap = 'round'; g.lineJoin = 'round';   // a running figure
+    g.beginPath(); g.arc(r * .3, -r * .78, r * .24, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(r * .15, -r * .45); g.lineTo(-r * .15, r * .2); g.lineTo(r * .3, r * .5); g.lineTo(r * .2, r * .95); g.moveTo(-r * .15, r * .2); g.lineTo(-r * .55, r * .55); g.lineTo(-r * .85, r * .5);
+    g.moveTo(r * .1, -r * .35); g.lineTo(r * .6, -r * .05); g.lineTo(r * .85, -r * .3); g.moveTo(r * .05, -r * .3); g.lineTo(-r * .45, -r * .2); g.lineTo(-r * .7, r * .1); g.stroke(); g.restore(); },
   yes(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .6, y); g.lineTo(x - r * .1, y + r * .5); g.lineTo(x + r * .7, y - r * .6); g.stroke(); g.restore(); },
   no(g, x, y, r, s) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = r * .32; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * .55, y - r * .55); g.lineTo(x + r * .55, y + r * .55); g.moveTo(x + r * .55, y - r * .55); g.lineTo(x - r * .55, y + r * .55); g.stroke(); g.restore(); },
 };
