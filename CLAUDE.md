@@ -242,3 +242,11 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   same one young Mia wears in the flashback. Phone modes added in magara/creatures.js: `photo` (you laughing at school), `bat2`, `bat1`.
   Lessons: hide the kneeling men within ~2 m of the camera (they filled two-shots); the fire cones draw over a card standing in front
   of the fire (hide them when the camera looks back at it); keep the light's glow small (bloom whited the cave out).
+- `iq` ("What If You Were Born With 1000 IQ? (Full Story)", English LONG video, 16:9, 587 s, 7 chapters, two PAUSE choices):
+  seven sets in `sets.js` (X = hosp 0 / clin 100 / house 200 / sch 300 / out 400 / inst 500 / low 600): nursery with 4 bassinets
+  + dose chart, clinic with a scanner, the house (TV, desk with notes, crib, sofa, chess), school, outside (road, kite, glass
+  Institute), the Institute room (the machine + red button) and the lowest floor (missile, water machine, server racks).
+  `babyCard()` (eyes/mouth/look/blush), glowing `formulaCard`s orbiting via `forms(..., op)`. Toon props `syringeR/B`, `book`,
+  `mug`, `notebook`. Lessons: formula cards orbiting close to a face white it out (radius .85 behind the head, opacity .55);
+  school close-ups from the board side (cards billboard); a big dark set needs a ceiling light + emissive strips.
+  Render: 4 workers took ~2 h for 17,610 frames; split the slowest worker's tail into helpers when others finish.

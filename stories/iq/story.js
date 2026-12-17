@@ -309,17 +309,17 @@ const talking = (t, a, b) => t > a && t < b ? flap(ENV, t) : 0;
 const age = t => t < T(240) ? 0 : t < T(269) ? .3 : t < T(399) ? 1 : t < T(456) ? 4 : t < T(576) ? 6 : t < T(1097) ? 9 : t < T(1652) ? 12 : 30;
 
 // formulas orbit a point; k = how many are lit (0..1)
-function forms(t, cx, cy, cz, k, r = .7, cam) {
+function forms(t, cx, cy, cz, k, r = .7, cam, op = 1) {
   dyn.forms.forEach((f, n) => { const a = n / dyn.forms.length * 6.283 + t * .25, on = n / dyn.forms.length < k;
     f.visible = on; if (!on) return; f.position.set(cx + Math.cos(a) * r * (1 + (n % 3) * .2), cy + Math.sin(t * .7 + n) * .12 + (n % 4) * .14 - .2, cz + Math.sin(a) * r * .6); bill(f, cam);
-    f.material.opacity = 1; });
+    f.material.opacity = op; });
 }
 
 // ---------------------------------------------------------------- PER FRAME
 export function frame(t, ctx) {
   const { cam } = ctx;
   const cp = dyn.cam.apply(cam, t);
-  if (THUMB) { cam.position.set(...h(-.56, 1.14, -.78)); cam.lookAt(...h(-.7, .98, -1.5)); cam.fov = 44; cam.updateProjectionMatrix(); cp.moving = 0; t = T(97); }
+  if (THUMB) { cam.position.set(...h(-.45, 1.25, -.05)); cam.lookAt(...h(-1.0, 1.08, -1.5)); cam.fov = 44; cam.updateProjectionMatrix(); cp.moving = 0; t = Math.min(2.9, T(11) - .05); }
   cam.updateMatrixWorld();
   const where = whereIs(cam.position.x);
   for (const [n, st] of Object.entries(SETS)) st.g.visible = st.L.visible = n === where;
@@ -359,7 +359,7 @@ export function frame(t, ctx) {
       const lk = inR(t, T(81), T(92)) ? .5 : inR(t, T(92), T(108)) ? .8 : inR(t, T(108), T(148)) ? .9 : inR(t, T(191), T(237)) ? .7 : 0;
       const mouth = t < T(63) ? 'calm' : scr ? 'scream' : cry ? 'cry' : inR(t, T(148), T(153)) ? (Math.sin(t * 14) > 0 ? 'cry' : 'calm') : inR(t, T(164), T(169)) ? 'cry' : t > T(237) ? 'smile' : 'calm';
       me.set(t < T(0) + .01 ? 0 : (t < T(11) ? (t > 1.2 ? 1 : 0) : open ? (bl(3) > .7 ? 0 : 1) : 0), mouth, lk, t > T(237) ? 1 : 0);
-      if (t < T(11)) { forms(t, ...A('hosp', BABY[0], 1.05, BABY[2]), ramp(t, .2, 3), .38, cam); me.set(1, 'smile', 0, 0); }
+      if (t < T(11)) { forms(t, ...A('hosp', BABY[0], 1.1, BABY[2] - .3), ramp(t, .2, 3), .85, cam, .55); me.set(1, 'smile', 0, 0); }
       small.set(inR(t, T(136), T(148)) ? 1 : 0, 'calm');
       // nurse
       if (t > T(108) - .3 && t < T(203)) {
