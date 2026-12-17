@@ -19,7 +19,7 @@ export const CAPTION = { y: .86, size: 62 };
 export let DUR = 590;
 export const CUES = [];
 const Q = new URLSearchParams(location.search);
-const NOCAP = Q.has('nocap'), THUMB = Q.has('thumb');
+const NOCAP = Q.has('nocap'), THUMB = Q.has('thumb'), THUMB2 = Q.get('thumb') === '2';
 const S = smoother;
 const lin = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const ramp = (t, a, b) => S(lin(t, a, b));
@@ -319,7 +319,8 @@ function forms(t, cx, cy, cz, k, r = .7, cam, op = 1) {
 export function frame(t, ctx) {
   const { cam } = ctx;
   const cp = dyn.cam.apply(cam, t);
-  if (THUMB) { cam.position.set(...h(-.45, 1.25, -.05)); cam.lookAt(...h(-1.0, 1.08, -1.5)); cam.fov = 44; cam.updateProjectionMatrix(); cp.moving = 0; t = Math.min(2.9, T(11) - .05); }
+  if (THUMB2) { cam.position.set(...i_(-.9, 1.4, -.3)); cam.lookAt(...i_(-1.95, 1.2, 2.6)); cam.fov = 46; cam.updateProjectionMatrix(); cp.moving = 0; t = T(1011) + 1; }
+  else if (THUMB) { cam.position.set(...h(-.45, 1.25, -.05)); cam.lookAt(...h(-1.0, 1.08, -1.5)); cam.fov = 44; cam.updateProjectionMatrix(); cp.moving = 0; t = Math.min(2.9, T(11) - .05); }
   cam.updateMatrixWorld();
   const where = whereIs(cam.position.x);
   if (Q.has('scan')) { cam.updateProjectionMatrix(); const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -625,7 +626,8 @@ export function frame(t, ctx) {
       focusOn(...A('inst', t > T(50) ? -.55 : MACH[0], 1.0, t > T(50) ? -.5 : MACH[1]), 2.4, .8);
       look.tint = [.92, .95, 1.1];
     } else if (t < T(1119)) {                    // chapter 5: the room, the lab, the news, the letters
-      if (t < T(1028)) face(kid, 'inst', .1, -1.9, 0, -3, { expr: 'worried', back: true });
+      if (THUMB2) face(kid, 'inst', -1.75, 2.25, -.9, -.3, { expr: 'worried', back: false });
+      else if (t < T(1028)) face(kid, 'inst', .1, -1.9, 0, -3, { expr: 'worried', back: true });
       else if (t < T(1095)) {
         face(kid, 'inst', 1.5, .95, BENCH[0], BENCH[1], { expr: t > T(1033) ? 'grin' : 'smile', armR: [60, 50], back: false });
         face('sci', 'inst', .5, -.3, BENCH[0], BENCH[1], { expr: 'smile' }); face('doc2', 'inst', 2.9, -.6, BENCH[0], BENCH[1], { expr: 'proud' });
