@@ -151,6 +151,24 @@ const PROPS = {
     g.fillStyle = '#f4efe2'; g.beginPath(); g.roundRect(-46, -128, 92, 120, 4); g.fill(); g.stroke();
     g.fillStyle = '#2a2a3a'; g.fillRect(-34, -116, 68, 8); g.fillStyle = '#9a96a8'; for (let k = 0; k < 6; k++) g.fillRect(-34, -98 + k * 13, k % 2 ? 50 : 68, 4);
     g.fillStyle = '#c84a4a'; g.beginPath(); g.arc(26, -26, 10, 0, 6.29); g.fill(); g.restore(); },
+  syringeR(g, x, y, s) { PROPS.syringe(g, x, y, s, '#e02a2a'); },
+  syringeB(g, x, y, s) { PROPS.syringe(g, x, y, s, '#2a6ae0'); },
+  syringe(g, x, y, s, lab) { if (typeof lab !== 'string') lab = '#2a6ae0'; g.save(); g.translate(x, y); g.rotate(-.9 * s); g.strokeStyle = PLUM; g.lineWidth = 5;   // a small syringe, needle up, a coloured label
+    g.fillStyle = '#e8f4fa'; g.beginPath(); g.roundRect(-10, -60, 20, 80, 4); g.fill(); g.stroke();
+    g.fillStyle = lab; g.fillRect(-9, -40, 18, 26); g.fillStyle = '#c8d4dc'; g.fillRect(-14, 18, 28, 8); g.fillRect(-4, 24, 8, 26); g.fillRect(-14, 48, 28, 6);
+    g.strokeStyle = '#8a96a8'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -60); g.lineTo(0, -92); g.stroke(); g.restore(); },
+  book(g, x, y, s) { g.save(); g.translate(x, y - 40); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // an open picture book held up, a wolf on the page
+    g.fillStyle = '#e8483a'; g.beginPath(); g.roundRect(-112, -84, 224, 140, 8); g.fill(); g.stroke();
+    g.fillStyle = '#fbf6e8'; g.beginPath(); g.roundRect(-104, -78, 102, 126, 4); g.fill(); g.stroke(); g.beginPath(); g.roundRect(2, -78, 102, 126, 4); g.fill(); g.stroke();
+    g.fillStyle = '#7a7a8a'; g.beginPath(); g.moveTo(-86, 20); g.lineTo(-74, -36); g.lineTo(-62, -14); g.lineTo(-44, -14); g.lineTo(-32, -38); g.lineTo(-22, 18); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = PLUM; g.beginPath(); g.arc(-62, -2, 4, 0, 6.29); g.arc(-42, -2, 4, 0, 6.29); g.fill();
+    g.fillStyle = '#2a2a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText('DOG', 53, 0); g.restore(); },
+  mug(g, x, y, s) { g.save(); g.translate(x, y); g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#f4f0e8';
+    g.beginPath(); g.roundRect(-24, -46, 48, 56, 6); g.fill(); g.stroke(); g.beginPath(); g.arc(28 * s, -18, 14, -1.4, 1.4); g.stroke();
+    g.fillStyle = '#6a3a1a'; g.fillRect(-20, -42, 40, 8); g.restore(); },
+  notebook(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.1 * s); g.strokeStyle = PLUM; g.lineWidth = 6;   // a thick spiral notebook
+    g.fillStyle = '#2a6ab8'; g.beginPath(); g.roundRect(-52, -136, 104, 136, 6); g.fill(); g.stroke();
+    g.fillStyle = '#f4efe2'; g.fillRect(-36, -116, 60, 26); g.strokeStyle = '#d8dce8'; g.lineWidth = 4; for (let k = 0; k < 8; k++) { g.beginPath(); g.arc(-52, -122 + k * 16, 6, 0, 6.29); g.stroke(); } g.restore(); },
   flashlight(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-1.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#3a3e58'; g.beginPath(); g.roundRect(-10, -20, 20, 60, 6); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(-15, -44, 30, 26, 6); g.fill(); g.stroke(); g.fillStyle = '#fff6d0'; g.fillRect(-11, -46, 22, 6); g.restore(); },
