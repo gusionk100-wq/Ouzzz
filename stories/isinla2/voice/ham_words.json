@@ -1,0 +1,840 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.0,
+   "end": 0.29
+  },
+  {
+   "word": "if",
+   "start": 0.29,
+   "end": 0.43
+  },
+  {
+   "word": "you",
+   "start": 0.43,
+   "end": 0.55
+  },
+  {
+   "word": "could",
+   "start": 0.55,
+   "end": 0.72
+  },
+  {
+   "word": "teleport",
+   "start": 0.72,
+   "end": 1.43
+  },
+  {
+   "word": "anywhere…",
+   "start": 1.43,
+   "end": 1.98
+  },
+  {
+   "word": "but",
+   "start": 2.63,
+   "end": 2.9
+  },
+  {
+   "word": "every",
+   "start": 2.9,
+   "end": 3.2
+  },
+  {
+   "word": "jump",
+   "start": 3.2,
+   "end": 3.57
+  },
+  {
+   "word": "had",
+   "start": 3.57,
+   "end": 3.73
+  },
+  {
+   "word": "a",
+   "start": 3.73,
+   "end": 3.77
+  },
+  {
+   "word": "price?",
+   "start": 3.77,
+   "end": 4.42
+  },
+  {
+   "word": "It",
+   "start": 5.1,
+   "end": 5.19
+  },
+  {
+   "word": "starts",
+   "start": 5.19,
+   "end": 5.54
+  },
+  {
+   "word": "in",
+   "start": 5.54,
+   "end": 5.68
+  },
+  {
+   "word": "class.",
+   "start": 5.68,
+   "end": 6.26
+  },
+  {
+   "word": "You",
+   "start": 6.63,
+   "end": 6.79
+  },
+  {
+   "word": "blink…",
+   "start": 6.79,
+   "end": 7.29
+  },
+  {
+   "word": "and",
+   "start": 7.57,
+   "end": 7.76
+  },
+  {
+   "word": "you're",
+   "start": 7.76,
+   "end": 7.87
+  },
+  {
+   "word": "standing",
+   "start": 7.87,
+   "end": 8.31
+  },
+  {
+   "word": "on",
+   "start": 8.31,
+   "end": 8.42
+  },
+  {
+   "word": "a",
+   "start": 8.42,
+   "end": 8.48
+  },
+  {
+   "word": "beach",
+   "start": 8.48,
+   "end": 8.84
+  },
+  {
+   "word": "on",
+   "start": 8.84,
+   "end": 8.92
+  },
+  {
+   "word": "the",
+   "start": 8.92,
+   "end": 9.03
+  },
+  {
+   "word": "other",
+   "start": 9.03,
+   "end": 9.25
+  },
+  {
+   "word": "side",
+   "start": 9.25,
+   "end": 9.45
+  },
+  {
+   "word": "of",
+   "start": 9.45,
+   "end": 9.51
+  },
+  {
+   "word": "the",
+   "start": 9.51,
+   "end": 9.57
+  },
+  {
+   "word": "world.",
+   "start": 9.57,
+   "end": 9.98
+  },
+  {
+   "word": "Your",
+   "start": 10.51,
+   "end": 10.61
+  },
+  {
+   "word": "bag",
+   "start": 10.61,
+   "end": 10.91
+  },
+  {
+   "word": "is",
+   "start": 10.91,
+   "end": 10.99
+  },
+  {
+   "word": "still",
+   "start": 10.99,
+   "end": 11.2
+  },
+  {
+   "word": "on",
+   "start": 11.2,
+   "end": 11.32
+  },
+  {
+   "word": "your",
+   "start": 11.32,
+   "end": 11.43
+  },
+  {
+   "word": "desk.",
+   "start": 11.43,
+   "end": 11.95
+  },
+  {
+   "word": "You",
+   "start": 12.34,
+   "end": 12.46
+  },
+  {
+   "word": "blink",
+   "start": 12.46,
+   "end": 12.71
+  },
+  {
+   "word": "again.",
+   "start": 12.71,
+   "end": 13.23
+  },
+  {
+   "word": "You're",
+   "start": 13.56,
+   "end": 13.68
+  },
+  {
+   "word": "back",
+   "start": 13.68,
+   "end": 13.94
+  },
+  {
+   "word": "in",
+   "start": 13.94,
+   "end": 14.02
+  },
+  {
+   "word": "your",
+   "start": 14.02,
+   "end": 14.13
+  },
+  {
+   "word": "chair.",
+   "start": 14.13,
+   "end": 14.64
+  },
+  {
+   "word": "Three",
+   "start": 15.01,
+   "end": 15.28
+  },
+  {
+   "word": "seconds",
+   "start": 15.28,
+   "end": 15.72
+  },
+  {
+   "word": "have",
+   "start": 15.72,
+   "end": 15.81
+  },
+  {
+   "word": "passed.",
+   "start": 15.81,
+   "end": 16.38
+  },
+  {
+   "word": "Nobody",
+   "start": 16.63,
+   "end": 17.01
+  },
+  {
+   "word": "saw.",
+   "start": 17.01,
+   "end": 17.45
+  },
+  {
+   "word": "So",
+   "start": 18.03,
+   "end": 18.17
+  },
+  {
+   "word": "you",
+   "start": 18.17,
+   "end": 18.35
+  },
+  {
+   "word": "jump",
+   "start": 18.35,
+   "end": 18.76
+  },
+  {
+   "word": "every",
+   "start": 18.76,
+   "end": 19.04
+  },
+  {
+   "word": "night.",
+   "start": 19.04,
+   "end": 19.42
+  },
+  {
+   "word": "Further",
+   "start": 19.64,
+   "end": 20.19
+  },
+  {
+   "word": "every",
+   "start": 20.19,
+   "end": 20.44
+  },
+  {
+   "word": "time.",
+   "start": 20.44,
+   "end": 20.93
+  },
+  {
+   "word": "Then",
+   "start": 21.42,
+   "end": 21.61
+  },
+  {
+   "word": "the",
+   "start": 21.61,
+   "end": 21.7
+  },
+  {
+   "word": "news",
+   "start": 21.7,
+   "end": 22.02
+  },
+  {
+   "word": "starts",
+   "start": 22.02,
+   "end": 22.29
+  },
+  {
+   "word": "showing",
+   "start": 22.29,
+   "end": 22.61
+  },
+  {
+   "word": "the",
+   "start": 22.61,
+   "end": 22.69
+  },
+  {
+   "word": "same",
+   "start": 22.69,
+   "end": 23.04
+  },
+  {
+   "word": "story.",
+   "start": 23.04,
+   "end": 23.65
+  },
+  {
+   "word": "Every",
+   "start": 24.13,
+   "end": 24.41
+  },
+  {
+   "word": "night,",
+   "start": 24.41,
+   "end": 24.8
+  },
+  {
+   "word": "one",
+   "start": 24.8,
+   "end": 25.2
+  },
+  {
+   "word": "person",
+   "start": 25.2,
+   "end": 25.59
+  },
+  {
+   "word": "vanishes.",
+   "start": 25.59,
+   "end": 26.22
+  },
+  {
+   "word": "Right",
+   "start": 26.5,
+   "end": 26.83
+  },
+  {
+   "word": "when",
+   "start": 26.83,
+   "end": 26.98
+  },
+  {
+   "word": "you",
+   "start": 26.98,
+   "end": 27.11
+  },
+  {
+   "word": "jump.",
+   "start": 27.11,
+   "end": 27.59
+  },
+  {
+   "word": "You",
+   "start": 28.13,
+   "end": 28.23
+  },
+  {
+   "word": "tell",
+   "start": 28.23,
+   "end": 28.44
+  },
+  {
+   "word": "yourself",
+   "start": 28.44,
+   "end": 28.85
+  },
+  {
+   "word": "it's",
+   "start": 28.85,
+   "end": 28.99
+  },
+  {
+   "word": "a",
+   "start": 28.99,
+   "end": 29.03
+  },
+  {
+   "word": "coincidence.",
+   "start": 29.03,
+   "end": 29.81
+  },
+  {
+   "word": "So",
+   "start": 30.24,
+   "end": 30.38
+  },
+  {
+   "word": "you",
+   "start": 30.38,
+   "end": 30.52
+  },
+  {
+   "word": "stop",
+   "start": 30.52,
+   "end": 30.84
+  },
+  {
+   "word": "for",
+   "start": 30.84,
+   "end": 31.0
+  },
+  {
+   "word": "a",
+   "start": 31.0,
+   "end": 31.03
+  },
+  {
+   "word": "week.",
+   "start": 31.03,
+   "end": 31.37
+  },
+  {
+   "word": "And",
+   "start": 31.71,
+   "end": 31.84
+  },
+  {
+   "word": "for",
+   "start": 31.84,
+   "end": 32.07
+  },
+  {
+   "word": "a",
+   "start": 32.07,
+   "end": 32.1
+  },
+  {
+   "word": "week…",
+   "start": 32.1,
+   "end": 32.57
+  },
+  {
+   "word": "nobody",
+   "start": 32.82,
+   "end": 33.26
+  },
+  {
+   "word": "disappears.",
+   "start": 33.26,
+   "end": 34.05
+  },
+  {
+   "word": "The",
+   "start": 34.86,
+   "end": 34.98
+  },
+  {
+   "word": "night",
+   "start": 34.98,
+   "end": 35.24
+  },
+  {
+   "word": "you",
+   "start": 35.24,
+   "end": 35.39
+  },
+  {
+   "word": "jump",
+   "start": 35.39,
+   "end": 35.64
+  },
+  {
+   "word": "again,",
+   "start": 35.64,
+   "end": 36.15
+  },
+  {
+   "word": "someone",
+   "start": 36.4,
+   "end": 36.86
+  },
+  {
+   "word": "does.",
+   "start": 36.86,
+   "end": 37.32
+  },
+  {
+   "word": "Tonight,",
+   "start": 37.78,
+   "end": 38.36
+  },
+  {
+   "word": "the",
+   "start": 38.36,
+   "end": 38.52
+  },
+  {
+   "word": "TV",
+   "start": 38.52,
+   "end": 38.89
+  },
+  {
+   "word": "shows",
+   "start": 38.89,
+   "end": 39.23
+  },
+  {
+   "word": "the",
+   "start": 39.23,
+   "end": 39.32
+  },
+  {
+   "word": "newest",
+   "start": 39.32,
+   "end": 39.7
+  },
+  {
+   "word": "one.",
+   "start": 39.7,
+   "end": 39.99
+  },
+  {
+   "word": "A",
+   "start": 40.37,
+   "end": 40.48
+  },
+  {
+   "word": "boy,",
+   "start": 40.48,
+   "end": 40.98
+  },
+  {
+   "word": "your",
+   "start": 41.02,
+   "end": 41.35
+  },
+  {
+   "word": "age.",
+   "start": 41.35,
+   "end": 41.71
+  },
+  {
+   "word": "Last",
+   "start": 42.13,
+   "end": 42.52
+  },
+  {
+   "word": "seen",
+   "start": 42.52,
+   "end": 42.73
+  },
+  {
+   "word": "in",
+   "start": 42.73,
+   "end": 42.83
+  },
+  {
+   "word": "his",
+   "start": 42.83,
+   "end": 42.98
+  },
+  {
+   "word": "bedroom.",
+   "start": 42.98,
+   "end": 43.51
+  },
+  {
+   "word": "You",
+   "start": 43.95,
+   "end": 44.1
+  },
+  {
+   "word": "know",
+   "start": 44.1,
+   "end": 44.32
+  },
+  {
+   "word": "that",
+   "start": 44.32,
+   "end": 44.52
+  },
+  {
+   "word": "room.",
+   "start": 44.52,
+   "end": 44.92
+  },
+  {
+   "word": "The",
+   "start": 45.19,
+   "end": 45.29
+  },
+  {
+   "word": "blue",
+   "start": 45.29,
+   "end": 45.57
+  },
+  {
+   "word": "walls.",
+   "start": 45.57,
+   "end": 46.17
+  },
+  {
+   "word": "The",
+   "start": 46.47,
+   "end": 46.57
+  },
+  {
+   "word": "map",
+   "start": 46.57,
+   "end": 46.9
+  },
+  {
+   "word": "above",
+   "start": 46.9,
+   "end": 47.17
+  },
+  {
+   "word": "the",
+   "start": 47.17,
+   "end": 47.25
+  },
+  {
+   "word": "bed.",
+   "start": 47.25,
+   "end": 47.69
+  },
+  {
+   "word": "Because",
+   "start": 48.06,
+   "end": 48.4
+  },
+  {
+   "word": "last",
+   "start": 48.4,
+   "end": 48.78
+  },
+  {
+   "word": "night…",
+   "start": 48.78,
+   "end": 49.12
+  },
+  {
+   "word": "you",
+   "start": 49.72,
+   "end": 49.94
+  },
+  {
+   "word": "landed",
+   "start": 49.94,
+   "end": 50.38
+  },
+  {
+   "word": "in",
+   "start": 50.38,
+   "end": 50.53
+  },
+  {
+   "word": "it.",
+   "start": 50.53,
+   "end": 50.67
+  },
+  {
+   "word": "And",
+   "start": 51.07,
+   "end": 51.2
+  },
+  {
+   "word": "he",
+   "start": 51.2,
+   "end": 51.35
+  },
+  {
+   "word": "saw",
+   "start": 51.35,
+   "end": 51.7
+  },
+  {
+   "word": "you.",
+   "start": 51.7,
+   "end": 51.96
+  },
+  {
+   "word": "So",
+   "start": 52.53,
+   "end": 52.75
+  },
+  {
+   "word": "what",
+   "start": 52.75,
+   "end": 52.93
+  },
+  {
+   "word": "do",
+   "start": 52.93,
+   "end": 52.99
+  },
+  {
+   "word": "you",
+   "start": 52.99,
+   "end": 53.09
+  },
+  {
+   "word": "do?",
+   "start": 53.09,
+   "end": 53.53
+  },
+  {
+   "word": "A:",
+   "start": 54.2,
+   "end": 54.59
+  },
+  {
+   "word": "never",
+   "start": 54.97,
+   "end": 55.37
+  },
+  {
+   "word": "jump",
+   "start": 55.37,
+   "end": 55.62
+  },
+  {
+   "word": "again.",
+   "start": 55.62,
+   "end": 56.14
+  },
+  {
+   "word": "B:",
+   "start": 56.57,
+   "end": 57.11
+  },
+  {
+   "word": "jump",
+   "start": 57.36,
+   "end": 57.7
+  },
+  {
+   "word": "one",
+   "start": 57.7,
+   "end": 57.94
+  },
+  {
+   "word": "more",
+   "start": 57.94,
+   "end": 58.12
+  },
+  {
+   "word": "time",
+   "start": 58.12,
+   "end": 58.47
+  },
+  {
+   "word": "and",
+   "start": 58.47,
+   "end": 58.63
+  },
+  {
+   "word": "find",
+   "start": 58.63,
+   "end": 58.92
+  },
+  {
+   "word": "him.",
+   "start": 58.92,
+   "end": 59.14
+  },
+  {
+   "word": "Comment",
+   "start": 59.55,
+   "end": 60.04
+  },
+  {
+   "word": "A",
+   "start": 60.04,
+   "end": 60.2
+  },
+  {
+   "word": "or",
+   "start": 60.2,
+   "end": 60.32
+  },
+  {
+   "word": "B.",
+   "start": 60.32,
+   "end": 60.73
+  },
+  {
+   "word": "Part",
+   "start": 61.09,
+   "end": 61.35
+  },
+  {
+   "word": "2",
+   "start": 61.35,
+   "end": 61.59
+  },
+  {
+   "word": "is",
+   "start": 61.59,
+   "end": 61.66
+  },
+  {
+   "word": "your",
+   "start": 61.66,
+   "end": 61.8
+  },
+  {
+   "word": "choice.",
+   "start": 61.8,
+   "end": 62.34
+  }
+ ],
+ "duration": 62.589
+}
