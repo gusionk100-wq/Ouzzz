@@ -72,7 +72,19 @@ function screen(g, W, H, mode = 'off', k = 0) {
   for (let i = 0; i < 4; i++) { g.globalAlpha = .35; g.fillRect(W * .08 + i * W * .045, sb + H * .02 - i * H * .005, W * .03, H * .008 + i * H * .005); } g.globalAlpha = 1;
   g.strokeStyle = '#ff4a4a'; g.lineWidth = W * .015; g.beginPath(); g.moveTo(W * .07, sb + H * .028); g.lineTo(W * .25, sb + H * .002); g.stroke();
   g.strokeStyle = '#ffffff'; g.lineWidth = W * .01; g.strokeRect(W * .74, sb, W * .16, H * .026); g.fillStyle = '#ff3a3a'; g.fillRect(W * .755, sb + H * .005, W * .012, H * .016);
-  if (mode === 'lock' || mode === 'old') {
+  if (mode === 'photo') {                                 // magara2: the old phone's lock photo: you, laughing, at school
+    g.fillStyle = '#c8d8e8'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#4a7ac8' : '#5a8ad8'; g.fillRect(i * W * .26 - W * .05, H * .18, W * .24, H * .62); g.fillStyle = '#2a4a8a'; for (let k = 0; k < 4; k++) g.fillRect(i * W * .26 + W * .02, H * .22 + k * H * .025, W * .1, H * .006); }
+    g.fillStyle = '#b8a890'; g.fillRect(0, H * .8, W, H * .2);
+    const cx = W * .5, cy = H * .52, r = W * .28;
+    g.fillStyle = '#3a7ae0'; g.beginPath(); g.ellipse(cx, cy + r * 1.75, r * 1.05, r * .75, 0, Math.PI, 0); g.fill(); g.fillRect(cx - r * 1.05, cy + r * 1.75, r * 2.1, H);
+    g.fillStyle = '#fbf6ee'; g.beginPath(); g.ellipse(cx, cy, r * .86, r, 0, 0, 6.29); g.fill(); g.strokeStyle = '#2a1a2c'; g.lineWidth = W * .012; g.stroke();
+    g.fillStyle = '#4a2e22'; g.beginPath(); g.ellipse(cx, cy - r * .62, r * .92, r * .52, 0, Math.PI, 0); g.fill();
+    g.strokeStyle = '#2a1a2c'; g.lineWidth = W * .022; g.lineCap = 'round'; for (const sx of [-1, 1]) { g.beginPath(); g.arc(cx + sx * r * .3, cy + r * .08, r * .13, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+    g.fillStyle = '#8a2a3a'; g.beginPath(); g.moveTo(cx - r * .32, cy + r * .35); g.quadraticCurveTo(cx, cy + r * .95, cx + r * .32, cy + r * .35); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, W, H);
+  }
+  if (mode === 'lock' || mode === 'old' || mode === 'photo') {
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${W * .3}px Inter, Arial, sans-serif`; g.fillText('11:11', W / 2, H * .24);
     g.font = `600 ${W * .07}px Inter, Arial, sans-serif`; g.fillText('No Service', W / 2, H * .34);
   }
@@ -80,13 +92,13 @@ function screen(g, W, H, mode = 'off', k = 0) {
     g.fillStyle = 'rgba(10,10,30,.55)'; g.fillRect(0, H * .3, W, H * .3);
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${W * .15}px Inter, Arial, sans-serif`; g.fillText('NO', W / 2, H * .4); g.fillText('SIGNAL', W / 2, H * .5);
   }
-  if (mode === 'bat') {
+  if (mode === 'bat' || mode === 'bat2' || mode === 'bat1') {
     g.fillStyle = 'rgba(10,10,30,.6)'; g.fillRect(0, 0, W, H);
     g.strokeStyle = '#ffffff'; g.lineWidth = W * .035; g.beginPath(); g.roundRect(W * .2, H * .36, W * .54, H * .16, 16); g.stroke(); g.fillStyle = '#ffffff'; g.fillRect(W * .75, H * .41, W * .05, H * .06);
     g.fillStyle = k > .5 ? '#ff2a2a' : '#c81a1a'; g.fillRect(W * .23, H * .38, W * .05, H * .12);
-    g.fillStyle = '#ff4a4a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${W * .22}px Inter, Arial, sans-serif`; g.fillText('3%', W / 2, H * .64);
+    g.fillStyle = '#ff4a4a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${W * .22}px Inter, Arial, sans-serif`; g.fillText(mode === 'bat' ? '3%' : mode[3] + '%', W / 2, H * .64);
   }
-  if (mode === 'old') {                                   // cracks from the lower left corner
+  if (mode === 'old' || mode === 'photo') {                                   // cracks from the lower left corner
     g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = W * .012; g.lineCap = 'round';
     for (const pts of [[[.1, .9], [.35, .7], [.5, .72], [.8, .5]], [[.35, .7], [.3, .45], [.42, .3], [.4, .1]], [[.5, .72], [.7, .85], [.95, .82]], [[.3, .45], [.08, .38]]]) {
       g.beginPath(); g.moveTo(pts[0][0] * W, pts[0][1] * H); for (const [x, y] of pts.slice(1)) g.lineTo(x * W, y * H); g.stroke(); }

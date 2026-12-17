@@ -235,3 +235,10 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
   (`makeSwirl`) and a glow; keep `look.flash` low (.22) or the frame goes white. Poll icon `swirl` in engage.js.
   Lessons: the big heads need ~2.1-2.3 m for a face shot; in a 4.2 m room that only fits if the character stands forward (z .6),
   otherwise the camera ends up behind the back wall (black frames). A TV needs ~1.6 m at fov 50 to show its whole width.
+- `magara2` (What If #7 Part 2, 45.3 s, A "ask her" won; vote GO HOME / SEND MIA for the final part): imports Part 1's camp
+  (`buildWorld`, `rockTex`, `LOOK` are now exported from `stories/magara/story.js`) at x 0 (night), plus the CAVE (x 100, a rock
+  tunnel ending in a glowing oval light, hand-print art, dust) and the sepia SCHOOL hallway "1 WEEK AGO" (x 200, lockers, a MISSING
+  poster). The old woman is your friend Mia: the reveal is her bead `bracelet()` (spheres around an `Arm3D` hand, `wristUp()`), the
+  same one young Mia wears in the flashback. Phone modes added in magara/creatures.js: `photo` (you laughing at school), `bat2`, `bat1`.
+  Lessons: hide the kneeling men within ~2 m of the camera (they filled two-shots); the fire cones draw over a card standing in front
+  of the fire (hide them when the camera looks back at it); keep the light's glow small (bloom whited the cave out).

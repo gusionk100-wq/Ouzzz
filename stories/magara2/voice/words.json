@@ -1,0 +1,755 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "word": "if",
+   "start": 0.22,
+   "end": 0.34
+  },
+  {
+   "word": "you",
+   "start": 0.34,
+   "end": 0.45
+  },
+  {
+   "word": "woke",
+   "start": 0.45,
+   "end": 0.75
+  },
+  {
+   "word": "up",
+   "start": 0.75,
+   "end": 0.93
+  },
+  {
+   "word": "forty",
+   "start": 0.93,
+   "end": 1.34
+  },
+  {
+   "word": "thousand",
+   "start": 1.34,
+   "end": 1.75
+  },
+  {
+   "word": "years",
+   "start": 1.75,
+   "end": 2.03
+  },
+  {
+   "word": "ago…",
+   "start": 2.03,
+   "end": 2.32
+  },
+  {
+   "word": "and",
+   "start": 2.47,
+   "end": 2.67
+  },
+  {
+   "word": "someone",
+   "start": 2.67,
+   "end": 3.04
+  },
+  {
+   "word": "was",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "word": "already",
+   "start": 3.2,
+   "end": 3.57
+  },
+  {
+   "word": "waiting",
+   "start": 3.57,
+   "end": 3.9
+  },
+  {
+   "word": "for",
+   "start": 3.9,
+   "end": 4.01
+  },
+  {
+   "word": "you?",
+   "start": 4.01,
+   "end": 4.15
+  },
+  {
+   "word": "You're",
+   "start": 4.35,
+   "end": 4.54
+  },
+  {
+   "word": "stuck",
+   "start": 4.54,
+   "end": 4.84
+  },
+  {
+   "word": "in",
+   "start": 4.84,
+   "end": 4.92
+  },
+  {
+   "word": "the",
+   "start": 4.92,
+   "end": 5.05
+  },
+  {
+   "word": "ice",
+   "start": 5.05,
+   "end": 5.27
+  },
+  {
+   "word": "age.",
+   "start": 5.27,
+   "end": 5.62
+  },
+  {
+   "word": "The",
+   "start": 5.79,
+   "end": 5.87
+  },
+  {
+   "word": "cavemen",
+   "start": 5.87,
+   "end": 6.41
+  },
+  {
+   "word": "think",
+   "start": 6.41,
+   "end": 6.61
+  },
+  {
+   "word": "you're",
+   "start": 6.61,
+   "end": 6.76
+  },
+  {
+   "word": "a",
+   "start": 6.76,
+   "end": 6.8
+  },
+  {
+   "word": "god,",
+   "start": 6.8,
+   "end": 7.32
+  },
+  {
+   "word": "because",
+   "start": 7.44,
+   "end": 7.7
+  },
+  {
+   "word": "of",
+   "start": 7.7,
+   "end": 7.77
+  },
+  {
+   "word": "your",
+   "start": 7.77,
+   "end": 7.87
+  },
+  {
+   "word": "phone.",
+   "start": 7.87,
+   "end": 8.3
+  },
+  {
+   "word": "But",
+   "start": 8.43,
+   "end": 8.58
+  },
+  {
+   "word": "one",
+   "start": 8.58,
+   "end": 8.87
+  },
+  {
+   "word": "old",
+   "start": 8.87,
+   "end": 9.05
+  },
+  {
+   "word": "woman",
+   "start": 9.05,
+   "end": 9.39
+  },
+  {
+   "word": "holds",
+   "start": 9.39,
+   "end": 9.68
+  },
+  {
+   "word": "up",
+   "start": 9.68,
+   "end": 9.78
+  },
+  {
+   "word": "the",
+   "start": 9.78,
+   "end": 9.86
+  },
+  {
+   "word": "same",
+   "start": 9.86,
+   "end": 10.25
+  },
+  {
+   "word": "phone.",
+   "start": 10.25,
+   "end": 10.57
+  },
+  {
+   "word": "So",
+   "start": 10.74,
+   "end": 10.88
+  },
+  {
+   "word": "you",
+   "start": 10.88,
+   "end": 11.08
+  },
+  {
+   "word": "ask",
+   "start": 11.08,
+   "end": 11.29
+  },
+  {
+   "word": "her",
+   "start": 11.29,
+   "end": 11.37
+  },
+  {
+   "word": "where",
+   "start": 11.37,
+   "end": 11.54
+  },
+  {
+   "word": "she",
+   "start": 11.54,
+   "end": 11.66
+  },
+  {
+   "word": "got",
+   "start": 11.66,
+   "end": 11.92
+  },
+  {
+   "word": "it.",
+   "start": 11.92,
+   "end": 12.03
+  },
+  {
+   "word": "She",
+   "start": 12.18,
+   "end": 12.34
+  },
+  {
+   "word": "doesn't",
+   "start": 12.34,
+   "end": 12.6
+  },
+  {
+   "word": "answer.",
+   "start": 12.6,
+   "end": 13.01
+  },
+  {
+   "word": "She",
+   "start": 13.17,
+   "end": 13.34
+  },
+  {
+   "word": "just",
+   "start": 13.34,
+   "end": 13.61
+  },
+  {
+   "word": "turns",
+   "start": 13.61,
+   "end": 13.87
+  },
+  {
+   "word": "it",
+   "start": 13.87,
+   "end": 13.95
+  },
+  {
+   "word": "on.",
+   "start": 13.95,
+   "end": 14.3
+  },
+  {
+   "word": "The",
+   "start": 14.45,
+   "end": 14.52
+  },
+  {
+   "word": "lock",
+   "start": 14.52,
+   "end": 14.78
+  },
+  {
+   "word": "screen",
+   "start": 14.78,
+   "end": 15.08
+  },
+  {
+   "word": "is",
+   "start": 15.08,
+   "end": 15.19
+  },
+  {
+   "word": "a",
+   "start": 15.19,
+   "end": 15.22
+  },
+  {
+   "word": "photo.",
+   "start": 15.22,
+   "end": 15.71
+  },
+  {
+   "word": "Of",
+   "start": 15.91,
+   "end": 16.04
+  },
+  {
+   "word": "you.",
+   "start": 16.04,
+   "end": 16.45
+  },
+  {
+   "word": "Laughing.",
+   "start": 16.64,
+   "end": 17.26
+  },
+  {
+   "word": "At",
+   "start": 17.39,
+   "end": 17.55
+  },
+  {
+   "word": "your",
+   "start": 17.55,
+   "end": 17.7
+  },
+  {
+   "word": "school.",
+   "start": 17.7,
+   "end": 18.18
+  },
+  {
+   "word": "Then",
+   "start": 18.36,
+   "end": 18.52
+  },
+  {
+   "word": "she",
+   "start": 18.52,
+   "end": 18.69
+  },
+  {
+   "word": "says",
+   "start": 18.69,
+   "end": 18.93
+  },
+  {
+   "word": "your",
+   "start": 18.93,
+   "end": 19.05
+  },
+  {
+   "word": "name.",
+   "start": 19.05,
+   "end": 19.44
+  },
+  {
+   "word": "\"You're",
+   "start": 19.61,
+   "end": 19.79
+  },
+  {
+   "word": "late.",
+   "start": 19.79,
+   "end": 20.29
+  },
+  {
+   "word": "I've",
+   "start": 20.43,
+   "end": 20.56
+  },
+  {
+   "word": "been",
+   "start": 20.56,
+   "end": 20.74
+  },
+  {
+   "word": "waiting",
+   "start": 20.74,
+   "end": 21.09
+  },
+  {
+   "word": "fifty",
+   "start": 21.09,
+   "end": 21.5
+  },
+  {
+   "word": "years.\"",
+   "start": 21.5,
+   "end": 22.09
+  },
+  {
+   "word": "She",
+   "start": 22.23,
+   "end": 22.46
+  },
+  {
+   "word": "found",
+   "start": 22.46,
+   "end": 22.78
+  },
+  {
+   "word": "the",
+   "start": 22.78,
+   "end": 22.84
+  },
+  {
+   "word": "way",
+   "start": 22.84,
+   "end": 23.01
+  },
+  {
+   "word": "back.",
+   "start": 23.01,
+   "end": 23.4
+  },
+  {
+   "word": "Deep",
+   "start": 23.56,
+   "end": 23.78
+  },
+  {
+   "word": "in",
+   "start": 23.78,
+   "end": 23.87
+  },
+  {
+   "word": "the",
+   "start": 23.87,
+   "end": 23.95
+  },
+  {
+   "word": "cave,",
+   "start": 23.95,
+   "end": 24.44
+  },
+  {
+   "word": "there's",
+   "start": 24.55,
+   "end": 24.77
+  },
+  {
+   "word": "a",
+   "start": 24.77,
+   "end": 24.8
+  },
+  {
+   "word": "light.",
+   "start": 24.8,
+   "end": 25.17
+  },
+  {
+   "word": "It",
+   "start": 25.29,
+   "end": 25.43
+  },
+  {
+   "word": "opens",
+   "start": 25.43,
+   "end": 25.82
+  },
+  {
+   "word": "once.",
+   "start": 25.82,
+   "end": 26.3
+  },
+  {
+   "word": "Tonight.",
+   "start": 26.48,
+   "end": 26.95
+  },
+  {
+   "word": "But",
+   "start": 26.95,
+   "end": 27.2
+  },
+  {
+   "word": "it",
+   "start": 27.2,
+   "end": 27.32
+  },
+  {
+   "word": "only",
+   "start": 27.32,
+   "end": 27.64
+  },
+  {
+   "word": "takes",
+   "start": 27.64,
+   "end": 27.93
+  },
+  {
+   "word": "one",
+   "start": 27.93,
+   "end": 28.22
+  },
+  {
+   "word": "person.",
+   "start": 28.22,
+   "end": 28.68
+  },
+  {
+   "word": "Then",
+   "start": 28.83,
+   "end": 28.99
+  },
+  {
+   "word": "you",
+   "start": 28.99,
+   "end": 29.09
+  },
+  {
+   "word": "see",
+   "start": 29.09,
+   "end": 29.27
+  },
+  {
+   "word": "her",
+   "start": 29.27,
+   "end": 29.4
+  },
+  {
+   "word": "bracelet.",
+   "start": 29.4,
+   "end": 29.93
+  },
+  {
+   "word": "The",
+   "start": 29.93,
+   "end": 30.12
+  },
+  {
+   "word": "one",
+   "start": 30.12,
+   "end": 30.34
+  },
+  {
+   "word": "you",
+   "start": 30.34,
+   "end": 30.44
+  },
+  {
+   "word": "gave",
+   "start": 30.44,
+   "end": 30.65
+  },
+  {
+   "word": "your",
+   "start": 30.65,
+   "end": 30.77
+  },
+  {
+   "word": "best",
+   "start": 30.77,
+   "end": 31.09
+  },
+  {
+   "word": "friend…",
+   "start": 31.09,
+   "end": 31.5
+  },
+  {
+   "word": "the",
+   "start": 31.57,
+   "end": 31.63
+  },
+  {
+   "word": "week",
+   "start": 31.63,
+   "end": 31.88
+  },
+  {
+   "word": "she",
+   "start": 31.88,
+   "end": 32.04
+  },
+  {
+   "word": "disappeared.",
+   "start": 32.04,
+   "end": 32.68
+  },
+  {
+   "word": "It's",
+   "start": 32.85,
+   "end": 33.0
+  },
+  {
+   "word": "her.",
+   "start": 33.0,
+   "end": 33.42
+  },
+  {
+   "word": "Mia.",
+   "start": 33.59,
+   "end": 34.04
+  },
+  {
+   "word": "Your",
+   "start": 34.9,
+   "end": 35.07
+  },
+  {
+   "word": "battery:",
+   "start": 35.07,
+   "end": 35.57
+  },
+  {
+   "word": "one",
+   "start": 35.77,
+   "end": 35.97
+  },
+  {
+   "word": "percent.",
+   "start": 35.97,
+   "end": 36.45
+  },
+  {
+   "word": "So",
+   "start": 36.59,
+   "end": 36.81
+  },
+  {
+   "word": "what",
+   "start": 36.81,
+   "end": 36.96
+  },
+  {
+   "word": "do",
+   "start": 36.96,
+   "end": 37.02
+  },
+  {
+   "word": "you",
+   "start": 37.02,
+   "end": 37.08
+  },
+  {
+   "word": "do?",
+   "start": 37.08,
+   "end": 37.42
+  },
+  {
+   "word": "A:",
+   "start": 37.59,
+   "end": 37.97
+  },
+  {
+   "word": "go",
+   "start": 38.16,
+   "end": 38.37
+  },
+  {
+   "word": "through",
+   "start": 38.37,
+   "end": 38.54
+  },
+  {
+   "word": "the",
+   "start": 38.54,
+   "end": 38.6
+  },
+  {
+   "word": "light.",
+   "start": 38.6,
+   "end": 38.91
+  },
+  {
+   "word": "B:",
+   "start": 38.91,
+   "end": 39.52
+  },
+  {
+   "word": "send",
+   "start": 39.69,
+   "end": 40.01
+  },
+  {
+   "word": "Mia",
+   "start": 40.01,
+   "end": 40.24
+  },
+  {
+   "word": "home.",
+   "start": 40.24,
+   "end": 40.62
+  },
+  {
+   "word": "Comment",
+   "start": 40.78,
+   "end": 41.3
+  },
+  {
+   "word": "A",
+   "start": 41.3,
+   "end": 41.46
+  },
+  {
+   "word": "or",
+   "start": 41.46,
+   "end": 41.57
+  },
+  {
+   "word": "B.",
+   "start": 41.57,
+   "end": 41.88
+  },
+  {
+   "word": "The",
+   "start": 42.06,
+   "end": 42.15
+  },
+  {
+   "word": "final",
+   "start": 42.15,
+   "end": 42.57
+  },
+  {
+   "word": "part",
+   "start": 42.57,
+   "end": 42.84
+  },
+  {
+   "word": "is",
+   "start": 42.84,
+   "end": 42.98
+  },
+  {
+   "word": "your",
+   "start": 42.98,
+   "end": 43.18
+  },
+  {
+   "word": "choice.",
+   "start": 43.18,
+   "end": 43.74
+  }
+ ],
+ "duration": 43.829
+}

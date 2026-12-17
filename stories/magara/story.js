@@ -102,14 +102,14 @@ function cameraPath() {
 
 // ---------------------------------------------------------------- the world
 const emis = (r, g, b) => new THREE.MeshBasicMaterial({ color: HDR(r, g, b) });
-function rockTex(rep, { base = '#4a4a66', seed = 9 } = {}) {
+export function rockTex(rep, { base = '#4a4a66', seed = 9 } = {}) {
   const [c, g] = cv(512, 512); const R = rng(seed); g.fillStyle = D(base); g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 60; i++) { g.globalAlpha = .25; g.fillStyle = D(shade(base, .7 + R() * .6)); g.beginPath(); g.ellipse(R() * 512, R() * 512, 30 + R() * 70, 20 + R() * 40, R() * 3, 0, 6.29); g.fill(); }
   g.globalAlpha = .5; g.strokeStyle = D(shade(base, .55)); g.lineWidth = 3;
   for (let i = 0; i < 18; i++) { let x = R() * 512, y = R() * 512; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 3; k++) { x += (R() - .5) * 80; y += (R() - .5) * 80; g.lineTo(x, y); } g.stroke(); }
   g.globalAlpha = 1; return tx(c, rep);
 }
-function pine(g, x, z, h = 4, seed = 1) {
+export function pine(g, x, z, h = 4, seed = 1) {
   const R = rng(seed), grp = new THREE.Group(); grp.position.set(x, 0, z); g.add(grp);
   cyl(.12 * h / 4, .16 * h / 4, h * .3, flat('#4a3a3a'), 0, h * .15, 0, grp, 8);
   const green = flat('#2e5a5a'), snow = flat('#e8eef8');
@@ -117,7 +117,7 @@ function pine(g, x, z, h = 4, seed = 1) {
     cyl(0, r, h * .32, green, 0, y + h * .14, 0, grp, 9); const sn = cyl(0, r * .62, h * .16, snow, 0, y + h * .24, 0, grp, 9); sn.position.y += h * .02; }
   grp.rotation.y = R() * 6; return grp;
 }
-function buildWorld(scene) {
+export function buildWorld(scene) {
   const g = new THREE.Group(); scene.add(g); P = { g, lights: [] };
   plane(140, 140, painted(snowTex([24, 24], { base: '#dfe8f6', blue: '#a8bce4' })), 0, 0, 0, g, { rx: -Math.PI / 2 });
   P.sky = nightSky(70, { top: '#080c2c', mid: '#1a2668', low: '#4a5aa8', aurora: .7, seed: 17, stars: 700, mtn: '#24306a' }); g.add(P.sky);
