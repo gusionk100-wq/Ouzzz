@@ -156,7 +156,7 @@ function cameraPath() {
     // B first: the mailbox, the bin, mom on the sofa, his office
     W_(T(847) - .05, c(1.0, 1.2, 2.5), c(2.4, 1.0, 1.35), 44),
     W_(T(862) - .05, c(.4, 1.5, 1.4), c(2.0, 1.1, -.8), 50),
-    W_(T(871) - .05, ho(-2.3, 1.25, 1.7), ho(-2.7, .6, 0), 50),
+    W_(T(871) - .05, ho(-.95, 1.35, .45), ho(-2.5, .78, -.4), 54),
     W_(T(881) - .05, c(-.3, 1.4, 1.5), c(1.3, 1.0, -1.2), 50),
     W_(T(895) - .05, c(.3, 1.0, .9), c(1.1, .9, -.6), 44),
     W_(T(902) - .05, c(1.1, 1.5, -.15), c(1.4, 1.4, -1.85), 44),
@@ -199,7 +199,7 @@ function cameraPath() {
     W_(T(1270) - .05, i_(.35, 1.12, 1.6), i_(.05, 1.02, -.3), 40),
     W_(T(1296) - .05, i_(.3, 1.5, 1.5), i_(-1.3, .9, -1.2), 50),
     W_(T(1311) - .05, i_(-1.15, 1.55, -.2), i_(-1.5, 1.4, -1.3), 44),
-    W_(T(1320) - .05, i_(-.35, 1.2, -.45), i_(-.55, .87, -.95), 40),
+    W_(T(1320) - .05, i_(.45, 1.35, 1.35), i_(-.85, 1.0, -.75), 46),
     W_(T(1329) - .05, i_(.3, 1.5, 1.5), i_(-1.3, .9, -1.2), 50),
     W_(T(1347) - .05, i_(-1.1, 1.4, .3), i_(-2.7, 1.1, 2.4), 50),
     W_(T(1368) - .05, i_(-2.0, 1.15, .7), i_(-2.45, 1.05, 2.2), 40),
@@ -322,6 +322,9 @@ export function frame(t, ctx) {
   if (THUMB) { cam.position.set(...h(-.45, 1.25, -.05)); cam.lookAt(...h(-1.0, 1.08, -1.5)); cam.fov = 44; cam.updateProjectionMatrix(); cp.moving = 0; t = Math.min(2.9, T(11) - .05); }
   cam.updateMatrixWorld();
   const where = whereIs(cam.position.x);
+  if (Q.has('scan')) { cam.updateProjectionMatrix(); const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const sh = new THREE.Box3(new THREE.Vector3(X.house + 1.75 - .9, 0, -2.8), new THREE.Vector3(X.house + 1.75 + .9, 2.35, -2.3));
+    window.__vis = (where === 'house' && fr.intersectsBox(sh) ? 1 : 0) + (where === 'out' && P.out.snow.some(m => (m.updateWorldMatrix(true, false), fr.intersectsObject(m))) ? 2 : 0); }
   for (const [n, st] of Object.entries(SETS)) st.g.visible = st.L.visible = n === where;
   for (const c0 of Object.values(cast)) c0.hide();
   dyn.arm.hide(); dyn.babies.forEach(b => b.visible = false); dyn.homeBaby.visible = false; dyn.forms.forEach(f => f.visible = false);
@@ -538,7 +541,7 @@ export function frame(t, ctx) {
       look.tint = [.88, .88, 1.06]; look.vignette = .55;
     } else if (t < T(943)) {                   // the choice; mom on the sofa; the cars outside
       if (t < T(847)) face('you9', 'house', -.2, -.4, .5, 2, { expr: t > T(820) ? 'focused' : 'worried', armR: [70, 60], propR: 'notebook', back: false, sweat: inR(t, T(800), T(820)) ? .6 : 0 });
-      if (inR(t, T(871), T(881))) { const m = cast.mom; m.show(); lie(m, ...A('house', SOFA[0] + .1, .62, SOFA[1] - .05), cam, [1, 1, 1]); m.draw({ expr: 'worried', lid: .6, look: .3, blink: bl(4), lit: -1 });
+      if (inR(t, T(871), T(881))) { const m = cast.mom; m.show(); lie(m, ...A('house', SOFA[0] + .12, .74, SOFA[1] - .8), cam, [1, 1, 1]); m.mesh.rotation.set(0, Math.PI / 2, Math.PI / 2); m.caster.rotation.copy(m.mesh.rotation); m.draw({ expr: 'worried', lid: .6, look: .3, blink: bl(4), lit: -1 });
         face('you9', 'house', SOFA[0] + 1.1, SOFA[1] - .7, SOFA[0], SOFA[1], { expr: 'worried', back: false }); }
       focusOn(...A('house', t > T(930) ? HWIN[0] : -.2, 1.0, t > T(930) ? HWIN[2] : -.4), 2.2, 1.0);
     } else if (t < T(1000)) {                  // the men in grey suits at the open door

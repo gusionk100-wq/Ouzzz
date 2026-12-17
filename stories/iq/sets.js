@@ -269,7 +269,9 @@ function buildHouse(scene) {
   box(1.3, .55, .45, flat('#6a4a3a'), x0 + HTV[0], .275, -2.5, g); box(1.0, .6, .06, flat('#1a1a22'), x0 + HTV[0], HTV[1], HTV[2] - .04, g);
   p.tv = screenCard(.92, .52, 640, drawTV, { gain: .95 }); p.tv.position.set(x0 + HTV[0], HTV[1], HTV[2] + .001); g.add(p.tv);
   // the bookshelf: rows of books; p.books hide as you read them, the stacks by the desk grow
-  box(1.7, 2.3, .38, flat('#7a5236'), x0 + SHELF[0], 1.15, SHELF[1], g);
+  box(1.7, 2.3, .04, flat('#7a5236'), x0 + SHELF[0], 1.15, SHELF[1] - .17, g);
+  for (const sx of [-.83, .83]) box(.04, 2.3, .38, flat('#7a5236'), x0 + SHELF[0] + sx, 1.15, SHELF[1], g);
+  box(1.7, .04, .38, flat('#7a5236'), x0 + SHELF[0], 2.28, SHELF[1], g);
   p.books = []; const R = rng(9), BC = ['#c83a3a', '#3a6ab8', '#e8b83a', '#3a9a5a', '#8a4ab8', '#e87a3a', '#2a4a6a', '#d8d0c0'];
   for (let r = 0; r < 5; r++) { box(1.6, .03, .34, flat('#5a3a26'), x0 + SHELF[0], .2 + r * .44, SHELF[1] + .03, g); let bx = -.74;
     while (bx < .72) { const bw = .04 + R() * .04, bh = .26 + R() * .1; const b = box(bw, bh, .26, flat(BC[(R() * 8) | 0]), x0 + SHELF[0] + bx + bw / 2, .2 + r * .44 + bh / 2 + .015, SHELF[1] + .06, g); p.books.push(b); bx += bw + .006; } }
@@ -346,7 +348,7 @@ function buildOut(scene) {
   // mountains (cones), snow caps
   for (const [mx, mz, r, h] of [[-30, -58, 16, 22], [-8, -62, 20, 30], [18, -60, 18, 26], [40, -55, 15, 18], [-50, -50, 14, 16]]) {
     const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), flat('#7a8aa8')); m.position.set(x0 + mx, h / 2 - .5, mz); g.add(m);
-    const s = new THREE.Mesh(new THREE.ConeGeometry(r * .32, h * .32, 7), flat('#f4f8ff')); s.position.set(x0 + mx, h - h * .16 - .5, mz); g.add(s); }
+    const s = new THREE.Mesh(new THREE.ConeGeometry(r * .36, h * .33, 7), flat('#f4f8ff')); s.position.set(x0 + mx, h - h * .165 - .5 + .25, mz); p.snow = (p.snow || []).concat(s, m); g.add(s); }
   // the road
   plane(140, 3, flat('#5a5a62'), x0, .01, ROADZ, g, { rx: -Math.PI / 2 });
   for (let k = -30; k < 30; k++) plane(1.2, .12, flat('#f0f0e8'), x0 + k * 2.4, .02, ROADZ, g, { rx: -Math.PI / 2 });
