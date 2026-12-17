@@ -1,0 +1,710 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.0,
+   "end": 0.35
+  },
+  {
+   "word": "if",
+   "start": 0.35,
+   "end": 0.49
+  },
+  {
+   "word": "you",
+   "start": 0.49,
+   "end": 0.6
+  },
+  {
+   "word": "were",
+   "start": 0.6,
+   "end": 0.75
+  },
+  {
+   "word": "born",
+   "start": 0.75,
+   "end": 1.21
+  },
+  {
+   "word": "with",
+   "start": 1.21,
+   "end": 1.35
+  },
+  {
+   "word": "an",
+   "start": 1.35,
+   "end": 1.48
+  },
+  {
+   "word": "IQ",
+   "start": 1.48,
+   "end": 2.08
+  },
+  {
+   "word": "of",
+   "start": 2.08,
+   "end": 2.2
+  },
+  {
+   "word": "one",
+   "start": 2.2,
+   "end": 2.42
+  },
+  {
+   "word": "thousand?",
+   "start": 2.42,
+   "end": 3.06
+  },
+  {
+   "word": "You're",
+   "start": 3.75,
+   "end": 3.93
+  },
+  {
+   "word": "eleven",
+   "start": 3.93,
+   "end": 4.32
+  },
+  {
+   "word": "minutes",
+   "start": 4.32,
+   "end": 4.65
+  },
+  {
+   "word": "old.",
+   "start": 4.65,
+   "end": 5.05
+  },
+  {
+   "word": "You",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "word": "can't",
+   "start": 5.52,
+   "end": 5.81
+  },
+  {
+   "word": "talk.",
+   "start": 5.81,
+   "end": 6.32
+  },
+  {
+   "word": "You",
+   "start": 6.62,
+   "end": 6.7
+  },
+  {
+   "word": "can't",
+   "start": 6.7,
+   "end": 6.94
+  },
+  {
+   "word": "even",
+   "start": 6.94,
+   "end": 7.1
+  },
+  {
+   "word": "read.",
+   "start": 7.1,
+   "end": 7.6
+  },
+  {
+   "word": "But",
+   "start": 8.14,
+   "end": 8.27
+  },
+  {
+   "word": "you",
+   "start": 8.27,
+   "end": 8.43
+  },
+  {
+   "word": "can",
+   "start": 8.43,
+   "end": 8.83
+  },
+  {
+   "word": "see",
+   "start": 8.83,
+   "end": 9.07
+  },
+  {
+   "word": "patterns.",
+   "start": 9.07,
+   "end": 9.8
+  },
+  {
+   "word": "And",
+   "start": 10.23,
+   "end": 10.39
+  },
+  {
+   "word": "something",
+   "start": 10.39,
+   "end": 10.88
+  },
+  {
+   "word": "in",
+   "start": 10.88,
+   "end": 10.98
+  },
+  {
+   "word": "this",
+   "start": 10.98,
+   "end": 11.11
+  },
+  {
+   "word": "room",
+   "start": 11.11,
+   "end": 11.44
+  },
+  {
+   "word": "is",
+   "start": 11.44,
+   "end": 11.55
+  },
+  {
+   "word": "wrong.",
+   "start": 11.55,
+   "end": 12.05
+  },
+  {
+   "word": "A",
+   "start": 12.44,
+   "end": 12.53
+  },
+  {
+   "word": "nurse",
+   "start": 12.53,
+   "end": 12.91
+  },
+  {
+   "word": "walks",
+   "start": 12.91,
+   "end": 13.3
+  },
+  {
+   "word": "in",
+   "start": 13.3,
+   "end": 13.43
+  },
+  {
+   "word": "with",
+   "start": 13.43,
+   "end": 13.57
+  },
+  {
+   "word": "a",
+   "start": 13.57,
+   "end": 13.65
+  },
+  {
+   "word": "tiny",
+   "start": 13.65,
+   "end": 14.01
+  },
+  {
+   "word": "syringe.",
+   "start": 14.01,
+   "end": 14.74
+  },
+  {
+   "word": "Every",
+   "start": 15.16,
+   "end": 15.44
+  },
+  {
+   "word": "syringe",
+   "start": 15.44,
+   "end": 15.96
+  },
+  {
+   "word": "she's",
+   "start": 15.96,
+   "end": 16.24
+  },
+  {
+   "word": "used",
+   "start": 16.24,
+   "end": 16.51
+  },
+  {
+   "word": "today",
+   "start": 16.51,
+   "end": 16.79
+  },
+  {
+   "word": "had",
+   "start": 16.79,
+   "end": 16.95
+  },
+  {
+   "word": "a",
+   "start": 16.95,
+   "end": 16.99
+  },
+  {
+   "word": "blue",
+   "start": 16.99,
+   "end": 17.22
+  },
+  {
+   "word": "label.",
+   "start": 17.22,
+   "end": 17.64
+  },
+  {
+   "word": "This",
+   "start": 18.05,
+   "end": 18.23
+  },
+  {
+   "word": "one",
+   "start": 18.23,
+   "end": 18.42
+  },
+  {
+   "word": "is",
+   "start": 18.42,
+   "end": 18.52
+  },
+  {
+   "word": "red.",
+   "start": 18.52,
+   "end": 19.0
+  },
+  {
+   "word": "And",
+   "start": 19.45,
+   "end": 19.57
+  },
+  {
+   "word": "it's",
+   "start": 19.57,
+   "end": 19.68
+  },
+  {
+   "word": "for",
+   "start": 19.68,
+   "end": 19.81
+  },
+  {
+   "word": "the",
+   "start": 19.81,
+   "end": 19.91
+  },
+  {
+   "word": "smallest",
+   "start": 19.91,
+   "end": 20.55
+  },
+  {
+   "word": "baby",
+   "start": 20.55,
+   "end": 20.82
+  },
+  {
+   "word": "in",
+   "start": 20.82,
+   "end": 20.93
+  },
+  {
+   "word": "the",
+   "start": 20.93,
+   "end": 20.99
+  },
+  {
+   "word": "room.",
+   "start": 20.99,
+   "end": 21.44
+  },
+  {
+   "word": "You",
+   "start": 21.9,
+   "end": 21.98
+  },
+  {
+   "word": "try",
+   "start": 21.98,
+   "end": 22.24
+  },
+  {
+   "word": "to",
+   "start": 22.24,
+   "end": 22.31
+  },
+  {
+   "word": "warn",
+   "start": 22.31,
+   "end": 22.62
+  },
+  {
+   "word": "her.",
+   "start": 22.62,
+   "end": 22.88
+  },
+  {
+   "word": "Only",
+   "start": 24.02,
+   "end": 24.29
+  },
+  {
+   "word": "a",
+   "start": 24.29,
+   "end": 24.36
+  },
+  {
+   "word": "cry",
+   "start": 24.36,
+   "end": 24.68
+  },
+  {
+   "word": "comes",
+   "start": 24.68,
+   "end": 25.01
+  },
+  {
+   "word": "out.",
+   "start": 25.01,
+   "end": 25.22
+  },
+  {
+   "word": "So",
+   "start": 25.64,
+   "end": 25.82
+  },
+  {
+   "word": "you",
+   "start": 25.82,
+   "end": 25.97
+  },
+  {
+   "word": "do",
+   "start": 25.97,
+   "end": 26.16
+  },
+  {
+   "word": "the",
+   "start": 26.16,
+   "end": 26.31
+  },
+  {
+   "word": "only",
+   "start": 26.31,
+   "end": 26.65
+  },
+  {
+   "word": "thing",
+   "start": 26.65,
+   "end": 26.88
+  },
+  {
+   "word": "a",
+   "start": 26.88,
+   "end": 26.93
+  },
+  {
+   "word": "baby",
+   "start": 26.93,
+   "end": 27.26
+  },
+  {
+   "word": "can",
+   "start": 27.26,
+   "end": 27.61
+  },
+  {
+   "word": "do.",
+   "start": 27.61,
+   "end": 27.9
+  },
+  {
+   "word": "You",
+   "start": 28.27,
+   "end": 28.47
+  },
+  {
+   "word": "scream.",
+   "start": 28.47,
+   "end": 29.23
+  },
+  {
+   "word": "Louder",
+   "start": 29.59,
+   "end": 30.01
+  },
+  {
+   "word": "than",
+   "start": 30.01,
+   "end": 30.19
+  },
+  {
+   "word": "any",
+   "start": 30.19,
+   "end": 30.54
+  },
+  {
+   "word": "baby",
+   "start": 30.54,
+   "end": 30.85
+  },
+  {
+   "word": "in",
+   "start": 30.85,
+   "end": 30.95
+  },
+  {
+   "word": "that",
+   "start": 30.95,
+   "end": 31.12
+  },
+  {
+   "word": "hospital",
+   "start": 31.12,
+   "end": 31.68
+  },
+  {
+   "word": "ever",
+   "start": 31.68,
+   "end": 31.98
+  },
+  {
+   "word": "has.",
+   "start": 31.98,
+   "end": 32.54
+  },
+  {
+   "word": "She",
+   "start": 32.89,
+   "end": 33.14
+  },
+  {
+   "word": "jumps.",
+   "start": 33.14,
+   "end": 33.68
+  },
+  {
+   "word": "The",
+   "start": 33.96,
+   "end": 34.05
+  },
+  {
+   "word": "syringe",
+   "start": 34.05,
+   "end": 34.55
+  },
+  {
+   "word": "drops.",
+   "start": 34.55,
+   "end": 35.12
+  },
+  {
+   "word": "It",
+   "start": 35.42,
+   "end": 35.6
+  },
+  {
+   "word": "breaks.",
+   "start": 35.6,
+   "end": 36.12
+  },
+  {
+   "word": "A",
+   "start": 36.6,
+   "end": 36.67
+  },
+  {
+   "word": "doctor",
+   "start": 36.67,
+   "end": 37.08
+  },
+  {
+   "word": "checks",
+   "start": 37.08,
+   "end": 37.41
+  },
+  {
+   "word": "the",
+   "start": 37.41,
+   "end": 37.51
+  },
+  {
+   "word": "new",
+   "start": 37.51,
+   "end": 37.72
+  },
+  {
+   "word": "one",
+   "start": 37.72,
+   "end": 38.02
+  },
+  {
+   "word": "and",
+   "start": 38.02,
+   "end": 38.2
+  },
+  {
+   "word": "freezes.",
+   "start": 38.2,
+   "end": 38.81
+  },
+  {
+   "word": "\"Who",
+   "start": 39.15,
+   "end": 39.37
+  },
+  {
+   "word": "wrote",
+   "start": 39.37,
+   "end": 39.61
+  },
+  {
+   "word": "ten",
+   "start": 39.61,
+   "end": 39.88
+  },
+  {
+   "word": "milligrams?",
+   "start": 39.88,
+   "end": 40.62
+  },
+  {
+   "word": "This",
+   "start": 41.01,
+   "end": 41.15
+  },
+  {
+   "word": "should",
+   "start": 41.15,
+   "end": 41.36
+  },
+  {
+   "word": "be",
+   "start": 41.36,
+   "end": 41.47
+  },
+  {
+   "word": "one.\"",
+   "start": 41.47,
+   "end": 42.03
+  },
+  {
+   "word": "Nobody",
+   "start": 42.38,
+   "end": 42.88
+  },
+  {
+   "word": "ever",
+   "start": 42.88,
+   "end": 43.13
+  },
+  {
+   "word": "finds",
+   "start": 43.13,
+   "end": 43.53
+  },
+  {
+   "word": "out",
+   "start": 43.53,
+   "end": 43.73
+  },
+  {
+   "word": "who",
+   "start": 43.73,
+   "end": 43.86
+  },
+  {
+   "word": "saved",
+   "start": 43.86,
+   "end": 44.16
+  },
+  {
+   "word": "that",
+   "start": 44.16,
+   "end": 44.35
+  },
+  {
+   "word": "baby.",
+   "start": 44.35,
+   "end": 44.78
+  },
+  {
+   "word": "But",
+   "start": 45.14,
+   "end": 45.31
+  },
+  {
+   "word": "twelve",
+   "start": 45.31,
+   "end": 45.68
+  },
+  {
+   "word": "years",
+   "start": 45.68,
+   "end": 45.96
+  },
+  {
+   "word": "later…",
+   "start": 45.96,
+   "end": 46.41
+  },
+  {
+   "word": "someone",
+   "start": 46.71,
+   "end": 47.29
+  },
+  {
+   "word": "finds",
+   "start": 47.29,
+   "end": 47.72
+  },
+  {
+   "word": "out",
+   "start": 47.72,
+   "end": 47.9
+  },
+  {
+   "word": "what",
+   "start": 47.9,
+   "end": 48.1
+  },
+  {
+   "word": "you",
+   "start": 48.1,
+   "end": 48.31
+  },
+  {
+   "word": "are.",
+   "start": 48.31,
+   "end": 48.62
+  },
+  {
+   "word": "Full",
+   "start": 49.12,
+   "end": 49.38
+  },
+  {
+   "word": "story",
+   "start": 49.38,
+   "end": 49.76
+  },
+  {
+   "word": "on",
+   "start": 49.76,
+   "end": 49.89
+  },
+  {
+   "word": "my",
+   "start": 49.89,
+   "end": 50.02
+  },
+  {
+   "word": "channel.",
+   "start": 50.02,
+   "end": 50.46
+  }
+ ],
+ "duration": 50.678
+}

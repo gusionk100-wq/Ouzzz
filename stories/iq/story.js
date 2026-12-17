@@ -18,6 +18,8 @@ export const SIZE = [1920, 1080];
 export const CAPTION = { y: .86, size: 62 };
 export let DUR = 590;
 export const CUES = [];
+// hooks for cut-down videos (iq_short): no title, a camera override right after the path is applied
+export const OPT = { title: true, camHook: null };
 const Q = new URLSearchParams(location.search);
 const NOCAP = Q.has('nocap'), THUMB = Q.has('thumb'), THUMB2 = Q.get('thumb') === '2';
 const S = smoother;
@@ -319,6 +321,7 @@ function forms(t, cx, cy, cz, k, r = .7, cam, op = 1) {
 export function frame(t, ctx) {
   const { cam } = ctx;
   const cp = dyn.cam.apply(cam, t);
+  if (OPT.camHook) OPT.camHook(t, cam, cp);
   if (THUMB2) { cam.position.set(...i_(-.9, 1.4, -.3)); cam.lookAt(...i_(-1.95, 1.2, 2.6)); cam.fov = 46; cam.updateProjectionMatrix(); cp.moving = 0; t = T(1011) + 1; }
   else if (THUMB) { cam.position.set(...h(-.45, 1.25, -.05)); cam.lookAt(...h(-1.0, 1.08, -1.5)); cam.fov = 44; cam.updateProjectionMatrix(); cp.moving = 0; t = Math.min(2.9, T(11) - .05); }
   cam.updateMatrixWorld();
@@ -717,7 +720,7 @@ export function overlay(g, t, ctx) {
     g.save(); g.translate(Wd * x, H * y); g.scale(sc, sc); txt(text, 0, 0, size, col, a); g.restore();
   };
   // the title
-  if (t < T(10) + .4) { const a = Math.min(1, t * 4, (T(10) + .4 - t) * 4); txt('WHAT IF YOU WERE BORN', Wd * .5, H * .17, 62, '#ffffff', a); txt('WITH 1000 IQ?', Wd * .5, H * .28, 118, '#ffd23a', a); }
+  if (OPT.title && t < T(10) + .4) { const a = Math.min(1, t * 4, (T(10) + .4 - t) * 4); txt('WHAT IF YOU WERE BORN', Wd * .5, H * .17, 62, '#ffffff', a); txt('WITH 1000 IQ?', Wd * .5, H * .28, 118, '#ffd23a', a); }
   // the IQ meter (top right): it points at the ending
   { const gone = t > T(1564) + .1, glitch = inR(t, T(1564), T(1564) + .6);
     const val = gone ? 100 : 1000, a = Math.min(1, Math.max(0, (t - .3) * 3));

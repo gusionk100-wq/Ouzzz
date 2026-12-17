@@ -1,0 +1,187 @@
+{
+ "DUR": 43.166666666666664,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 9.83,
+   "type": "section",
+   "name": "dark"
+  },
+  {
+   "t": 22.92,
+   "type": "section",
+   "name": "wipe"
+  },
+  {
+   "t": 34.89,
+   "type": "section",
+   "name": "note"
+  },
+  {
+   "t": 37.18,
+   "type": "section",
+   "name": "inst"
+  },
+  {
+   "t": 2.74,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.1,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.15,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.71,
+   "type": "whoosh"
+  },
+  {
+   "t": 11.97,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.45,
+   "type": "whoosh"
+  },
+  {
+   "t": 15.51,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.51,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.29,
+   "type": "whoosh"
+  },
+  {
+   "t": 20.59,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.8,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.99,
+   "type": "whoosh"
+  },
+  {
+   "t": 26.84,
+   "type": "whoosh"
+  },
+  {
+   "t": 27.77,
+   "type": "whoosh"
+  },
+  {
+   "t": 29.07,
+   "type": "whoosh"
+  },
+  {
+   "t": 29.94,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.15,
+   "type": "whoosh"
+  },
+  {
+   "t": 34.77,
+   "type": "whoosh"
+  },
+  {
+   "t": 37.06,
+   "type": "whoosh"
+  },
+  {
+   "t": 38.49,
+   "type": "whoosh"
+  },
+  {
+   "t": 40.43,
+   "type": "whoosh"
+  },
+  {
+   "t": 0.05,
+   "type": "hum",
+   "dur": 37,
+   "g": 0.5
+  },
+  {
+   "t": 2.86,
+   "type": "ping",
+   "g": 0.5
+  },
+  {
+   "t": 7.14,
+   "type": "ping",
+   "g": 0.5
+  },
+  {
+   "t": 14.57,
+   "type": "sting",
+   "g": 0.7
+  },
+  {
+   "t": 16.61,
+   "type": "beep"
+  },
+  {
+   "t": 19.72,
+   "type": "babycry",
+   "dur": 1.6
+  },
+  {
+   "t": 22.92,
+   "type": "scream",
+   "dur": 2.6
+  },
+  {
+   "t": 27.19,
+   "type": "thud",
+   "g": 0.4,
+   "n": 2
+  },
+  {
+   "t": 29.19,
+   "type": "glass"
+  },
+  {
+   "t": 31.5,
+   "type": "sting",
+   "g": 0.5
+  },
+  {
+   "t": 32.7,
+   "type": "stamp",
+   "g": 0.6
+  },
+  {
+   "t": 37.18,
+   "type": "wind",
+   "dur": 3
+  },
+  {
+   "t": 38.61,
+   "type": "knock"
+  },
+  {
+   "t": 38.96,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 40.55,
+   "type": "lock"
+  }
+ ]
+}
