@@ -13,9 +13,9 @@ export const CUES = [];
 export const LOOK = O.LOOK;
 
 const SEGS = [
-  [0.00, 0.40],      // What if you were born with an IQ of one thousand?  (the newborn, formulas)
+  [0.00, 0.30, { rate: .7 }],      // What if you were born with an IQ of one thousand?  (the newborn, formulas)
   [2.86, 30.60],     // You're eleven minutes old.
-  [4.22, 18.50],     // You can't talk. You can't even read.
+  [4.22, 17.95, { rate: .7 }],     // You can't talk. You can't even read.
   [6.27, 26.90],     // But you can see patterns. And something in this room is wrong.
   [9.83, 32.10, { pos: [-.6, 1.5, 2.4], look: [1.5, 1.1, .2], fov: 58, push: 0 }],     // A nurse walks in with a tiny syringe.
   [12.09, 35.80],    // Every syringe she's used today had a blue label.
@@ -34,10 +34,10 @@ const SEGS = [
   [34.89, 66.50],    // Nobody ever finds out who saved that baby.
   [37.18, 319.60],   // But twelve years later…  (the glass Institute in the mountains)
   [38.61, 314.30],   // someone finds out what you are.  (the men in grey at the door)
-  [40.55, 322.50],   // Full story on my channel.  (you, alone, at the window)
+  [40.55, 322.00, { rate: .6 }],   // Full story on my channel.  (you, alone, at the window)
 ];
 const segAt = t => { let i = SEGS.length - 1; while (i > 0 && t < SEGS[i][0]) i--; return i; };
-const src = t => { const i = segAt(t); return SEGS[i][1] + (t - SEGS[i][0]); };
+const src = t => { const i = segAt(t), o = SEGS[i][2] || {}; return SEGS[i][1] + (t - SEGS[i][0]) * (o.rate || 1); };
 const BOUND = SEGS.slice(1).map(s => s[0]);
 let curT = 0, C, T = i => 0, TE = i => 0;
 
@@ -50,7 +50,7 @@ export async function setup(ctx) {
   await O.setup(C);
   O.OPT.title = false;
   O.OPT.camHook = (ts, cam, cp) => {             // a framing made for 9:16 where the long video's shot did not fit
-    const o = SEGS[segAt(curT)][2]; if (!o) return;
+    const o = SEGS[segAt(curT)][2]; if (!o || !o.pos) return;
     const dt = curT - SEGS[segAt(curT)][0];
     cam.position.set(o.pos[0], o.pos[1], o.pos[2] - dt * (o.push || .04)); cam.lookAt(...o.look);
     cam.fov = o.fov; cam.updateProjectionMatrix(); cp.moving = 0;
