@@ -1,0 +1,287 @@
+{
+ "DUR": 51.7,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 2.42,
+   "type": "section",
+   "name": "class"
+  },
+  {
+   "t": 8.43,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 12.36,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 19.56,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 26.59,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 32.07,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 39.45,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 2.095,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.265,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.085,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.105,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.195,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.565,
+   "type": "whoosh"
+  },
+  {
+   "t": 12.035,
+   "type": "whoosh"
+  },
+  {
+   "t": 15.345,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.615,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.235,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.535,
+   "type": "whoosh"
+  },
+  {
+   "t": 26.265,
+   "type": "whoosh"
+  },
+  {
+   "t": 30.065,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.745,
+   "type": "whoosh"
+  },
+  {
+   "t": 36.005,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.125,
+   "type": "whoosh"
+  },
+  {
+   "t": 40.665,
+   "type": "whoosh"
+  },
+  {
+   "t": 44.185,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "charge",
+   "dur": 1.2,
+   "g": 0.45
+  },
+  {
+   "t": 0,
+   "type": "drone",
+   "dur": 2.42,
+   "g": 0.5
+  },
+  {
+   "t": 3.59,
+   "type": "charge",
+   "dur": 1.2,
+   "g": 0.45
+  },
+  {
+   "t": 3.59,
+   "type": "drone",
+   "dur": 1.37,
+   "g": 0.5
+  },
+  {
+   "t": 15.67,
+   "type": "charge",
+   "dur": 1.2,
+   "g": 0.45
+  },
+  {
+   "t": 15.67,
+   "type": "drone",
+   "dur": 3.889999999999999,
+   "g": 0.5
+  },
+  {
+   "t": 26.59,
+   "type": "charge",
+   "dur": 1.2,
+   "g": 0.45
+  },
+  {
+   "t": 26.59,
+   "type": "drone",
+   "dur": 5.48,
+   "g": 0.5
+  },
+  {
+   "t": 0.62,
+   "type": "glass"
+  },
+  {
+   "t": 4.21,
+   "type": "glass"
+  },
+  {
+   "t": 5.32,
+   "type": "click"
+  },
+  {
+   "t": 6.41,
+   "type": "roomtone",
+   "dur": 2.0199999999999996
+  },
+  {
+   "t": 8.57,
+   "type": "pin"
+  },
+  {
+   "t": 9.99,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 11.19,
+   "type": "sting",
+   "g": 0.5
+  },
+  {
+   "t": 13.5,
+   "type": "charge",
+   "dur": 1.2,
+   "g": 0.6
+  },
+  {
+   "t": 17.94,
+   "type": "horn"
+  },
+  {
+   "t": 17.94,
+   "type": "engine",
+   "dur": 1.6199999999999974
+  },
+  {
+   "t": 21.76,
+   "type": "heart",
+   "dur": 2.6
+  },
+  {
+   "t": 21.76,
+   "type": "tick"
+  },
+  {
+   "t": 22.55,
+   "type": "tick"
+  },
+  {
+   "t": 23.12,
+   "type": "tick"
+  },
+  {
+   "t": 25.67,
+   "type": "charge",
+   "dur": 0.9199999999999982,
+   "g": 0.8
+  },
+  {
+   "t": 26.59,
+   "type": "engine",
+   "dur": 4.359999999999999
+  },
+  {
+   "t": 29.04,
+   "type": "horn"
+  },
+  {
+   "t": 29.45,
+   "type": "skid"
+  },
+  {
+   "t": 31.15,
+   "type": "sting"
+  },
+  {
+   "t": 32.07,
+   "type": "engine",
+   "dur": 7.380000000000003
+  },
+  {
+   "t": 35.19,
+   "type": "horn"
+  },
+  {
+   "t": 36.33,
+   "type": "skid"
+  },
+  {
+   "t": 37.56,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.45,
+   "type": "heart",
+   "dur": 1.4,
+   "g": 0.6
+  },
+  {
+   "t": 41.39,
+   "type": "tpout",
+   "g": 0.6
+  },
+  {
+   "t": 48.58,
+   "type": "click"
+  },
+  {
+   "t": 49.6,
+   "type": "pin"
+  }
+ ]
+}
