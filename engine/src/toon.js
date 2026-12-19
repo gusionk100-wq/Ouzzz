@@ -88,6 +88,13 @@ function mitten(g, x, y, s) {            // a round hand with a thumb nub on the
   g.beginPath(); g.arc(x - s * 11, y - 13, 8.5, 0, 6.29); g.fill();
 }
 
+function fist(g, x, y, s, glowCol) {       // a clenched fist (p.fistL / p.fistR = true or a glow colour): a bigger knuckled ball
+  if (typeof glowCol === 'string') { const gr = g.createRadialGradient(x, y, 8, x, y, 60); gr.addColorStop(0, glowCol); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, 60, 0, 6.29); g.fill(); }
+  g.fillStyle = PLUM; g.beginPath(); g.ellipse(x, y, 22, 20, 0, 0, 6.29); g.fill();
+  g.strokeStyle = '#5a4a6a'; g.lineWidth = 3; for (const d of [-9, 0, 9]) { g.beginPath(); g.moveTo(x + d, y - 16); g.lineTo(x + d, y - 6); g.stroke(); }
+  g.fillStyle = PLUM; g.beginPath(); g.ellipse(x - s * 14, y + 6, 9, 7, 0, 0, 6.29); g.fill();
+}
+
 // ---------- props held in a hand (drawn in design units around the hand point) ----------
 const PROPS = {
   torch(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.12 * s); g.strokeStyle = PLUM; g.lineWidth = 6;      // a burning torch held up: a wooden stick, a wrapped head, a flame
@@ -656,7 +663,7 @@ export class Toon {
     for (const [h, prop, s] of [[hL, p.propL, -1], [hR, p.propR, 1]]) {
       if (!h) continue;
       if (prop && PROPS[prop]) PROPS[prop](g, h[0], h[1], s, p);
-      mitten(g, h[0], h[1], s);
+      if ((s < 0 ? p.fistL : p.fistR)) fist(g, h[0], h[1], s, s < 0 ? p.fistL : p.fistR); else mitten(g, h[0], h[1], s);
       if (L.wounds) { g.strokeStyle = '#c8304a'; g.lineWidth = 5; g.lineCap = 'round'; for (const [a, b] of [[-12, -8], [-4, 6], [8, -2]]) { g.beginPath(); g.moveTo(h[0] + a - 7, h[1] + b - 6); g.lineTo(h[0] + a + 7, h[1] + b + 6); g.stroke(); }
         g.fillStyle = '#8a1e30'; g.beginPath(); g.arc(h[0] + 2, h[1] + 16, 5, 0, 6.29); g.fill(); }
     }

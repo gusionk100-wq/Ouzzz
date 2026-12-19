@@ -1,0 +1,192 @@
+{
+ "DUR": 45.13333333333333,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 8.87,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 18.45,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 24.37,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 29.97,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 33.36,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 4.725,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.555,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.315,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.845,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.135,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.945,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.575,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.035,
+   "type": "whoosh"
+  },
+  {
+   "t": 0.37,
+   "type": "charge",
+   "g": 0.5
+  },
+  {
+   "t": 0.45,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 0.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.72,
+   "type": "charge",
+   "g": 0.5
+  },
+  {
+   "t": 4.8,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 4.85,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.69,
+   "type": "charge",
+   "g": 0.5
+  },
+  {
+   "t": 16.77,
+   "type": "boom",
+   "g": 0.5
+  },
+  {
+   "t": 16.82,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.14,
+   "type": "boom",
+   "g": 0.6
+  },
+  {
+   "t": 28.09,
+   "type": "charge",
+   "g": 0.4
+  },
+  {
+   "t": 0,
+   "type": "street",
+   "dur": 8.87,
+   "g": 0.7
+  },
+  {
+   "t": 0.9,
+   "type": "gasp"
+  },
+  {
+   "t": 7.74,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.91,
+   "type": "thud",
+   "n": 6
+  },
+  {
+   "t": 8.87,
+   "type": "fire",
+   "dur": 36.263333333333335
+  },
+  {
+   "t": 8.87,
+   "type": "siren",
+   "dur": 21.1
+  },
+  {
+   "t": 19.58,
+   "type": "scream"
+  },
+  {
+   "t": 19.68,
+   "type": "sting",
+   "g": 0.5
+  },
+  {
+   "t": 22.21,
+   "type": "wind",
+   "dur": 6.079999999999999,
+   "g": 1.4
+  },
+  {
+   "t": 24.37,
+   "type": "heart",
+   "dur": 2.3299999999999983
+  },
+  {
+   "t": 30.07,
+   "type": "gasp"
+  },
+  {
+   "t": 33.36,
+   "type": "chime"
+  },
+  {
+   "t": 34.83,
+   "type": "laugh"
+  },
+  {
+   "t": 32.7,
+   "type": "click"
+  },
+  {
+   "t": 36.78,
+   "type": "click"
+  },
+  {
+   "t": 37.66,
+   "type": "pin"
+  }
+ ]
+}
