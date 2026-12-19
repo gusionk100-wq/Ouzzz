@@ -1,0 +1,566 @@
+{
+ "DUR": 187.6,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 12.82,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 21.45,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 25.98,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 33.61,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 39.65,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 49.69,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 60.67,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 80.34,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 90.97,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 99.23,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 104.33,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 118.16,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 138.995,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 152.585,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 166.735,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 175.225,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 6.165,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.805,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.965,
+   "type": "whoosh"
+  },
+  {
+   "t": 11.065,
+   "type": "whoosh"
+  },
+  {
+   "t": 12.495,
+   "type": "whoosh"
+  },
+  {
+   "t": 21.125,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.655,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.325,
+   "type": "whoosh"
+  },
+  {
+   "t": 60.345,
+   "type": "whoosh"
+  },
+  {
+   "t": 80.015,
+   "type": "whoosh"
+  },
+  {
+   "t": 90.645,
+   "type": "whoosh"
+  },
+  {
+   "t": 94.875,
+   "type": "whoosh"
+  },
+  {
+   "t": 98.905,
+   "type": "whoosh"
+  },
+  {
+   "t": 105.845,
+   "type": "whoosh"
+  },
+  {
+   "t": 117.835,
+   "type": "whoosh"
+  },
+  {
+   "t": 125.865,
+   "type": "whoosh"
+  },
+  {
+   "t": 166.51,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "charge",
+   "g": 0.35
+  },
+  {
+   "t": 0.05,
+   "type": "tpout",
+   "g": 0.5
+  },
+  {
+   "t": 2.45,
+   "type": "charge",
+   "g": 0.35
+  },
+  {
+   "t": 2.55,
+   "type": "tpout",
+   "g": 0.5
+  },
+  {
+   "t": 6.86,
+   "type": "charge",
+   "g": 0.35
+  },
+  {
+   "t": 6.96,
+   "type": "tpout",
+   "g": 0.5
+  },
+  {
+   "t": 10.6,
+   "type": "charge",
+   "g": 0.35
+  },
+  {
+   "t": 10.7,
+   "type": "tpout",
+   "g": 0.5
+  },
+  {
+   "t": 96.75,
+   "type": "charge",
+   "g": 0.35
+  },
+  {
+   "t": 96.85,
+   "type": "tpout",
+   "g": 0.5
+  },
+  {
+   "t": 0,
+   "type": "traffic",
+   "dur": 12.82,
+   "g": 0.8
+  },
+  {
+   "t": 0,
+   "type": "chatter",
+   "dur": 12.82,
+   "g": 0.9
+  },
+  {
+   "t": 9.54,
+   "type": "laugh",
+   "g": 0.4
+  },
+  {
+   "t": 21.45,
+   "type": "birds",
+   "dur": 4.530000000000001
+  },
+  {
+   "t": 21.45,
+   "type": "waves",
+   "dur": 4.530000000000001,
+   "g": 0.6
+  },
+  {
+   "t": 21.45,
+   "type": "steps",
+   "dur": 3.2
+  },
+  {
+   "t": 26.24,
+   "type": "creak"
+  },
+  {
+   "t": 35.39,
+   "type": "thud",
+   "n": 3
+  },
+  {
+   "t": 34.99,
+   "type": "gasp"
+  },
+  {
+   "t": 35.93,
+   "type": "beep",
+   "g": 0.8
+  },
+  {
+   "t": 39.65,
+   "type": "hum",
+   "dur": 21.020000000000003
+  },
+  {
+   "t": 40.15,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 41.75,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 43.35,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 44.95,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 46.55,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 48.15,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 49.75,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 51.35,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 52.95,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 54.55,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 56.15,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 57.75,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 59.35,
+   "type": "beep",
+   "g": 0.45
+  },
+  {
+   "t": 45.74,
+   "type": "snapfail"
+  },
+  {
+   "t": 47.14,
+   "type": "buzz",
+   "dur": 0.6
+  },
+  {
+   "t": 51.94,
+   "type": "tick",
+   "n": 18
+  },
+  {
+   "t": 60.67,
+   "type": "traffic",
+   "dur": 19.67,
+   "g": 0.6
+  },
+  {
+   "t": 64.14,
+   "type": "click"
+  },
+  {
+   "t": 77.05,
+   "type": "sting",
+   "g": 0.5
+  },
+  {
+   "t": 81.1,
+   "type": "creak"
+  },
+  {
+   "t": 82.32,
+   "type": "cloth",
+   "dur": 1.2
+  },
+  {
+   "t": 85.75,
+   "type": "pin"
+  },
+  {
+   "t": 86.42,
+   "type": "pin"
+  },
+  {
+   "t": 87.91,
+   "type": "pin"
+  },
+  {
+   "t": 89.3,
+   "type": "pin"
+  },
+  {
+   "t": 90.97,
+   "type": "shimmer"
+  },
+  {
+   "t": 92.71,
+   "type": "tpout",
+   "g": 0.5
+  },
+  {
+   "t": 99.23,
+   "type": "hum",
+   "dur": 6.839999999999989
+  },
+  {
+   "t": 99.73,
+   "type": "beep",
+   "g": 0.5
+  },
+  {
+   "t": 100.83,
+   "type": "beep",
+   "g": 0.5
+  },
+  {
+   "t": 101.93,
+   "type": "beep",
+   "g": 0.5
+  },
+  {
+   "t": 103.03,
+   "type": "beep",
+   "g": 0.5
+  },
+  {
+   "t": 104.13,
+   "type": "beep",
+   "g": 0.5
+  },
+  {
+   "t": 105.23,
+   "type": "beep",
+   "g": 0.5
+  },
+  {
+   "t": 106.07,
+   "type": "waves",
+   "dur": 12.090000000000003,
+   "g": 0.7
+  },
+  {
+   "t": 114.76,
+   "type": "tick",
+   "n": 8
+  },
+  {
+   "t": 118.16,
+   "type": "hum",
+   "dur": 8.030000000000001
+  },
+  {
+   "t": 121.7,
+   "type": "engine",
+   "dur": 1.2,
+   "g": 0.25
+  },
+  {
+   "t": 122.65,
+   "type": "steps",
+   "dur": 3.539999999999992
+  },
+  {
+   "t": 124.67,
+   "type": "shout",
+   "dur": 1.4,
+   "g": 0.8
+  },
+  {
+   "t": 123.69,
+   "type": "glass",
+   "g": 0.3
+  },
+  {
+   "t": 126.19,
+   "type": "waves",
+   "dur": 61.41,
+   "g": 0.6
+  },
+  {
+   "t": 126.19,
+   "type": "traffic",
+   "dur": 9.405000000000001,
+   "g": 0.5
+  },
+  {
+   "t": 128.05,
+   "type": "shout",
+   "dur": 1,
+   "g": 0.7
+  },
+  {
+   "t": 129.47,
+   "type": "heart",
+   "dur": 9.525000000000006
+  },
+  {
+   "t": 133.605,
+   "type": "snap"
+  },
+  {
+   "t": 134.535,
+   "type": "shout",
+   "dur": 1,
+   "g": 0.6
+  },
+  {
+   "t": 135.595,
+   "type": "steps",
+   "dur": 4.460000000000008
+  },
+  {
+   "t": 137.445,
+   "type": "shimmer"
+  },
+  {
+   "t": 141.405,
+   "type": "church"
+  },
+  {
+   "t": 142.155,
+   "type": "church"
+  },
+  {
+   "t": 142.945,
+   "type": "church"
+  },
+  {
+   "t": 145.195,
+   "type": "church"
+  },
+  {
+   "t": 148.035,
+   "type": "charge",
+   "g": 0.5
+  },
+  {
+   "t": 148.635,
+   "type": "tpout",
+   "g": 0.7
+  },
+  {
+   "t": 148.635,
+   "type": "choirhit"
+  },
+  {
+   "t": 152.585,
+   "type": "shimmer"
+  },
+  {
+   "t": 154.005,
+   "type": "gasp"
+  },
+  {
+   "t": 165.735,
+   "type": "chime"
+  },
+  {
+   "t": 169.875,
+   "type": "glint"
+  },
+  {
+   "t": 171.355,
+   "type": "laugh",
+   "g": 0.5
+  },
+  {
+   "t": 174.465,
+   "type": "click"
+  },
+  {
+   "t": 175.325,
+   "type": "pin"
+  }
+ ]
+}
