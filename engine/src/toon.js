@@ -389,6 +389,15 @@ function face(g, w, h, f, L) {
   const gx = (f.gazeX ?? turn) * w * .014, gy = (f.gazeY ?? tv) * w * .012;  // and the pupils a little more
   const lw = w * .038, ey = fy - h * .045, bk = f.blink || 0, shut = bk > .75, half = bk > .25 && !shut;   // a blink: half, shut, shut, half
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = PLUM; g.fillStyle = PLUM;
+  if (L.mask) {                                                               // a robber's black eye mask: a band with two white eye holes, the eyes drawn on top
+    const by = ey - w * .005, bw = w * .3, bh = w * .085;
+    g.save(); g.fillStyle = L.mask === true ? '#16121c' : L.mask; g.beginPath();
+    g.moveTo(fx - bw - w * .05, by - bh * .6); g.quadraticCurveTo(fx, by - bh * 1.5, fx + bw + w * .05, by - bh * .6);
+    g.lineTo(fx + bw + w * .03, by + bh * .7); g.quadraticCurveTo(fx + w * .09, by + bh * 1.1, fx, by + bh * .35);
+    g.quadraticCurveTo(fx - w * .09, by + bh * 1.1, fx - bw - w * .03, by + bh * .7); g.closePath(); g.fill();
+    g.fillStyle = '#ffffff'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(fx + s * w * .14 + gx * .5, ey, w * .062, w * .056, 0, 0, 6.29); g.fill(); }
+    g.restore(); g.strokeStyle = PLUM; g.fillStyle = PLUM;
+  }
   for (const s of [-1, 1]) {
     const far = Math.max(0, s * turn), q = 1 - .2 * far;                     // the eye he turns toward is squeezed
     const x = fx + s * w * (.14 - .02 * far);                               // eyes 0.28 head widths apart
@@ -721,6 +730,13 @@ export class Toon {
       g.fillStyle = '#3a0c16'; for (const [a, b, r] of [[-10, -14, 6], [6, 12, 5], [-4, 34, 4]]) { g.beginPath(); g.arc(ex + sd * a, ey + b, r, 0, 6.29); g.fill(); }
       g.restore();
       g.strokeStyle = '#8a2234'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(-hw * .05, -hh * .38); g.lineTo(hw * .08, -hh * .3); g.stroke();
+    }
+    if (p.puff && !p.back) {                                                   // p.puff 0..1: cheeks blown up, holding the breath (use with a flat-mouth expr)
+      const k = clamp(p.puff, 0, 1), fx = clamp(p.look || 0, -1, 1) * hw * .1, cy = (L.hat ? hh * .035 : 0) + hh * .17;
+      g.save(); g.lineWidth = 5; g.strokeStyle = PLUM;
+      for (const s of [-1, 1]) { const r = hw * (.05 + .07 * k); g.fillStyle = `rgba(255,${150 - 40 * (p.strain || 0)},${150 - 60 * (p.strain || 0)},${.55 + .3 * k})`;
+        g.beginPath(); g.arc(fx + s * hw * (.2 + .02 * k), cy, r, 0, 6.29); g.fill(); g.globalAlpha = .7; g.beginPath(); g.arc(fx + s * hw * (.2 + .02 * k), cy, r, s > 0 ? -1.2 : 1.9, s > 0 ? 1.2 : 4.4); g.stroke(); g.globalAlpha = 1; }
+      g.restore();
     }
     if (p.sweat) { g.globalAlpha = Math.min(1, p.sweat); g.fillStyle = '#9fd4ff'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(hw * .44, -hh * .3); g.quadraticCurveTo(hw * .58, -hh * .08, hw * .47, -hh * .04); g.quadraticCurveTo(hw * .35, -hh * .08, hw * .44, -hh * .3); g.fill(); g.stroke(); g.globalAlpha = 1; }
     if (p.laughMarks) { g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round'; g.globalAlpha = p.laughMarks; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const a = (-40 + k * 25) * D2R; g.beginPath(); g.moveTo(s * (hw * .62 + 6), -hh * .1 + Math.sin(a) * 60); g.lineTo(s * (hw * .62 + 36), -hh * .1 + Math.sin(a) * 80); g.stroke(); } g.globalAlpha = 1; }
