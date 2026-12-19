@@ -360,7 +360,7 @@ export function frame(t, ctx) {
       if (Y.fist) { dyn.fistGlow.position.copy(hood); dyn.fistGlow.scale.setScalar(.65 + .1 * Math.sin(t * 20)); dyn.fistGlow.material.opacity = .85; }
     }
     const lk = t > T(59) - .1 && t < T(60) + .6 ? 1 - lin(t, T(60), T(60) + .6) : t > T(98) && t < T(99) + .4 ? 1 - lin(t, T(99), T(99) + .4) : 0;
-    dyn.sw.set(Y.x - (THUMB ? .35 : 0), Math.max(0, Y.y - (THUMB ? 1.2 : .4)), Y.z, THUMB ? .7 : lk, THUMB ? 2.2 : 1.8);
+    dyn.sw.set(Y.x + (THUMB ? .25 : 0), Math.max(0, Y.y - (THUMB ? .05 : .4)), Y.z, THUMB ? .6 : lk, THUMB ? 1.7 : 1.8);
     if (t > T(99) - .1 && t < T(99) + 1.4) { const k = t - (T(99) - .1); dyn.dust.position.set(Y.x, .3, Y.z + .3); dyn.dust.scale.setScalar(1.4 + k * 2.4); dyn.dust.material.opacity = .55 * (1 - k / 1.5); }
     focusOn(Y.x, Y.y + .9, Y.z, 1.6, 2.2);
     look.tint = [1.06, .96, .92]; look.sat = 1.08; look.vignette = .42; look.lift = [.06, .04, .06]; look.bloom = 1.05;
