@@ -134,10 +134,11 @@ function facadeTex(burn) {   // a seven-storey brick front, 6 windows a floor; b
   return tx(c);
 }
 function makeSwirl(scene, H, color = '#8ae8ff') {
-  const sm = new Smoke(scene, { color, maxPoints: 700, H, additive: true }), c = { x: 0, y: 0, z: 0, s: 0, h: 1.6 };
+  const sm = new Smoke(scene, { color, maxPoints: 700, H, additive: true }), c = { x: 0, y: 0, z: 0, s: 0, h: 1.6, rz: 0 };
   for (let k = 0; k < 6; k++) sm.wisps.push({ n: 80, size: .05, alpha: 1, seed: k, speed: .8, on: () => c.s > .01, fade: () => c.s,
-    path: (u, t) => { const a = u * 9 + t * 7 + k * 1.047, r = (.55 - .3 * u) * (.7 + .3 * c.s); return [c.x + Math.cos(a) * r, c.y + u * c.h, c.z + Math.sin(a) * r]; } });
-  return { sm, set(x, y, z, s, h = 1.6) { c.x = x; c.y = y; c.z = z; c.h = h; c.s = s; }, off() { c.s = 0; } };
+    path: (u, t) => { const a = u * 9 + t * 7 + k * 1.047, r = (.55 - .3 * u) * (.7 + .3 * c.s), dx = Math.cos(a) * r, dy = u * c.h, cs = Math.cos(c.rz), sn = Math.sin(c.rz);
+      return [c.x + dx * cs - dy * sn, c.y + dx * sn + dy * cs, c.z + Math.sin(a) * r]; } });
+  return { sm, set(x, y, z, s, h = 1.6, rz = 0) { c.x = x; c.y = y; c.z = z; c.h = h; c.s = s; c.rz = rz; }, off() { c.s = 0; } };
 }
 
 // ---------------------------------------------------------------- the sets
@@ -360,7 +361,7 @@ export function frame(t, ctx) {
       if (Y.fist) { dyn.fistGlow.position.copy(hood); dyn.fistGlow.scale.setScalar(.65 + .1 * Math.sin(t * 20)); dyn.fistGlow.material.opacity = .85; }
     }
     const lk = t > T(59) - .1 && t < T(60) + .6 ? 1 - lin(t, T(60), T(60) + .6) : t > T(98) && t < T(99) + .4 ? 1 - lin(t, T(99), T(99) + .4) : 0;
-    dyn.sw.set(Y.x + (THUMB ? .25 : 0), Math.max(0, Y.y - (THUMB ? .05 : .4)), Y.z, THUMB ? .6 : lk, THUMB ? 1.7 : 1.8);
+    if (THUMB) dyn.sw.set(Y.x + .2, Y.y + .55, Y.z, 1, -2.0, -.38); else dyn.sw.set(Y.x, Math.max(0, Y.y - .4), Y.z, lk, 1.8);
     if (t > T(99) - .1 && t < T(99) + 1.4) { const k = t - (T(99) - .1); dyn.dust.position.set(Y.x, .3, Y.z + .3); dyn.dust.scale.setScalar(1.4 + k * 2.4); dyn.dust.material.opacity = .55 * (1 - k / 1.5); }
     focusOn(Y.x, Y.y + .9, Y.z, 1.6, 2.2);
     look.tint = [1.06, .96, .92]; look.sat = 1.08; look.vignette = .42; look.lift = [.06, .04, .06]; look.bloom = 1.05;
