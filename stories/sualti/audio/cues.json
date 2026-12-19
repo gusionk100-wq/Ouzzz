@@ -1,0 +1,241 @@
+{
+ "DUR": 60.6,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 2.31,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 10.48,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 13.72,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 19.57,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 25.99,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 32.81,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 38.81,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 43.88,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 13.395,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.295,
+   "type": "whoosh"
+  },
+  {
+   "t": 43.555,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "wind",
+   "dur": 0.8,
+   "g": 1.6
+  },
+  {
+   "t": 0.78,
+   "type": "splash",
+   "g": 1
+  },
+  {
+   "t": 0.85,
+   "type": "uw",
+   "dur": 12.870000000000001
+  },
+  {
+   "t": 2.51,
+   "type": "bubble"
+  },
+  {
+   "t": 7.93,
+   "type": "bubble"
+  },
+  {
+   "t": 8.66,
+   "type": "gasp"
+  },
+  {
+   "t": 12.91,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.72,
+   "type": "traffic",
+   "dur": 5.109999999999998,
+   "g": 0.7
+  },
+  {
+   "t": 13.72,
+   "type": "steps",
+   "dur": 1.5
+  },
+  {
+   "t": 14.82,
+   "type": "engine",
+   "dur": 2
+  },
+  {
+   "t": 15.27,
+   "type": "skid"
+  },
+  {
+   "t": 15.97,
+   "type": "crash",
+   "g": 1
+  },
+  {
+   "t": 16.07,
+   "type": "scream"
+  },
+  {
+   "t": 17.25,
+   "type": "splash",
+   "g": 1.3
+  },
+  {
+   "t": 17.49,
+   "type": "bubble"
+  },
+  {
+   "t": 18.83,
+   "type": "steps",
+   "dur": 0.7
+  },
+  {
+   "t": 19.49,
+   "type": "splash",
+   "g": 0.9
+  },
+  {
+   "t": 19.57,
+   "type": "uw",
+   "dur": 24.310000000000002
+  },
+  {
+   "t": 20.82,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 21.52,
+   "type": "knock",
+   "g": 0.8
+  },
+  {
+   "t": 22.54,
+   "type": "knock",
+   "g": 0.7
+  },
+  {
+   "t": 23.42,
+   "type": "lock"
+  },
+  {
+   "t": 24.05,
+   "type": "lock"
+  },
+  {
+   "t": 24.43,
+   "type": "heart",
+   "dur": 8.130000000000003
+  },
+  {
+   "t": 31.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.81,
+   "type": "glass",
+   "g": 1.2
+  },
+  {
+   "t": 32.86,
+   "type": "shatter"
+  },
+  {
+   "t": 32.81,
+   "type": "thud",
+   "g": 0.8
+  },
+  {
+   "t": 38.81,
+   "type": "bubble"
+  },
+  {
+   "t": 40.94,
+   "type": "heart",
+   "dur": 2.940000000000005
+  },
+  {
+   "t": 43.88,
+   "type": "splash",
+   "g": 0.8
+  },
+  {
+   "t": 43.93,
+   "type": "gasp"
+  },
+  {
+   "t": 44.51,
+   "type": "cough"
+  },
+  {
+   "t": 46.27,
+   "type": "crowd",
+   "dur": 5.149999999999999,
+   "g": 1.2
+  },
+  {
+   "t": 48.28,
+   "type": "shimmer"
+  },
+  {
+   "t": 50.99,
+   "type": "chime"
+  },
+  {
+   "t": 39.51,
+   "type": "click"
+  },
+  {
+   "t": 52.93,
+   "type": "click"
+  },
+  {
+   "t": 53.8,
+   "type": "pin"
+  }
+ ]
+}
