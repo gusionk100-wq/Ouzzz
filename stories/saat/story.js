@@ -163,11 +163,11 @@ function cameraPath() {
     K(T(416) + .2, [-4.6, 1.65, 5.0], [-4.2, 1.1, 0], 46, { dur: .9 }),
     // (the run across is a follow camera in frame()); the bell
     K(T(450) + .2, [19.6, 2.6, 6.0], [CHURCH[0] - 4.6, 7.8, CHURCH[1] + 2.6], 50, { dur: 1.4 }),
-    K(T(454) + .3, [20.9, 1.4, 2.7], [20.6, .9, 0], 42, { dur: 1.0, creep: .04 }),
+    W_(T(454) + .3, [20.9, 1.4, 2.7], [20.6, .9, 0], 42, { creep: .04 }),
     K(T(461), [20.0, 1.3, 2.7], [20.0, .9, 0], 42, { dur: .9, creep: .04 }),
     K(T(477), [21.25, 1.25, 1.55], [21.25, 1.0, 0], 36, { dur: .9, creep: .04 }),
     K(T(486), [20.5, 1.35, 2.9], [20.4, .95, 0], 44, { dur: .9 }),
-    K(T(497), [21.5, 2.3, 7.2], [23.5, 2.6, -2], 46, { dur: 2.6, creep: .03 }),
+    K(T(497), [23.0, 2.2, 6.6], [19.6, 1.1, -1.5], 46, { dur: 2.6, creep: .03 }),
     K(T(509), [20.4, 1.35, 2.8], [20.3, .95, 0], 44, { dur: 1.2, creep: .04 }),
     // behind you: the kid and the wallet
     W_(T(515) + .1, [16.0, 1.2, 1.9], [16.3, 1.0, -.4], 38, { creep: .05 }),
@@ -508,11 +508,11 @@ export function frame(t0, ctx) {
       look.flash = .25 * Math.max(0, 1 - t / .25);
     } else if (t < T(91)) {
       // every morning: you cross the bridge and share your lunch with the kid who begs there
-      const k = lin(t, T(73), T(81)), x = lerp(-8.6, KIDB[0] + .85, S(k));
+      const k = lin(t, T(73), T(81)), x = lerp(-8.6, KIDB[0] - .85, S(k));   // stops left of the kid, never walks through him
       const walking = k > 0 && k < 1;
-      put('you', x, 0, KIDB[1] + .5, { expr: t > T(82) ? 'smile' : 'neutral', look: t > T(81) ? -.6 : .5, blink: bl(2), bob: walking ? -Math.abs(Math.sin(t * 9)) * 10 : 0,
+      put('you', x, 0, KIDB[1] + .5, { expr: t > T(82) ? 'smile' : 'neutral', look: .5, blink: bl(2), bob: walking ? -Math.abs(Math.sin(t * 9)) * 10 : 0,
         armR: t > T(82) ? [60, 30] : undefined, propR: t > T(82) && t < T(87) ? 'paper' : undefined, watchR: youCol });
-      put('kid', KIDB[0], 0, KIDB[1], { expr: t > T(84) ? 'grin' : 'worried', look: .6, blink: bl(9), armL: t < T(84) ? [60, 40] : [50, 40], propL: t > T(87) ? 'paper' : undefined, watchL: '#c8c8d8' });
+      put('kid', KIDB[0], 0, KIDB[1], { expr: t > T(84) ? 'grin' : 'worried', look: -.6, blink: bl(9), armL: t < T(84) ? [60, 40] : [50, 40], propL: t > T(87) ? 'paper' : undefined, watchL: '#c8c8d8' });
       focusOn(x, 1.1, 0, 1.4, 1.4);
       look.tint = [1.03, 1.0, .96]; look.sat = 1.15; look.lift = [.05, .05, .05]; look.vignette = .22;
     } else if (t < T(315)) {
