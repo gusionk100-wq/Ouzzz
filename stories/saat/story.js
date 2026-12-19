@@ -84,7 +84,7 @@ const westMin = t => 23 * 60 + 1 - Math.max(0, momMin(t));
 const hhmm = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = Math.floor(m % 60); return `${h % 12 === 0 ? 12 : h % 12}:${pad2(mm)} ${h < 12 ? 'AM' : 'PM'}`; };
 
 // ---------------------------------------------------------------- the bed's path (x along the hallway / the bridge)
-function bedAt(t) {
+export function bedAt(t) {
   if (t < T(389)) return { set: 'hosp', x: BEDH[0], z: BEDH[1] };
   if (t < T(402) - .2) { const k = lin(t, T(389), T(401)); return { set: 'hosp', x: lerp(BEDH[0], HALL1 - 1.5, k ** 1.2), z: BEDH[1] + Math.sin(Math.min(1, k * 5) * Math.PI / 2) * .1, roll: 1 }; }
   // the city: out of the hospital doors, onto the bridge, stopped by the guard, then across
@@ -313,7 +313,7 @@ function tileTex(a, b, rep) { const [c, g] = cv(256, 256); g.fillStyle = D(a); g
 function buildHome(scene) {
   const { g, L } = newSet(scene, 'home');
   const wall = flat('#e8d8c8', { map: stripeTex('#e0cdb8', '#d8c2aa', [3, 1]) });
-  room(g, HX, 7, 6.4, 2.8, wall, flat('#8a6a4a', { map: tileTex('#8a6a4a', '#7a5c40', [6, 6]) }), flat('#d8c8b8'));
+  room(g, HX, 7, 6.4, 2.8, wall, flat('#8a6a4a', { map: tileTex('#8a6a4a', '#7a5c40', [6, 6]) }), flat('#d8c8b8'), true);
   plane(6.4, 2.8, wall, HX + 3.5, 1.4, 0, g, { ry: -Math.PI / 2 });
   // the front door (swings in) and the window
   box(1.1, 2.15, .08, flat('#5a3a2a'), HDOOR[0], 1.08, -3.18, g);
@@ -441,7 +441,9 @@ function lieW(toon, dx, y, rz = Math.PI / 2) {
 }
 const wristLie = c => c.hands && c.hands.R ? lieW(c, c.hands.R[0] - 384, c.hands.R[1], RZM) : lieW(c, 120, 470, RZM);
 const whereIs = x => x < 100 ? 'city' : x < 250 ? 'home' : 'hosp';
-export function frame(t, ctx) {
+export const OPT = { map: null, mapF: null, portrait: false, seams: [] };   // set by a cut-down Short: map(short t) -> this video's t; portrait reframing
+export function frame(t0, ctx) {
+  const t = OPT.mapF ? OPT.mapF(t0) : OPT.map ? OPT.map(t0) : t0;
   const { cam } = ctx;
   const cp = dyn.cam.apply(cam, t);
   const B = bedAt(t);
@@ -636,12 +638,18 @@ export function frame(t, ctx) {
   }
   dyn.st.sm.update(t); dyn.st2.sm.update(t); dyn.stG.sm.update(t);
   look.blur = cp.moving > .15 ? 16 : 0;
+  if (OPT.portrait) {          // a 9:16 frame: back the camera off along its view so the 16:9 framing still fits across
+    const f = new THREE.Vector3(); cam.getWorldDirection(f); const d = look.focus || 3, tgt = cam.position.clone().addScaledVector(f, d), d2 = Math.min(d * 1.9, d + 3.2);
+    cam.position.copy(tgt).addScaledVector(f, -d2); cam.fov = Math.min(70, cam.fov * 1.25); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); look.focus = d2;
+  }
+  for (const sm of OPT.seams) { const k = 1 - Math.abs(t0 - sm) / .14; if (k > 0) { look.blur = Math.max(look.blur, 34 * k); look.flash = Math.max(look.flash || 0, .12 * k); } }
   return look;
 }
 
 // ---------------------------------------------------------------- OVERLAY
-export function overlay(g, t, ctx) {
-  const { W: Wd, H } = ctx, s = H / 1080;
+export function overlay(g, t0, ctx) {
+  const t = OPT.map ? OPT.map(t0) : t0;
+  const { W: Wd, H } = ctx, s = Math.min(Wd, H) / 1080, BX = Wd > H ? .7 : .5;
   if (NOCAP) return;
   const txt = (text, x, y, size, col = '#ffffff', a = 1, rot = 0, glowC = null) => { g.save(); g.globalAlpha = Math.max(0, Math.min(1, a)); g.translate(x, y); g.rotate(rot); g.font = `900 ${size * s}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineWidth = size * s * .2; g.strokeStyle = '#100a1e'; g.lineJoin = 'round'; g.strokeText(text, 0, 0); if (glowC) { g.shadowColor = glowC; g.shadowBlur = 30 * s; } g.fillStyle = col; g.fillText(text, 0, 0); g.restore(); };
@@ -649,7 +657,8 @@ export function overlay(g, t, ctx) {
   const win = (a, b, fi = 6, fo = 5) => t > a && t < b ? Math.min(1, (t - a) * fi, (b - t) * fo) : 0;
   // the title on the first frame
   { const a = t < T(22) ? 1 : Math.max(0, 1 - (t - T(22)) * 4); if (a > 0) { const sc = 1 + .06 * Math.sin(Math.min(1, t * 2) * Math.PI);
-    txt('IN THIS WORLD…', Wd * .5, H * .12, 64 * sc, '#ffffff', a, 0, PINK); txt('YOU CAN SELL YOUR HOURS', Wd * .5, H * .21, 84 * sc, CYAN, a, 0, CYAN); } }
+    if (Wd < H) { txt('IN THIS WORLD…', Wd * .5, H * .15, 66 * sc, '#ffffff', a, 0, PINK); txt('YOU CAN SELL', Wd * .5, H * .205, 92 * sc, CYAN, a, 0, CYAN); txt('YOUR HOURS', Wd * .5, H * .26, 92 * sc, CYAN, a, 0, CYAN); }
+    else { txt('IN THIS WORLD…', Wd * .5, H * .12, 64 * sc, '#ffffff', a, 0, PINK); txt('YOU CAN SELL YOUR HOURS', Wd * .5, H * .21, 84 * sc, CYAN, a, 0, CYAN); } } }
   // the wrist clock cards: a glowing pill with a label and a value
   const clockPill = (x, y, label, value, col, a, big = 1) => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(big * s, big * s);
     const w = 380, h = 104; g.fillStyle = 'rgba(14,10,28,.88)'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 26); g.fill(); g.strokeStyle = col; g.lineWidth = 6; g.shadowColor = col; g.shadowBlur = 22; g.stroke();
@@ -660,7 +669,10 @@ export function overlay(g, t, ctx) {
   // which cards show when
   const showYou = win(T(47), T(73)) || win(T(159), T(187)) || win(T(221), T(258)) || win(T(461), T(515));
   const showMom = win(T(51), T(73)) || win(T(91), T(130)) || win(T(130) + .5, T(187)) || win(T(315), T(338)) || win(T(374), T(515)) || win(T(187), T(258), 6, 5) * (t > T(193) ? 1 : 0);
-  if (t > T(486) && t < T(515)) { clockPill(Wd * .3, H * .12, 'YOU', youV, CYAN, win(T(486), T(515)), 1.15); clockPill(Wd * .7, H * .12, 'MOM', fmtClock(mm), CYAN, win(T(486), T(515)), 1.15); }
+  const PT = Wd < H;
+  if (PT) { if (t > T(486) && t < T(515)) { clockPill(Wd * .27, H * .14, 'YOU', youV, CYAN, win(T(486), T(515)), .95); clockPill(Wd * .73, H * .14, 'MOM', fmtClock(mm), CYAN, win(T(486), T(515)), .95); }
+    else { clockPill(Wd * .24, H * .14, 'YOU', youV, CYAN, showYou, .9); clockPill(Wd * .76, H * .14, 'MOM', fmtClock(mm, t > T(118)), mCol, showMom, .9); } }
+  else if (t > T(486) && t < T(515)) { clockPill(Wd * .3, H * .12, 'YOU', youV, CYAN, win(T(486), T(515)), 1.15); clockPill(Wd * .7, H * .12, 'MOM', fmtClock(mm), CYAN, win(T(486), T(515)), 1.15); }
   else { clockPill(Wd * .14, H * .1, 'YOU', youV, CYAN, showYou); clockPill(Wd * .86, H * .1, 'MOM', fmtClock(mm, t > T(118)), mCol, showMom); }
   // the hook stamps
   { const p = pop(T(15), 1.2); if (p) txt('+1 HOUR', Wd * .5, H * .42, 90 * p.sc, CYAN, p.a, -.05, CYAN); }
@@ -676,11 +688,11 @@ export function overlay(g, t, ctx) {
     txt('TRANSFER DENIED', Wd * .5, H * .37, 76 * sc, RED, a, -.06); txt('DONOR UNDER 18', Wd * .5, H * .45, 50 * sc, '#ffffff', a, -.06); }
   // the count: midnight 31:00, mom 30:01, short 0:59
   if (t > T(167) && t < T(187)) { const a = win(T(167), T(187));
-    g.save(); g.globalAlpha = a * .85; g.fillStyle = 'rgba(14,10,28,.85)'; g.beginPath(); g.roundRect(Wd * .7 - 330 * s, H * .2, 660 * s, 330 * s, 30 * s); g.fill(); g.restore();
-    if (t > T(169)) txt('MIDNIGHT IN   31:00:00', Wd * .7, H * .27, 50, '#ffffff', a);
-    if (t > T(174)) txt('MOM LEFT       30:01:00', Wd * .7, H * .35, 50, RED, a);
-    if (t > T(176)) { g.save(); g.globalAlpha = a; g.fillStyle = '#ffffff'; g.fillRect(Wd * .7 - 280 * s, H * .395, 560 * s, 5 * s); g.restore(); }
-    if (t > T(177)) txt('SHORT          00:59:00', Wd * .7, H * .45, 58, '#ffd23a', a, 0, '#ffd23a'); }
+    g.save(); g.globalAlpha = a * .85; g.fillStyle = 'rgba(14,10,28,.85)'; g.beginPath(); g.roundRect(Wd * BX - 330 * s, H * .2, 660 * s, 330 * s, 30 * s); g.fill(); g.restore();
+    if (t > T(169)) txt('MIDNIGHT IN   31:00:00', Wd * BX, H * .27, 50, '#ffffff', a);
+    if (t > T(174)) txt('MOM LEFT       30:01:00', Wd * BX, H * .35, 50, RED, a);
+    if (t > T(176)) { g.save(); g.globalAlpha = a; g.fillStyle = '#ffffff'; g.fillRect(Wd * BX - 280 * s, H * .395, 560 * s, 5 * s); g.restore(); }
+    if (t > T(177)) txt('SHORT          00:59:00', Wd * BX, H * .45, 58, '#ffd23a', a, 0, '#ffd23a'); }
   if (t > T(180) && t < T(187)) txt('How would YOU find 59 minutes? Comment 👇', Wd * .5, H * .62, 44, '#ffffff', win(T(180), T(187)));
   // the market
   if (t > T(199) && t < T(202) + .5) txt('YOU: $42', Wd * .28, H * .5, 90, '#8aff8a', win(T(199), T(202) + .5), -.04);
