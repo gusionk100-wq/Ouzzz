@@ -272,7 +272,7 @@ export function frame(t, ctx) {
     const curL = new THREE.Vector3(); cam.getWorldDirection(curL); curL.multiplyScalar(5).add(cam.position);
     cam.position.lerp(tp, w); cam.lookAt(curL.lerp(tl, w)); cam.fov = lerp(cam.fov, fov, w); cam.updateProjectionMatrix();
   }
-  if (THUMB) { cam.position.set(DX + 2.7, 15.2, -3.1); cam.lookAt(BAL[0] - .1, 14.9, -6.6); cam.fov = 54; cam.updateProjectionMatrix(); cp.moving = 0; }
+  if (THUMB) cp.moving = 0;
   cam.updateMatrixWorld();
   const where = whereIs(cam.position.x);
   for (const [n, s] of Object.entries(SETS)) { s.g.visible = s.L.visible = n === where; }
@@ -350,6 +350,7 @@ export function frame(t, ctx) {
       armR: Y.fist && !arms3 ? [128, 30] : undefined, noArmR: arms3, noArmL: arms3 && !Y.grab, armL: Y.dive ? [150, 30] : undefined,
       mouth: Y.falling && t < T(83) ? 1 : 0, tilt: Y.falling ? Math.sin(t * 16) * 5 : 0, sweat: Y.falling ? 1 : 0 });
     c.shadow.visible = Y.y < .3;
+    if (THUMB) { c.mesh.rotation.z = -.38; c.mesh.position.y += .15; }
     if (Y.fist && !arms3 && air) glowFist(c);
     // the arms on her: both hands open while you catch and fall; then one grabs the hood and closes
     if (arms3) {
@@ -359,7 +360,7 @@ export function frame(t, ctx) {
       if (Y.fist) { dyn.fistGlow.position.copy(hood); dyn.fistGlow.scale.setScalar(.65 + .1 * Math.sin(t * 20)); dyn.fistGlow.material.opacity = .85; }
     }
     const lk = t > T(59) - .1 && t < T(60) + .6 ? 1 - lin(t, T(60), T(60) + .6) : t > T(98) && t < T(99) + .4 ? 1 - lin(t, T(99), T(99) + .4) : 0;
-    dyn.sw.set(Y.x, Math.max(0, Y.y - .4), Y.z, lk, 1.8);
+    dyn.sw.set(Y.x - (THUMB ? .35 : 0), Math.max(0, Y.y - (THUMB ? 1.2 : .4)), Y.z, THUMB ? .7 : lk, THUMB ? 2.2 : 1.8);
     if (t > T(99) - .1 && t < T(99) + 1.4) { const k = t - (T(99) - .1); dyn.dust.position.set(Y.x, .3, Y.z + .3); dyn.dust.scale.setScalar(1.4 + k * 2.4); dyn.dust.material.opacity = .55 * (1 - k / 1.5); }
     focusOn(Y.x, Y.y + .9, Y.z, 1.6, 2.2);
     look.tint = [1.06, .96, .92]; look.sat = 1.08; look.vignette = .42; look.lift = [.06, .04, .06]; look.bloom = 1.05;
