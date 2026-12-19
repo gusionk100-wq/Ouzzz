@@ -51,13 +51,16 @@ const MOM = [DX - .1, 2.2], MAN = [DX + 2.6, 2.4], KID = [DX + 2.0, 2.0], F1 = [
 function youPath(t) {
   // day: a little lift at the hook, BOOM above the trees, the hand opens, the drop, the thud
   if (t < T(30)) {
-    let y = .0;
-    y = 1.4 * ramp(t, .45, 1.2) + .1 * Math.sin(t * 3) * lin(t, 1.2, 1.6);
-    if (t > T(17) - .05) y = lerp(1.4, 8.2, S(lin(t, T(17) - .05, T(17) + .5)));
-    const d0 = T(26) - .45, d1 = d0 + .62;
-    if (t > d0) y = Math.max(0, 8.2 * (1 - lin(t, d0, d1) ** 2));
-    const fist = t > .38 && t < T(22) + .25;
-    return { x: YD[0], y, z: YD[1], fist, land: t > d1 ? t - d1 : -1, fall: t > d0 && t < d1 };
+    // the hook: BOOM at .35, a rocket up over the trees, a full lap around the bus stop above the roofs, a second BOOM higher still
+    const L0 = .35, L1 = 1.0, C1 = T(17) - .05, B1 = T(17) + .55, H0 = 7.6, H1 = 13;
+    let x = YD[0], y = 0, z = YD[1], lean = 0;
+    if (t > L0) { const k = S(lin(t, L0, L1)); y = H0 * k; z = lerp(YD[1], 2.6, k); }
+    if (t > L1) { const u = lin(t, L1, C1), a = S(u) * Math.PI * 2; x = YD[0] + 3.3 * Math.sin(a); z = -.7 + 3.3 * Math.cos(a); y = H0 + 2.2 * Math.sin(a * 2); lean = -26 * Math.cos(a) * Math.sin(Math.PI * u); }
+    if (t > C1) { x = YD[0]; z = 2.6; y = lerp(H0, H1, S(lin(t, C1, B1))) + (t > B1 ? Math.sin((t - B1) * 3) * .08 : 0); lean = 0; }
+    const d0 = T(26) - .45, d1 = d0 + .75;
+    if (t > d0) y = Math.max(0, H1 * (1 - lin(t, d0, d1) ** 2));
+    const fist = t > .2 && t < T(22) + .25;
+    return { x, y, z, fist, lean, land: t > d1 ? t - d1 : -1, fall: t > d0 && t < d1 };
   }
   // night: in the crowd; fist; shoot up to the balcony; she slips; dive; catch; fall; grab; squeeze; stop
   const up0 = T(60) - .05, up1 = T(64) + .2, top = [BAL[0] - .8, 14.55, BAL[2] + 1.35];
@@ -85,11 +88,7 @@ function cameraPath() {
   const k = [
     // the bus stop: you, the woman, the old man; you lift off
     K(0, [AX + .45, 1.45, 4.3], [AX + .1, 1.1, 0], 52, { creep: .04 }),
-    K(1.4, [AX + .4, 1.9, 4.0], [AX + .15, 2.1, 0], 54, { dur: 1.0 }),
-    K(T(16), [AX + .5, 2.0, 4.1], [AX + .15, 2.1, 0], 54, { dur: T(16) - 1.6 }),
-    // BOOM: above the trees
-    W_(T(17) + .25, [AX + 1.5, 9.1, 3.3], [AX + .15, 8.6, 0], 50, { creep: .05 }),
-    W_(T(22) - .1, [AX + 1.3, 8.6, 2.6], [AX + .15, 8.3, 0], 44, { creep: .05 }),
+    K(1.4, [AX + 1.7, 9.0, 5.0], [AX + .15, 8.0, 1.2], 56, { dur: 1.0 }),
     // the drop: down to the street
     W_(T(26) - .1, [AX + .6, 1.4, 4.4], [AX + .1, .8, 0], 54, { creep: .05 }),
     // night: the block on fire, from the crowd
@@ -149,7 +148,7 @@ function house(g, x, z, w, h, col, roof) { box(w, h, w * .8, flat(col), x, h / 2
   for (const dx of [-.25, .25]) box(w * .2, h * .22, .05, flat('#9ad0f0'), x + dx * w, h * .55, z + w * .4 + .03, g); }
 function buildDay(scene) {
   const { g, L } = newSet(scene, 'day');
-  const sky = skyDome(120, [[0, '#4a9ae8'], [.6, '#8ac8f8'], [1, '#d8f0ff']], { haze: '#e8f4ff' }); sky.position.set(AX, -5, 0); g.add(sky);
+  const sky = skyDome(120, [[0, '#7ab8f0'], [.6, '#9ad0f8'], [1, '#d8f0ff']]); sky.position.set(AX, -5, 0); g.add(sky);
   plane(260, 260, painted(grassTex()), AX, -.01, -20, g, { rx: -Math.PI / 2 });
   plane(200, 6, painted(asphaltTex()), AX, 0, 4.6, g, { rx: -Math.PI / 2 });
   plane(200, 2.4, flat('#c8c4bc'), AX, .01, 1.0, g, { rx: -Math.PI / 2 });
@@ -236,19 +235,21 @@ export async function setup(ctx) {
   dyn.dust = glow(scene, [0, 0, 0], '#e8dcc0', 2.2, 0);
   dyn.cam = cameraPath();
   FOLLOW = [
-    [.5, T(16) - .1, [.35, .35, 4.0], [0, .15, 0], 54],                   // the lift at the hook (keeps you in frame)
+    [.3, 1.0, [1.7, .45, 3.7], [0, .1, 0], 56],                           // the hook: the rocket up (the camera rides along)
+    [1.0, T(17) - .05, null, [0, .1, 0], 54, [AX + .6, 8.6, 6.0]],         // the lap: a fixed camera, you swoop at it, past it and away
+    [T(17) - .05, T(26) - .5, [1.7, .45, 3.7], [0, .1, 0], 56],           // the second BOOM, higher
     [T(59) + .05, T(64) + .4, [1.4, .5, 3.6], [0, .2, 0], 54],             // the flight up to the balcony
     [T(70) + .2, T(83), [1.6, .2, 3.3], [.15, -.2, 0], 54],                // the dive, the catch, the fall
     [T(83), T(93), [1.2, .1, 3.1], [.15, -.2, 0], 50],                    // slow motion: the question
     [T(93), T(99) + .6, [1.3, .1, 3.0], [.15, -.15, 0], 52],               // the grab, the squeeze, the stop
   ];
-  for (const k of [.45, T(17), T(60), T(98) + .05]) dyn.cam.kick(k, .2);
+  for (const k of [.35, T(17), T(60), T(98) + .05]) dyn.cam.kick(k, .2);
   const cue = (t, type, extra = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...extra });
   for (const [n, t] of [['beach', 0], ['news', T(30)], ['boy', T(65)], ['choice', T(83)], ['flash', T(99)], ['warm', T(110)]]) cue(t, 'section', { name: n });
   for (const w of WHIP) cue(w - .1, 'whoosh');
-  for (const k of [.45, T(17), T(60)]) { cue(k - .08, 'charge', { g: .5 }); cue(k, 'boom', { g: .5 }); cue(k + .05, 'whoosh'); }
+  for (const k of [.35, T(17), T(60)]) { cue(k - .08, 'charge', { g: .5 }); cue(k, 'boom', { g: .5 }); cue(k + .05, 'whoosh'); }
   cue(T(98) + .05, 'boom', { g: .6 }); cue(T(98), 'charge', { g: .4 });
-  cue(0, 'street', { dur: T(30), g: .7 }); cue(.9, 'gasp'); cue(T(26), 'whoosh'); cue(T(26) - .45 + .62, 'thud', { n: 6 });
+  cue(0, 'street', { dur: T(30), g: .7 }); cue(.9, 'gasp'); cue(T(26), 'whoosh'); cue(T(26) - .45 + .75, 'thud', { n: 6 });
   cue(T(30), 'fire', { dur: DUR - T(30) }); cue(T(30), 'siren', { dur: T(99) - T(30) });
   cue(T(70) - .1, 'scream'); cue(T(70), 'sting', { g: .5 }); cue(T(77), 'wind', { dur: T(98) - T(77) + .2, g: 1.4 });
   cue(T(83), 'heart', { dur: T(93) - T(83) }); cue(T(99) + .1, 'gasp');
@@ -264,10 +265,10 @@ export function frame(t, ctx) {
   const cp = dyn.cam.apply(cam, t);
   const Y = youPath(t);
   // follow camera: blend the path's camera toward a camera riding beside you
-  for (const [a, b, off, lo, fov] of FOLLOW) {
+  for (const [a, b, off, lo, fov, fix] of FOLLOW) {
     if (t < a - .4 || t > b + .4) continue;
     const w = S(lin(t, a - .4, a)) * (1 - S(lin(t, b, b + .4)));
-    const tp = V(Y.x + off[0], Y.y + 1.0 + off[1], Y.z + off[2]), tl = V(Y.x + lo[0], Y.y + .9 + lo[1], Y.z + lo[2]);
+    const tp = fix ? V(...fix) : V(Y.x + off[0], Y.y + 1.0 + off[1], Y.z + off[2]), tl = V(Y.x + lo[0], Y.y + .9 + lo[1], Y.z + lo[2]);
     const curL = new THREE.Vector3(); cam.getWorldDirection(curL); curL.multiplyScalar(5).add(cam.position);
     cam.position.lerp(tp, w); cam.lookAt(curL.lerp(tl, w)); cam.fov = lerp(cam.fov, fov, w); cam.updateProjectionMatrix();
   }
@@ -290,7 +291,7 @@ export function frame(t, ctx) {
 
   // ================================================================ DAY
   if (where === 'day') {
-    const launch = Math.max(Math.max(0, 1 - Math.abs(t - .45) / .5), Math.max(0, 1 - Math.abs(t - T(17)) / .5));
+    const launch = Math.max(Math.max(0, 1 - Math.abs(t - .35) / .5), Math.max(0, 1 - Math.abs(t - T(17)) / .5), Y.fist && Y.y > 1 ? .45 : 0);
     const air = Y.y > .3;
     // the bystanders: stare, gasp; after the thud they lean in
     const st = t > .8;
@@ -301,12 +302,12 @@ export function frame(t, ctx) {
     if (Y.land >= 0) sq = 1 - .3 * Math.max(0, 1 - Y.land / .35);
     const expr = Y.fall ? 'surprised' : Y.land >= 0 ? (Y.land < 1.2 ? 'worried' : 'grin') : t < .38 ? 'focused' : 'grin';
     const c = put('you', Y.x, Y.y, Y.z, { expr, look: .1, blink: bl(2), fistR: Y.fist ? '#bff4ff' : false, armR: Y.fist ? [128, 30] : Y.fall ? [140, 40] : undefined,
-      armL: Y.fall ? [140, 40] : air ? [30, 20] : undefined, mouth: Y.fall ? 1 : 0, tilt: Y.fall ? Math.sin(t * 25) * 6 : 0, bob: Y.land >= 0 && Y.land < .3 ? 30 : 0 }, { sx: 2 - sq, sy: sq });
+      armL: Y.fall ? [140, 40] : air ? [30, 20] : undefined, mouth: Y.fall ? 1 : 0, tilt: Y.fall ? Math.sin(t * 25) * 6 : Y.lean || 0, bob: Y.land >= 0 && Y.land < .3 ? 30 : 0 }, { sx: 2 - sq, sy: sq });
     if (Y.fist && air) glowFist(c);
     dyn.sw.set(Y.x, Math.max(0, Y.y - .4), Y.z, launch, 1.8);
     if (Y.land >= 0 && Y.land < 1.2) { dyn.dust.position.set(Y.x, .35, Y.z + .3); dyn.dust.scale.setScalar(1.2 + Y.land * 2.5); dyn.dust.material.opacity = .7 * (1 - Y.land / 1.2); }
     focusOn(Y.x, Y.y + 1, Y.z, 1.8, 2.5);
-    if (launch > 0) look.flash = .2 * Math.max(0, 1 - Math.abs(t - (t < 2 ? .45 : T(17))) / .15);
+    look.flash = .2 * Math.max(0, 1 - Math.abs(t - (t < 2 ? .35 : T(17))) / .15);
   }
   // ================================================================ FIRE
   else {
@@ -380,8 +381,8 @@ export function overlay(g, t, ctx) {
   const Y = youPath(t);
   if (t > .2 && t < T(17) - .1) { const a = Math.min(1, (t - .2) * 8, (T(17) - .1 - t) * 5), sc = 1 + .25 * Math.max(0, 1 - (t - .2) * 6);
     txt('WHAT IF A FIST', Wd * .5, H * .16, 76 * sc, '#ffffff', a); txt('MADE YOU FLY?', Wd * .5, H * .225, 84 * sc, '#8ae8ff', a); }
-  for (const k of [.45, T(17), T(60)]) { const p = pop(k, .9); if (p) txt('BOOM!', Wd * .5, H * .36, 130 * p.sc, '#8ae8ff', p.a, -.08); }
-  { const p = pop(T(26) - .45 + .62, .8); if (p) txt('THUD!', Wd * .5, H * .2, 120 * p.sc, '#ffd23a', p.a, .08); }
+  for (const k of [.35, T(17), T(60)]) { const p = pop(k, .9); if (p) txt('BOOM!', Wd * .5, H * .36, 130 * p.sc, '#8ae8ff', p.a, -.08); }
+  { const p = pop(T(26) - .45 + .75, .8); if (p) txt('THUD!', Wd * .5, H * .2, 120 * p.sc, '#ffd23a', p.a, .08); }
   if (t > T(22) && t < T(26) - .2) txt('✋ OPEN = FALL', Wd * .5, H * .6, 64, '#ff6a6a', Math.min(1, (t - T(22)) * 6, (T(26) - .2 - t) * 5), -.04);
   if (t > T(30) + .2 && t < T(40)) txt('11:52 PM', Wd * .5, H * .17, 80, '#ff6a6a', Math.min(1, (t - T(30) - .2) * 5, (T(40) - t) * 5));
   if (t > T(40) + .4 && t < T(48)) txt('6TH FLOOR', Wd * .5, H * .17, 84, '#ffd23a', Math.min(1, (t - T(40) - .4) * 5, (T(48) - t) * 5));

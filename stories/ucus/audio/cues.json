@@ -32,14 +32,6 @@
    "name": "warm"
   },
   {
-   "t": 4.725,
-   "type": "whoosh"
-  },
-  {
-   "t": 6.555,
-   "type": "whoosh"
-  },
-  {
    "t": 7.315,
    "type": "whoosh"
   },
@@ -64,17 +56,17 @@
    "type": "whoosh"
   },
   {
-   "t": 0.37,
+   "t": 0.27,
    "type": "charge",
    "g": 0.5
   },
   {
-   "t": 0.45,
+   "t": 0.35,
    "type": "boom",
    "g": 0.5
   },
   {
-   "t": 0.5,
+   "t": 0.4,
    "type": "whoosh"
   },
   {
@@ -130,7 +122,7 @@
    "type": "whoosh"
   },
   {
-   "t": 7.91,
+   "t": 8.04,
    "type": "thud",
    "n": 6
   },
