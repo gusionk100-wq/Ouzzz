@@ -88,6 +88,14 @@ function mitten(g, x, y, s) {            // a round hand with a thumb nub on the
   g.beginPath(); g.arc(x - s * 11, y - 13, 8.5, 0, 6.29); g.fill();
 }
 
+function watch(g, h, col) {              // a glowing wrist clock (p.watchL / p.watchR = its screen colour): a band across the forearm just above the hand
+  const a = h[2] * D2R, x = h[0] - Math.sin(a) * 24, y = h[1] - Math.cos(a) * 24;
+  g.save(); g.translate(x, y); g.rotate(-a);
+  const gr = g.createRadialGradient(0, 0, 4, 0, 0, 46); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.globalAlpha = .55; g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 46, 0, 6.29); g.fill(); g.globalAlpha = 1;
+  g.fillStyle = '#1a1424'; g.strokeStyle = PLUM; g.lineWidth = 3; g.beginPath(); g.roundRect(-17, -11, 34, 22, 6); g.fill(); g.stroke();
+  g.fillStyle = col; g.beginPath(); g.roundRect(-12, -7, 24, 14, 3); g.fill();
+  g.restore();
+}
 function fist(g, x, y, s, glowCol) {       // a clenched fist (p.fistL / p.fistR = true or a glow colour): a bigger knuckled ball
   if (typeof glowCol === 'string') { const gr = g.createRadialGradient(x, y, 8, x, y, 60); gr.addColorStop(0, glowCol); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, 60, 0, 6.29); g.fill(); }
   g.fillStyle = PLUM; g.beginPath(); g.ellipse(x, y, 22, 20, 0, 0, 6.29); g.fill();
@@ -154,6 +162,11 @@ const PROPS = {
   gun(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.1 * s); g.scale(s, 1); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // a plain dark pistol, muzzle outward
     g.fillStyle = '#3a3c4a'; g.beginPath(); g.moveTo(-10, -26); g.lineTo(74, -26); g.lineTo(74, -6); g.lineTo(14, -6); g.lineTo(10, 30); g.lineTo(-12, 30); g.lineTo(-8, -6); g.closePath(); g.fill(); g.stroke();
     g.strokeStyle = '#6a6e84'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -18); g.lineTo(66, -18); g.stroke(); g.restore(); },
+  wallet(g, x, y, s) { g.save(); g.translate(x, y - 10); g.rotate(-.15 * s); g.strokeStyle = PLUM; g.lineWidth = 5; g.fillStyle = '#7a4a2a'; g.beginPath(); g.roundRect(-30, -22, 60, 40, 6); g.fill(); g.stroke(); g.strokeStyle = '#a86a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(-24, -4); g.lineTo(24, -4); g.stroke(); g.restore(); },
+  walletOpen(g, x, y, s) { g.save(); g.translate(x, y - 30); g.rotate(-.1 * s); g.strokeStyle = PLUM; g.lineWidth = 5;
+    for (let k = 0; k < 4; k++) { g.fillStyle = k % 2 ? '#5ab86a' : '#6ac87a'; g.beginPath(); g.roundRect(-34 + k * 4, -46 - k * 6, 64, 34, 4); g.fill(); g.stroke(); }
+    g.fillStyle = '#2a7a3a'; g.font = '900 22px sans-serif'; g.textAlign = 'center'; g.fillText('$', 6, -60);
+    g.fillStyle = '#7a4a2a'; g.beginPath(); g.roundRect(-40, -16, 80, 40, 6); g.fill(); g.stroke(); g.restore(); },
   paper(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.12 * s); g.strokeStyle = PLUM; g.lineWidth = 5;            // a sheet held up: a form with lines
     g.fillStyle = '#f4efe2'; g.beginPath(); g.roundRect(-46, -128, 92, 120, 4); g.fill(); g.stroke();
     g.fillStyle = '#2a2a3a'; g.fillRect(-34, -116, 68, 8); g.fillStyle = '#9a96a8'; for (let k = 0; k < 6; k++) g.fillRect(-34, -98 + k * 13, k % 2 ? 50 : 68, 4);
@@ -571,7 +584,8 @@ export class Toon {
   // p: { mouth, blink, expr, look, lookY, gazeX, gazeY, lid, brow, lean, bob, tilt, armL:[a,b], armR:[a,b], propL, propR, flip,
   //      sweat, soot, laughMarks,
   //      lit (-1 / 1: the side the key light is on), shade (hex of the head's shade), rim: { color, a, w } (lamp light on the lit edge),
-  //      noArmL, noArmR (leave that arm out: it is drawn in 3D by an Arm3D so the hand can touch a 3D object) }
+  //      watchL, watchR (a glowing wrist clock, the value = its screen colour),
+//      noArmL, noArmR (leave that arm out: it is drawn in 3D by an Arm3D so the hand can touch a 3D object) }
   draw(p = {}) {
     const key = JSON.stringify(p, (k, v) => typeof v === 'number' ? Math.round(v * 40) / 40 : v);
     if (key === this.key) return; this.key = key;
@@ -664,6 +678,7 @@ export class Toon {
       if (!h) continue;
       if (prop && PROPS[prop]) PROPS[prop](g, h[0], h[1], s, p);
       if ((s < 0 ? p.fistL : p.fistR)) fist(g, h[0], h[1], s, s < 0 ? p.fistL : p.fistR); else mitten(g, h[0], h[1], s);
+      if ((s < 0 ? p.watchL : p.watchR)) watch(g, h, s < 0 ? p.watchL : p.watchR);
       if (L.wounds) { g.strokeStyle = '#c8304a'; g.lineWidth = 5; g.lineCap = 'round'; for (const [a, b] of [[-12, -8], [-4, 6], [8, -2]]) { g.beginPath(); g.moveTo(h[0] + a - 7, h[1] + b - 6); g.lineTo(h[0] + a + 7, h[1] + b + 6); g.stroke(); }
         g.fillStyle = '#8a1e30'; g.beginPath(); g.arc(h[0] + 2, h[1] + 16, 5, 0, 6.29); g.fill(); }
     }
