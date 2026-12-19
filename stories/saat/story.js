@@ -241,7 +241,7 @@ function buildCity(scene) {
   dyn.skyN = skyDome(140, [[0, '#060818'], [.45, '#141038'], [.8, '#3a1a5a'], [1, '#6a2a6a']], { stars: 260 }); dyn.skyN.position.set(0, -6, 0); g.add(dyn.skyN);
   dyn.skyD = skyDome(140, [[0, '#5a9ae8'], [.6, '#9ac8f0'], [1, '#f8e0c8']]); dyn.skyD.position.set(0, -6, 0); g.add(dyn.skyD);
   plane(60, 40, flat('#24242e', { map: asphaltTex() }), -36, 0, -2, g, { rx: -Math.PI / 2 });
-  plane(60, 2.4, flat('#4a4a58'), -36, .01, -4.6, g, { rx: -Math.PI / 2 });
+  plane(60, 2.4, flat('#4a4a58'), -36, .025, -4.6, g, { rx: -Math.PI / 2 });
   // shop fronts along the street (z -6), neon signs
   const shops = [['#3a2a4a', 'NOODLES', PINK], ['#2a3a4a', 'HOURS 4 CASH', CYAN], ['#4a2a3a', 'PAWN', AMBER], ['#2a2a44', 'TIME BAR', PINK], ['#34283e', 'OPEN 24H', CYAN], ['#2a3a3a', '', CYAN], ['#3a2a2a', 'HOTEL', PINK]];
   shops.forEach(([b, sg, col], i) => { const x = -64 + i * 6.2, h = 6 + (i % 3) * 1.5;
@@ -262,13 +262,13 @@ function buildCity(scene) {
   const hs = neonCard(3.4, .7, 900, 'HOSPITAL', '#ff4a5a'); hs.position.set(-12.5, 4.6, -5.95); g.add(hs);
   box(2.4, 2.6, .1, flat('#6a8aa8'), -10.6, 1.3, -5.95, g);
   // the west bank wall, the river, the east bank
-  box(1.2, 2.2, 40, flat('#4a4a58'), BR0 - .6, -1.1, -2, g);
+  box(1.2, 2.2, 40, flat('#4a4a58'), BR0 - .6, -1.13, -2, g);   // tops sit 3 cm under the street: no z-fighting
   const water = plane(28, 60, new THREE.MeshBasicMaterial({ map: waterTex(), color: HDR(.9, .9, 1.1) }), (BR0 + BR1) / 2, -1.7, -6, g, { rx: -Math.PI / 2 }); dyn.water = water;
-  box(1.2, 2.2, 40, flat('#4a4a58'), BR1 + .6, -1.1, -2, g);
+  box(1.2, 2.2, 40, flat('#4a4a58'), BR1 + .6, -1.13, -2, g);
   plane(50, 40, flat('#2a2a36', { map: asphaltTex('#2e2a38') }), BR1 + 26, 0, -2, g, { rx: -Math.PI / 2 });
   // the bridge: deck, railings, lamps, arches under it
   const L0 = BR1 - BR0, MX = (BR0 + BR1) / 2;
-  box(L0 + 2, .4, 3.4, flat('#5a5a6a'), MX, -.2, 0, g);
+  box(L0, .4, 3.4, flat('#5a5a6a'), MX, -.2, 0, g);   // ends where the street planes begin (they overlapped and flickered)
   for (const z of [-1.62]) { box(L0 + 2, .08, .08, flat('#2a2a36'), MX, 1.0, z, g); for (let x = BR0 - 1; x <= BR1 + 1; x += 1.1) box(.06, 1.0, .06, flat('#2a2a36'), x, .5, z, g); }
   for (let i = 1; i < 4; i++) box(.8, 2.0, 2.6, flat('#4a4a5a'), BR0 + i * 7, -1.4, 0, g);
   dyn.lamps = [];
@@ -276,7 +276,7 @@ function buildCity(scene) {
     dyn.lamps.push(glow(scene, [x, 3.05, -1.75], col, 1.1, .9)); const pl = new THREE.PointLight(col, 11, 10, 1.1); pl.position.set(x, 2.9, -1.4); L.add(pl); }
   for (const x of [0, 10, 19]) { const l = new THREE.PointLight('#e8e0ff', 9, 9, 1.1); l.position.set(x, 3.2, 2.2); L.add(l); }
   // the time-zone line: a glowing strip across the deck and a sign on the far railing
-  plane(.16, 3.2, new THREE.MeshBasicMaterial({ color: HDR(1.6, .5, 1.3) }), TZX, .012, 0, g, { rx: -Math.PI / 2 });
+  plane(.16, 3.2, new THREE.MeshBasicMaterial({ color: HDR(1.6, .5, 1.3) }), TZX, .025, 0, g, { rx: -Math.PI / 2 });
   const tz = neonCard(3.0, 1.0, 900, 'TIME ZONE ▶ +1 HOUR', PINK, 'WELCOME TO EASTON', '#ffffff'); tz.position.set(TZX, 2.1, -1.8); g.add(tz);
   cyl(.06, .06, 1.6, flat('#2a2a36'), TZX - 1.3, .8, -1.8, g, 8); cyl(.06, .06, 1.6, flat('#2a2a36'), TZX + 1.3, .8, -1.8, g, 8);
   // the guard booth at the west end
