@@ -1,0 +1,233 @@
+{
+ "DUR": 52,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 11.27,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 20.06,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 33.92,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 38.16,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 3.635,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.945,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.905,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.855,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.195,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.625,
+   "type": "whoosh"
+  },
+  {
+   "t": 20.185,
+   "type": "whoosh"
+  },
+  {
+   "t": 21.425,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.565,
+   "type": "whoosh"
+  },
+  {
+   "t": 26.005,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.255,
+   "type": "whoosh"
+  },
+  {
+   "t": 29.945,
+   "type": "whoosh"
+  },
+  {
+   "t": 32.605,
+   "type": "whoosh"
+  },
+  {
+   "t": 37.835,
+   "type": "whoosh"
+  },
+  {
+   "t": 39.585,
+   "type": "whoosh"
+  },
+  {
+   "t": 0.42,
+   "type": "tpout"
+  },
+  {
+   "t": 2.55,
+   "type": "tpin"
+  },
+  {
+   "t": 5.1,
+   "type": "tpout"
+  },
+  {
+   "t": 9.59,
+   "type": "tpin"
+  },
+  {
+   "t": 20.16,
+   "type": "tpout"
+  },
+  {
+   "t": 33.94,
+   "type": "tpin"
+  },
+  {
+   "t": 0,
+   "type": "inhale"
+  },
+  {
+   "t": 4.03,
+   "type": "inhale"
+  },
+  {
+   "t": 19.67,
+   "type": "inhale"
+  },
+  {
+   "t": 2.5,
+   "type": "exhale"
+  },
+  {
+   "t": 9.44,
+   "type": "exhale"
+  },
+  {
+   "t": 33.82,
+   "type": "exhale",
+   "g": 1.4
+  },
+  {
+   "t": 1.5,
+   "type": "scream"
+  },
+  {
+   "t": 2.3,
+   "type": "thud",
+   "g": 0.5
+  },
+  {
+   "t": 0,
+   "type": "street",
+   "dur": 3.96
+  },
+  {
+   "t": 3.96,
+   "type": "lobby",
+   "dur": 4.2299999999999995
+  },
+  {
+   "t": 8.19,
+   "type": "street",
+   "dur": 3.38
+  },
+  {
+   "t": 6.36,
+   "type": "gasp"
+  },
+  {
+   "t": 11.07,
+   "type": "hum",
+   "dur": 40.730000000000004
+  },
+  {
+   "t": 12.49,
+   "type": "bell"
+  },
+  {
+   "t": 14.23,
+   "type": "sting",
+   "g": 0.6
+  },
+  {
+   "t": 21.75,
+   "type": "heart",
+   "dur": 10.880000000000003
+  },
+  {
+   "t": 25.23,
+   "type": "cloth"
+  },
+  {
+   "t": 27.47,
+   "type": "click"
+  },
+  {
+   "t": 27.62,
+   "type": "alarmbeep"
+  },
+  {
+   "t": 30.75,
+   "type": "sting",
+   "g": 0.5
+  },
+  {
+   "t": 35.82,
+   "type": "shout"
+  },
+  {
+   "t": 37.4,
+   "type": "thud",
+   "g": 1.2
+  },
+  {
+   "t": 37.81,
+   "type": "siren",
+   "dur": 4.109999999999999
+  },
+  {
+   "t": 38.56,
+   "type": "bell"
+  },
+  {
+   "t": 42.02,
+   "type": "chime"
+  },
+  {
+   "t": 44.15,
+   "type": "click"
+  },
+  {
+   "t": 44.93,
+   "type": "pin"
+  }
+ ]
+}
