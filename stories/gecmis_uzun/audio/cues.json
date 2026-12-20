@@ -1,0 +1,648 @@
+{
+ "DUR": 332.7,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 2.85,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 16.925,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 21.845,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 32.245,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 35.365,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 38.985,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 45.39,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 49.64,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 67.83,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 77.715,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 88.155,
+   "type": "section",
+   "name": "class"
+  },
+  {
+   "t": 99.32,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 109.44,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 119.585,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 123.615,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 133.325,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 154.01,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 171.14,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 194.105,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 205.685,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 207.125,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 229.495,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 244.575,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 262.22,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 278.895,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 289.34,
+   "type": "section",
+   "name": "beach"
+  },
+  {
+   "t": 291.1,
+   "type": "section",
+   "name": "class2"
+  },
+  {
+   "t": 308.43,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 319.275,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 2.625,
+   "type": "whoosh"
+  },
+  {
+   "t": 21.62,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.92,
+   "type": "whoosh"
+  },
+  {
+   "t": 35.04,
+   "type": "whoosh"
+  },
+  {
+   "t": 38.66,
+   "type": "whoosh"
+  },
+  {
+   "t": 45.065,
+   "type": "whoosh"
+  },
+  {
+   "t": 49.315,
+   "type": "whoosh"
+  },
+  {
+   "t": 61.345,
+   "type": "whoosh"
+  },
+  {
+   "t": 73.12,
+   "type": "whoosh"
+  },
+  {
+   "t": 77.39,
+   "type": "whoosh"
+  },
+  {
+   "t": 87.83,
+   "type": "whoosh"
+  },
+  {
+   "t": 98.995,
+   "type": "whoosh"
+  },
+  {
+   "t": 119.46,
+   "type": "whoosh"
+  },
+  {
+   "t": 126.78,
+   "type": "whoosh"
+  },
+  {
+   "t": 133,
+   "type": "whoosh"
+  },
+  {
+   "t": 170.815,
+   "type": "whoosh"
+  },
+  {
+   "t": 183.31,
+   "type": "whoosh"
+  },
+  {
+   "t": 188.61,
+   "type": "whoosh"
+  },
+  {
+   "t": 193.78,
+   "type": "whoosh"
+  },
+  {
+   "t": 206.8,
+   "type": "whoosh"
+  },
+  {
+   "t": 221.93,
+   "type": "whoosh"
+  },
+  {
+   "t": 229.17,
+   "type": "whoosh"
+  },
+  {
+   "t": 261.895,
+   "type": "whoosh"
+  },
+  {
+   "t": 268.74,
+   "type": "whoosh"
+  },
+  {
+   "t": 278.57,
+   "type": "whoosh"
+  },
+  {
+   "t": 289.015,
+   "type": "whoosh"
+  },
+  {
+   "t": 290.775,
+   "type": "whoosh"
+  },
+  {
+   "t": 308.105,
+   "type": "whoosh"
+  },
+  {
+   "t": 318.95,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "thunder",
+   "g": 1.2
+  },
+  {
+   "t": 0.05,
+   "type": "fall",
+   "g": 1.1
+  },
+  {
+   "t": 1.45,
+   "type": "thud",
+   "n": 3
+  },
+  {
+   "t": 2,
+   "type": "thunder",
+   "g": 0.6
+  },
+  {
+   "t": 2.85,
+   "type": "rain",
+   "dur": 18.994999999999997
+  },
+  {
+   "t": 9.05,
+   "type": "glint"
+  },
+  {
+   "t": 11.67,
+   "type": "creak"
+  },
+  {
+   "t": 13.54,
+   "type": "sting"
+  },
+  {
+   "t": 15.245,
+   "type": "heart",
+   "dur": 2.459999999999999
+  },
+  {
+   "t": 18.955,
+   "type": "whoosh",
+   "g": 0.6
+  },
+  {
+   "t": 20.395,
+   "type": "sting"
+  },
+  {
+   "t": 22.145,
+   "type": "beep"
+  },
+  {
+   "t": 24.395,
+   "type": "heart",
+   "dur": 4
+  },
+  {
+   "t": 29.365,
+   "type": "sting"
+  },
+  {
+   "t": 32.245,
+   "type": "thunder",
+   "g": 0.7
+  },
+  {
+   "t": 33.805,
+   "type": "steps",
+   "dur": 1.7100000000000022,
+   "g": 0.8
+  },
+  {
+   "t": 34.935,
+   "type": "creak"
+  },
+  {
+   "t": 38.985,
+   "type": "birds",
+   "dur": 6.405000000000001
+  },
+  {
+   "t": 43.33,
+   "type": "laugh",
+   "g": 0.4
+  },
+  {
+   "t": 45.39,
+   "type": "sting"
+  },
+  {
+   "t": 52.83,
+   "type": "chime"
+  },
+  {
+   "t": 55.38,
+   "type": "laugh",
+   "g": 0.35
+  },
+  {
+   "t": 62.5,
+   "type": "lullaby",
+   "dur": 5.329999999999998
+  },
+  {
+   "t": 67.83,
+   "type": "sting"
+  },
+  {
+   "t": 73.445,
+   "type": "lullaby",
+   "dur": 4.27000000000001
+  },
+  {
+   "t": 77.715,
+   "type": "scratch",
+   "dur": 10.439999999999998
+  },
+  {
+   "t": 96.745,
+   "type": "sting"
+  },
+  {
+   "t": 104.24,
+   "type": "click"
+  },
+  {
+   "t": 105.38,
+   "type": "pin"
+  },
+  {
+   "t": 108.23,
+   "type": "sting"
+  },
+  {
+   "t": 116.685,
+   "type": "chime"
+  },
+  {
+   "t": 118.735,
+   "type": "chime"
+  },
+  {
+   "t": 119.735,
+   "type": "steps",
+   "dur": 3.7099999999999937,
+   "g": 0.7
+  },
+  {
+   "t": 123.445,
+   "type": "thud",
+   "n": 1
+  },
+  {
+   "t": 123.915,
+   "type": "cry",
+   "dur": 3.5
+  },
+  {
+   "t": 135.515,
+   "type": "click"
+  },
+  {
+   "t": 141.12,
+   "type": "sting"
+  },
+  {
+   "t": 150.84,
+   "type": "heart",
+   "dur": 4.439999999999998
+  },
+  {
+   "t": 153.01,
+   "type": "sting"
+  },
+  {
+   "t": 167.44,
+   "type": "click"
+  },
+  {
+   "t": 171.14,
+   "type": "thunder",
+   "g": 0.7
+  },
+  {
+   "t": 179.08,
+   "type": "shout",
+   "g": 0.4
+  },
+  {
+   "t": 182.675,
+   "type": "thunder",
+   "g": 1
+  },
+  {
+   "t": 182.675,
+   "type": "sting"
+  },
+  {
+   "t": 185.665,
+   "type": "paper"
+  },
+  {
+   "t": 191.715,
+   "type": "steps",
+   "dur": 2.2,
+   "g": 0.8
+  },
+  {
+   "t": 193.385,
+   "type": "thud",
+   "n": 1
+  },
+  {
+   "t": 194.205,
+   "type": "scream",
+   "g": 0.6
+  },
+  {
+   "t": 195.655,
+   "type": "steps",
+   "dur": 1
+  },
+  {
+   "t": 199.345,
+   "type": "heart",
+   "dur": 4
+  },
+  {
+   "t": 205.685,
+   "type": "sting"
+  },
+  {
+   "t": 207.125,
+   "type": "engine",
+   "dur": 4.329999999999984
+  },
+  {
+   "t": 207.125,
+   "type": "rain",
+   "dur": 55.09500000000003
+  },
+  {
+   "t": 211.815,
+   "type": "click"
+  },
+  {
+   "t": 212.025,
+   "type": "steps",
+   "dur": 4.1200000000000045
+  },
+  {
+   "t": 223.635,
+   "type": "scratch",
+   "dur": 0.8
+  },
+  {
+   "t": 224.315,
+   "type": "glint"
+  },
+  {
+   "t": 229.495,
+   "type": "creak"
+  },
+  {
+   "t": 229.925,
+   "type": "heart",
+   "dur": 10.079999999999984
+  },
+  {
+   "t": 244.575,
+   "type": "lullaby",
+   "dur": 4.5
+  },
+  {
+   "t": 246.875,
+   "type": "thud",
+   "n": 1
+  },
+  {
+   "t": 253.55,
+   "type": "sting"
+  },
+  {
+   "t": 254.3,
+   "type": "pin"
+  },
+  {
+   "t": 262.22,
+   "type": "lullaby",
+   "dur": 1.5,
+   "g": 0.5
+  },
+  {
+   "t": 264.84,
+   "type": "creak"
+  },
+  {
+   "t": 271.425,
+   "type": "creak"
+  },
+  {
+   "t": 274.725,
+   "type": "paper"
+  },
+  {
+   "t": 275.615,
+   "type": "sting"
+  },
+  {
+   "t": 278.895,
+   "type": "siren",
+   "dur": 10.444999999999993,
+   "g": 0.5
+  },
+  {
+   "t": 283.15,
+   "type": "splash"
+  },
+  {
+   "t": 285.97,
+   "type": "sting"
+  },
+  {
+   "t": 289.34,
+   "type": "birds",
+   "dur": 1.7600000000000477
+  },
+  {
+   "t": 298.95,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 300.23,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 301.4,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "t": 310.59,
+   "type": "knock"
+  },
+  {
+   "t": 313.135,
+   "type": "paper"
+  },
+  {
+   "t": 314.825,
+   "type": "lullaby",
+   "dur": 4
+  },
+  {
+   "t": 317.185,
+   "type": "sting"
+  },
+  {
+   "t": 319.275,
+   "type": "rain",
+   "dur": 13.425000000000011
+  },
+  {
+   "t": 319.275,
+   "type": "thunder",
+   "g": 0.5
+  },
+  {
+   "t": 327.165,
+   "type": "click"
+  }
+ ]
+}
