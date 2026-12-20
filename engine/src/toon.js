@@ -592,7 +592,9 @@ export class Toon {
     const g = this.g, L = this.look;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW * RES, CH * RES); g.setTransform(RES, 0, 0, RES, 0, TOP * RES);
     const cx = CW / 2, lit = p.lit ?? -1;
-    g.translate(cx, SOLE); if (p.flip) g.scale(-1, 1); g.rotate((p.lean || 0) * D2R); g.translate(-cx, -SOLE);
+    g.translate(cx, SOLE); if (p.flip) g.scale(-1, 1); g.rotate((p.lean || 0) * D2R);
+    if (p.squash) { const q = p.squash; g.scale(1 + .22 * q, 1 - .3 * q); }   // squash 0..1 = flattened, < 0 = stretched (from the soles)
+    g.translate(-cx, -SOLE);
     const hw = L.headW || 276, hh = L.headH || 258;     // 3.5 heads tall
     const bob = p.bob || 0;
     const sit = L.body === 'sit', robe = L.body === 'robe' || sit;
@@ -602,12 +604,18 @@ export class Toon {
     // legs
     if (!robe) for (const s of [-1, 1]) {
       g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round';
-      const fx = cx + s * 40; g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20); g.lineTo(fx, SOLE - 14); g.stroke();
+      // p.step (radians, a walk phase): the feet lift in turn, the knee bends outward
+      const ph = p.step == null ? null : p.step + (s < 0 ? 0 : Math.PI), lift = ph == null ? 0 : Math.max(0, Math.sin(ph)) * 44;
+      const fx = cx + s * 40 + (ph == null ? 0 : Math.cos(ph) * 10 * s), fy = SOLE - 14 - lift;
+      g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20);
+      if (lift > 1) g.quadraticCurveTo(cx + s * (48 + lift * .5), (bodyBot - 20 + fy) / 2, fx, fy); else g.lineTo(fx, fy);
+      g.stroke(); g.save(); g.translate(0, -lift);
       if (L.boots) { g.fillStyle = L.boots; g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';
         g.beginPath(); g.moveTo(fx - 20, SOLE - 92); g.lineTo(fx + 20, SOLE - 92); g.lineTo(fx + 22, SOLE - 30); g.quadraticCurveTo(fx + s * 48 + (s > 0 ? 0 : 0), SOLE - 26, fx + s * 46, SOLE - 6);
         g.lineTo(fx - s * 22, SOLE - 4); g.closePath(); g.fill(); g.stroke();
         g.fillStyle = shade(L.boots, 1.25); g.beginPath(); g.roundRect(fx - 22, SOLE - 98, 44, 14, 5); g.fill(); g.stroke(); }
       else { g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13, SOLE - 12, 27, 13, 0, 0, 6.29); g.fill(); }
+      g.restore();
     } else if (!sit) for (const s of [-1, 1]) { g.fillStyle = PLUM; g.beginPath(); g.ellipse(cx + s * 50, SOLE - 12, 30, 14, 0, 0, 6.29); g.fill(); }
     // body: a pill (coat) or a bell (robe)
     const tw = bw * (robe ? .8 : .86), bwid = sit ? bw * 1.85 : robe ? bw * 1.3 : bw;

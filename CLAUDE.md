@@ -36,6 +36,11 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
 
 ## Workflow notes learned in cloud sessions
 
+- **Characters must MOVE (user, Dec 20 2026: "neden karakterler hiç hareket etmiyor").** Wrap every `c.draw(p)` with
+  `alive(t, seed, p, talkBody(t, p.mouth, seed), walk(t) | run(t) when the card slides, react(t, t0, 'shock'|'shake'|'nod'|'slump'|'pop'|'laugh'))`
+  from `engine/src/alive.js`: idle breathing/sway, head nods + hand gestures while talking, a real step cycle
+  (`p.step` lifts the feet in `toon.js`), squash & stretch (`p.squash`). Put a reaction on every turn of the story.
+
 - **Chrome:** `engine/chrome.mjs` finds Playwright's Chromium under `/opt/pw-browsers/` by itself; `render.mjs` / `faces.mjs`
   add `--no-sandbox` when running as root. No `CHROME_PATH` needed.
 - **Word timings:**
