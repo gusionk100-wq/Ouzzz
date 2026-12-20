@@ -1,0 +1,715 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.12,
+   "end": 0.34
+  },
+  {
+   "word": "if",
+   "start": 0.34,
+   "end": 0.56
+  },
+  {
+   "word": "every",
+   "start": 0.65,
+   "end": 1.01
+  },
+  {
+   "word": "lie",
+   "start": 1.01,
+   "end": 1.3
+  },
+  {
+   "word": "you",
+   "start": 1.3,
+   "end": 1.49
+  },
+  {
+   "word": "told",
+   "start": 1.49,
+   "end": 2.14
+  },
+  {
+   "word": "made",
+   "start": 2.14,
+   "end": 2.38
+  },
+  {
+   "word": "you",
+   "start": 2.38,
+   "end": 2.51
+  },
+  {
+   "word": "one",
+   "start": 2.51,
+   "end": 2.92
+  },
+  {
+   "word": "meter",
+   "start": 2.92,
+   "end": 3.23
+  },
+  {
+   "word": "taller?",
+   "start": 3.23,
+   "end": 3.87
+  },
+  {
+   "word": "Your",
+   "start": 4.49,
+   "end": 4.6
+  },
+  {
+   "word": "mom",
+   "start": 4.6,
+   "end": 4.86
+  },
+  {
+   "word": "asks,",
+   "start": 4.86,
+   "end": 5.39
+  },
+  {
+   "word": "\"Do",
+   "start": 5.65,
+   "end": 5.76
+  },
+  {
+   "word": "you",
+   "start": 5.76,
+   "end": 5.88
+  },
+  {
+   "word": "like",
+   "start": 5.88,
+   "end": 6.04
+  },
+  {
+   "word": "my",
+   "start": 6.04,
+   "end": 6.18
+  },
+  {
+   "word": "cooking?\"",
+   "start": 6.18,
+   "end": 6.7
+  },
+  {
+   "word": "\"I",
+   "start": 7.01,
+   "end": 7.17
+  },
+  {
+   "word": "love",
+   "start": 7.17,
+   "end": 7.52
+  },
+  {
+   "word": "it.\"",
+   "start": 7.63,
+   "end": 7.9
+  },
+  {
+   "word": "Pop.",
+   "start": 8.18,
+   "end": 8.46
+  },
+  {
+   "word": "Your",
+   "start": 8.65,
+   "end": 8.77
+  },
+  {
+   "word": "head",
+   "start": 8.77,
+   "end": 9.13
+  },
+  {
+   "word": "hits",
+   "start": 9.13,
+   "end": 9.35
+  },
+  {
+   "word": "the",
+   "start": 9.35,
+   "end": 9.44
+  },
+  {
+   "word": "ceiling.",
+   "start": 9.44,
+   "end": 10.09
+  },
+  {
+   "word": "At",
+   "start": 10.7,
+   "end": 10.84
+  },
+  {
+   "word": "school,",
+   "start": 10.84,
+   "end": 11.35
+  },
+  {
+   "word": "the",
+   "start": 11.35,
+   "end": 11.57
+  },
+  {
+   "word": "teacher",
+   "start": 11.57,
+   "end": 11.91
+  },
+  {
+   "word": "wants",
+   "start": 11.91,
+   "end": 12.14
+  },
+  {
+   "word": "your",
+   "start": 12.14,
+   "end": 12.23
+  },
+  {
+   "word": "homework.",
+   "start": 12.23,
+   "end": 12.78
+  },
+  {
+   "word": "\"My",
+   "start": 13.13,
+   "end": 13.38
+  },
+  {
+   "word": "dog",
+   "start": 13.38,
+   "end": 13.68
+  },
+  {
+   "word": "ate",
+   "start": 13.68,
+   "end": 13.85
+  },
+  {
+   "word": "it.\"",
+   "start": 13.85,
+   "end": 14.11
+  },
+  {
+   "word": "Pop.",
+   "start": 14.39,
+   "end": 14.63
+  },
+  {
+   "word": "You're",
+   "start": 14.89,
+   "end": 15.05
+  },
+  {
+   "word": "taller",
+   "start": 15.05,
+   "end": 15.58
+  },
+  {
+   "word": "than",
+   "start": 15.58,
+   "end": 15.75
+  },
+  {
+   "word": "the",
+   "start": 15.75,
+   "end": 15.83
+  },
+  {
+   "word": "door.",
+   "start": 15.83,
+   "end": 16.4
+  },
+  {
+   "word": "Easy",
+   "start": 17.15,
+   "end": 17.5
+  },
+  {
+   "word": "fix,",
+   "start": 17.5,
+   "end": 17.85
+  },
+  {
+   "word": "right?",
+   "start": 17.85,
+   "end": 18.19
+  },
+  {
+   "word": "Just",
+   "start": 18.5,
+   "end": 18.71
+  },
+  {
+   "word": "stop",
+   "start": 18.71,
+   "end": 18.97
+  },
+  {
+   "word": "lying.",
+   "start": 18.97,
+   "end": 19.46
+  },
+  {
+   "word": "But",
+   "start": 19.98,
+   "end": 20.2
+  },
+  {
+   "word": "then",
+   "start": 20.2,
+   "end": 20.64
+  },
+  {
+   "word": "your",
+   "start": 20.69,
+   "end": 20.82
+  },
+  {
+   "word": "best",
+   "start": 20.82,
+   "end": 21.21
+  },
+  {
+   "word": "friend",
+   "start": 21.21,
+   "end": 21.5
+  },
+  {
+   "word": "shows",
+   "start": 21.5,
+   "end": 21.8
+  },
+  {
+   "word": "you",
+   "start": 21.8,
+   "end": 21.91
+  },
+  {
+   "word": "her",
+   "start": 21.91,
+   "end": 22.02
+  },
+  {
+   "word": "new",
+   "start": 22.02,
+   "end": 22.22
+  },
+  {
+   "word": "haircut…",
+   "start": 22.22,
+   "end": 22.77
+  },
+  {
+   "word": "\"It",
+   "start": 23.28,
+   "end": 23.49
+  },
+  {
+   "word": "looks…",
+   "start": 23.49,
+   "end": 24.11
+  },
+  {
+   "word": "amazing.\"",
+   "start": 24.46,
+   "end": 25.31
+  },
+  {
+   "word": "Pop.",
+   "start": 25.67,
+   "end": 25.9
+  },
+  {
+   "word": "Ten",
+   "start": 26.12,
+   "end": 26.45
+  },
+  {
+   "word": "meters.",
+   "start": 26.45,
+   "end": 27.02
+  },
+  {
+   "word": "Now",
+   "start": 27.28,
+   "end": 27.57
+  },
+  {
+   "word": "you're",
+   "start": 27.57,
+   "end": 27.77
+  },
+  {
+   "word": "on",
+   "start": 27.77,
+   "end": 27.88
+  },
+  {
+   "word": "every",
+   "start": 27.88,
+   "end": 28.41
+  },
+  {
+   "word": "TV",
+   "start": 28.41,
+   "end": 28.79
+  },
+  {
+   "word": "on",
+   "start": 28.79,
+   "end": 28.95
+  },
+  {
+   "word": "Earth.",
+   "start": 28.95,
+   "end": 29.51
+  },
+  {
+   "word": "A",
+   "start": 29.83,
+   "end": 29.88
+  },
+  {
+   "word": "reporter",
+   "start": 29.88,
+   "end": 30.33
+  },
+  {
+   "word": "asks,",
+   "start": 30.33,
+   "end": 30.82
+  },
+  {
+   "word": "\"Are",
+   "start": 31.0,
+   "end": 31.05
+  },
+  {
+   "word": "you",
+   "start": 31.05,
+   "end": 31.2
+  },
+  {
+   "word": "scared?\"",
+   "start": 31.2,
+   "end": 31.78
+  },
+  {
+   "word": "\"No.\"",
+   "start": 32.09,
+   "end": 32.71
+  },
+  {
+   "word": "Pop.",
+   "start": 33.11,
+   "end": 33.45
+  },
+  {
+   "word": "Thirty",
+   "start": 33.45,
+   "end": 33.92
+  },
+  {
+   "word": "meters.",
+   "start": 33.92,
+   "end": 34.49
+  },
+  {
+   "word": "Helicopters",
+   "start": 35.21,
+   "end": 35.97
+  },
+  {
+   "word": "circle",
+   "start": 35.97,
+   "end": 36.44
+  },
+  {
+   "word": "your",
+   "start": 36.44,
+   "end": 36.6
+  },
+  {
+   "word": "head.",
+   "start": 36.6,
+   "end": 37.2
+  },
+  {
+   "word": "Scientists",
+   "start": 37.47,
+   "end": 37.98
+  },
+  {
+   "word": "say",
+   "start": 37.98,
+   "end": 38.31
+  },
+  {
+   "word": "there's",
+   "start": 38.31,
+   "end": 38.54
+  },
+  {
+   "word": "only",
+   "start": 38.54,
+   "end": 38.82
+  },
+  {
+   "word": "one",
+   "start": 38.82,
+   "end": 39.29
+  },
+  {
+   "word": "way",
+   "start": 39.29,
+   "end": 39.52
+  },
+  {
+   "word": "to",
+   "start": 39.52,
+   "end": 39.6
+  },
+  {
+   "word": "shrink",
+   "start": 39.6,
+   "end": 39.88
+  },
+  {
+   "word": "back",
+   "start": 39.88,
+   "end": 40.13
+  },
+  {
+   "word": "down.",
+   "start": 40.13,
+   "end": 40.58
+  },
+  {
+   "word": "The",
+   "start": 41.01,
+   "end": 41.11
+  },
+  {
+   "word": "truth.",
+   "start": 41.11,
+   "end": 41.74
+  },
+  {
+   "word": "So",
+   "start": 42.51,
+   "end": 42.94
+  },
+  {
+   "word": "a",
+   "start": 42.94,
+   "end": 43.01
+  },
+  {
+   "word": "girl",
+   "start": 43.01,
+   "end": 43.25
+  },
+  {
+   "word": "walks",
+   "start": 43.25,
+   "end": 43.54
+  },
+  {
+   "word": "up",
+   "start": 43.54,
+   "end": 43.68
+  },
+  {
+   "word": "with",
+   "start": 43.68,
+   "end": 43.8
+  },
+  {
+   "word": "a",
+   "start": 43.8,
+   "end": 43.83
+  },
+  {
+   "word": "microphone",
+   "start": 43.83,
+   "end": 44.53
+  },
+  {
+   "word": "and",
+   "start": 44.53,
+   "end": 44.66
+  },
+  {
+   "word": "asks",
+   "start": 44.66,
+   "end": 45.06
+  },
+  {
+   "word": "one",
+   "start": 45.06,
+   "end": 45.43
+  },
+  {
+   "word": "question:",
+   "start": 45.43,
+   "end": 46.01
+  },
+  {
+   "word": "\"Have",
+   "start": 46.58,
+   "end": 46.72
+  },
+  {
+   "word": "you",
+   "start": 46.72,
+   "end": 46.86
+  },
+  {
+   "word": "ever",
+   "start": 46.86,
+   "end": 47.04
+  },
+  {
+   "word": "lied…",
+   "start": 47.04,
+   "end": 47.62
+  },
+  {
+   "word": "to",
+   "start": 47.93,
+   "end": 48.06
+  },
+  {
+   "word": "make",
+   "start": 48.06,
+   "end": 48.25
+  },
+  {
+   "word": "someone",
+   "start": 48.25,
+   "end": 48.53
+  },
+  {
+   "word": "happy?\"",
+   "start": 48.53,
+   "end": 49.07
+  },
+  {
+   "word": "You",
+   "start": 50.49,
+   "end": 50.63
+  },
+  {
+   "word": "open",
+   "start": 50.63,
+   "end": 50.84
+  },
+  {
+   "word": "your",
+   "start": 50.84,
+   "end": 50.96
+  },
+  {
+   "word": "mouth.",
+   "start": 50.96,
+   "end": 51.46
+  },
+  {
+   "word": "\"…No.\"",
+   "start": 52.1,
+   "end": 52.44
+  },
+  {
+   "word": "Pop.",
+   "start": 52.9,
+   "end": 53.16
+  },
+  {
+   "word": "You're",
+   "start": 53.35,
+   "end": 53.56
+  },
+  {
+   "word": "above",
+   "start": 53.56,
+   "end": 54.0
+  },
+  {
+   "word": "the",
+   "start": 54.0,
+   "end": 54.08
+  },
+  {
+   "word": "clouds.",
+   "start": 54.08,
+   "end": 54.86
+  },
+  {
+   "word": "So",
+   "start": 55.3,
+   "end": 55.53
+  },
+  {
+   "word": "tell",
+   "start": 55.53,
+   "end": 55.78
+  },
+  {
+   "word": "me…",
+   "start": 55.78,
+   "end": 56.04
+  },
+  {
+   "word": "what's",
+   "start": 56.4,
+   "end": 56.68
+  },
+  {
+   "word": "the",
+   "start": 56.68,
+   "end": 56.78
+  },
+  {
+   "word": "one",
+   "start": 56.78,
+   "end": 57.21
+  },
+  {
+   "word": "truth",
+   "start": 57.21,
+   "end": 57.75
+  },
+  {
+   "word": "you'd",
+   "start": 57.75,
+   "end": 57.96
+  },
+  {
+   "word": "never",
+   "start": 57.96,
+   "end": 58.39
+  },
+  {
+   "word": "say",
+   "start": 58.39,
+   "end": 58.61
+  },
+  {
+   "word": "out",
+   "start": 58.61,
+   "end": 58.76
+  },
+  {
+   "word": "loud?",
+   "start": 58.76,
+   "end": 59.15
+  }
+ ],
+ "duration": 59.324
+}

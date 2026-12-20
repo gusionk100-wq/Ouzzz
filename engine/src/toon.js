@@ -199,6 +199,11 @@ const PROPS = {
   flashlight(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-1.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#3a3e58'; g.beginPath(); g.roundRect(-10, -20, 20, 60, 6); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(-15, -44, 30, 26, 6); g.fill(); g.stroke(); g.fillStyle = '#fff6d0'; g.fillRect(-11, -46, 22, 6); g.restore(); },
+  mic(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.35 * s); g.strokeStyle = PLUM; g.lineWidth = 6;      // a reporter's microphone held up: handle, a red flag, the grille ball
+    g.fillStyle = '#2a2a34'; g.beginPath(); g.roundRect(-9, -40, 18, 80, 6); g.fill(); g.stroke();
+    g.fillStyle = '#e8302a'; g.beginPath(); g.roundRect(-16, -62, 32, 26, 4); g.fill(); g.stroke();
+    g.fillStyle = '#b8bcc8'; g.beginPath(); g.arc(0, -84, 22, 0, 6.29); g.fill(); g.stroke();
+    g.strokeStyle = '#8a8ea0'; g.lineWidth = 3; for (const d of [-10, 0, 10]) { g.beginPath(); g.moveTo(d, -104); g.lineTo(d, -64); g.stroke(); } g.restore(); },
 };
 
 // ---------- hats ----------
