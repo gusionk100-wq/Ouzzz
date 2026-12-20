@@ -57,7 +57,7 @@ export const LOOK = {
   dirS: { hat: 'bob', hatBack: true, hairColor: '#9a9aa4', cloth: '#6a6e7a', clothDark: '#484c58', neckTrim: '#e8e8f0', body: 'sit', height: 1.34 },
   ag1: { hat: 'bob', hatBack: true, hairColor: '#1a1418', cloth: '#22242c', glasses: true, height: 1.74 },
   ag2: { hat: 'long', hatBack: true, hairColor: '#4a2a1a', cloth: '#22242c', glasses: true, height: 1.7 },
-  girl: { hat: 'wavy', hairColor: '#c88a3a', cloth: '#f0a8c8', clothDark: '#c07898', earrings: '#ffd24a', height: 1.62 },
+  girl: { hat: 'wavy', hatBack: true, hairColor: '#c88a3a', cloth: '#f0a8c8', clothDark: '#c07898', earrings: '#ffd24a', height: 1.62 },
   barista: { hat: 'bob', hatBack: true, hairColor: '#2a1a14', cloth: '#2e6a4a', apron: true, height: 1.62 },
   cop: { hat: 'police', cloth: '#1a2a5a', clothDark: '#101a3a', height: 1.7 },
   bus: { hat: 'long', hatBack: true, hairColor: '#3a2a1a', cap: '#2a5ab8', cloth: '#2a5ab8', clothDark: '#1a3a80', height: 1.66 },
