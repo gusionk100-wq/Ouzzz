@@ -1,0 +1,194 @@
+{
+ "DUR": 49.36666666666667,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 3.13,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 12.545,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 14.355,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 19.745,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 23.875,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 28.985,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 33.045,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 38.305,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 43.735,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 12.62,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.03,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.42,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.55,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.66,
+   "type": "whoosh"
+  },
+  {
+   "t": 37.98,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "lullaby",
+   "dur": 9.83
+  },
+  {
+   "t": 0.25,
+   "type": "sting"
+  },
+  {
+   "t": 12.545,
+   "type": "sting"
+  },
+  {
+   "t": 12.945,
+   "type": "lullaby",
+   "dur": 1.4100000000000001,
+   "g": 0.7
+  },
+  {
+   "t": 14.355,
+   "type": "heart",
+   "dur": 2.710000000000001
+  },
+  {
+   "t": 18.725,
+   "type": "chime"
+  },
+  {
+   "t": 19.745,
+   "type": "rain",
+   "dur": 4.129999999999999
+  },
+  {
+   "t": 19.845,
+   "type": "thunder",
+   "g": 0.5
+  },
+  {
+   "t": 21.695,
+   "type": "sting"
+  },
+  {
+   "t": 24.125,
+   "type": "laugh",
+   "g": 0.3
+  },
+  {
+   "t": 25.255,
+   "type": "click"
+  },
+  {
+   "t": 26.355,
+   "type": "pin"
+  },
+  {
+   "t": 26.855,
+   "type": "sting"
+  },
+  {
+   "t": 28.985,
+   "type": "thunder",
+   "g": 0.6
+  },
+  {
+   "t": 29.445,
+   "type": "steps",
+   "dur": 2.16,
+   "g": 0.7
+  },
+  {
+   "t": 31.605,
+   "type": "thud",
+   "n": 1
+  },
+  {
+   "t": 33.145,
+   "type": "beep"
+  },
+  {
+   "t": 34.415,
+   "type": "heart",
+   "dur": 1.8400000000000034
+  },
+  {
+   "t": 35.295,
+   "type": "sting"
+  },
+  {
+   "t": 36.725,
+   "type": "click"
+  },
+  {
+   "t": 38.305,
+   "type": "scream",
+   "g": 0.6
+  },
+  {
+   "t": 41.125,
+   "type": "steps",
+   "dur": 1
+  },
+  {
+   "t": 41.975,
+   "type": "heart",
+   "dur": 4.089999999999996
+  },
+  {
+   "t": 45.235,
+   "type": "sting"
+  },
+  {
+   "t": 46.065,
+   "type": "pin"
+  }
+ ]
+}
