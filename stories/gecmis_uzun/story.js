@@ -878,6 +878,7 @@ export function frame(t, ctx) {
       // Lily opens; "Goodnight, little moon"; she sits on the step; "Dad?"
       const kp = [lx + .55, -1.75], sit = t > T(795) + .2;
       keyP = t < T(795) ? V(kp[0] - .1, .78, kp[1] + .22) : null;
+      if (THUMB) { const c = put('kid9', kp[0], 0, kp[1], { expr: 'stare', look: 0, lookY: 0, blink: 0, armR: [125, 25] }); const hp = c.hand(1); keyP = hp ? hp.clone().add(V(0, .06, .05)) : V(kp[0] + .3, 1.0, kp[1] + .1); } else
       put('kid9', kp[0], 0, kp[1], { expr: t > T(776) && t < TE(794) ? 'talk' : 'stare', look: -.2, lookY: sit ? .4 : -.4, blink: t > T(776) ? 0 : bl(10), mouth: talk(T(792), TE(794), 7) * .5, armR: t < T(795) ? [80, 40] : [40, 30], back: behind(kp[1]) });
       if (!sit) put('lily', lx - .05, 0, DOOR[1] - .35, { expr: t > T(792) ? 'surprised' : 'stare', look: .3, lookY: .5, blink: t > T(790) ? 0 : bl(11), sweat: 1, mouth: t > T(792) ? .4 : 0 }, { tint: [.86, .92, 1.02] });
       else put('lilySit', lx - .05, .16, DOOR[1] + .45, { expr: t > T(818) ? 'talk' : 'stare', look: .35, lookY: -.3, blink: t > T(818) ? bl(11) : 0, mouth: talk(T(818), TE(818), 8), sweat: 1, armL: [60, 30] }, { tint: [.86, .92, 1.02] });
