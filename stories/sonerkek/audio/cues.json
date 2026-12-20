@@ -1,0 +1,363 @@
+{
+ "DUR": 53.8,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "chase"
+  },
+  {
+   "t": 5,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 9.3,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 14.5,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 22.9,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 26.9,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 37.3,
+   "type": "section",
+   "name": "chase"
+  },
+  {
+   "t": 40.1,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 47.2,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 50.1,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 4.88,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 5.78,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 7.98,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 9.18,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 11.98,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 14.38,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 16.78,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 18.48,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 19.78,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 22.78,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 25.18,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 26.78,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 29.18,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 32.28,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 34.08,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 35.88,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 37.18,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 37.88,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 39.98,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 42.18,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 43.78,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 45.78,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 47.08,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 47.88,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 49.98,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "t": 0,
+   "type": "sting"
+  },
+  {
+   "t": 0,
+   "type": "steps",
+   "dur": 4.9,
+   "g": 1.1
+  },
+  {
+   "t": 0,
+   "type": "crowd",
+   "dur": 5,
+   "g": 0.8
+  },
+  {
+   "t": 5.1,
+   "type": "alarmbeep",
+   "dur": 1.2
+  },
+  {
+   "t": 8.1,
+   "type": "sting"
+  },
+  {
+   "t": 9.3,
+   "type": "tv",
+   "dur": 4.8
+  },
+  {
+   "t": 11.07,
+   "type": "sting"
+  },
+  {
+   "t": 12.86,
+   "type": "sting"
+  },
+  {
+   "t": 12.86,
+   "type": "heart",
+   "dur": 2.5
+  },
+  {
+   "t": 15.3,
+   "type": "cloth"
+  },
+  {
+   "t": 16.9,
+   "type": "street",
+   "dur": 5.9
+  },
+  {
+   "t": 17,
+   "type": "thud",
+   "n": 1,
+   "g": 0.35
+  },
+  {
+   "t": 17.42,
+   "type": "thud",
+   "n": 1,
+   "g": 0.35
+  },
+  {
+   "t": 17.84,
+   "type": "thud",
+   "n": 1,
+   "g": 0.35
+  },
+  {
+   "t": 18.26,
+   "type": "thud",
+   "n": 1,
+   "g": 0.35
+  },
+  {
+   "t": 19.9,
+   "type": "chime"
+  },
+  {
+   "t": 22.3,
+   "type": "pin"
+  },
+  {
+   "t": 22.9,
+   "type": "chatter",
+   "dur": 3.4
+  },
+  {
+   "t": 24.51,
+   "type": "shatter",
+   "g": 0.5
+  },
+  {
+   "t": 26.33,
+   "type": "click"
+  },
+  {
+   "t": 26.35,
+   "type": "flash"
+  },
+  {
+   "t": 26.9,
+   "type": "newsjingle"
+  },
+  {
+   "t": 29.3,
+   "type": "crowd",
+   "dur": 3,
+   "g": 0.4
+  },
+  {
+   "t": 33,
+   "type": "sting"
+  },
+  {
+   "t": 34.53,
+   "type": "buzz",
+   "dur": 1.6,
+   "g": 1.3
+  },
+  {
+   "t": 36.38,
+   "type": "sting"
+  },
+  {
+   "t": 37.3,
+   "type": "steps",
+   "dur": 0.8
+  },
+  {
+   "t": 37.3,
+   "type": "crowd",
+   "dur": 1,
+   "g": 0.9
+  },
+  {
+   "t": 38.6,
+   "type": "snap",
+   "g": 0.6
+  },
+  {
+   "t": 38.8,
+   "type": "traffic",
+   "dur": 8,
+   "g": 0.5
+  },
+  {
+   "t": 40.14,
+   "type": "sting"
+  },
+  {
+   "t": 43.92,
+   "type": "sting"
+  },
+  {
+   "t": 46.3,
+   "type": "creak"
+  },
+  {
+   "t": 47.2,
+   "type": "thud",
+   "n": 1
+  },
+  {
+   "t": 47.3,
+   "type": "drip",
+   "dur": 6.5
+  },
+  {
+   "t": 48.48,
+   "type": "sting"
+  },
+  {
+   "t": 50.07,
+   "type": "heart",
+   "dur": 3
+  },
+  {
+   "t": 51.63,
+   "type": "sting"
+  }
+ ]
+}

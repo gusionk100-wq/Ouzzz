@@ -29,6 +29,7 @@ export const SIZE = [1920, 1080];
 export const CAPTION = { y: .86 };
 export let DUR = 339;
 export const CUES = [];
+export const OPT = { camHook: null };   // camHook(t, cam): a cut-down video (the Short) may re-frame a shot
 const Q = new URLSearchParams(location.search);
 const NOCAP = Q.has('nocap'), THUMB = Q.has('thumb');
 const S = smoother;
@@ -747,6 +748,7 @@ export function frame(t, ctx) {
   const { cam } = ctx;
   dyn.cam.apply(cam, t);
   for (const [a, b, fn] of OV) if (t >= a && t < b) { const o = fn(t); cam.position.set(...o.pos); cam.lookAt(...o.look); cam.fov = o.fov; cam.updateProjectionMatrix(); }
+  if (OPT.camHook) OPT.camHook(t, cam);
   const inR = (a, b) => t >= a && t < b;
   const sx = cam.position.x;
   let where = 'home', best = 1e9; for (const [n, x] of Object.entries(X)) { const d = Math.abs(sx - x); if (d < best) { best = d; where = n; } }
