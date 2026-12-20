@@ -332,6 +332,8 @@ function buildMall(scene) {
   for (let i = 0; i < 10; i++) sc.push({ w: 4, col: ['#f0e8e0', '#e8f0f4'][i % 2], shop: true, name: NAMES[i], band: ['#e85a6a', '#2a8ad8', '#f0a020', '#5ac08a', '#8a5ad8'][i % 5] });
   plane(40, 9, painted(facadeTex(sc, 9, true, 5)), x0, 4.5, -6, g);
   plane(40, 12, flat('#eae6e0'), x0, 9, 0, g, { rx: Math.PI / 2 });
+  for (const sd of [-1, 1]) { const sw = plane(12, 9, painted(facadeTex(sc.slice(0, 3), 9, true, 7 + sd)), x0 + sd * 20, 4.5, 0, g); sw.rotation.y = -sd * Math.PI / 2; }   // the side walls (the chase camera looked into the void)
+  { const bw = plane(40, 9, flat('#e2ddd4'), x0, 4.5, 6, g); bw.rotation.y = Math.PI; }
   for (let i = 0; i < 5; i++) { const s = plane(3, 10, basic(HDR(2.0, 2.1, 2.3)), x0 - 16 + i * 8, 8.98, 0, g, { rx: Math.PI / 2 }); s.userData.noShadow = true; }
   // the upper deck + glass rail
   const dk = MALL.deck; box(13, .3, 12, flat('#dcd6cc'), x0 + (-16 + MALL.eTop) / 2, dk - .15, 0, g);
