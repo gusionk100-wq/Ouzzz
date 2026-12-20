@@ -468,9 +468,10 @@ function cameraPath() {
   const bx = h + WARM[0], bz = WARM[1], kb = hm + KBED[0], kz = KBED[1];
   const k = [
     // the hook: the boy sits up in bed and hums; close, pushing in
-    K(0, [kb - 1.15, .95, kz + .2], [kb + .05, .95, kz - .25], 50, { creep: .15 }),
+    K(0, [kb - .85, .8, kz - .6], [kb + .05, 1.0, kz - .25], 54, { creep: .18 }),
+    K(1.45, [kb - 1.0, 1.2, kz + .3], [kb + .05, 1.08, kz - .25], 46, { move: 'whip', dur: .35, creep: .3 }),
     // you tucking him in: the two-shot
-    K(T(10), [kb - 3.4, 1.45, kz + .6], [kb - .2, 1.05, kz + .62], 60, { dur: 1.2, creep: .06 }),
+    K(T(8) + .5, [kb - 3.4, 1.45, kz + .6], [kb - .2, 1.05, kz + .62], 60, { dur: .9, creep: .06 }),
     // "where did you hear that?": on you; his smile
     K(T(29) - .1, [kb - 2.1, 1.6, kz + 1.75], [kb - .45, 1.5, kz + 1.0], 48, { dur: .7, creep: .08 }),
     K(T(34) + .1, [kb - 1.05, .95, kz + .2], [kb + .05, .8, kz - .25], 48, { dur: .7, creep: .1 }),
@@ -513,7 +514,7 @@ export async function setup(ctx) {
   const cue = (t, type, extra = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...extra });
   for (const [n, t] of [['hook', 0], ['warm', T(8)], ['flash', T(36)], ['boy', T(44)], ['night', T(61)], ['news', T(73)], ['flash', T(87)], ['boy', T(99)], ['night', T(116)], ['flash', T(132)]]) cue(t, 'section', { name: n });
   for (const w of WHIP) cue(w - .1, 'whoosh');
-  cue(0, 'lullaby', { dur: T(29) }); cue(.25, 'sting'); cue(T(36), 'sting'); cue(T(39), 'lullaby', { dur: T(44) - T(39), g: .7 }); cue(T(44), 'heart', { dur: T(51) - T(44) });
+  cue(0, 'lullaby', { dur: T(29) }); cue(0, 'sting'); cue(.15, 'thunder', { g: .5 }); cue(1.42, 'thunder', { g: .4 }); cue(T(36), 'sting'); cue(T(39), 'lullaby', { dur: T(44) - T(39), g: .7 }); cue(T(44), 'heart', { dur: T(51) - T(44) });
   cue(T(60), 'chime'); cue(T(61), 'rain', { dur: T(73) - T(61) }); cue(T(61) + .1, 'thunder', { g: .5 }); cue(T(70), 'sting');
   cue(T(74), 'laugh', { g: .3 }); cue(T(76), 'click'); cue(T(80), 'pin'); cue(T(83), 'sting');
   cue(T(87), 'thunder', { g: .6 }); cue(T(89), 'steps', { dur: T(96) - T(89), g: .7 }); cue(T(96), 'thud', { n: 1 });
@@ -556,8 +557,11 @@ export function frame(t, ctx) {
     dyn.walls.forEach(m => m.visible = false); dyn.paper.paint(60, 1, true);
     const youX = kb - .45, youZ = kz + 1.0;
     if (!late) {
-      const up = t < .25 ? t / .25 : 1, hum = t < T(29);
-      put('kid3s', kb + .05, .38 - .2 * (1 - up), kz - .25, { expr: t > T(34) && t < T(36) ? 'smile' : t > T(36) && t < TE(43) ? 'talk' : hum ? 'smile' : 'stare', lid: hum ? .55 : 0, look: -.5, lookY: .1, blink: bl(6), mouth: hum ? .2 + .12 * Math.sin(t * 5) : talk(T(36), TE(43), 9) });
+      const up = 1, hum = t < T(29);
+      const hk = t < T(8), rock = hk ? .05 * Math.sin(t * 7) : 0;
+      if (hk) { const fl = Math.max(0, t > .15 && t < .5 ? 1 - (t - .15) / .35 : 0, t > 1.42 && t < 1.8 ? 1 - (t - 1.42) / .38 : 0); look.flash = .45 * fl; dyn.homeL.intensity += 4 * fl;
+        if ((t > .7 && t < .95) || (t > 2.3 && t < 2.62)) { look.tint = [1.2, .95, .68]; look.sat = .25; look.vignette = .7; } }
+      put('kid3s', kb + .05 + rock, .38 - .2 * (1 - up), kz - .25, { expr: hk ? 'stare' : t > T(34) && t < T(36) ? 'smile' : t > T(36) && t < TE(43) ? 'talk' : hum ? 'smile' : 'stare', lid: hk ? 0 : hum ? .55 : 0, look: hk ? -.9 : -.5, lookY: .1, blink: bl(6), mouth: hum ? .2 + .12 * Math.sin(t * 5) : talk(T(36), TE(43), 9) });
       const froze = t > T(44), phone = t > T(75);
       put('dad', youX, 0, youZ, { expr: phone ? (t > T(83) ? 'surprised' : 'focused') : t > T(73) ? 'laugh' : froze ? 'surprised' : t > T(29) ? 'worried' : 'smile',
         look: phone ? -.1 : .6, lookY: phone ? .55 : .35, blink: froze && !phone ? 0 : bl(8), mouth: talk(T(29), TE(33)) + (t > T(73) && t < T(75) ? .7 : 0), sweat: froze && !phone ? 1 : 0,
@@ -642,7 +646,7 @@ export function overlay(g, t, ctx) {
   { const a = t < T(8) ? 1 : Math.max(0, 1 - (t - T(8)) * 4); if (a > 0) { const sc = t < .15 ? 1.25 - t / .15 * .25 : 1;
     txt('WHAT IF YOUR SON', Wd * .5, H * .155, 70 * sc, '#ffffff', a); txt('REMEMBERED HIS', Wd * .5, H * .205, 70 * sc, '#ffffff', a); txt('PAST LIFE?', Wd * .5, H * .265, 104 * sc, '#ff4a3a', a); } }
   // humming: music notes over the bed
-  if (t < T(29)) { const a = Math.min(1, t * 4, (T(29) - t) * 3); for (let i = 0; i < 5; i++) { const u = (t * .32 + i / 5) % 1; txt(i % 2 ? '♪' : '♫', Wd * (.3 + .1 * i + .03 * Math.sin(t * 2 + i)), H * (.62 - .25 * u), 76, '#ffd23a', a * Math.sin(u * Math.PI)); } }
+  if (t < T(29)) { const a = Math.min(1, (T(29) - t) * 3); for (let i = 0; i < 5; i++) { const u = (t * (t < T(8) ? .7 : .32) + i / 5) % 1; txt(i % 2 ? '♪' : '♫', Wd * (.3 + .1 * i + .03 * Math.sin(t * 2 + i)), H * (.62 - .25 * u), 76, '#ffd23a', a * Math.sin(u * Math.PI)); } }
   stamp('"I used to sing it to my daughter."', T(36), T(44) - .1, 52, '#ffe0a8');
   stamp("HE'S THREE.", T(44), T(51), 96, '#ffffff');
   stamp('"My name was DANIEL."', T(56), T(61) - .1, 64, '#ffd23a');
