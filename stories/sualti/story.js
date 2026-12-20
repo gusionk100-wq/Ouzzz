@@ -40,8 +40,9 @@ export const LOOK = {
   teen: { hat: 'hood', hatBack: true, hatColor: '#3a3a4a', cloth: '#3a3a4a', clothDark: '#24242e', height: 1.6 },
 };
 const BOT = -6.5, DY = 6.5;                       // the lake / river bottom, the bridge deck's top
-const NAP = [-30.2, BOT, 0];                      // where you lie on the bottom (soles; head toward -x)
-const CLIFF = -40;                                // the cliff's face
+const NAP = [-30.2, BOT, 0];                      // where you lie on the bottom (soles; head toward +x)
+const CLIFF = -40;
+const DSPL = 1.35;                                // the dive hits the water                                // the cliff's face
 const CAR = [12.5, BOT + .05, 8.0];               // the sunk car (centre of its floor), length along x, front toward -x
 const GAP = [12.0, 2.3];                          // the broken railing (x, z)
 const CROWD = [['woman', 9.4, 1.75, .4, 1], ['old', 10.3, 1.9, .3, 2], ['kid', 13.7, 1.95, -.3, 3], ['man', 14.5, 1.8, -.4, 4], ['mom', 15.4, 1.75, -.5, 5], ['teen', 8.5, 1.8, .5, 6]];
@@ -50,10 +51,10 @@ const CROWD = [['woman', 9.4, 1.75, .4, 1], ['old', 10.3, 1.9, .3, 2], ['kid', 1
 // you: a position, the card's roll (rz, about the soles) and a few states
 function youPath(t) {
   // the hook: mid-air off the cliff, into the lake at SPL, a glide through the fish, down to the bottom, roll onto your back
-  const SPL = .8, G1 = 2.15, L1 = T(7) + .1;
-  if (t < SPL) { const k = t / SPL; return { x: lerp(-38.4, -35.6, k), y: lerp(7.2, -.2, k * k * .55 + k * .45), z: .2, rz: lerp(2.55, 2.85, k), dive: true, air: true }; }
-  if (t < G1) { const k = S(lin(t, SPL, G1)); return { x: lerp(-35.6, -31.6, k), y: lerp(-.2, BOT + .9, Math.sqrt(k)), z: lerp(.2, 0, k), rz: lerp(2.85, 1.9, k), dive: true, swim: true }; }
-  if (t < T(46) - .3) { const k = S(lin(t, G1, L1)); return { x: lerp(-31.6, NAP[0], k), y: lerp(BOT + .9, NAP[1] + .22, k), z: lerp(0, NAP[2], k), rz: lerp(1.9, Math.PI / 2, k), lying: t > L1 - .2 }; }
+  const SPL = DSPL, G1 = DSPL + 1.1, L1 = T(7) + .45;
+  if (t < SPL) { const k = .14 + .86 * t / SPL; return { x: lerp(-39.5, -34.6, k), y: 11.6 + 3.4 * k - 13.6 * k * k, z: .2, rz: -.35 - 2.45 * Math.pow(k, 1.25), dive: true, air: true }; }
+  if (t < G1) { const k = S(lin(t, SPL, G1)); return { x: lerp(-34.6, -32.4, k), y: lerp(1.4, BOT + 1.0, Math.sqrt(k)), z: lerp(.2, 0, k), rz: lerp(-2.8, -1.95, k), dive: true, swim: true }; }
+  if (t < T(46) - .3) { const k = S(lin(t, G1, L1)); return { x: lerp(-32.4, NAP[0], k), y: lerp(BOT + 1.0, NAP[1] + .22, k), z: lerp(0, NAP[2], k), rz: lerp(-1.95, -Math.PI / 2, k), lying: t > L1 - .2 }; }
   // the bridge: walking home along the front sidewalk; stop at the crash; run to the gap; jump
   if (t < T(65)) { const k = S(lin(t, T(46) - .3, T(52) + .2)); const x = lerp(5.0, 9.6, k); return { x, y: DY, z: 1.55, rz: 0, walk: k > 0 && k < 1, bridge: true }; }
   const J0 = T(66) - .1, J1 = T(66) + .55;
@@ -87,17 +88,18 @@ const K = (t, p, l, fov = 46, o = {}) => ({ t, pos: p, look: l, fov, ...o });
 const W_ = (t, p, l, fov = 46, o = {}) => K(t, p, l, fov, { move: 'whip', dur: .45, ...o });
 const WHIP = [];
 function cameraPath() {
-  const nx = NAP[0] - 1.3, ny = BOT + .35;         // your face, lying on the bottom
+  const nx = NAP[0] + 1.3, ny = BOT + .35;         // your face, lying on the bottom
   const k = [
     // the hook: the follow camera dives with you (frame()); then the nap on the bottom
-    K(0, [-35.4, 6.4, 4.6], [-37.6, 5.6, .2], 58),
-    K(T(7) + .3, [nx + .7, BOT + 1.2, 3.4], [nx + .5, BOT + .4, 0], 50, { dur: .9, creep: .05 }),
+    K(0, [-37.5, 11.0, 5.6], [-38.9, 12.2, .2], 58),
+    K(DSPL + .5, [nx - .7, BOT + 1.2, 3.4], [nx - .5, BOT + .4, 0], 50, { dur: .3 }),
+    K(T(7) + .8, [nx - .7, BOT + 1.2, 3.4], [nx - .5, BOT + .4, 0], 50, { dur: .9, creep: .05 }),
     // the fish stares; you stare back (face to face: the fish above your face)
-    K(T(20), [nx + .1, BOT + .85, 2.6], [nx, BOT + .55, 0], 44, { dur: .8, creep: .05 }),
+    K(T(20), [nx - .1, BOT + .85, 2.6], [nx, BOT + .55, 0], 44, { dur: .8, creep: .05 }),
     // the rule: closer on your eyes
     K(T(23) + .2, [nx, BOT + .72, 2.3], [nx, BOT + .5, 0], 42, { dur: .7, creep: .04 }),
     // easy: the staring contest
-    K(T(35) + .1, [nx + .1, BOT + .85, 2.9], [nx, BOT + .55, 0], 46, { dur: .7, creep: .05 }),
+    K(T(35) + .1, [nx - .1, BOT + .85, 2.9], [nx, BOT + .55, 0], 46, { dur: .7, creep: .05 }),
     // the bridge: walking home (a whip up out of the lake)
     W_(T(46), [6.6, DY + 1.45, 6.3], [8.4, DY + .9, 1.4], 50, { creep: .05 }),
     // the car comes, the crash
@@ -182,7 +184,7 @@ function makeCar(scene) {
   const car = new THREE.Group(); scene.add(car);
   const paint = flat('#d83a3a'), dark = flat('#2a2a30'), chrome = flat('#c8c8d0');
   box(4.6, .75, 2.0, paint, 0, .72, 0, car);                         // the body below the windows
-  box(1.2, .3, 1.96, paint, -1.75, 1.2, 0, car); box(1.0, .3, 1.96, paint, 1.85, 1.2, 0, car);   // hood, trunk
+  box(1.1, .3, 1.94, paint, -1.76, 1.2, 0, car); box(.96, .3, 1.94, paint, 1.84, 1.2, 0, car);   // hood, trunk
   box(2.6, .08, 1.9, paint, .2, 2.12, 0, car);                       // the roof
   for (const [x, z] of [[-1.05, .92], [-1.05, -.92], [.2, .94], [.2, -.94], [1.45, .92], [1.45, -.92]]) box(.1, 1.0, .08, paint, x, 1.6, z, car);
   for (const [x, z] of [[-1.55, .85], [-1.55, -.85], [1.55, .85], [1.55, -.85]]) { const w = cyl(.38, .38, .26, dark, x, .38, z, car, 16); w.rotation.x = Math.PI / 2; }
@@ -197,7 +199,7 @@ function makeCar(scene) {
   const glass = (w, h, x, y, z, ry = 0) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), gm); p.position.set(x, y, z); p.rotation.y = ry; p.layers.set(1); p.renderOrder = 5; p.userData.noShadow = true; car.add(p); return p; };
   const gFront = glass(1.15, .8, -.42, 1.62, .95), gRear = glass(1.15, .8, .83, 1.62, .95);
   glass(1.15, .8, -.42, 1.62, -.95); glass(1.15, .8, .83, 1.62, -.95);
-  glass(1.8, .8, -1.15, 1.62, 0, Math.PI / 2); glass(1.8, .75, 1.55, 1.62, 0, Math.PI / 2);
+  glass(1.8, .8, -1.11, 1.62, 0, Math.PI / 2); glass(1.8, .75, 1.55, 1.62, 0, Math.PI / 2);
   // the rear glass's streaks (shown until it breaks)
   const [sc, sg] = cv(128, 96); sg.strokeStyle = 'rgba(255,255,255,.8)'; sg.lineWidth = 4; sg.beginPath(); sg.moveTo(20, 80); sg.lineTo(60, 20); sg.moveTo(50, 86); sg.lineTo(84, 36); sg.stroke();
   const streak = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .76), new THREE.MeshBasicMaterial({ map: tx(sc), transparent: true, opacity: .5, depthWrite: false })); streak.position.set(.83, 1.62, .955); streak.layers.set(1); streak.renderOrder = 6; car.add(streak);
@@ -228,7 +230,7 @@ function buildWorld(scene) {
   const R = rng(12);
   for (let i = 0; i < 70; i++) { const x = -48 + R() * 80, z = -10 + R() * 22, s = .2 + R() * .6; const m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), flat(R() < .5 ? '#7a7a6a' : '#5a6a5a')); m.position.set(x, BOT + s * .4, z); g.add(m); }
   dyn.weeds = [];
-  for (let i = 0; i < 60; i++) { const x = -46 + R() * 74, z = -8 + R() * 16; if (Math.abs(x - NAP[0] + .8) < 1.6 && Math.abs(z) < 1.2) continue; if (Math.abs(x - CAR[0]) < 3 && Math.abs(z - CAR[2]) < 2.5) continue;
+  for (let i = 0; i < 60; i++) { const x = -46 + R() * 74, z = -8 + R() * 16; if (Math.abs(x - NAP[0] - .8) < 1.6 && Math.abs(z) < 1.2) continue; if (Math.abs(x - CAR[0]) < 3 && Math.abs(z - CAR[2]) < 2.5) continue;
     const h = .6 + R() * 1.4, m = new THREE.Mesh(new THREE.ConeGeometry(.08, h, 5), flat(R() < .5 ? '#3a9a5a' : '#2a7a4a')); m.position.set(x, BOT + h / 2, z); g.add(m); dyn.weeds.push([m, R() * 6]); }
   // the bridge: deck, front/back railings, pillars, lamps (the front railing has a breakable section at the gap)
   const L0 = 46, MX = 13;
@@ -300,7 +302,7 @@ export async function setup(ctx) {
   const cue = (t, type, extra = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...extra });
   for (const [n, t] of [['hook', 0], ['beach', T(7) - .2], ['warm', T(35)], ['news', T(46)], ['boy', T(67)], ['choice', T(92)], ['flash', T(115) + .25], ['news', T(140)], ['warm', T(156)]]) cue(t, 'section', { name: n });
   for (const w of WHIP) cue(w - .1, 'whoosh');
-  cue(0, 'wind', { dur: .8, g: 1.6 }); cue(.78, 'splash', { g: 1 }); cue(.85, 'uw', { dur: T(46) - .85 });
+  cue(0, 'wind', { dur: DSPL, g: 1.6 }); cue(DSPL - .02, 'splash', { g: 1 }); cue(DSPL + .05, 'uw', { dur: T(46) - DSPL - .05 });
   cue(T(7), 'bubble'); cue(T(27) + .2, 'bubble'); cue(T(29), 'gasp'); cue(T(43) + .2, 'whoosh');
   cue(T(46), 'traffic', { dur: T(65) - T(46), g: .7 }); cue(T(46), 'steps', { dur: T(52) - T(46) });
   cue(T(52) - .4, 'engine', { dur: 2.0 }); cue(T(54) - .1, 'skid'); cue(T(55) + .25, 'crash', { g: 1 }); cue(T(55) + .35, 'scream');
@@ -320,11 +322,11 @@ export function frame(t, ctx) {
   const cp = dyn.cam.apply(cam, t);
   const Y = youPath(t);
   // the dive: the camera falls beside you, follows you under, and settles by your head
-  if (t < T(7) + .3) {
-    const w = 1 - S(lin(t, T(7) - .5, T(7) + .3));
-    let p, l;
-    if (t < .8) { p = V(Y.x + .4, Y.y + .1, Y.z + 4.4); l = V(Y.x - .55, Y.y - .9, Y.z); }
-    else { const k = S(lin(t, .8, 1.3)); p = V(Y.x + lerp(.4, .9, k), Y.y + lerp(.1, .6, k), Y.z + lerp(4.4, 3.6, k)); l = V(Y.x + lerp(-.25, -.3, k), Y.y + lerp(-.9, -.4, k), Y.z); }
+  if (t < T(7) + .8) {
+    const w = 1 - S(lin(t, T(7) - .1, T(7) + .8));
+    const c = V(Y.x - Math.sin(Y.rz || 0) * .75, Y.y + Math.cos(Y.rz || 0) * .75, Y.z);   // the card's middle
+    const k = S(lin(t, DSPL - .1, DSPL + .6));
+    const p = V(c.x + lerp(1.2, .9, k), c.y + lerp(-.7, .35, k), c.z + lerp(5.4, 3.6, k)), l = V(c.x + lerp(.3, .2, k), c.y + lerp(-.1, -.2, k), c.z);
     if (w > 0) { const curL = new THREE.Vector3(); cam.getWorldDirection(curL); curL.multiplyScalar(4).add(cam.position);
       cam.position.lerp(p, w); cam.lookAt(curL.lerp(l, w)); cam.fov = lerp(cam.fov, 58, w); cam.updateProjectionMatrix(); }
   }
@@ -371,14 +373,14 @@ export function frame(t, ctx) {
 
   // ---- the splash
   dyn.spl = null; dyn.splGlow.material.opacity = 0;
-  for (const [t0, p, s] of [[.8, [-35.6, 0, .2], 1], [T(60) + .1, [CAR[0], 0, CAR[2] - .3], 1.6], [T(66) + .55, [12.2, 0, 6.8], .9], [T(156), [CAR[0] + .4, 0, CAR[2] + 2.2], .8]])
+  for (const [t0, p, s] of [[DSPL, [-34.2, 0, .2], 1], [T(60) + .1, [CAR[0], 0, CAR[2] - .3], 1.6], [T(66) + .55, [12.2, 0, 6.8], .9], [T(156), [CAR[0] + .4, 0, CAR[2] + 2.2], .8]])
     if (t > t0 - .05 && t < t0 + 1.4 && !under) { dyn.spl = { t0, p, s }; dyn.splGlow.position.set(p[0], .5, p[2]); dyn.splGlow.scale.setScalar(2.5 * s * (1 + (t - t0))); dyn.splGlow.material.opacity = .8 * Math.max(0, 1 - (t - t0) / .7); }
   dyn.splash.update(t);
 
   // ---- fish: a school that swirls around a centre; the big one stares at you, then gives up and leaves
   const F = dyn.fish, camR = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
   let fc = null, fr = 1;
-  if (t < T(46)) { const k = S(lin(t, .8, 2.4)); fc = t < 2.4 ? V(Y.x + .9, Y.y + .1, Y.z - 1.3) : V(NAP[0] - .2, BOT + 2.2, -2.6); fr = t < 2.4 ? 1.1 : 1.6; }
+  if (t < T(46)) { const k = 0; fc = t < DSPL + 1.1 ? V(Y.x + .9, Y.y + .1, Y.z - 1.3) : V(NAP[0] + .2, BOT + 2.2, -2.6); fr = t < DSPL + 1.1 ? 1.1 : 1.6; }
   else if (t > T(67) && t < T(156)) { fc = V(CAR[0] - 3.5, CAR[1] + 3.0, CAR[2] - 4); fr = 1.3; }
   for (const f of F.list) {
     f.s.visible = !!fc && under;
@@ -387,12 +389,12 @@ export function frame(t, ctx) {
     const v = V(-Math.sin(a), 0, Math.cos(a) * .8), dir = v.dot(camR) > 0 ? 1 : 0;
     f.s.position.copy(p); f.s.material = F.mats[f.ci][dir];
   }
-  { const b = F.big, fx = NAP[0] - 1.3, on = t > T(15) - .6 && t < T(45) + .8 && under;
+  { const b = F.big, fx = NAP[0] + 1.3, on = t > T(15) - .6 && t < T(45) + .8 && under;
     b.visible = on;
     if (on) { const k = ramp(t, T(15) - .6, T(15) + .3), gone = ramp(t, T(43) + .1, T(45) + .8);
-      const x = lerp(fx + 1.6, fx + .1, k) - gone * 2.6 + (t > T(36) && t < T(43) ? Math.sin(t * 5) * .02 : 0);
+      const x = lerp(fx - 1.6, fx - .1, k) + gone * 2.6 + (t > T(36) && t < T(43) ? Math.sin(t * 5) * .02 : 0);
       b.position.set(x, BOT + 1.08 + gone * .9 + Math.sin(t * 2) * .03, .2 - gone * 1.5); b.material = F.bigM[gone > 0 ? 0 : 0];
-      const sh = t > T(41) && t < T(43) + .1 ? 1 + .08 * Math.sin(t * 40) : 1; b.scale.set(.7 * sh, .44 * sh, 1); } }
+      const sh = t > T(41) && t < T(43) + .1 ? 1 + .08 * Math.sin(t * 40) : 1; b.scale.set(-.7 * sh, .44 * sh, 1); } }
   // ---- you
   const yh = LOOK.you.height;
   if (t < T(46) - .3 || Y.under || Y.surface || (Y.dive && !Y.bridge && t > T(46))) {
@@ -510,7 +512,7 @@ export function overlay(g, t, ctx) {
   // the title on the first frame
   { const a = t < T(7) ? 1 : Math.max(0, 1 - (t - T(7)) * 4); if (a > 0) { const sc = 1 + .05 * Math.sin(Math.min(1, t * 2) * Math.PI);
     txt('WHAT IF YOU COULD', Wd * .5, H * .155, 64 * sc, '#ffffff', a); txt('BREATHE UNDERWATER?', Wd * .5, H * .208, 70 * sc, '#5ae0ff', a); } }
-  { const p = pop(.8, .9); if (p) txt('SPLASH!', Wd * .5, H * .36, 120 * p.sc, '#bff4ff', p.a, -.06); }
+  { const p = pop(DSPL, .9); if (p) txt('SPLASH!', Wd * .5, H * .36, 120 * p.sc, '#bff4ff', p.a, -.06); }
   if (t > T(7) + .3 && t < T(15)) txt('Zzz…', Wd * .64, H * .33, 70, '#ffffff', win(T(7) + .3, T(15)), -.08);
   if (t > T(23) && t < T(27) + .2) txt('RULE: NEVER BLINK', Wd * .5, H * .17, 78, '#ffd23a', win(T(23), T(27) + .2));
   if (t > T(29) && t < T(35)) { const a = win(T(29), T(35)); txt('BLINK = 💧 LUNGS FILL', Wd * .5, H * .17, 66, '#ff5a5a', a); }
