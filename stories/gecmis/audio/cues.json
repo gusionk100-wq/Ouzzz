@@ -1,0 +1,183 @@
+{
+ "DUR": 56.63333333333333,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "hook"
+  },
+  {
+   "t": 1.25,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 7.34,
+   "type": "section",
+   "name": "news"
+  },
+  {
+   "t": 10.34,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 25.37,
+   "type": "section",
+   "name": "choice"
+  },
+  {
+   "t": 32.55,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 34.32,
+   "type": "section",
+   "name": "night"
+  },
+  {
+   "t": 43.44,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 51.475,
+   "type": "section",
+   "name": "flash"
+  },
+  {
+   "t": 7.065,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.015,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.735,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.995,
+   "type": "whoosh"
+  },
+  {
+   "t": 51.45,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "thunder",
+   "g": 1.2
+  },
+  {
+   "t": 0.05,
+   "type": "fall",
+   "g": 1.1
+  },
+  {
+   "t": 0.92,
+   "type": "thud",
+   "n": 3
+  },
+  {
+   "t": 1,
+   "type": "beep"
+  },
+  {
+   "t": 1.25,
+   "type": "sting"
+  },
+  {
+   "t": 1.3,
+   "type": "heart",
+   "dur": 2.5
+  },
+  {
+   "t": 7.34,
+   "type": "thunder",
+   "g": 0.7
+  },
+  {
+   "t": 8.83,
+   "type": "steps",
+   "dur": 1.5799999999999994,
+   "g": 0.8
+  },
+  {
+   "t": 9.53,
+   "type": "creak"
+  },
+  {
+   "t": 12.25,
+   "type": "chime"
+  },
+  {
+   "t": 15.06,
+   "type": "scratch",
+   "dur": 10.159999999999998
+  },
+  {
+   "t": 22.97,
+   "type": "sting"
+  },
+  {
+   "t": 26.43,
+   "type": "pin"
+  },
+  {
+   "t": 29.62,
+   "type": "click"
+  },
+  {
+   "t": 32.69,
+   "type": "heart",
+   "dur": 3
+  },
+  {
+   "t": 33.6,
+   "type": "sting"
+  },
+  {
+   "t": 34.32,
+   "type": "rain",
+   "dur": 22.313333333333333
+  },
+  {
+   "t": 34.42,
+   "type": "thunder",
+   "g": 0.6
+  },
+  {
+   "t": 36.49,
+   "type": "scratch",
+   "dur": 0.8
+  },
+  {
+   "t": 37.18,
+   "type": "glint"
+  },
+  {
+   "t": 42.4,
+   "type": "click"
+  },
+  {
+   "t": 43.44,
+   "type": "creak"
+  },
+  {
+   "t": 43.74,
+   "type": "heart",
+   "dur": 8.525000000000006
+  },
+  {
+   "t": 51.725,
+   "type": "sting"
+  },
+  {
+   "t": 53.665,
+   "type": "pin"
+  }
+ ]
+}
