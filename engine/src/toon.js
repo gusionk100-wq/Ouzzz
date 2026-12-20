@@ -141,6 +141,13 @@ const PROPS = {
     const gr = g.createLinearGradient(0, -170, 0, 0); gr.addColorStop(0, '#c8703a'); gr.addColorStop(1, '#7a3a22'); g.fillStyle = gr;
     g.beginPath(); g.moveTo(-14, 0); g.bezierCurveTo(-80, -30, -78, -170, 0, -182); g.bezierCurveTo(78, -170, 80, -30, 14, 0); g.closePath(); g.fill(); g.stroke();
     g.strokeStyle = '#e8a060'; g.lineWidth = 5; g.beginPath(); g.moveTo(-36, -120); g.quadraticCurveTo(-30, -150, -8, -160); g.stroke(); g.restore(); },
+  scissors(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.6 * s); g.strokeStyle = PLUM; g.lineWidth = 5;
+    for (const k of [-1, 1]) { g.fillStyle = '#d8dce4'; g.beginPath(); g.moveTo(0, 0); g.lineTo(k * 8, -62); g.lineTo(k * 2, -60); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#e8302a'; g.beginPath(); g.ellipse(k * 12, 14, 10, 13, 0, 0, 6.29); g.fill(); g.stroke(); } g.restore(); },
+  pizza(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.9 * s); g.strokeStyle = PLUM; g.lineWidth = 5; g.lineJoin = 'round';
+    g.fillStyle = '#f4c25a'; g.beginPath(); g.moveTo(0, -70); g.lineTo(-30, 8); g.lineTo(30, 8); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#c8742a'; g.beginPath(); g.roundRect(-34, 2, 68, 14, 7); g.fill(); g.stroke();
+    g.fillStyle = '#d8302a'; for (const [a, b] of [[-6, -36], [8, -18], [-12, -10]]) { g.beginPath(); g.arc(a, b, 6, 0, 6.29); g.fill(); } g.restore(); },
   phone(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.15 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#2c3456'; g.beginPath(); g.roundRect(-20, -46, 40, 74, 8); g.fill(); g.stroke();
     g.fillStyle = '#bfefff'; g.beginPath(); g.roundRect(-13, -38, 26, 56, 4); g.fill(); g.restore(); },
@@ -376,6 +383,14 @@ function hat(g, kind, w, h, look, lit) {
     g.fillStyle = shade(col, .8); g.beginPath(); g.roundRect(-w * .55, -h * .3, w * 1.1, h * .12, 8); g.fill(); g.stroke();
     g.fillStyle = shade(col, .9); g.beginPath(); g.roundRect(-w * .045, -h * .22, w * .09, h * .3, 6); g.fill(); g.stroke();
     g.fillStyle = shade(col, 1.4); for (const x of [-.4, -.2, .2, .4]) { g.beginPath(); g.arc(w * x, -h * .24, w * .018, 0, 6.29); g.fill(); }
+  } else if (kind === 'cap') {                         // a baseball cap from the front (look.cap = colour; drawn over any hair): crown + a curved brim
+    const col = look.cap || '#d8262a';
+    const top = () => { g.beginPath(); g.moveTo(-w * .5, -h * .3); g.bezierCurveTo(-w * .54, -h * .98, w * .54, -h * .98, w * .5, -h * .3); g.quadraticCurveTo(0, -h * .38, -w * .5, -h * .3); g.closePath(); };
+    shaded(g, top, { cx: 0, cy: -h * .6, w: w * 1.1, h: h * .7 }, shade(col, 1.25), shade(col, .68), { lit, blur: 12, push: .14, lift: .12 });
+    g.strokeStyle = PLUM; top(); g.stroke();
+    g.strokeStyle = shade(col, .6); g.lineWidth = 4; g.beginPath(); g.moveTo(0, -h * .86); g.lineTo(0, -h * .35); g.stroke();
+    g.fillStyle = shade(col, .78); g.strokeStyle = PLUM; g.lineWidth = 6; g.beginPath(); g.moveTo(-w * .5, -h * .32); g.quadraticCurveTo(0, -h * .12, w * .5, -h * .32); g.quadraticCurveTo(0, -h * .24, -w * .5, -h * .32); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = shade(col, 1.4); g.beginPath(); g.arc(0, -h * .9, w * .04, 0, 6.29); g.fill();
   } else if (kind === 'hood') {                        // a hood seen from the front: drawn BEHIND the head (look.hatBack = true)
     const col = look.hatColor || '#2f5f6a';
     const hood = () => { g.beginPath(); g.ellipse(0, -h * .02, w * .64, h * .66, 0, 0, 6.29); };
@@ -724,6 +739,7 @@ export class Toon {
     if (L.hat === 'long') hat(g, 'hair', hw, hh, L, lit);
     if (L.hat === 'bob') hat(g, 'bobFront', hw, hh, L, lit);
     if (L.hat === 'wavy') hat(g, 'wavyFront', hw, hh, L, lit);
+    if (L.cap) hat(g, 'cap', hw, hh, L, lit);
     if (L.earrings) for (const s of [-1, 1]) {                                  // gold hoops hanging under the hair
       g.strokeStyle = PLUM; g.lineWidth = 9; g.beginPath(); g.arc(s * hw * .47, hh * .3, hw * .055, 0, 6.29); g.stroke();
       g.strokeStyle = L.earrings; g.lineWidth = 5; g.beginPath(); g.arc(s * hw * .47, hh * .3, hw * .055, 0, 6.29); g.stroke(); }
