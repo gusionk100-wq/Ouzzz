@@ -160,6 +160,7 @@ function crowd(g, spots, seed = 1, { tint = 1, phoneLight = false } = {}) {
     const mats = tex[v].map(t => new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .3, color: new THREE.Color(tint, tint, tint) }));
     const m = new THREE.Mesh(new THREE.PlaneGeometry(hgt * FW / FH, hgt), mats[0]); m.geometry.translate(0, hgt / 2, 0); m.position.set(x, 0, z); m.userData.noShadow = true;
     g.add(m);
+    m.layers.set(1);   // the character depth pass ignores alphaTest: on layer 0 the cards' boxes showed as outlines
     const o = { m, mats, x, z, ph: R() * 6.28, sp: .8 + R() * .5, hgt, v };
     if (phoneLight) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), new THREE.MeshBasicMaterial({ map: dotTex(), color: HDR(2.2, 2.3, 2.6), transparent: true, depthWrite: false, fog: false })); addBlend(gl.material);
       gl.position.set(hgt * FW / FH * .23, hgt * .73, .02); gl.visible = false; m.add(gl); o.gl = gl; }
@@ -179,7 +180,7 @@ function crowdTick(list, cam, t, mode, { dx = 0, dz = 0, jog = 0, light = false,
     o.m.rotation.y = Math.atan2(cam.position.x - o.m.position.x, cam.position.z - o.m.position.z);
     o.m.rotation.z = jog ? Math.sin(t * 9 * o.sp + o.ph) * .05 * jog : 0;
     if (o.gl) o.gl.visible = light && k === 2;
-    o.m.visible = Math.hypot(cam.position.x - o.m.position.x, cam.position.z - o.m.position.z) > 2.2;
+    o.m.visible = Math.hypot(cam.position.x - o.m.position.x, cam.position.z - o.m.position.z) > 1.1;
   }
 }
 
@@ -209,7 +210,7 @@ function drawTV(g, w, h, mode = 'news', t = 0) {
   } else if (mode === 'pres') {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a3a6a'); gr.addColorStop(1, '#141c38'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 7; i++) { g.fillStyle = i % 2 ? '#e8e8f0' : '#c8202a'; g.fillRect(w * .62, h * (.1 + i * .05), w * .3, h * .05); } g.fillStyle = '#2a3a8a'; g.fillRect(w * .62, h * .1, w * .12, h * .2);
-    eggFace(g, w * .38, h * .36, h * .15, { hair: '#d8d0c0', cloth: '#22283a', long: false });
+    eggFace(g, w * .38, h * .36, h * .15, { hair: '#7a4a2a', cloth: '#c8202a', long: true });
     g.fillStyle = '#5a3a2a'; g.fillRect(w * .26, h * .58, w * .24, h * .22); g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(w * .38, h * .67, h * .05, 0, 6.29); g.fill();
     g.fillStyle = '#d8202a'; g.fillRect(0, h * .8, w, h * .2); g.fillStyle = '#fff'; g.font = `900 ${h * .08}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('THE PRESIDENT · REWARD: $1,000,000,000', w / 2, h * .9);
   } else if (mode === 'static') { const R = rng(Math.floor(t * 30)); for (let i = 0; i < 400; i++) { const v = Math.floor(R() * 255); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(R() * w, R() * h, w * .03, h * .02); } }
@@ -265,8 +266,8 @@ const ST = { cafe: -6, tvs: 6, pizza: -12, game: 14, bus: -18, court: 30 };
 function buildStreet(scene) {
   const { g, L } = newSet(scene, 'st'), x0 = X.st;
   const sky = skyFor('day'); sky.position.set(x0, 0, 0); g.add(sky); dyn.stSky = sky;
-  plane(140, 3.2, painted(tiles('#cfc8bc', '#c4bcae', [70, 2], 2)), x0, .12, .4, g, { rx: -Math.PI / 2 });
-  box(140, .12, .14, flat('#a8a094'), x0, .06, 2.0, g);
+  plane(140, 3.1, painted(tiles('#cfc8bc', '#c4bcae', [70, 2], 2)), x0, .12, .35, g, { rx: -Math.PI / 2 });
+  box(140, .118, .14, flat('#a8a094'), x0, .059, 1.97, g);
   plane(140, 30, painted(texOf(512, 256, (q, w, h) => { q.fillStyle = '#5a5a62'; q.fillRect(0, 0, w, h); q.fillStyle = '#ffffff'; for (let x = 0; x < w; x += 64) q.fillRect(x, h * .49, 32, 4); }, [35, 1])), x0, 0, 17, g, { rx: -Math.PI / 2 });
   const cols = [];
   const PAL = ['#e8b8a0', '#a8c0d8', '#e8d8a8', '#c8a8c8', '#a8d0b8', '#e0c0a0', '#b8b8d0'];
@@ -551,12 +552,12 @@ function mallAt(tt) {      // tt: time; returns { x, y, z }
   if (tt <= b) { const k = lin(tt, a, b), x = lerp(-15.5, -3.2, k); let y = MALL.deck; for (const tx_ of TABLES) { const u = (x - tx_) / .75; if (Math.abs(u) < 1) y += .95 * (1 - u * u); }
     return { x: X.mall + x, y, z: x < -5 ? 1.2 : lerp(1.2, MALL.ez, lin(x, -5, -3.2)) }; }
   if (tt <= c) { const k = lin(tt, b, c); return { x: X.mall + lerp(-3.2, MALL.eBot + .3, k), y: MALL.deck * (1 - k) + .05, z: MALL.ez }; }
-  const k = lin(tt, c, d); return { x: X.mall + lerp(MALL.eBot + .3, MALL.sub, k), y: k > .92 ? -lin(k, .92, 1) * 1.2 : 0, z: lerp(MALL.ez, -2.6, S(k)) };
+  const k = lin(tt, c, d); return { x: X.mall + lerp(MALL.eBot + .3, MALL.sub, k), y: 0, z: lerp(MALL.ez, -2.6, S(k)) };
 }
 function carAt(tt) {
   const a = T(551), b = T(569), c = T(577);
-  if (tt <= b) { const k = lin(tt, a, b); return { x: X.road - 50 + 120 * k, z: 1.8, ry: 0 }; }
-  const k = S(lin(tt, b, c)); return { x: X.road + 70 + 16 * k, z: lerp(1.8, -9.5, k), ry: -k * .9 };
+  if (tt <= b) { const k = lin(tt, a, b); return { x: X.road - 50 + 120 * k, z: 1.8, ry: Math.PI }; }
+  const k = S(lin(tt, b, c)); return { x: X.road + 70 + 16 * k, z: lerp(1.8, -9.5, k), ry: Math.PI + k * .9 };
 }
 const ROAD_CAM = tt => { const p = carAt(tt), late = tt > T(559), back = tt > T(569);
   if (back) return { pos: [p.x + 7, 3.2, p.z + 8], look: [p.x, 1.0, p.z], fov: 52 };
@@ -585,11 +586,11 @@ function cameraPath() {
   k.push(W_(T(57), [h + 3.2, 1.5, 4.4], [h + 3.1, .9, 0], 50, { creep: .1 }));
   k.push(K(T(64), [h + 4.9, 1.3, 2.7], [h + 3.4, 1.0, .5], 48, { dur: .6, creep: .14 }));
   k.push(K(T(70), [h + 2.2, 1.6, 3.8], [h + 2.6, 1.05, 0], 50, { dur: 1.0, creep: .08 }));
-  k.push(K(T(74), [h - 3.0, 2.0, 1.6], [h - 3.3, .55, -1.8], 50, { dur: 1.1, creep: .1 }));
+  k.push(W_(T(74), [h - 3.0, 2.0, 1.6], [h - 3.3, .55, -1.8], 50, { creep: .14 }));
   k.push(K(T(79), [h - 3.3, 1.85, -.45], [h - 3.3, .62, -1.75], 44, { dur: .9, creep: .12 }));
-  k.push(K(T(93), [h - .3, 1.7, 1.4], [h - .3, .6, -2.3], 48, { dur: 1.1, creep: .1 }));
+  k.push(W_(T(93), [h - .3, 1.7, 1.4], [h - .3, .6, -2.3], 48, { creep: .14 }));
   k.push(K(T(99), [h - .3, 1.2, -1.45], [h - .3, .66, -2.6], 40, { dur: .8, creep: .12 }));
-  k.push(K(T(108), [h - .7, 1.5, 2.5], [h - 1.1, 1.3, .2], 46, { dur: .9, creep: .1 }));
+  k.push(W_(T(108), [h - .7, 1.5, 2.5], [h - 1.1, 1.3, .2], 46, { creep: .12 }));
   k.push(W_(T(111) + .1, [h - 4.0, 1.0, -1.65], [h - 4.5, .56, -2.55], 40, { creep: .14 }));
   k.push(W_(T(117), [h + 3.1, 1.6, 2.8], [h + 3.1, 1.25, -2.9], 48, { creep: .1 }));
   k.push(K(T(133), [h + 3.1, 1.36, -1.05], [h + 3.1, 1.35, -2.93], 46, { dur: .9, creep: .12 }));
@@ -709,7 +710,7 @@ export async function setup(ctx) {
   for (const [k, l] of Object.entries(LOOK)) cast[k] = new Toon(l, scene);
   scene.traverse(o => { if (o.isMesh && o.material && o.material.blending === THREE.CustomBlending && o.material.blendDst === THREE.OneFactor) o.layers.set(1); });
   dyn.cam = cameraPath();
-  for (const k of [T(158), T(285), T(370), T(400), T(412) + .3, T(465) + .3, T(567), T(609), T(669), T(761), T(886), T(939), T(941), T(944)]) dyn.cam.kick(k, .3);
+  for (const k of [T(64) + .1, T(74), T(79), T(87), T(93), T(99), T(111) + .2, T(117), T(133), T(158), T(285), T(370), T(400), T(412) + .3, T(465) + .3, T(567), T(609), T(669), T(761), T(886), T(939), T(941), T(944)]) dyn.cam.kick(k, .3);
   const cue = (t, type, extra = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...extra });
   for (const [n, t] of [['chase', 0], ['night', T(17)], ['flash', T(53)], ['boy', T(62)], ['news', T(117)], ['warm', T(178)], ['choice', T(247)], ['news', T(286)],
     ['chase', T(376)], ['choice', T(422)], ['boy', T(476)], ['night', T(505)], ['chase', T(551)], ['flash', T(578)], ['choice', T(604)], ['hook', T(636)],
@@ -718,7 +719,7 @@ export async function setup(ctx) {
   // the hook: footsteps, the crowd
   cue(0, 'steps', { dur: T(17) - .3, g: 1.1 }); cue(0, 'crowd', { dur: T(17), g: .8 }); cue(0, 'sting');
   cue(T(17), 'heli', { dur: T(53) - T(17), g: .8 }); cue(T(29), 'crowd', { dur: 4, g: .5 }); cue(T(51), 'sting');
-  cue(T(53), 'whoosh'); cue(T(54), 'whoosh'); cue(T(64), 'alarmbeep', { dur: 2.2 }); cue(T(74), 'heart', { dur: 4 }); cue(T(87), 'sting');
+  cue(T(53), 'whoosh'); cue(T(54), 'whoosh'); cue(T(64), 'alarmbeep', { dur: 2.2 }); cue(T(74), 'sting'); cue(T(74), 'heart', { dur: 4 }); cue(T(79), 'sting', { g: .6 }); cue(T(93), 'sting'); cue(T(106), 'pin'); for (let i = 0; i < 3; i++) cue(T(111) + i, 'buzz', { dur: .7 }); cue(T(87), 'sting');
   cue(T(99), 'hum', { dur: 3, g: .4 }); cue(T(111), 'buzz', { dur: 3.2 }); cue(T(117), 'click'); cue(T(118), 'tv', { dur: T(165) - T(118) }); cue(T(133), 'sting'); cue(T(153), 'heart', { dur: 6 }); cue(T(161), 'sting');
   cue(T(165), 'cloth'); cue(T(174), 'creak');
   cue(T(178), 'street', { dur: T(198) - T(178) }); cue(T(184), 'horn', { g: .4 }); cue(T(186), 'siren', { dur: 1.2, g: .3 }); cue(T(189), 'cry', { dur: 2.5, g: .4 });
@@ -840,12 +841,12 @@ export function frame(t, ctx) {
     if (t < T(70)) { const woke = t > T(64) + .3; put('youS', h + 3.1, .2, .55, { expr: woke ? 'surprised' : 'neutral', lid: woke ? 0 : 1, blink: woke ? bl(2) : 1, look: woke ? .4 : 0, lookY: .2 }, { react: [[T(64) + .3, 'pop']] }); }
     else if (t < T(117)) {
       let x = h + 2.6, z = .3;
-      if (t > T(74)) { const k = ramp(t, T(74) - .2, T(76)); x = lerp(h + 2.6, h - 2.0, k); z = lerp(.3, -.4, k); }
-      if (t > T(93)) { const k = ramp(t, T(93) - .3, T(95)); x = lerp(h - 2.0, h + .7, k); z = -.4; }
+      if (t > T(74)) { const k = ramp(t, T(74) - .2, T(75)); x = lerp(h + 2.6, h - 2.0, k); z = lerp(.3, -.4, k); }
+      if (t > T(93)) { const k = ramp(t, T(93) - .3, T(94)); x = lerp(h - 2.0, h + .7, k); z = -.4; }
       if (t > T(108)) { const k = ramp(t, T(108) - .3, T(109)); x = lerp(h + .7, h - 1.1, k); z = lerp(-.4, .2, k); }
-      const moving = (t > T(74) - .2 && t < T(76)) || (t > T(93) - .3 && t < T(95)) || (t > T(108) - .3 && t < T(109));
+      const moving = (t > T(74) - .2 && t < T(75)) || (t > T(93) - .3 && t < T(94)) || (t > T(108) - .3 && t < T(109));
       const ph = t > T(108);
-      put('youH', x, 0, z, { expr: t > T(111) ? 'surprised' : t > T(79) ? 'worried' : 'neutral', look: t < T(93) && t > T(74) ? -.7 : -.3, lookY: .3, blink: bl(2), armR: ph ? [75, 45] : undefined, propR: ph ? 'phone' : undefined }, { walk: moving ? 1.4 : false, react: [[T(87), 'shake', 2], [T(111) + .2, 'shock']] });
+      put('youH', x, 0, z, { expr: t > T(111) ? 'surprised' : t > T(79) ? 'worried' : 'neutral', look: t < T(93) && t > T(74) ? -.7 : -.3, lookY: .3, blink: bl(2), armR: ph ? [75, 45] : undefined, propR: ph ? 'phone' : undefined }, { run: moving, react: [[T(74) + .4, 'shock'], [T(87), 'shake', 2], [T(93) + .4, 'shock'], [T(111) + .2, 'shock']] });
     } else if (t < T(178)) {
       const k = ramp(t, T(166), T(172)), out = ramp(t, T(174), T(177));
       const name = t > T(172) ? 'you' : 'youH', x = t < T(166) ? h + 2.4 : lerp(h + 2.4, h + 4.3, k) + out * .7, z = t < T(166) ? 0 : lerp(0, -1.0, k);
@@ -860,6 +861,7 @@ export function frame(t, ctx) {
       put('you', m + MALL.men + .95, 0, -4.4, { expr: t > T(235) ? 'smile' : 'grin', look: -.5, lookY: .1, blink: bl(2), lid: t > T(235) ? .3 : 0, armR: t < T(235) ? [130, 30] : undefined }, { react: [[T(233), 'pop'], [T(234), 'laugh']] });
       crowdTick(dyn.mallCrowd, cam, t, 'back'); crowdTick(dyn.deckCrowd, cam, t, 'back');
       for (const o of dyn.deckCrowd) o.m.position.y = MALL.deck;
+      for (const o of dyn.mallCrowd) if (Math.abs(o.x - (m + MALL.men)) < 4.5 && o.z < 0) o.m.visible = false;
     } else {
       const p = mallAt(t), hoodie = t < T(404);
       put(hoodie ? 'you' : 'you2', p.x, p.y, p.z, { expr: 'surprised', look: -.8, lookY: .1, blink: 0, sweat: 1, mouth: .4 }, { run: true, react: [[T(400), 'shock', .6]] });
@@ -868,7 +870,7 @@ export function frame(t, ctx) {
       const onDeck = t < T(386) + 1;
       crowdTick(dyn.mallCrowd, cam, t, 'front', { jog: 1 }); crowdTick(dyn.deckCrowd, cam, t, 'front', { jog: onDeck ? 1 : .2 });
       for (const o of dyn.deckCrowd) o.m.position.y = MALL.deck;
-      for (const o of dyn.mallCrowd) o.m.visible = o.m.visible && Math.abs(o.x - p.x) > 1.2 || o.z < p.z - .6;
+      for (const o of dyn.mallCrowd) o.m.visible = o.m.visible && (Math.abs(o.x - p.x) > .5 || Math.abs(o.z - p.z) > .5);
     }
   }
   // ------------------------------------------------ the cafe
@@ -878,7 +880,7 @@ export function frame(t, ctx) {
     dyn.splash.visible = drop >= 1; dyn.splash.scale.setScalar(.4 + .6 * ramp(t, T(252) + .45, T(252) + .8));
     put('barista', c + .9, 0, -2.75, { expr: 'smile', look: .3, lookY: .2, blink: bl(7) });
     put('w3', c + 1.7, 0, -1.4, { back: true, blink: 1 }); put('w4', c + .9, 0, -.9, { back: true, blink: 1 });
-    const turned = t > T(250);
+    const turned = true;
     put('girl', c - .2, 0, -.3, { back: !turned, expr: t > T(275) ? 'surprised' : t > T(259) ? 'stare' : 'neutral', look: -.6, lookY: .15, blink: t > T(259) ? 0 : bl(3), mouth: talk(T(275), TE(277)), armR: t > T(280) ? [115, 35] : turned && t < T(252) ? [40, 60] : undefined, propR: t > T(280) ? 'phone' : undefined },
       { react: [[T(252), 'shock'], [T(285), 'pop']] });
     put('you', c - 1.2, 0, .6, { expr: t > T(259) ? 'worried' : 'neutral', look: .7, lookY: .15, blink: bl(2), sweat: t > T(264) ? 1 : 0 }, { react: [[T(285), 'shake', 1.5]] });
@@ -917,9 +919,9 @@ export function frame(t, ctx) {
     // Zoe's car: in the car wash (night), on the road (dusk), parked by the forest (later)
     let cp = { x: gx - 7, z: gz, ry: 0 };
     if (t > T(551) - 1 && t < T(604)) cp = carAt(t);
-    if (t >= T(604)) cp = { x: rd + 86, z: -9.5, ry: -.9 };
+    if (t >= T(604)) cp = { x: rd + 86, z: -9.5, ry: Math.PI + .9 };
     dyn.zcar.position.set(cp.x, 0, cp.z); dyn.zcar.rotation.y = cp.ry; dyn.zcar.beam.visible = dusk;
-    dyn.chasers.forEach((ch, i) => { const on = t > T(551) && t < T(578); ch.visible = on; if (!on) return; const q = carAt(Math.min(t, T(569)) - .8 - i * .55); ch.position.set(q.x - (t > T(569) ? (t - T(569)) * 2 : 0), 0, (i % 2 ? -1.8 : 1.8)); ch.rotation.y = 0; });
+    dyn.chasers.forEach((ch, i) => { const on = t > T(551) && t < T(578); ch.visible = on; if (!on) return; const q = carAt(Math.min(t, T(569)) - .8 - i * .55); ch.position.set(q.x - (t > T(569) ? (t - T(569)) * 2 : 0), 0, (i % 2 ? -1.8 : 1.8)); ch.rotation.y = Math.PI; });
     const hv = (t > T(567) && t < T(578)) || (t > T(608) && t < T(625));
     dyn.heli.visible = hv;
     if (hv) { const tg = t < T(578) ? [carAt(t).x, 0, carAt(t).z] : [rd + 17 + lin(t, T(604), T(625)) * 4, 0, -7.3], p = [tg[0] - 12 + Math.sin(t * .4) * 2, 15, tg[2] + 4]; dyn.heli.position.set(...p); dyn.heli.rot.rotation.y = t * 30; aimCone(dyn.heli.cone, p, tg); dyn.heli.red.visible = Math.floor(t * 2) % 2 === 0; }
@@ -1005,7 +1007,9 @@ export function overlay(g, t, ctx) {
   stamp('$1,000,000,000', T(17), T(26), 96, '#2ecc71');
   stamp('"I\'m sorry."', T(51), T(53), 84, '#ffe0a8');
   stamp('6 DAYS EARLIER', T(57), T(64), 96, '#ffd23a');
-  stamp('NOBODY.', T(87), T(92), 110, '#ff4a3a');
+  slam('DAD?', T(74), 150, '#ffffff', 1.6); stamp('NOBODY.', T(87), T(92), 110, '#ff4a3a'); slam('BROTHER?', T(93), 140, '#ffffff', 1.6);
+  slam('STILL PLAYING', T(106), 100, '#7ad8ff', 1.4);
+  for (let i = 0; i < 3; i++) slam('RING…', T(111) + i * 1.0, 120 - i * 10, '#ffd23a', .9, Y + i * 70 * s, (i % 2 ? .05 : -.05));
   slam('3:07 AM', T(133), 140, '#ff4a3a', 2.4);
   stamp('EVERY MAN. EVERYWHERE.', T(143), T(152), 84, '#ffffff');
   stamp('NOT COMING BACK', T(153), T(158), 100, '#ff4a3a');
