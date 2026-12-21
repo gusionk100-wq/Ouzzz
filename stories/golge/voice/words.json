@@ -1,0 +1,719 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.01,
+   "end": 0.22
+  },
+  {
+   "word": "if",
+   "start": 0.22,
+   "end": 0.38
+  },
+  {
+   "word": "your",
+   "start": 0.38,
+   "end": 0.5
+  },
+  {
+   "word": "shadow\u2026",
+   "start": 0.5,
+   "end": 1.37
+  },
+  {
+   "word": "started",
+   "start": 1.5,
+   "end": 2.08
+  },
+  {
+   "word": "moving",
+   "start": 2.08,
+   "end": 2.41
+  },
+  {
+   "word": "on",
+   "start": 2.41,
+   "end": 2.57
+  },
+  {
+   "word": "its",
+   "start": 2.57,
+   "end": 2.78
+  },
+  {
+   "word": "own?",
+   "start": 2.78,
+   "end": 3.3
+  },
+  {
+   "word": "It",
+   "start": 3.46,
+   "end": 3.57
+  },
+  {
+   "word": "waves",
+   "start": 3.57,
+   "end": 3.97
+  },
+  {
+   "word": "at",
+   "start": 3.97,
+   "end": 4.03
+  },
+  {
+   "word": "you",
+   "start": 4.03,
+   "end": 4.18
+  },
+  {
+   "word": "from",
+   "start": 4.18,
+   "end": 4.4
+  },
+  {
+   "word": "the",
+   "start": 4.4,
+   "end": 4.46
+  },
+  {
+   "word": "wall.",
+   "start": 4.46,
+   "end": 4.97
+  },
+  {
+   "word": "You",
+   "start": 5.13,
+   "end": 5.31
+  },
+  {
+   "word": "don't",
+   "start": 5.31,
+   "end": 5.47
+  },
+  {
+   "word": "move.",
+   "start": 5.47,
+   "end": 5.89
+  },
+  {
+   "word": "It",
+   "start": 6.12,
+   "end": 6.34
+  },
+  {
+   "word": "does.",
+   "start": 6.34,
+   "end": 6.79
+  },
+  {
+   "word": "At",
+   "start": 7.01,
+   "end": 7.13
+  },
+  {
+   "word": "school,",
+   "start": 7.13,
+   "end": 7.73
+  },
+  {
+   "word": "it",
+   "start": 7.81,
+   "end": 7.94
+  },
+  {
+   "word": "slides",
+   "start": 7.94,
+   "end": 8.43
+  },
+  {
+   "word": "under",
+   "start": 8.43,
+   "end": 8.61
+  },
+  {
+   "word": "the",
+   "start": 8.61,
+   "end": 8.72
+  },
+  {
+   "word": "desk",
+   "start": 8.72,
+   "end": 9.15
+  },
+  {
+   "word": "and",
+   "start": 9.15,
+   "end": 9.29
+  },
+  {
+   "word": "steals",
+   "start": 9.29,
+   "end": 9.72
+  },
+  {
+   "word": "the",
+   "start": 9.72,
+   "end": 9.88
+  },
+  {
+   "word": "answers",
+   "start": 9.88,
+   "end": 10.26
+  },
+  {
+   "word": "off",
+   "start": 10.26,
+   "end": 10.41
+  },
+  {
+   "word": "the",
+   "start": 10.41,
+   "end": 10.5
+  },
+  {
+   "word": "board.",
+   "start": 10.5,
+   "end": 11.01
+  },
+  {
+   "word": "A",
+   "start": 11.18,
+   "end": 11.39
+  },
+  {
+   "word": "plus.",
+   "start": 11.39,
+   "end": 12.03
+  },
+  {
+   "word": "Your",
+   "start": 12.22,
+   "end": 12.38
+  },
+  {
+   "word": "first",
+   "start": 12.38,
+   "end": 12.71
+  },
+  {
+   "word": "one",
+   "start": 12.71,
+   "end": 12.87
+  },
+  {
+   "word": "ever.",
+   "start": 12.87,
+   "end": 13.44
+  },
+  {
+   "word": "It",
+   "start": 13.57,
+   "end": 13.71
+  },
+  {
+   "word": "trips",
+   "start": 13.71,
+   "end": 14.04
+  },
+  {
+   "word": "the",
+   "start": 14.04,
+   "end": 14.12
+  },
+  {
+   "word": "bully.",
+   "start": 14.12,
+   "end": 14.64
+  },
+  {
+   "word": "He",
+   "start": 14.75,
+   "end": 14.93
+  },
+  {
+   "word": "faceplants",
+   "start": 14.93,
+   "end": 15.28
+  },
+  {
+   "word": "into",
+   "start": 15.63,
+   "end": 15.83
+  },
+  {
+   "word": "his",
+   "start": 15.83,
+   "end": 15.97
+  },
+  {
+   "word": "pudding.",
+   "start": 15.97,
+   "end": 16.48
+  },
+  {
+   "word": "You",
+   "start": 16.84,
+   "end": 17.0
+  },
+  {
+   "word": "just",
+   "start": 17.0,
+   "end": 17.23
+  },
+  {
+   "word": "stand",
+   "start": 17.23,
+   "end": 17.56
+  },
+  {
+   "word": "in",
+   "start": 17.56,
+   "end": 17.65
+  },
+  {
+   "word": "the",
+   "start": 17.65,
+   "end": 17.72
+  },
+  {
+   "word": "sun,",
+   "start": 17.72,
+   "end": 18.14
+  },
+  {
+   "word": "and",
+   "start": 18.28,
+   "end": 18.43
+  },
+  {
+   "word": "it",
+   "start": 18.43,
+   "end": 18.52
+  },
+  {
+   "word": "does",
+   "start": 18.52,
+   "end": 18.84
+  },
+  {
+   "word": "everything",
+   "start": 18.84,
+   "end": 19.31
+  },
+  {
+   "word": "for",
+   "start": 19.31,
+   "end": 19.57
+  },
+  {
+   "word": "you.",
+   "start": 19.57,
+   "end": 19.8
+  },
+  {
+   "word": "Easy.",
+   "start": 20.0,
+   "end": 20.45
+  },
+  {
+   "word": "But",
+   "start": 20.61,
+   "end": 20.75
+  },
+  {
+   "word": "at",
+   "start": 20.75,
+   "end": 20.86
+  },
+  {
+   "word": "lunch,",
+   "start": 20.86,
+   "end": 21.53
+  },
+  {
+   "word": "it",
+   "start": 21.62,
+   "end": 21.76
+  },
+  {
+   "word": "stops",
+   "start": 21.76,
+   "end": 22.22
+  },
+  {
+   "word": "copying",
+   "start": 22.22,
+   "end": 22.7
+  },
+  {
+   "word": "you.",
+   "start": 22.7,
+   "end": 22.93
+  },
+  {
+   "word": "It",
+   "start": 23.16,
+   "end": 23.3
+  },
+  {
+   "word": "turns",
+   "start": 23.3,
+   "end": 23.61
+  },
+  {
+   "word": "around\u2026",
+   "start": 23.61,
+   "end": 24.1
+  },
+  {
+   "word": "and",
+   "start": 24.24,
+   "end": 24.38
+  },
+  {
+   "word": "smiles.",
+   "start": 24.38,
+   "end": 25.16
+  },
+  {
+   "word": "Shadows",
+   "start": 25.3,
+   "end": 25.96
+  },
+  {
+   "word": "don't",
+   "start": 25.96,
+   "end": 26.17
+  },
+  {
+   "word": "smile.",
+   "start": 26.17,
+   "end": 26.94
+  },
+  {
+   "word": "So",
+   "start": 27.1,
+   "end": 27.27
+  },
+  {
+   "word": "how",
+   "start": 27.27,
+   "end": 27.45
+  },
+  {
+   "word": "do",
+   "start": 27.45,
+   "end": 27.51
+  },
+  {
+   "word": "you",
+   "start": 27.51,
+   "end": 27.62
+  },
+  {
+   "word": "get",
+   "start": 27.62,
+   "end": 27.88
+  },
+  {
+   "word": "rid",
+   "start": 27.88,
+   "end": 28.05
+  },
+  {
+   "word": "of",
+   "start": 28.05,
+   "end": 28.16
+  },
+  {
+   "word": "a",
+   "start": 28.16,
+   "end": 28.21
+  },
+  {
+   "word": "shadow?",
+   "start": 28.21,
+   "end": 28.76
+  },
+  {
+   "word": "You",
+   "start": 28.92,
+   "end": 29.1
+  },
+  {
+   "word": "run",
+   "start": 29.1,
+   "end": 29.3
+  },
+  {
+   "word": "inside.",
+   "start": 29.3,
+   "end": 29.92
+  },
+  {
+   "word": "No",
+   "start": 30.07,
+   "end": 30.27
+  },
+  {
+   "word": "sun.",
+   "start": 30.27,
+   "end": 30.7
+  },
+  {
+   "word": "No",
+   "start": 30.9,
+   "end": 31.11
+  },
+  {
+   "word": "shadow.",
+   "start": 31.11,
+   "end": 31.62
+  },
+  {
+   "word": "Then",
+   "start": 31.75,
+   "end": 31.99
+  },
+  {
+   "word": "the",
+   "start": 31.99,
+   "end": 32.06
+  },
+  {
+   "word": "lights",
+   "start": 32.06,
+   "end": 32.43
+  },
+  {
+   "word": "flicker",
+   "start": 32.43,
+   "end": 32.78
+  },
+  {
+   "word": "on.",
+   "start": 32.78,
+   "end": 33.04
+  },
+  {
+   "word": "And",
+   "start": 33.25,
+   "end": 33.39
+  },
+  {
+   "word": "it's",
+   "start": 33.39,
+   "end": 33.58
+  },
+  {
+   "word": "taller",
+   "start": 33.58,
+   "end": 34.04
+  },
+  {
+   "word": "than",
+   "start": 34.04,
+   "end": 34.2
+  },
+  {
+   "word": "you",
+   "start": 34.2,
+   "end": 34.3
+  },
+  {
+   "word": "now.",
+   "start": 34.3,
+   "end": 34.62
+  },
+  {
+   "word": "It",
+   "start": 35.675,
+   "end": 35.835
+  },
+  {
+   "word": "points",
+   "start": 35.835,
+   "end": 36.135
+  },
+  {
+   "word": "at",
+   "start": 36.135,
+   "end": 36.205
+  },
+  {
+   "word": "the",
+   "start": 36.205,
+   "end": 36.285
+  },
+  {
+   "word": "window.",
+   "start": 36.285,
+   "end": 36.835
+  },
+  {
+   "word": "Outside,",
+   "start": 37.055,
+   "end": 37.745
+  },
+  {
+   "word": "every",
+   "start": 37.825,
+   "end": 38.165
+  },
+  {
+   "word": "shadow",
+   "start": 38.165,
+   "end": 38.585
+  },
+  {
+   "word": "in",
+   "start": 38.585,
+   "end": 38.685
+  },
+  {
+   "word": "town",
+   "start": 38.685,
+   "end": 39.035
+  },
+  {
+   "word": "is",
+   "start": 39.035,
+   "end": 39.115
+  },
+  {
+   "word": "standing",
+   "start": 39.115,
+   "end": 39.555
+  },
+  {
+   "word": "still\u2026",
+   "start": 39.555,
+   "end": 40.125
+  },
+  {
+   "word": "staring",
+   "start": 40.175,
+   "end": 40.835
+  },
+  {
+   "word": "at",
+   "start": 40.835,
+   "end": 40.925
+  },
+  {
+   "word": "your",
+   "start": 40.925,
+   "end": 41.035
+  },
+  {
+   "word": "house.",
+   "start": 41.035,
+   "end": 41.585
+  },
+  {
+   "word": "Yours",
+   "start": 41.785,
+   "end": 42.175
+  },
+  {
+   "word": "leans",
+   "start": 42.175,
+   "end": 42.455
+  },
+  {
+   "word": "close",
+   "start": 42.455,
+   "end": 42.925
+  },
+  {
+   "word": "and",
+   "start": 42.925,
+   "end": 43.075
+  },
+  {
+   "word": "whispers:",
+   "start": 43.075,
+   "end": 43.725
+  },
+  {
+   "word": "\"They're",
+   "start": 43.865,
+   "end": 44.105
+  },
+  {
+   "word": "waiting",
+   "start": 44.105,
+   "end": 44.575
+  },
+  {
+   "word": "for",
+   "start": 44.575,
+   "end": 44.755
+  },
+  {
+   "word": "you.\"",
+   "start": 44.755,
+   "end": 45.075
+  },
+  {
+   "word": "So",
+   "start": 45.455,
+   "end": 45.645
+  },
+  {
+   "word": "tell",
+   "start": 45.645,
+   "end": 45.875
+  },
+  {
+   "word": "me\u2026",
+   "start": 45.875,
+   "end": 46.195
+  },
+  {
+   "word": "would",
+   "start": 46.24,
+   "end": 46.38
+  },
+  {
+   "word": "you",
+   "start": 46.38,
+   "end": 46.49
+  },
+  {
+   "word": "follow",
+   "start": 46.49,
+   "end": 46.92
+  },
+  {
+   "word": "it,",
+   "start": 46.92,
+   "end": 47.09
+  },
+  {
+   "word": "or",
+   "start": 47.17,
+   "end": 47.26
+  },
+  {
+   "word": "turn",
+   "start": 47.26,
+   "end": 47.53
+  },
+  {
+   "word": "off",
+   "start": 47.53,
+   "end": 47.7
+  },
+  {
+   "word": "the",
+   "start": 47.7,
+   "end": 47.78
+  },
+  {
+   "word": "lights?",
+   "start": 47.78,
+   "end": 48.38
+  }
+ ]
+}
