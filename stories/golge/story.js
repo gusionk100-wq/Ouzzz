@@ -262,8 +262,14 @@ export function frame(t, ctx) {
     const turn = o.turn ?? 1; c.mesh.position.set(x, o.y || 0, wallZ + .015); c.mesh.rotation.set(0, 0, 0); c.mesh.rotation.order = 'YXZ'; c.mesh.scale.set(scale * turn, scale, scale);
     c.mat.opacity = o.alpha ?? 1; const sd = 7.7, parts = [talkBody(t, p.mouth || 0, sd)]; if (o.walk) parts.push(walk(t, 1.8, sd));
     for (const r of (o.react || [])) parts.push(react(t, r[0], r[1], r[2] || 1));
-    c.draw({ lit: -1, expr: 'neutral', blink: 1, ...alive(t, sd, p, ...parts) });
-    if (o.eyes) { const m = o.eyes === 'grin' ? dyn.grin : dyn.eyes; m.visible = true; const hp = c.toWorld((p.look || 0) * 30, 236, .02); m.position.copy(hp); m.rotation.set(0, 0, (p.tilt || 0) * -.015); m.scale.setScalar(scale * Math.abs(turn) * (o.eyeA ?? 1)); m.material.opacity = o.eyeA ?? 1; }
+    const q = alive(t, sd, p, ...parts); c.draw({ lit: -1, expr: 'neutral', blink: 1, ...q });
+    if (o.eyes) { const m = o.eyes === 'grin' ? dyn.grin : dyn.eyes; m.visible = true;
+      // follow the drawn head: tilt about the neck (200 + bob), then lean and squash about the soles, as toon.js draws it
+      const D2R = Math.PI / 180, ti = (q.tilt || 0) * D2R, le = (q.lean || 0) * D2R, sq = q.squash || 0, ox = (p.look || 0) * 30, oy = 36;
+      let ex = ox * Math.cos(ti) - oy * Math.sin(ti), ey = 200 + (q.bob || 0) + ox * Math.sin(ti) + oy * Math.cos(ti) - 1000;
+      ex *= 1 + .22 * sq; ey *= 1 - .3 * sq;
+      const rx = ex * Math.cos(le) - ey * Math.sin(le), ry = ex * Math.sin(le) + ey * Math.cos(le);
+      const hp = c.toWorld(rx * turn, ry + 1000, .02); m.position.copy(hp); m.rotation.set(0, 0, -(ti + le) * Math.sign(turn || 1)); m.scale.setScalar(scale * Math.abs(turn) * (o.eyeA ?? 1)); m.material.opacity = o.eyeA ?? 1; }
     return c; };
   const bl = seed => blinkAt(t, seed);
   const focusOn = (x, y, z, coc = 1.6, range = 1.6) => { look.focus = cam.position.distanceTo(V(x, y, z)); look.coc = coc; look.range = range; };
