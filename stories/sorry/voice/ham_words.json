@@ -1,0 +1,755 @@
+{
+ "words": [
+  {
+   "word": "What",
+   "start": 0.0,
+   "end": 0.34
+  },
+  {
+   "word": "if",
+   "start": 0.34,
+   "end": 0.54
+  },
+  {
+   "word": "every",
+   "start": 0.61,
+   "end": 0.88
+  },
+  {
+   "word": "time",
+   "start": 0.88,
+   "end": 1.16
+  },
+  {
+   "word": "you",
+   "start": 1.16,
+   "end": 1.26
+  },
+  {
+   "word": "said",
+   "start": 1.26,
+   "end": 1.51
+  },
+  {
+   "word": "\"sorry\"…",
+   "start": 1.51,
+   "end": 2.43
+  },
+  {
+   "word": "you",
+   "start": 2.73,
+   "end": 2.82
+  },
+  {
+   "word": "got",
+   "start": 2.82,
+   "end": 3.04
+  },
+  {
+   "word": "one",
+   "start": 3.04,
+   "end": 3.4
+  },
+  {
+   "word": "dollar?",
+   "start": 3.4,
+   "end": 4.0
+  },
+  {
+   "word": "You",
+   "start": 4.59,
+   "end": 4.71
+  },
+  {
+   "word": "bump",
+   "start": 4.71,
+   "end": 4.94
+  },
+  {
+   "word": "into",
+   "start": 4.94,
+   "end": 5.14
+  },
+  {
+   "word": "the",
+   "start": 5.14,
+   "end": 5.22
+  },
+  {
+   "word": "fridge.",
+   "start": 5.22,
+   "end": 5.74
+  },
+  {
+   "word": "\"Sorry.\"",
+   "start": 6.02,
+   "end": 6.51
+  },
+  {
+   "word": "One",
+   "start": 6.87,
+   "end": 7.09
+  },
+  {
+   "word": "dollar.",
+   "start": 7.09,
+   "end": 7.56
+  },
+  {
+   "word": "You",
+   "start": 7.89,
+   "end": 7.96
+  },
+  {
+   "word": "step",
+   "start": 7.96,
+   "end": 8.22
+  },
+  {
+   "word": "on",
+   "start": 8.22,
+   "end": 8.33
+  },
+  {
+   "word": "the",
+   "start": 8.33,
+   "end": 8.41
+  },
+  {
+   "word": "dog's",
+   "start": 8.41,
+   "end": 8.76
+  },
+  {
+   "word": "tail.",
+   "start": 8.76,
+   "end": 9.16
+  },
+  {
+   "word": "\"Sorry.\"",
+   "start": 9.4,
+   "end": 10.01
+  },
+  {
+   "word": "Two.",
+   "start": 10.38,
+   "end": 10.76
+  },
+  {
+   "word": "You",
+   "start": 11.16,
+   "end": 11.27
+  },
+  {
+   "word": "say",
+   "start": 11.27,
+   "end": 11.47
+  },
+  {
+   "word": "it",
+   "start": 11.47,
+   "end": 11.55
+  },
+  {
+   "word": "to",
+   "start": 11.55,
+   "end": 11.65
+  },
+  {
+   "word": "the",
+   "start": 11.65,
+   "end": 11.74
+  },
+  {
+   "word": "dog",
+   "start": 11.74,
+   "end": 12.0
+  },
+  {
+   "word": "again.",
+   "start": 12.0,
+   "end": 12.49
+  },
+  {
+   "word": "Just",
+   "start": 12.71,
+   "end": 12.95
+  },
+  {
+   "word": "in",
+   "start": 12.95,
+   "end": 13.05
+  },
+  {
+   "word": "case.",
+   "start": 13.05,
+   "end": 13.45
+  },
+  {
+   "word": "Three.",
+   "start": 13.75,
+   "end": 14.29
+  },
+  {
+   "word": "It",
+   "start": 14.63,
+   "end": 14.79
+  },
+  {
+   "word": "only",
+   "start": 14.79,
+   "end": 15.09
+  },
+  {
+   "word": "works",
+   "start": 15.09,
+   "end": 15.49
+  },
+  {
+   "word": "out",
+   "start": 15.49,
+   "end": 15.69
+  },
+  {
+   "word": "loud.",
+   "start": 15.69,
+   "end": 16.16
+  },
+  {
+   "word": "Easy.",
+   "start": 16.48,
+   "end": 16.92
+  },
+  {
+   "word": "So",
+   "start": 17.25,
+   "end": 17.47
+  },
+  {
+   "word": "you",
+   "start": 17.47,
+   "end": 17.64
+  },
+  {
+   "word": "go",
+   "start": 17.64,
+   "end": 17.82
+  },
+  {
+   "word": "to",
+   "start": 17.82,
+   "end": 17.89
+  },
+  {
+   "word": "school…",
+   "start": 17.89,
+   "end": 18.36
+  },
+  {
+   "word": "and",
+   "start": 18.36,
+   "end": 18.71
+  },
+  {
+   "word": "say",
+   "start": 18.71,
+   "end": 18.89
+  },
+  {
+   "word": "sorry",
+   "start": 18.89,
+   "end": 19.29
+  },
+  {
+   "word": "to",
+   "start": 19.29,
+   "end": 19.39
+  },
+  {
+   "word": "everyone.",
+   "start": 19.39,
+   "end": 20.26
+  },
+  {
+   "word": "Sorry",
+   "start": 20.52,
+   "end": 20.82
+  },
+  {
+   "word": "for",
+   "start": 20.82,
+   "end": 20.94
+  },
+  {
+   "word": "sitting",
+   "start": 20.94,
+   "end": 21.23
+  },
+  {
+   "word": "here.",
+   "start": 21.23,
+   "end": 21.54
+  },
+  {
+   "word": "Ten.",
+   "start": 21.85,
+   "end": 22.27
+  },
+  {
+   "word": "Sorry",
+   "start": 22.52,
+   "end": 22.96
+  },
+  {
+   "word": "for",
+   "start": 22.96,
+   "end": 23.11
+  },
+  {
+   "word": "breathing.",
+   "start": 23.11,
+   "end": 23.82
+  },
+  {
+   "word": "Fifty.",
+   "start": 23.99,
+   "end": 24.69
+  },
+  {
+   "word": "Sorry,",
+   "start": 24.87,
+   "end": 25.42
+  },
+  {
+   "word": "sorry,",
+   "start": 25.42,
+   "end": 25.97
+  },
+  {
+   "word": "sorry.",
+   "start": 25.97,
+   "end": 26.66
+  },
+  {
+   "word": "Two",
+   "start": 26.91,
+   "end": 27.29
+  },
+  {
+   "word": "hundred",
+   "start": 27.29,
+   "end": 27.86
+  },
+  {
+   "word": "dollars.",
+   "start": 27.86,
+   "end": 28.5
+  },
+  {
+   "word": "Then",
+   "start": 28.88,
+   "end": 29.05
+  },
+  {
+   "word": "you",
+   "start": 29.05,
+   "end": 29.17
+  },
+  {
+   "word": "bump",
+   "start": 29.17,
+   "end": 29.43
+  },
+  {
+   "word": "into",
+   "start": 29.43,
+   "end": 29.66
+  },
+  {
+   "word": "your",
+   "start": 29.66,
+   "end": 29.76
+  },
+  {
+   "word": "best",
+   "start": 29.76,
+   "end": 30.14
+  },
+  {
+   "word": "friend…",
+   "start": 30.14,
+   "end": 30.57
+  },
+  {
+   "word": "and",
+   "start": 30.92,
+   "end": 31.04
+  },
+  {
+   "word": "his",
+   "start": 31.04,
+   "end": 31.19
+  },
+  {
+   "word": "phone",
+   "start": 31.19,
+   "end": 31.55
+  },
+  {
+   "word": "hits",
+   "start": 31.55,
+   "end": 31.77
+  },
+  {
+   "word": "the",
+   "start": 31.77,
+   "end": 31.84
+  },
+  {
+   "word": "floor.",
+   "start": 31.84,
+   "end": 32.4
+  },
+  {
+   "word": "The",
+   "start": 32.72,
+   "end": 32.8
+  },
+  {
+   "word": "screen",
+   "start": 32.8,
+   "end": 33.26
+  },
+  {
+   "word": "cracks.",
+   "start": 33.26,
+   "end": 33.91
+  },
+  {
+   "word": "\"Sorry.\"",
+   "start": 34.28,
+   "end": 34.89
+  },
+  {
+   "word": "Two",
+   "start": 35.28,
+   "end": 35.56
+  },
+  {
+   "word": "hundred",
+   "start": 35.56,
+   "end": 35.89
+  },
+  {
+   "word": "and",
+   "start": 35.89,
+   "end": 36.08
+  },
+  {
+   "word": "one.",
+   "start": 36.08,
+   "end": 36.46
+  },
+  {
+   "word": "He",
+   "start": 36.86,
+   "end": 36.99
+  },
+  {
+   "word": "looks",
+   "start": 36.99,
+   "end": 37.27
+  },
+  {
+   "word": "at",
+   "start": 37.27,
+   "end": 37.34
+  },
+  {
+   "word": "you.",
+   "start": 37.34,
+   "end": 37.57
+  },
+  {
+   "word": "\"You're",
+   "start": 37.92,
+   "end": 38.07
+  },
+  {
+   "word": "only",
+   "start": 38.07,
+   "end": 38.23
+  },
+  {
+   "word": "saying",
+   "start": 38.23,
+   "end": 38.6
+  },
+  {
+   "word": "that",
+   "start": 38.6,
+   "end": 38.75
+  },
+  {
+   "word": "for",
+   "start": 38.75,
+   "end": 38.86
+  },
+  {
+   "word": "the",
+   "start": 38.86,
+   "end": 38.93
+  },
+  {
+   "word": "money.\"",
+   "start": 38.93,
+   "end": 39.39
+  },
+  {
+   "word": "So",
+   "start": 39.72,
+   "end": 39.87
+  },
+  {
+   "word": "how",
+   "start": 39.87,
+   "end": 40.05
+  },
+  {
+   "word": "do",
+   "start": 40.05,
+   "end": 40.12
+  },
+  {
+   "word": "you",
+   "start": 40.12,
+   "end": 40.23
+  },
+  {
+   "word": "say",
+   "start": 40.23,
+   "end": 40.45
+  },
+  {
+   "word": "sorry…",
+   "start": 40.45,
+   "end": 41.16
+  },
+  {
+   "word": "when",
+   "start": 41.16,
+   "end": 41.45
+  },
+  {
+   "word": "sorry",
+   "start": 41.45,
+   "end": 41.87
+  },
+  {
+   "word": "pays?",
+   "start": 41.87,
+   "end": 42.45
+  },
+  {
+   "word": "You",
+   "start": 42.73,
+   "end": 42.92
+  },
+  {
+   "word": "open",
+   "start": 42.92,
+   "end": 43.18
+  },
+  {
+   "word": "your",
+   "start": 43.18,
+   "end": 43.3
+  },
+  {
+   "word": "wallet.",
+   "start": 43.3,
+   "end": 43.71
+  },
+  {
+   "word": "All",
+   "start": 43.98,
+   "end": 44.28
+  },
+  {
+   "word": "two",
+   "start": 44.28,
+   "end": 44.62
+  },
+  {
+   "word": "hundred",
+   "start": 44.62,
+   "end": 44.96
+  },
+  {
+   "word": "and",
+   "start": 44.96,
+   "end": 45.09
+  },
+  {
+   "word": "one",
+   "start": 45.09,
+   "end": 45.43
+  },
+  {
+   "word": "dollars.",
+   "start": 45.43,
+   "end": 46.0
+  },
+  {
+   "word": "You",
+   "start": 46.26,
+   "end": 46.39
+  },
+  {
+   "word": "buy",
+   "start": 46.39,
+   "end": 46.59
+  },
+  {
+   "word": "him",
+   "start": 46.59,
+   "end": 46.71
+  },
+  {
+   "word": "a",
+   "start": 46.71,
+   "end": 46.74
+  },
+  {
+   "word": "new",
+   "start": 46.74,
+   "end": 46.89
+  },
+  {
+   "word": "phone.",
+   "start": 46.89,
+   "end": 47.31
+  },
+  {
+   "word": "And",
+   "start": 47.57,
+   "end": 47.78
+  },
+  {
+   "word": "this",
+   "start": 47.78,
+   "end": 47.97
+  },
+  {
+   "word": "time…",
+   "start": 47.97,
+   "end": 48.35
+  },
+  {
+   "word": "you",
+   "start": 48.65,
+   "end": 48.77
+  },
+  {
+   "word": "don't",
+   "start": 48.77,
+   "end": 49.1
+  },
+  {
+   "word": "say",
+   "start": 49.1,
+   "end": 49.35
+  },
+  {
+   "word": "a",
+   "start": 49.35,
+   "end": 49.42
+  },
+  {
+   "word": "word.",
+   "start": 49.42,
+   "end": 50.04
+  },
+  {
+   "word": "He",
+   "start": 50.37,
+   "end": 50.53
+  },
+  {
+   "word": "hugs",
+   "start": 50.53,
+   "end": 50.86
+  },
+  {
+   "word": "you.",
+   "start": 50.86,
+   "end": 51.06
+  },
+  {
+   "word": "Zero",
+   "start": 51.36,
+   "end": 51.82
+  },
+  {
+   "word": "dollars.",
+   "start": 51.82,
+   "end": 52.36
+  },
+  {
+   "word": "So",
+   "start": 52.64,
+   "end": 52.83
+  },
+  {
+   "word": "tell",
+   "start": 52.83,
+   "end": 53.06
+  },
+  {
+   "word": "me…",
+   "start": 53.06,
+   "end": 53.33
+  },
+  {
+   "word": "would",
+   "start": 53.59,
+   "end": 53.72
+  },
+  {
+   "word": "you",
+   "start": 53.72,
+   "end": 53.89
+  },
+  {
+   "word": "want",
+   "start": 53.89,
+   "end": 54.13
+  },
+  {
+   "word": "a",
+   "start": 54.13,
+   "end": 54.17
+  },
+  {
+   "word": "dollar",
+   "start": 54.17,
+   "end": 54.59
+  },
+  {
+   "word": "for",
+   "start": 54.59,
+   "end": 54.86
+  },
+  {
+   "word": "every",
+   "start": 54.86,
+   "end": 55.21
+  },
+  {
+   "word": "sorry?",
+   "start": 55.21,
+   "end": 55.7
+  }
+ ],
+ "duration": 55.954
+}
