@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { Toon, Arm3D, blinkAt } from '/engine/src/toon.js';
 import { CamPath, smoother } from '/engine/src/camera.js';
-import { drawBadge, drawCta } from '/engine/src/engage.js';
+import { drawBadge } from '/engine/src/engage.js';
 import { alive, talkBody, walk, react } from '/engine/src/alive.js';
 import { V, HDR, cv, tx, flat, painted, box, cyl, plane, shadows, pointKey } from '/stories/misir/lib.js';
 import { D } from '/engine/src/vista.js';
@@ -375,9 +375,8 @@ export function overlay(g, t, ctx) {
   { const p = pop(T(131), 1.6); if (p) txt('MIA.', Wd * .5, H * .3, 110 * p.sc, '#ff6aa8', p.a, -.04); }
   { const p = pop(T(156), 1.2); if (p) txt('UP. ⬆️', Wd * .5, H * .3, 100 * p.sc, '#ff6aa8', p.a, .04); }
   drawBadge(g, Wd, H, 'IN THIS TOWN #1');
-  drawCta(g, t, T(97) + .1, Wd, H, 'Follow for more towns', { y: .27 });
-  // LIKE at ~70 %
-  { const a0 = T(133) + .2, a1 = T(146), clk = a0 + 1.0; if (t > a0 && t < a1) {
+  // LIKE at the end only (no overlays mid-video)
+  { const a0 = T(162) - .1, a1 = 999, clk = a0 + .8; if (t > a0 && t < a1) {
     const k = Math.min(1, (t - a0) * 4, (a1 - t) * 5), clicked = t > clk, pp = clicked ? 1 + .25 * Math.max(0, 1 - (t - clk) * 4) : 1;
     g.save(); g.globalAlpha = k; g.translate(Wd * .5, H * .14); g.scale(pp * s, pp * s);
     g.fillStyle = clicked ? '#2a7ae8' : '#ffffff'; g.strokeStyle = '#120c20'; g.lineWidth = 10; g.beginPath(); g.roundRect(-230, -70, 460, 140, 70); g.fill(); g.stroke();

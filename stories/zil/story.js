@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { Toon, blinkAt } from '/engine/src/toon.js';
 import { CamPath, smoother } from '/engine/src/camera.js';
-import { drawBadge, drawCta } from '/engine/src/engage.js';
+import { drawBadge } from '/engine/src/engage.js';
 import { alive, talkBody, walk, react } from '/engine/src/alive.js';
 import { V, HDR, cv, tx, flat, painted, box, cyl, plane, shadows, pointKey } from '/stories/misir/lib.js';
 import { D } from '/engine/src/vista.js';
@@ -370,8 +370,8 @@ export function overlay(g, t, ctx) {
   // the title from frame 0
   if (t < T(16) - .2) { const a = Math.min(1, (T(16) - .2 - t) * 5);
     txt('IN THIS TOWN, EVERY THOUGHT', Wd * .5, H * .135, 54, '#ffffff', a); txt('ABOUT YOU RINGS A BELL 🔔', Wd * .5, H * .18, 58, '#ffd23a', a); }
-  // the bell counter
-  { const n = count(t), zero = n === 0, big = n >= 100; const last = [...BELLS, T(64), T(90), T(91), T(92), T(93), T(94), T(95), T(96), T(97)].filter(b => b <= t).pop() || -9;
+  // the bell counter (until the end card)
+  if (t < T(151) - .1) { const n = count(t), zero = n === 0, big = n >= 100; const last = [...BELLS, T(64), T(90), T(91), T(92), T(93), T(94), T(95), T(96), T(97)].filter(b => b <= t).pop() || -9;
     const p = 1 + .3 * Math.max(0, 1 - (t - last) * 4) + (zero ? .15 * Math.max(0, 1 - (t - T(21)) * 3) : 0);
     g.save(); g.translate(Wd * .5, H * .245); g.scale(p * s, p * s); const label = `🔔 ${n.toLocaleString('en-US')}`;
     g.font = `900 70px ${FONT}`; const w = g.measureText(label).width + 70;
@@ -387,14 +387,13 @@ export function overlay(g, t, ctx) {
   { const p = pop(T(97), 1.4); if (p) txt('500?!', Wd * .5, H * .36, 120 * p.sc, '#ff6aa8', p.a, .05); }
   { const p = pop(T(146), 1.8); if (p) txt('1,007 🔔', Wd * .5, H * .36, 110 * p.sc, '#ffd23a', p.a, -.04); }
   drawBadge(g, Wd, H, 'IN THIS TOWN #2');
-  drawCta(g, t, T(78) - 1.9, Wd, H, 'Follow for more towns', { y: .335 });
-  // LIKE at ~70 %
-  { const a0 = T(108) + .3, a1 = T(119), clk = a0 + 1.0; if (t > a0 && t < a1) {
+  // LIKE at the end only (no overlays mid-video)
+  { const a0 = T(151) - .1, a1 = 999, clk = a0 + .8; if (t > a0 && t < a1) {
     const k = Math.min(1, (t - a0) * 4, (a1 - t) * 5), clicked = t > clk, pp = clicked ? 1 + .25 * Math.max(0, 1 - (t - clk) * 4) : 1;
-    g.save(); g.globalAlpha = k; g.translate(Wd * .5, H * .36); g.scale(pp * s, pp * s);
+    g.save(); g.globalAlpha = k; g.translate(Wd * .5, H * .245); g.scale(pp * s, pp * s);
     g.fillStyle = clicked ? '#2a7ae8' : '#ffffff'; g.strokeStyle = '#120c20'; g.lineWidth = 10; g.beginPath(); g.roundRect(-230, -70, 460, 140, 70); g.fill(); g.stroke();
     g.fillStyle = clicked ? '#ffffff' : '#120c20'; g.font = `900 64px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('👍 LIKE', 0, 4); g.restore();
-    if (!clicked) { const cx = Wd * .5 + (1 - S(lin(t, a0, clk))) * 220 * s + 120 * s, cy = H * .36 + 60 * s; g.save(); g.globalAlpha = k; g.fillStyle = '#fff'; g.strokeStyle = '#120c20'; g.lineWidth = 5 * s;
+    if (!clicked) { const cx = Wd * .5 + (1 - S(lin(t, a0, clk))) * 220 * s + 120 * s, cy = H * .245 + 60 * s; g.save(); g.globalAlpha = k; g.fillStyle = '#fff'; g.strokeStyle = '#120c20'; g.lineWidth = 5 * s;
       g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + 70 * s); g.lineTo(cx + 18 * s, cy + 54 * s); g.lineTo(cx + 34 * s, cy + 84 * s); g.lineTo(cx + 46 * s, cy + 78 * s); g.lineTo(cx + 30 * s, cy + 48 * s); g.lineTo(cx + 52 * s, cy + 48 * s); g.closePath(); g.fill(); g.stroke(); g.restore(); } } }
   // the end: comment balloon + a small SUBSCRIBE
   if (t > T(151) - .1) { const t0 = T(151) - .1, k = Math.min(1, (t - t0) * 5), sc = 1 + .2 * Math.max(0, 1 - (t - t0) * 4), bob = Math.sin(t * 4) * 6 * s;
