@@ -1,0 +1,276 @@
+{
+ "DUR": 55.1,
+ "cues": [
+  {
+   "t": 0,
+   "type": "section",
+   "name": "fun"
+  },
+  {
+   "t": 9.55,
+   "type": "section",
+   "name": "tense"
+  },
+  {
+   "t": 23.23,
+   "type": "section",
+   "name": "boy"
+  },
+  {
+   "t": 31.08,
+   "type": "section",
+   "name": "big"
+  },
+  {
+   "t": 41.38,
+   "type": "section",
+   "name": "warm"
+  },
+  {
+   "t": 49.79,
+   "type": "section",
+   "name": "end"
+  },
+  {
+   "t": 5.035,
+   "type": "whoosh"
+  },
+  {
+   "t": 5.995,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.175,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.065,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.375,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.855,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.545,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.775,
+   "type": "whoosh"
+  },
+  {
+   "t": 35.785,
+   "type": "whoosh"
+  },
+  {
+   "t": 41.005,
+   "type": "whoosh"
+  },
+  {
+   "t": 45.025,
+   "type": "whoosh"
+  },
+  {
+   "t": 46.975,
+   "type": "whoosh"
+  },
+  {
+   "t": 52.205,
+   "type": "whoosh"
+  },
+  {
+   "t": 0,
+   "type": "sparkle",
+   "g": 0.7
+  },
+  {
+   "t": 0,
+   "type": "chatter",
+   "dur": 5.41,
+   "g": 0.4
+  },
+  {
+   "t": 0,
+   "type": "birds",
+   "dur": 17.44
+  },
+  {
+   "t": 0.6,
+   "type": "laugh",
+   "g": 0.35
+  },
+  {
+   "t": 0.2,
+   "type": "cloth",
+   "g": 0.4
+  },
+  {
+   "t": 0.9,
+   "type": "cloth",
+   "g": 0.4
+  },
+  {
+   "t": 1.7,
+   "type": "cloth",
+   "g": 0.4
+  },
+  {
+   "t": 2.6,
+   "type": "cloth",
+   "g": 0.4
+  },
+  {
+   "t": 3.4,
+   "type": "cloth",
+   "g": 0.4
+  },
+  {
+   "t": 5.5,
+   "type": "drone",
+   "dur": 2.2,
+   "g": 0.35
+  },
+  {
+   "t": 8.29,
+   "type": "bonk",
+   "g": 0.45
+  },
+  {
+   "t": 10.7,
+   "type": "creak",
+   "g": 0.5
+  },
+  {
+   "t": 12.11,
+   "type": "click",
+   "g": 0.4
+  },
+  {
+   "t": 13.34,
+   "type": "click",
+   "g": 0.4
+  },
+  {
+   "t": 13.49,
+   "type": "click",
+   "g": 0.25
+  },
+  {
+   "t": 13.61,
+   "type": "click",
+   "g": 0.25
+  },
+  {
+   "t": 13.73,
+   "type": "click",
+   "g": 0.25
+  },
+  {
+   "t": 13.85,
+   "type": "click",
+   "g": 0.25
+  },
+  {
+   "t": 13.97,
+   "type": "click",
+   "g": 0.25
+  },
+  {
+   "t": 14.09,
+   "type": "click",
+   "g": 0.25
+  },
+  {
+   "t": 17.44,
+   "type": "chime",
+   "g": 0.55
+  },
+  {
+   "t": 19.59,
+   "type": "cloth",
+   "g": 0.4
+  },
+  {
+   "t": 23.23,
+   "type": "steps",
+   "dur": 1.8,
+   "g": 0.35
+  },
+  {
+   "t": 23.48,
+   "type": "creak",
+   "g": 0.5
+  },
+  {
+   "t": 24.56,
+   "type": "drone",
+   "dur": 6.52,
+   "g": 0.45
+  },
+  {
+   "t": 25.33,
+   "type": "cloth",
+   "g": 0.5
+  },
+  {
+   "t": 28.92,
+   "type": "heart",
+   "dur": 2.1599999999999966
+  },
+  {
+   "t": 31.08,
+   "type": "sting",
+   "g": 0.65
+  },
+  {
+   "t": 33.18,
+   "type": "sparkle",
+   "g": 0.45
+  },
+  {
+   "t": 36.16,
+   "type": "hum",
+   "dur": 5.220000000000006,
+   "g": 0.35
+  },
+  {
+   "t": 41.38,
+   "type": "creak",
+   "g": 0.45
+  },
+  {
+   "t": 41.76,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "t": 42.92,
+   "type": "laugh",
+   "g": 0.3
+  },
+  {
+   "t": 45.68,
+   "type": "cloth",
+   "g": 0.4
+  },
+  {
+   "t": 49.79,
+   "type": "sparkle",
+   "g": 0.6
+  },
+  {
+   "t": 52.48,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "t": 54.39,
+   "type": "click"
+  }
+ ]
+}
