@@ -162,6 +162,9 @@ const PROPS = {
     g.beginPath(); g.arc(0, -10, 14, 0, 6.29); g.stroke(); g.fillStyle = '#e8c048';
     for (const [dx, a] of [[-6, -.4], [8, .5]]) { g.save(); g.translate(dx, 0); g.rotate(a); g.beginPath(); g.roundRect(-5, 0, 10, 44, 3); g.fill(); g.stroke(); g.fillRect(4, 26, 8, 5); g.fillRect(4, 36, 6, 5); g.restore(); }
     g.fillStyle = '#f4efe2'; g.beginPath(); g.roundRect(-30, -40, 26, 18, 3); g.fill(); g.stroke(); g.restore(); },
+  bat(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.3 * s); g.strokeStyle = PLUM; g.lineWidth = 6;      // a wooden baseball bat, held at the grip
+    g.fillStyle = '#c8945a'; g.beginPath(); g.moveTo(-6, 30); g.lineTo(6, 30); g.lineTo(15, -120); g.quadraticCurveTo(0, -140, -15, -120); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#3a2a2a'; g.beginPath(); g.roundRect(-8, 2, 16, 34, 5); g.fill(); g.stroke(); g.restore(); },
   shovel(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.35 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
     g.fillStyle = '#8a5a3a'; g.beginPath(); g.roundRect(-6, -120, 12, 190, 5); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(-18, -132, 36, 14, 6); g.fill(); g.stroke();
