@@ -56,9 +56,9 @@ const TREE_X = FX - 2.6;                                    // the tree you back
 function buildForest(scene) {
   const G = newSet(scene, 'forest', FX), R = rnd(11);
   layer(G, FX, -16, 5, 140, 30, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#a8b4ac'); gr.addColorStop(1, '#d4d4c0'); g.fillStyle = gr; g.fillRect(0, 0, W, H); });
-  layer(G, FX, -12, 3.6, 110, 9, (g, W, H) => { for (let i = 0; i < 70; i++) tree(g, (i + R() * .5) / 70 * W, H, H * (.6 + R() * .4), '#8a9488', '#94a08e', R); });
-  layer(G, FX, -7, 2.8, 80, 7, (g, W, H) => { for (let i = 0; i < 46; i++) tree(g, (i + R() * .6) / 46 * W, H, H * (.6 + R() * .4), '#8a907e', '#8a9a76', R); });
-  layer(G, FX, -3.5, 2.6, 60, 6, (g, W, H) => { for (let i = 0; i < 26; i++) tree(g, (i + R() * .7) / 26 * W, H, H * (.7 + R() * .3), '#7a7660', '#748a62', R); });
+  layer(G, FX, -12, 3.6, 110, 9, (g, W, H) => { for (let i = 0; i < 70; i++) tree(g, (i + R() * .5) / 70 * W, H, H * (.6 + R() * .4), '#b0b6a6', '#b4bca8', R); });
+  layer(G, FX, -7, 2.8, 80, 7, (g, W, H) => { for (let i = 0; i < 46; i++) tree(g, (i + R() * .6) / 46 * W, H, H * (.6 + R() * .4), '#a0a48e', '#9cac88', R); });
+  layer(G, FX, -3.5, 2.6, 60, 6, (g, W, H) => { for (let i = 0; i < 18; i++) tree(g, (i + R() * .7) / 18 * W, H, H * (.55 + R() * .3), '#8e8a70', '#86986e', R); });
   ground(G, FX, '#8a7a58', '#a8986e', R);
   // the big tree (trunk + crown) behind you
   layer(G, TREE_X, -.6, 2.6, 2.6, 5.6, (g, W, H) => { g.fillStyle = '#5a4630'; g.strokeStyle = ink; g.lineWidth = 8;
@@ -69,14 +69,14 @@ function buildForest(scene) {
   dyn.gash.visible = false;
   // bushes the goblins come out of
   dyn.bushes = [];
-  for (const [bx, z, s] of [[FX + 2.4, -.5, 1], [FX + 4.4, -.45, 1.1], [FX + 6.2, -.5, .9], [FX - 5.5, .4, 1.2], [FX + 9.5, .4, 1.3]]) {
+  for (const [bx, z, s] of [[FX + 2.4, -.5, 1], [FX + 4.4, -.45, 1.1], [FX + 6.2, -.5, .9], [FX - 5.5, -.6, 1.2], [FX + 13.5, -.6, 1.3]]) {
     const b = layer(G, bx, z, .32 * s, 1.6 * s, .9 * s, (g, W, H) => { g.fillStyle = '#5a7a46'; g.strokeStyle = ink; g.lineWidth = 7;
       g.beginPath(); g.moveTo(W * .05, H); for (const [cx, cy, r] of [[.2, .55, .2], [.42, .35, .26], [.66, .4, .24], [.85, .6, .16]]) g.arc(W * cx, H * cy, W * r, Math.PI, 0); g.lineTo(W * .95, H); g.closePath(); g.fill(); g.stroke(); }, 500);
     b.userData.home = b.position.clone(); dyn.bushes.push(b); }
   // falling leaves (they freeze with time)
-  const [lc, lg] = cv(64, 64); lg.fillStyle = '#7a8a4a'; lg.strokeStyle = ink; lg.lineWidth = 4; lg.beginPath(); lg.ellipse(32, 32, 26, 12, .5, 0, 6.29); lg.fill(); lg.stroke();
+  const [lc, lg] = cv(64, 64); lg.fillStyle = '#a8a060'; lg.strokeStyle = ink; lg.lineWidth = 4; lg.beginPath(); lg.ellipse(32, 32, 26, 12, .5, 0, 6.29); lg.fill(); lg.stroke();
   const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; dyn.leaves = [];
-  for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.16, .16), new THREE.MeshBasicMaterial({ map: lt, transparent: true, alphaTest: .1, side: THREE.DoubleSide })); m.renderOrder = 4; G.add(m); dyn.leaves.push(m); }
+  for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.09, .09), new THREE.MeshBasicMaterial({ map: lt, transparent: true, alphaTest: .1, side: THREE.DoubleSide })); m.renderOrder = 4; G.add(m); dyn.leaves.push(m); }
 }
 // ---------------------------------------------------------------- HOUSE (x 100): one room seen from the side
 const BED_X = HX - .9, DOOR_X = HX + 3.6, TABLE_X = HX + 1.3;
@@ -91,8 +91,10 @@ function buildHouse(scene) {
   layer(G, BED_X, -.7, .42, 2.6, .9, (g, W, H) => { g.fillStyle = '#7a5434'; g.strokeStyle = ink; g.lineWidth = 7; g.fillRect(W * .02, H * .1, W * .06, H * .9); g.strokeRect(W * .02, H * .1, W * .06, H * .9);
     g.fillRect(W * .92, H * .35, W * .06, H * .65); g.strokeRect(W * .92, H * .35, W * .06, H * .65); g.fillRect(W * .02, H * .55, W * .96, H * .16); g.strokeRect(W * .02, H * .55, W * .96, H * .16);
     g.fillStyle = '#e8e0cc'; g.fillRect(W * .08, H * .42, W * .84, H * .14); g.strokeRect(W * .08, H * .42, W * .84, H * .14); g.fillStyle = '#f4f0e4'; g.beginPath(); g.ellipse(W * .17, H * .4, W * .08, H * .08, 0, 0, 6.29); g.fill(); g.stroke(); }, 900);
-  dyn.blanket = layer(G, BED_X + .2, .32, .5, 2.0, .5, (g, W, H) => { g.fillStyle = '#8a9ab0'; g.strokeStyle = ink; g.lineWidth = 7; g.beginPath(); g.moveTo(W * .04, H * .9); g.quadraticCurveTo(W * .1, H * .1, W * .4, H * .2);
+  dyn.blanket = layer(G, BED_X + .2, .32, .58, 1.7, .56, (g, W, H) => { g.fillStyle = '#8a9ab0'; g.strokeStyle = ink; g.lineWidth = 7; g.beginPath(); g.moveTo(W * .02, H * .92); g.quadraticCurveTo(W * .02, H * .1, W * .2, H * .1); g.quadraticCurveTo(W * .3, H * .14, W * .4, H * .2);
     g.quadraticCurveTo(W * .7, H * .12, W * .96, H * .5); g.lineTo(W * .96, H * .9); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = '#6a7a90'; g.lineWidth = 5; for (const x of [.3, .55, .8]) { g.beginPath(); g.moveTo(W * x, H * .25); g.lineTo(W * x, H * .85); g.stroke(); } }, 700);
+  dyn.blanket.visible = false;
+  dyn.momBed = dynPlane(2.4, .94, 1024, 401, 5); dyn.momBed.m.position.set(BED_X - .0, .62, -.3); G.add(dyn.momBed.m);
   // a stool with the cup, the table, the door, a shelf
   layer(G, BED_X + 1.65, -.6, .3, .5, .6, (g, W, H) => { g.fillStyle = '#7a5434'; g.strokeStyle = ink; g.lineWidth = 6; g.fillRect(W * .1, H * .2, W * .8, H * .12); g.strokeRect(W * .1, H * .2, W * .8, H * .12); g.fillRect(W * .2, H * .3, W * .1, H * .7); g.fillRect(W * .7, H * .3, W * .1, H * .7); }, 200);
   dyn.cup = layer(G, BED_X + 1.65, -.55, .68, .16, .18, (g, W, H) => { g.fillStyle = '#d8d0c0'; g.strokeStyle = ink; g.lineWidth = 6; g.beginPath(); g.moveTo(W * .15, H * .1); g.lineTo(W * .85, H * .1); g.lineTo(W * .75, H * .95); g.lineTo(W * .25, H * .95); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#8ab8d8'; g.fillRect(W * .2, H * .18, W * .6, H * .12); }, 100);
@@ -101,13 +103,46 @@ function buildHouse(scene) {
     g.strokeStyle = '#5a3c26'; g.lineWidth = 5; for (const x of [.3, .5, .7]) { g.beginPath(); g.moveTo(W * x, H * .04); g.lineTo(W * x, H * .96); g.stroke(); } g.fillStyle = '#c8a050'; g.beginPath(); g.arc(W * .8, H * .55, 10, 0, 6.29); g.fill(); }, 400);
   layer(G, HX + 2.0, -1.5, 2.3, 1.4, .5, (g, W, H) => { g.fillStyle = '#7a5434'; g.fillRect(0, H * .8, W, H * .2); for (let i = 0; i < 5; i++) { g.fillStyle = ['#a8705a', '#8a9a6a', '#c8b07a', '#7a8aa0', '#b88a5a'][i]; g.fillRect(W * (.06 + i * .19), H * (.3 + (i % 2) * .1), W * .12, H * (.5 - (i % 2) * .1)); } }, 400);
   // the healing light (a big red glow that fills the room)
-  dyn.redGlow = dynPlane(9, 5, 256, 256, 7); dyn.redGlow.m.position.set(BED_X + .3, 1.4, .6); G.add(dyn.redGlow.m);
+  dyn.redGlow = dynPlane(9, 5, 256, 256, 7); dyn.redGlow.m.position.set(BED_X - .05, 1.1, .6); G.add(dyn.redGlow.m);
   { const g = dyn.redGlow.g, gr = g.createRadialGradient(128, 128, 4, 128, 128, 128); gr.addColorStop(0, 'rgba(255,120,90,.95)'); gr.addColorStop(.4, 'rgba(255,70,50,.5)'); gr.addColorStop(1, 'rgba(255,60,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); dyn.redGlow.t.needsUpdate = true; }
   // the night table: the three drops lying on it
   dyn.tableItems = [];
   for (const [name, tier, dx] of [['sword', 'white', -.35], ['boots', 'green', .1], ['pouch', 'white', .45]]) {
     const d = dynPlane(.5, .5, 256, 256, 6); d.m.position.set(TABLE_X + dx, 1.0, -.5); G.add(d.m); drawItem(d.g, name, 128, 128, 190, { tier, glow: .6 }); d.t.needsUpdate = true; dyn.tableItems.push(d.m); }
 }
+// Mom lying in bed, seen from the side: head on the pillow facing up, hair on the pillow, the blanket over her up to the neck
+// o: { sick 0..1, eyes 'shut' | 'half' | 'open', smile 0..1, breath (rate), hand 0..1 (her hand out on the blanket), night }
+function drawMomBed(D, t, o) {
+  const g = D.g; g.clearRect(0, 0, 1024, 401); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = ink;
+  const hx = 190, hy = 168, rx = 112, ry = 124, sick = o.sick || 0;
+  // hair spread on the pillow, behind the head
+  g.fillStyle = '#5a3a2a'; g.lineWidth = 9; g.beginPath(); g.moveTo(hx + 30, hy - ry + 6); g.bezierCurveTo(hx - 150, hy - 150, hx - 190, hy + 40, hx - 120, hy + 150);
+  g.quadraticCurveTo(hx - 40, hy + 150, hx + 10, hy + 110); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = '#7a5440'; g.lineWidth = 4; for (const k of [0, 1, 2]) { g.beginPath(); g.moveTo(hx - 40 - k * 30, hy - 90 + k * 10); g.quadraticCurveTo(hx - 120 - k * 10, hy - 10, hx - 90 - k * 10, hy + 110); g.stroke(); }
+  // the head (white egg, the face looks up)
+  const skin = `rgb(${Math.round(255 - 30 * sick)},${Math.round(255 - 8 * sick)},${Math.round(255 - 40 * sick)})`;
+  g.strokeStyle = ink; g.lineWidth = 10; g.fillStyle = skin; g.beginPath(); g.ellipse(hx, hy, rx, ry, -.25, 0, 6.29); g.fill(); g.stroke();
+  // the face, on the upper side of the head (profile turned up)
+  const ex = hx + 34, ey = hy - 58;
+  g.strokeStyle = ink; g.fillStyle = ink; g.lineWidth = 8;
+  if (o.eyes === 'open') { g.beginPath(); g.ellipse(ex, ey, 11, 15, 0, 0, 6.29); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(ex + 3, ey - 5, 4, 0, 6.29); g.fill(); g.fillStyle = ink; }
+  else if (o.eyes === 'half') { g.beginPath(); g.moveTo(ex - 18, ey - 2); g.lineTo(ex + 18, ey - 4); g.stroke(); g.beginPath(); g.ellipse(ex, ey + 3, 10, 7, 0, 0, Math.PI); g.fill(); }
+  else { g.beginPath(); g.moveTo(ex - 18, ey); g.quadraticCurveTo(ex, ey + 12, ex + 18, ey - 2); g.stroke(); }
+  g.lineWidth = 7; g.beginPath(); g.moveTo(ex - 22, ey - 30 + sick * 6); g.quadraticCurveTo(ex, ey - 40 - (o.smile || 0) * 4, ex + 22, ey - 32 - sick * 6); g.stroke();   // brow (worried when sick)
+  const mx = hx + 78, my = hy - 36, sm = o.smile || 0; g.lineWidth = 7; g.beginPath(); g.moveTo(mx - 14, my - 10); g.quadraticCurveTo(mx + 6 - sm * 14, my - 2 + sm * 4, mx + 10, my + 16); g.stroke();   // mouth near the chin, curving up into a smile
+  if (sm > .3) { g.fillStyle = `rgba(255,140,150,${.45 * sm})`; g.beginPath(); g.ellipse(hx + 40, hy - 10, 26, 16, -.3, 0, 6.29); g.fill(); }
+  if (sick > .3) { g.globalAlpha = sick; g.fillStyle = '#9fd4ff'; g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.moveTo(hx - 50, hy - 112); g.quadraticCurveTo(hx - 70, hy - 82, hx - 50, hy - 76); g.quadraticCurveTo(hx - 30, hy - 82, hx - 50, hy - 112); g.fill(); g.stroke(); g.globalAlpha = 1; }
+  // the blanket over her, from the neck to the feet, breathing
+  const br = Math.sin(t * (o.breath || 3)) * 5;
+  g.fillStyle = o.night ? '#6a7890' : '#8a9ab0'; g.strokeStyle = ink; g.lineWidth = 9; g.beginPath(); g.moveTo(hx + 70, 401);
+  g.lineTo(hx + 70, hy + 62); g.quadraticCurveTo(hx + 90, 170 - br, 420, 150 - br); g.quadraticCurveTo(560, 140 - br * .5, 680, 176); g.quadraticCurveTo(820, 188, 900, 150); g.quadraticCurveTo(950, 130, 990, 170); g.lineTo(1010, 401); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = o.night ? '#e0dcd0' : '#f4f0e4'; g.beginPath(); g.moveTo(hx + 66, hy + 62); g.quadraticCurveTo(hx + 90, 160 - br, 400, 150 - br); g.lineTo(400, 178 - br); g.quadraticCurveTo(hx + 92, 190 - br, hx + 70, hy + 92); g.closePath(); g.fill(); g.lineWidth = 6; g.stroke();   // the sheet's folded edge
+  g.strokeStyle = '#6a7a90'; g.lineWidth = 5; for (const x of [520, 700, 860]) { g.beginPath(); g.moveTo(x, 200); g.quadraticCurveTo(x + 10, 290, x - 6, 380); g.stroke(); }
+  // her hand out on the blanket (to take the stone)
+  if (o.hand > 0) { const k = o.hand, ax = 470, ay = 150 - br; g.strokeStyle = ink; g.lineWidth = 16; g.beginPath(); g.moveTo(300, 176 - br); g.quadraticCurveTo(400, 150 - br - 20 * k, ax, ay - 10 * k); g.stroke();
+    g.strokeStyle = '#a89a7a'; g.lineWidth = 9; g.beginPath(); g.moveTo(300, 176 - br); g.quadraticCurveTo(400, 150 - br - 20 * k, ax - 20, ay - 8 * k); g.stroke();
+    g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 7; g.beginPath(); g.arc(ax + 6, ay - 12 * k, 20, 0, 6.29); g.fill(); g.stroke(); }
+  g.restore(); D.t.needsUpdate = true; }
 // ---------------------------------------------------------------- MARKET (x 200)
 const STALL_X = MX + 2.2;
 function buildMarket(scene) {
@@ -161,10 +196,10 @@ function buildEdge(scene) {
     g.fillStyle = '#8a5a3e'; g.beginPath(); g.moveTo(0, H * .32); g.lineTo(W * .5, 0); g.lineTo(W, H * .32); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = '#6a4a30'; g.fillRect(W * .58, H * .52, W * .2, H * .48); g.strokeRect(W * .58, H * .52, W * .2, H * .48); g.fillStyle = '#c8d8dc'; g.fillRect(W * .18, H * .5, W * .22, H * .2); g.strokeRect(W * .18, H * .5, W * .22, H * .2); }, 900);
   dyn.tracks = [];
-  const [tc, tg] = cv(128, 128); tg.fillStyle = 'rgba(60,40,24,.75)'; tg.beginPath(); tg.ellipse(64, 76, 26, 34, 0, 0, 6.29); tg.fill(); for (const [x, y] of [[40, 30], [64, 22], [88, 30]]) { tg.beginPath(); tg.ellipse(x, y, 9, 13, 0, 0, 6.29); tg.fill(); }
+  const [tc, tg] = cv(128, 128); tg.fillStyle = 'rgba(50,34,20,.9)'; tg.beginPath(); tg.ellipse(64, 76, 26, 34, 0, 0, 6.29); tg.fill(); for (const [x, y] of [[40, 30], [64, 22], [88, 30]]) { tg.beginPath(); tg.ellipse(x, y, 9, 13, 0, 0, 6.29); tg.fill(); }
   const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace; const RT = rnd(21);
-  for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), new THREE.MeshBasicMaterial({ map: tt, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.rotation.z = RT() * .6 - .3;
-    m.position.set(FRONT_X + .8 + i * .2 + (RT() - .5) * .3, .005, -.1 + (RT() - .5) * .8); m.userData.k = i / 40; m.renderOrder = 2; m.visible = false; G.add(m); dyn.tracks.push(m); }
+  for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.36, .36), new THREE.MeshBasicMaterial({ map: tt, transparent: true, depthWrite: false })); m.rotation.x = -1.25; m.rotation.z = RT() * .6 - .3;
+    m.position.set(FRONT_X + .8 + i * .22 + (RT() - .5) * .3, .06, .2 + (RT() - .5) * .9); m.userData.k = i / 40; m.renderOrder = 2; m.visible = false; G.add(m); dyn.tracks.push(m); }
 }
 // ---------------------------------------------------------------- goblin cards, item drops, poofs
 const GW = 1.5, GH = 1.5;                                            // goblin plane (world m); canvas 600x600, feet at (300, 590)
@@ -201,13 +236,14 @@ function hidePoof(arr) { arr.forEach(m => m.visible = false); }
 export async function setup(ctx) {
   const { scene, words } = ctx; T = i => words[i].start; TE = i => words[i].end; DUR = TE(596) + 2.9;
   scene.background = new THREE.Color('#c8ccc4'); scene.add(new THREE.HemisphereLight('#ffffff', '#c8c0e0', 3.0));
+  scene.userData.alphaDepth = true;
   buildForest(scene); buildHouse(scene); buildMarket(scene); buildEdge(scene);
   const L = { legs: .42, ears: false, headW: 310, headH: 290, pocket: false };
-  cast.you = new Toon({ ...L, hat: 'hair', hairColor: '#2a1a10', cloth: '#c8502e', clothDark: '#98381e', boots: '#4a3626', height: 1.9, bodyW: 236 }, scene);
-  cast.pal = new Toon({ ...L, hat: 'hood', hatBack: true, hatColor: '#4a6a5a', cloth: '#5a7a6a', clothDark: '#41584c', boots: '#3a2e24', height: 1.85, bodyW: 230 }, scene);
-  cast.mom = new Toon({ ...L, hat: 'long', hatBack: true, hairColor: '#5a3a2a', cloth: '#9a8aa8', clothDark: '#7a6a88', boots: '#4a3a30', height: 1.8, bodyW: 226 }, scene);
-  cast.healer = new Toon({ ...L, hat: 'hood', hatBack: true, hatColor: '#6a5a7a', cloth: '#7a6a8a', clothDark: '#5a4a6a', boots: '#3a2e24', height: 1.95, bodyW: 236, glasses: true }, scene);
-  cast.seller = new Toon({ ...L, hat: 'hair', hairColor: '#8a8a8a', cloth: '#7a6a4a', clothDark: '#5a4a30', boots: '#3a2e24', height: 1.95, bodyW: 290 }, scene);
+  cast.you = new Toon({ ...L, hat: 'hair', hairColor: '#4a2e1a', cloth: '#7a8450', clothDark: '#58603a', boots: '#4a3626', height: 1.9, bodyW: 236, collar: false, cowl: '#9a6a40', clasp: '#c8a050', sash: '#4a3222', strap: '#6a4a2e', hem: true }, scene);
+  cast.pal = new Toon({ ...L, hat: 'helm', cloth: '#6a3a3a', clothDark: '#4a2828', boots: '#3a2e24', height: 1.95, bodyW: 246, collar: false, armor: '#9aa2ac', sash: '#4a3222', hem: true }, scene);
+  cast.mom = new Toon({ ...L, hat: 'long', hatBack: true, hairColor: '#5a3a2a', cloth: '#a89a7a', clothDark: '#86785a', boots: '#4a3a30', height: 1.8, bodyW: 226, collar: false, neckTrim: '#7a5a3a', sash: '#6a4a3a' }, scene);
+  cast.healer = new Toon({ ...L, hat: 'hood', hatBack: true, hatColor: '#5a4a3a', cloth: '#6a5a48', clothDark: '#4a3e30', boots: '#3a2e24', height: 1.95, bodyW: 240, collar: false, beard: '#e0dcd4', trim: '#c8b080', sash: '#3a2a1a', strap: '#8a6a40' }, scene);
+  cast.seller = new Toon({ ...L, hat: 'hair', hairColor: '#8a8a8a', cloth: '#8a5a3a', clothDark: '#6a4028', boots: '#3a2e24', height: 1.95, bodyW: 300, collar: false, beard: '#7a7a7a', apron: true, sash: '#3a2a1a' }, scene);
   dyn.gobs = [0, 1, 2, 3].map(() => goblinCard(scene));
   dyn.items = Array.from({ length: 12 }, () => itemPlane(scene));
   dyn.poofs = poofs(scene, 4);
@@ -277,10 +313,10 @@ function buildTimeline() {
     [PH.edge, BOARD_X, 1.35, 2.7, .4], [T(133), BOARD_X + .7, 1.2, 5.6, .45], [T(136), BOARD_X + 2.4, 1.15, 5.6, .6], [T(142), SIGN_X, 1.25, 2.6, .4],
     [T(149), t => Math.max(SIGN_X + .2, heroX(t)) + 1.0, 1.3, 7.6, .5],
     // HOUSE: Mom asleep, the cup, the promise
-    [PH.house2, BX + .7, 1.0, 4.3, .4], [T(161), BX + 1.55, .85, 3.0, .4], [T(171), BX + 1.5, 1.45, 3.0, .35],
+    [PH.house2, BX + .7, 1.0, 4.6, .4], [T(161), BX + 1.0, 1.0, 4.0, .4], [T(171), BX + 1.5, 1.45, 3.0, .35],
     // FOREST: the fight
     [PH.forest, t => heroX(t) + 1.0, 1.2, 7.0, .4], [T(182), FX + .2, 1.1, 5.4, .3], [T(188), FX + .95, .8, 2.7, .25], [T(189), FX + .95, .85, 2.1, .2], [T(190), FX + .5, 1.0, 4.0, .25],
-    [T(193), FX + .65, .7, 2.1, .3], [T(203), FX + .95, 1.55, 3.2, .4], [T(212), FX - .95, 1.85, 3.2, .35], [T(216), FX - .1, 1.1, 5.0, .3], [T(221), FX + .3, 1.0, 3.6, .3], [T(229), FX + .95, .95, 2.6, .25],
+    [T(193), FX + .65, .7, 2.1, .3], [T(203), FX + .95, 1.3, 3.4, .4], [T(212), FX - .95, 1.6, 3.6, .35], [T(216), FX - .1, 1.1, 5.0, .3], [T(221), FX + .3, 1.0, 3.6, .3], [T(229), FX + .95, .95, 2.6, .25],
     [T(232), FX + 1.6, 1.15, 6.4, .35], [T(241), FX + 2.0, 1.2, 7.6, .35], [T(244), t => gobX(0, t), 1.25, 3.0, .2], [T(246), t => gobX(1, t), 1.25, 3.0, .2], [T(248), t => gobX(2, t), 1.45, 3.6, .2],
     [T(250), FX - .5, 1.2, 6.4, .4], [T(256), FX + .4, 1.0, 5.0, .3], [T(258), t => heroX(t) + .35, 1.15, 2.7, .3], [T(261), t => heroX(t) + .1, 1.45, 2.5, .3],
     [T(263), FX - .7, 1.2, 5.6, .35], [T(269), FX - 1.5, 1.4, 3.4, .3], [T(275), FX - 1.55, 1.35, 3.0, .15], [T(280), FX - .9, .45, 2.8, .35], [T(286), t => heroX(t) + .25, 1.25, 2.6, .3], [T(291), t => heroX(t) + .2, 1.3, 2.0, .3],
@@ -290,7 +326,7 @@ function buildTimeline() {
     [T(354), t => heroX(t) + .05, 1.45, 2.6, .5], [T(361), FX - 1.3, 1.2, 4.4, .4],
     // time again: duck, the tree, the swing, the drop
     [T(367), FX - 2.0, 1.0, 3.4, .25], [T(372), FX - 1.0, 1.0, 4.4, .3], [T(381), FX - 1.3, 1.1, 3.6, .2], [T(386), FX - 1.7, .75, 3.4, .35], [T(389), FX - 1.5, 1.0, 4.6, .4],
-    [T(402), FX - 1.8, .6, 3.0, .3], [T(404), FX - 1.3, 2.3, 3.8, .3], [T(406) + .2, FX - 1.3, .95, 2.7, .3], [T(414), FX - 1.3, .95, 2.2, .2], [T(415), FX - 1.3, .95, 1.9, .2], [T(416), FX - 1.3, 1.0, 1.65, .2],
+    [T(402), FX - 1.8, .6, 3.0, .3], [T(404), FX - 1.45, 2.3, 3.8, .3], [T(406) + .2, FX - 1.45, .8, 2.7, .3], [T(414), FX - 1.45, .78, 2.2, .2], [T(415), FX - 1.45, .76, 1.9, .2], [T(416), FX - 1.45, .76, 1.65, .2],
     [T(417), FX - 1.0, 1.15, 5.0, .4], [T(425), FX + .3, 1.0, 5.0, .4], [T(433), t => heroX(t) + .2, 1.4, 3.0, .3], [T(436), FX + .6, 1.15, 5.2, .3],
     // the chase
     [T(438), t => heroX(t) + 1.6, 1.15, 6.0, .4], [T(442), t => heroX(t) + 1.0, 1.0, 4.6, .3], [T(444), t => dropX('boots', t), .6, 2.6, .35], [T(451), t => heroX(t) + 1.4, 1.1, 5.4, .35],
@@ -317,9 +353,9 @@ function heroX(t) {
   if (t < PH.house3) { const w = wt(t);
     if (t < T(250)) return pw(t, [[PH.forest, FX - 3.6], [T(182), FX - 1.0], [T(217), FX - 1.0], [T(217) + .25, FX - .5], [T(217) + .7, FX - 1.0], [T(219), FX - 1.0], [T(219) + .25, FX - .45], [T(224) + .3, FX - .9]]);
     if (t < T(366)) return pw(w, [[T(250), FX - .9], [T(255), TREE_X + .55]]);
-    if (t < T(438)) return pw(t, [[T(366) + .6, TREE_X + .55], [T(373), FX - .6], [T(381), FX - .6], [T(381) + .25, FX - 1.0], [T(389), FX - 1.0], [T(389) + .5, FX - .7], [T(431), FX - .7], [T(432) + .2, FX - 1.05]]);
+    if (t < T(438)) return pw(t, [[T(366) + .6, TREE_X + .55], [T(373), FX - .6], [T(381), FX - .6], [T(381) + .25, FX - 1.0], [T(389), FX - 1.0], [T(389) + .5, FX - .3], [T(431), FX - .3], [T(432) + .2, FX - 1.05]]);
     return pw(t, [[T(438), FX - 1.05], [T(442), CH[0] - .9], [T(451), CH[1] - .9], [T(478), CH[1] - .9]]); }
-  if (t < PH.front) return pw(t, [[PH.house3, DOOR_X - .2], [T(494), BED_X + 1.45], [T(531) - .3, BED_X + 1.45], [T(531), TABLE_X + 1.15]]);
+  if (t < PH.front) return pw(t, [[PH.house3, DOOR_X - .2], [T(494), BED_X + .95], [T(531) - .3, BED_X + .95], [T(531), TABLE_X + 1.15]]);
   return FRONT_X + .75;
 }
 const CH = [FX + 7.0, FX + 10.0];                               // where the 2nd and 3rd goblin are caught in the chase
@@ -327,12 +363,12 @@ const CH = [FX + 7.0, FX + 10.0];                               // where the 2nd
 function gobX(i, t) {
   const w = wt(t);
   if (i === 0) { if (t < T(366)) return pw(w, [[T(182), FX + 2.4], [T(182) + .55, FX + .95], [T(217) + .1, FX + .95], [T(217) + .35, FX + 1.6], [T(219), FX + .95], [T(250), FX + .95], [T(255), FX + .3]]);
-    if (t < T(436)) return pw(t, [[T(366), FX + .3], [T(372), FX + .9]]); return pw(t, [[T(436), FX + .9], [T(451), CH[1]]]); }
+    if (t < T(436)) return pw(t, [[T(366), FX + .3], [T(372), FX + .9]]); return pw(t, [[T(436), FX + .9], [T(436) + 1.2, FX + 4.5], [T(451), CH[1]]]); }
   if (i === 1) { if (t < T(366)) return pw(w, [[T(234), FX + 4.4], [T(234) + .6, FX + 1.8], [T(250), FX + 1.8], [T(255), FX + 1.2]]);
     if (t < T(436)) return pw(t, [[T(366), FX + 1.2], [T(372), FX + 1.6]]); return pw(t, [[T(436), FX + 1.6], [T(442), CH[0]]]); }
   // the biggest: from the bushes, the first jump (snap), back, the second jump (frozen), the landing, the tree, the fall
   return pw(w, [[T(242), FX + 6.2], [T(242) + .7, FX + 2.7], [T(250), FX + 2.7], [T(255), FX + 2.0], [T(266), FX + 2.0], [T(267) + .3, TREE_X + 1.25], [T(279), TREE_X + 1.25], [T(280) + .3, FX - .2],
-    [T(295), FX - .2], [TF + .55, TREE_X + 1.35], [TF + 1.0, TREE_X + 1.1], [TF + .55 + (T(369) - TU), TREE_X + .75]]); }
+    [T(295), FX - .2], [TF + .55, TREE_X + 1.7], [TF + 1.0, TREE_X + 1.45], [TF + .55 + (T(369) - TU), TREE_X + .95]]); }
 function gobY(i, t) { if (i !== 2) return 0; const w = wt(t);
   const j1 = lin(w, T(266), T(267) + .3), j2 = lin(w, T(295), TF + 1.0); return Math.sin(j1 * Math.PI) * .9 * (j1 > 0 && j1 < 1) + (j2 > 0 && j2 < 1 ? Math.sin(j2 * Math.PI) * 1.15 : 0); }
 // drops in the fight (t0 = when it pops out)
@@ -365,12 +401,12 @@ export function frame(t, ctx) {
   for (const k in SETS) SETS[k].g.visible = Math.abs(cam.position.x - SETS[k].x0) < 50;
   for (const k in cast) cast[k].hide(); dyn.gobs.forEach(hideGob); dyn.items.forEach(d => d.m.visible = false); dyn.poofs.forEach(hidePoof);
   dyn.coins.forEach(d => d.m.visible = false); dyn.shards.forEach(m => m.visible = false); dyn.sparkles.forEach(m => m.visible = false);
-  dyn.blade.m.visible = dyn.spark.m.visible = dyn.slash.m.visible = dyn.chicken.m.visible = dyn.redGlow.m.visible = false; dyn.gash.visible = false;
+  dyn.momBed.m.visible = false; dyn.blade.m.visible = dyn.spark.m.visible = dyn.slash.m.visible = dyn.chicken.m.visible = dyn.redGlow.m.visible = false; dyn.gash.visible = false;
   dyn.tableItems.forEach(m => m.visible = false); dyn.tracks.forEach(m => m.visible = false); dyn.cup.visible = false;
   const night = sec === 'house3' && t > T(531) - .3;
   dyn.winN.visible = night; dyn.win.visible = !night;
   let tint = [1, 1, 1], sat = .94, bloom = .15, look = {};
-  const put = (name, x, z, face, p, parts = [], o = {}) => { const c = cast[name]; c.show(); c.turnTo(face); c.place(x, o.y || 0, z, cam, o.tint || tint, 1, 0); standToon(c);
+  const put = (name, x, z, face, p, parts = [], o = {}) => { const c = cast[name]; c.show(); const fk = frontK(name, t); c.turnTo(face == null ? null : lerp(face, 0, fk)); c.place(x, o.y || 0, z, cam, o.tint || tint, 1, 0); standToon(c);
     const sd = seedOf(name); c.draw({ lit: -1, ...alive(t, sd, { blink: 0, ...p }, talkBody(t, p.mouth || 0, sd), ...parts) }); return c; };
   const talk = (a, b, sp = 11) => t > a && t < b ? Math.max(0, Math.sin(t * sp)) * .7 : 0;
   const plate = (wx, wy, wz, level, name, hp = 1, a = 1, bump = -9, col) => PLATES.push({ p: new THREE.Vector3(wx, wy, wz), level, name, hp, a, bump, col });
@@ -395,7 +431,8 @@ export function frame(t, ctx) {
     if (t > pt - .9 && t < pt + .14) { const x = lerp(OX + 9, OX + 6.6, SM(lin(t, pt - .9, pt))); putGob(dyn.gobs[3], t, x, 0, -.1, -1, 'attack', 1, { white: t > pt }); plate(x, 1.55, 0, 5, 'GOBLIN', t > pt ? 0 : 1); }
     poofAt(dyn.poofs[3], t, pt + .1, OX + 6.6, .55, 0);
     const smug = t > T(24) - .2;
-    put('you', OX, 0, RIGHT, { expr: smug ? 'smug' : t < 8 ? 'angry' : 'focused', propR: 'wsword', armR: [40 + 130 * swing, 40 - 30 * swing], lean: swing * 6 }, [react(t, T(24), 'pop', .8)], {});
+    const OF = smug ? { expr: 'smug' } : fightFace(t, 'angry', swing, OPEN_KILLS.map(k => [k.t + .05, 'won']));
+    put('you', OX, 0, RIGHT, { ...OF, propR: 'wsword', armR: [40 + 130 * swing, 40 - 30 * swing], lean: swing * 6 }, [react(t, T(24), 'pop', .8)], {});
     if (t > T(26)) { const k = lin(t, T(26), PH.house1); tint = [1 - .1 * k, 1 - .05 * k, 1 - .25 * k]; sat = .94 - .6 * k; look.rewind = k; }
   }
   // -------------------------------------------- HOUSE: Mom, the healer
@@ -403,9 +440,11 @@ export function frame(t, ctx) {
   if (sec === 'house1' || sec === 'house2' || sec === 'house3') {
     let hp = 0, smile = false, asleep = sec === 'house2';
     if (sec === 'house3') { hp = SM(lin(t, T(505), T(520))); smile = t > T(529); }
-    const m = cast.mom; m.show(); m.turnTo(null); lieToon(m, BED_X + 1.05, .58, -.3, cam, night ? [.72, .76, .95] : momTint(hp));
-    m.draw({ lit: -1, expr: smile ? 'smile' : hp > .5 ? 'neutral' : 'worried', blink: asleep || (sec === 'house3' && t < T(505)) ? 1 : 0, sweat: 1 - hp, mouth: 0, look: .2, ...alive(t, 5.3, {}, react(t, T(529), 'pop', .8)) });
-    if (sec === 'house3' && t > T(503) && t < T(531) - .3) plate(BED_X - .55, 1.35, -.3, 1, 'MOM', .12 + .88 * hp, 1, T(505), '#ff8a7a');
+    dyn.momBed.m.visible = true; dyn.momBed.m.material.color.setRGB(...(night ? [.85, .86, .97] : [1, 1, 1]));
+    const eyes = asleep || night ? 'shut' : sec === 'house3' && t > T(515) ? 'open' : sec === 'house3' && t > T(505) ? 'half' : sec === 'house1' && t > T(36) ? 'half' : 'shut';
+    drawMomBed(dyn.momBed, t, { sick: 1 - hp, eyes, smile: SM(lin(t, T(529) - .2, T(530))) * (sec === 'house3' ? 1 : 0), breath: sec === 'house3' && t > T(511) ? 1.8 : 3.4, night,
+      hand: sec === 'house3' && t > T(494) - .3 && t < T(531) - .3 ? SM(lin(t, T(494) - .3, T(494) + .3)) : 0 });
+    if (sec === 'house3' && t > T(503) && t < T(531) - .3) plate(BED_X - .75, 1.25, -.3, 1, 'MOM', .12 + .88 * hp, 1, T(505), '#ff8a7a');
     dyn.cup.visible = sec !== 'house1' && (sec !== 'house2' || t > T(164));
   }
   if (sec === 'house1') {
@@ -423,11 +462,11 @@ export function frame(t, ctx) {
       put('you', hx, .1, LEFT, { expr: t > T(529) ? 'smile' : broke ? 'surprised' : 'worried', look: -.4, armR: [40 + 70 * reach, 40 + 30 * reach], lean: 5 * reach, propR: reach > .5 && !broke ? 'stoneR' : undefined },
         t < T(494) ? [run(t, 2.6, 3.1)] : [react(t, T(503), 'shock', .7)]);
       if (broke) { const k = lin(t, T(503), T(503) + .7);
-        dyn.shards.forEach((m, i) => { m.visible = k < 1; const a = i / 14 * 6.28; m.position.set(BED_X + .35 + Math.cos(a) * k * 1.2, .95 + Math.sin(a) * k * .9 - k * k * .5, .5); m.rotation.z = k * 9 + i; m.material.opacity = 1 - k; });
+        dyn.shards.forEach((m, i) => { m.visible = k < 1; const a = i / 14 * 6.28; m.position.set(BED_X - .08 + Math.cos(a) * k * 1.2, .82 + Math.sin(a) * k * .9 - k * k * .5, .5); m.rotation.z = k * 9 + i; m.material.opacity = 1 - k; });
         const g = SM(lin(t, T(503), T(505) + .3)) * (1 - .7 * SM(lin(t, T(511), T(515)))); dyn.redGlow.m.visible = g > 0; dyn.redGlow.m.material.opacity = g; dyn.redGlow.m.scale.setScalar(.6 + .6 * g);
         bloom = .15 + .5 * g; tint = [1 + .12 * g, 1 - .08 * g, 1 - .1 * g]; look.red = g; }
     } else {
-      tint = [.74, .78, .98];
+      tint = [.88, .88, .97];
       const ti = [T(535), T(537), T(538) + .2]; dyn.tableItems.forEach((m, i) => { m.visible = t > ti[i]; const pop = 1 + .4 * Math.max(0, 1 - (t - ti[i]) * 4); m.scale.setScalar(pop); m.material.color.setRGB(1, 1, 1); });
       const front = t > T(558);
       put('you', hx, .2, front ? FRONT : LEFT, { expr: t > T(562) ? 'focused' : t > T(546) ? 'smug' : 'stare', look: front ? 0 : -.3, shush: SM(lin(t, T(562) - .2, T(562) + .3)), noArmR: t > T(562) - .2 }, [react(t, T(546), 'nod', .9)]);
@@ -470,7 +509,9 @@ export function frame(t, ctx) {
     const face = t > T(381) - .5 && t < T(433) ? LEFT : RIGHT, running = t > T(438) && t < T(451) + .3 && !(Math.abs(t - CHK[0]) < .35);
     let ex = t < T(182) ? 'focused' : t < T(203) ? 'surprised' : t < T(250) ? 'angry' : t < T(298) ? 'worried' : t < T(354) ? 'surprised' : t < T(361) ? 'worried' : t < T(404) ? 'angry' : t < T(425) ? 'surprised' : t < T(464) ? 'angry' : 'stare';
     if (t > T(258) && t < T(263)) ex = 'worried';
-    put('you', hx, 0, face, { expr: ex, look: face === LEFT ? -.3 : .3, propR: prop, armR: [40 + 120 * Math.max(swing, block * .9), 40 - 30 * swing + 40 * block], lean: 6 * swing, squash: .55 * dk + (t > T(373) && t < T(375) ? .45 : 0),
+    const inFight = (t > T(216) && t < T(298)) || (t > T(361) && t < T(452));
+    const FF = inFight ? fightFace(t, ex, swing, [[T(224), 'hit'], [sn, 'hit'], [T(369), 'hit'], [T(382) + .1, 'won'], [CHK[0] + .1, 'won'], [CHK[1] + .1, 'won']]) : { expr: ex };
+    put('you', hx, 0, face, { ...FF, look: face === LEFT ? -.3 : .3, propR: prop, armR: [40 + 120 * Math.max(swing, block * .9), 40 - 30 * swing + 40 * block], lean: 6 * swing, squash: .55 * dk + (t > T(373) && t < T(375) ? .45 : 0),
       sweat: t > T(256) && t < T(361) ? 1 : 0, propL: t > T(480) ? 'stoneR' : undefined },
       t < T(182) || running ? [t < T(182) ? walk(t, 1.9, 3.1) : run(t, 2.8, 3.1)] : [react(t, T(250), 'shake', 1.2), react(t, sn, 'shock', .8), react(t, T(404) + .3, 'shock', .8)]);
     if (t > T(212) && t < T(250)) heroPlate(hx);
@@ -494,14 +535,14 @@ export function frame(t, ctx) {
     if (t > sn && !grab) { dyn.blade.m.visible = true; const x = lerp(TREE_X + 1.25, FX - .6, bk), y = bk < 1 ? 1.25 + Math.sin(bk * Math.PI) * .9 - bk * 1.2 : .06; dyn.blade.m.position.set(x, Math.max(.06, y), .3); dyn.blade.m.rotation.z = bk < 1 ? bk * 16 : .1; }
     if (t > sn && t < sn + .22) { dyn.spark.m.visible = true; dyn.spark.m.position.set(TREE_X + 1.1, 1.3, .4); dyn.spark.m.scale.setScalar(1 + lin(t, sn, sn + .22) * .8); }
     if (t > T(224) && t < T(224) + .2) { dyn.spark.m.visible = true; dyn.spark.m.position.set(FX + .7, 1.0, .3); dyn.spark.m.scale.setScalar(.6); }
-    dyn.gash.visible = t > T(369); dyn.gash.position.set(TREE_X + .3, 1.0, -.55);
+    dyn.gash.visible = t > T(369); dyn.gash.position.set(TREE_X + .2, 1.0, -.55);
     if (t > T(369) && t < T(369) + .2) { dyn.spark.m.visible = true; dyn.spark.m.position.set(TREE_X + .3, 1.0, .1); dyn.spark.m.scale.setScalar(.7); }
     for (const h of [T(382), CHK[0], CHK[1]]) if (t > h - .06 && t < h + .14) { dyn.slash.m.visible = true; const hx2 = h === T(382) ? hx - .4 : hx + .5; dyn.slash.m.position.set(hx2, 1.0, .3); dyn.slash.m.scale.x = h === T(382) ? -1 : 1; dyn.slash.m.material.opacity = 1 - lin(t, h - .06, h + .14); }
     // the first drop: coins, then the white sword falls from the air and sticks in the ground
     const c0 = DROPS.coins.t0; dyn.coins.forEach((d, i) => { const k = lin(t, c0 + i * .05, c0 + .6 + i * .05); d.m.visible = t > c0 + i * .05 && t < T(433);
-      const a = -.6 + i * .25; d.m.position.set(TREE_X + .5 + Math.sin(a) * k * 1.0, .1 + Math.sin(k * Math.PI) * .7, .4 + i * .02); d.m.rotation.z = k * 6; });
+      d.m.position.set(TREE_X + .7 + (i - 2.5) * .26 * k, .1 + Math.sin(k * Math.PI) * (.6 + (i % 3) * .2), .4 + i * .02); d.m.rotation.z = k * 6; });
     const st = T(406), fk = lin(t, st - .5, st);
-    if (t > st - .5 && t < T(432) + .3) { const y = fk < 1 ? lerp(4.2, .62, fk * fk) : .62; putItem(dyn.items[0], 'sword', 'white', FX - 1.45, y, .32, 1.6, t, Math.PI, 1);
+    if (t > st - .5 && t < T(432) + .3) { const y = fk < 1 ? lerp(4.2, .62, fk * fk) : .62; putItem(dyn.items[0], 'sword', 'white', FX - 1.45, y, .32, 1.6, t, Math.PI * 1.25, 1);
       if (fk >= 1) dyn.sparkles.forEach((m, i) => { const ph = (t * .8 + i * .1) % 1; m.visible = t > T(414); m.position.set(FX - 1.45 + Math.cos(i * 2.4) * .35, .4 + ph * 1.0, .4); m.scale.setScalar(Math.sin(ph * Math.PI) * 1.4); }); }
     for (const n of ['boots', 'pouch', 'stone']) { const D = DROPS[n]; if (t < D.t0) continue; const p = dropPos(t, D, n === 'boots' ? [hx, 1.0] : null);
       if (n !== 'boots' && t > D.tf) continue; if (p.gone) continue; const pulse = n === 'stone' && t > T(464) ? 1 + .08 * Math.max(0, Math.sin(t * 7.5)) ** 8 : 1;
@@ -520,6 +561,21 @@ export function frame(t, ctx) {
   return { captions: !NOCAP, coc: 0, focus: d, bloom, vignette: 0, sat, lift: [0, 0, 0], tint, ...look };
 }
 let CHK = [0, 0];
+// the hero's face in a fight: yells on swings, shock when hit or when the sword snaps, a grin when a hit lands, and between them it keeps moving
+function fightFace(t, base, swing, ev) {
+  const R = (n) => { const x = Math.sin(n * 91.7 + 3.1) * 43758.5; return x - Math.floor(x); };
+  const bl = (t * .47 + R(Math.floor(t * .47)) * .3) % 1 < .06 ? 1 : 0;
+  if (swing > .35) return { expr: 'angry', mouth: .5 + .3 * swing, brow: 1, blink: 0 };
+  for (const [at, kind] of ev) { const k = t - at; if (k > 0 && k < .7) return kind === 'won' ? { expr: k < .35 ? 'grin' : 'smug', mouth: 0, blink: 0 } : { expr: 'surprised', mouth: .6 * (1 - k / .7), brow: -1, blink: 0 }; }
+  const seq = ['focused', base, 'angry', 'worried', base, 'focused'], i = Math.floor(t * 1.15 + R(Math.floor(t * 1.15)) * .5) % seq.length;
+  return { expr: seq[i], mouth: Math.max(0, Math.sin(t * 7.3)) * .12, brow: Math.sin(t * 2.1) * .6, lid: Math.sin(t * 1.3) * .08, blink: bl, gazeX: Math.sin(t * 1.7) * .4 }; }
+// when a character turns to the camera: thinking (the narrator's own lines) and talking
+let FRONTS = null;
+function frontK(name, t) {
+  if (!FRONTS) FRONTS = { you: [[T(24) - .3, T(26)], [T(58) - .2, T(61)], [T(121) - .2, T(129)], [T(136), TE(141)], [T(171) - .2, TE(178)], [T(212), TE(215)], [T(256), TE(262)], [T(286), TE(293)],
+      [T(311), T(361)], [T(417), TE(424)], [T(531) - .3, T(565)], [T(579), 999]],
+    healer: [[T(49), TE(57)]], seller: [[T(100), TE(120)]], pal: [] };
+  let k = 0; for (const [a, b] of FRONTS[name] || []) k = Math.max(k, SM(lin(t, a, a + .3)) * (1 - SM(lin(t, b, b + .3)))); return k; }
 let _hits = null;
 function HITS() { if (_hits) return _hits; CHK = [T(442) + .1, T(451) + .1]; _hits = [...OPEN_KILLS.map(k => k.t), T(224), T(277), T(369), T(382), T(386), CHK[0], CHK[1], T(406)]; return _hits; }
 // ---------------------------------------------------------------- overlay
@@ -540,9 +596,9 @@ export function overlay(g, t, ctx) {
   if (sec === 'house3' && t > T(503) && t < T(516)) { const k = SM(lin(t, T(503), T(505))) * (1 - SM(lin(t, T(511), T(516)))); g.save(); g.globalAlpha = .35 * k; const gr = g.createRadialGradient(W * .4, H * .5, 10, W * .4, H * .5, W * .8); gr.addColorStop(0, '#ff6a50'); gr.addColorStop(1, 'rgba(200,30,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
   // level plates over heads
   for (const p of PLATES) { const v = p.p.clone().project(CAMREF); if (v.z > 1) continue; const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; const b = 1 + .4 * Math.max(0, 1 - (t - p.bump) * 4) * (t > p.bump ? 1 : 0);
-    nameplate(g, x, y, s * .9 * b, { level: p.level, name: p.name, hp: p.hp, color: p.col }); }
+    nameplate(g, x, y, s * 1.45 * b, { level: p.level, name: p.name, hp: p.hp, color: p.col }); }
   // the skill panel (the freeze) and its second-slot glow at the end
-  const panelA = sec === 'forest' ? SM(lin(t, T(318), T(321))) * (1 - SM(lin(t, T(358), T(362)))) : sec === 'front' ? SM(lin(t, T(579), T(581))) * (1 - SM(lin(t, T(590) - .3, T(590) + .1))) : 0;
+  const panelA = sec === 'forest' ? SM(lin(t, T(318), T(321))) * (1 - SM(lin(t, T(354) - .3, T(354)))) : sec === 'front' ? SM(lin(t, T(579), T(581))) * (1 - SM(lin(t, T(590) - .3, T(590) + .1))) : 0;
   if (panelA > 0) drawPanel(g, t, W, H, s, panelA, sec === 'front');
   // healing stone card
   { const p = P(T(473), TE(484) - T(473) + .5); if (p) drawStoneCard(g, t, W, H, s, p.a); }
@@ -559,7 +615,7 @@ export function overlay(g, t, ctx) {
     [T(444) - .1, 2.2, 'UNCOMMON BOOTS', H * .2, 74, `rgb(${TIERS.green.glow})`, 0], [T(456), 1.6, 'GOLD POUCH', H * .2, 74, '#ffd23a', 0],
     [T(531), 1.2, 'NIGHT 1', H * .2, 80, '#c8d8ff', 0], [T(535), .9, '3 GOBLINS', H * .2, 80, '#9ad86a', -.03], [T(537), 1.0, '3 DROPS', H * .2, 88, '#ffd23a', .03], [T(539), 1.2, 'EVERY SINGLE ONE', H * .2, 74, '#ffffff', 0],
     [T(546), 2.6, 'STILL LEVEL 1?!', H * .2, 84, '#ff6a5a', -.03], [T(558), 2.6, 'RULE #1: NOBODY CAN KNOW', H * .2, 66, '#ffffff', 0],
-    [T(565), 1.3, 'NEXT MORNING', H * .2, 80, '#ffd23a', 0], [T(576), 2.4, 'LOTS OF THEM', H * .2, 80, '#ff5a4a', .03],
+    [T(565), 1.3, 'NEXT MORNING', H * .2, 80, '#ffd23a', 0], [T(576), .9, 'LOTS OF THEM', H * .2, 80, '#ff5a4a', .03],
   ];
   for (const [t0, dur, str, y, size, col, rot] of pops) { const p = P(t0, dur); if (p) txt(str, W / 2, y, size * p.sc, col, p.a, rot); }
   { const p = P(T(406) + .2, T(425) - T(406)); if (p) { txt('WHITE SWORD', W * .5, H * .3, 60 * p.sc, '#ffffff', p.a); txt('COMMON', W * .5, H * .36, 36, '#c8c8c8', p.a); } }

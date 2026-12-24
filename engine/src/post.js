@@ -191,8 +191,11 @@ export class Post {
     scene.overrideMaterial = this.normalMat;
     r.setRenderTarget(this.rtNormal); r.setClearColor(0x8080ff, 1); r.clear(); r.render(scene, cam);
     // characters: depth of the world first (no colour), then layer 1 on a transparent target
-    scene.overrideMaterial = this.depthOnly;
-    r.setRenderTarget(this.rtChars); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, cam);
+    // scene.userData.alphaDepth: the world's own materials write the depth (colour off), so cut-out planes keep their alphaTest holes
+    if (scene.userData.alphaDepth) { scene.overrideMaterial = null; const ms = []; scene.traverse(o => { if (o.isMesh && o.visible && o.material && o.material.colorWrite !== false) { const m = o.material; if (!ms.includes(m)) ms.push(m); } });
+      const keep = ms.map(m => m.colorWrite); ms.forEach(m => { m.colorWrite = false; });
+      r.setRenderTarget(this.rtChars); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, cam); ms.forEach((m, i) => { m.colorWrite = keep[i]; }); }
+    else { scene.overrideMaterial = this.depthOnly; r.setRenderTarget(this.rtChars); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, cam); }
     scene.overrideMaterial = null; scene.fog = fog;
     cam.layers.set(1); r.autoClear = false; r.render(scene, cam); r.autoClear = true; cam.layers.set(0);
     scene.background = bg; r.setClearColor(0x000000, 1);

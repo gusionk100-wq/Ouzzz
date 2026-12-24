@@ -770,9 +770,22 @@ export class Toon {
     // arms (behind the head, over the body)
     const sh = bodyTop + 50;
     const aL = p.armL || [12, 8], aR = p.armR || [12, 8];
+    if (L.armor && !p.back) {                                                 // a steel breastplate with a centre ridge and rivets, a fauld at the waist
+      const ac = L.armor, top = bodyTop + 10, bot = bodyBot - 70, aw = bwid * .92, rx = cx + (prof ? sdir * sa * aw * .12 : 0);
+      const plate = () => { g.beginPath(); g.moveTo(cx - tw * .46, top + 10); g.quadraticCurveTo(cx, top - 12, cx + tw * .46, top + 10); g.bezierCurveTo(cx + aw / 2, top + 90, cx + aw / 2, bot - 40, cx + aw * .42, bot);
+        g.quadraticCurveTo(cx, bot + 26, cx - aw * .42, bot); g.bezierCurveTo(cx - aw / 2, bot - 40, cx - aw / 2, top + 90, cx - tw * .46, top + 10); g.closePath(); };
+      shaded(g, plate, { cx, cy: (top + bot) / 2, w: aw, h: bot - top }, shade(ac, 1.2), shade(ac, .62), { lit, blur: 14, push: .2, lift: .12 });
+      g.strokeStyle = PLUM; g.lineWidth = 6; plate(); g.stroke();
+      g.strokeStyle = shade(ac, .55); g.lineWidth = 5; g.beginPath(); g.moveTo(rx, top + 6); g.lineTo(rx, bot + 8); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.ellipse(rx - sdir * aw * .18, top + 80, 14, 40, .1, 0, 6.29); g.fill();
+      for (let k = 0; k < 2; k++) { const y = bot + 4 + k * 34; g.fillStyle = shade(ac, .9 - k * .12); g.beginPath(); g.roundRect(cx - bwid * .48, y, bwid * .96, 34, 8); g.fill(); g.strokeStyle = PLUM; g.lineWidth = 5; g.stroke(); }
+      g.fillStyle = shade(ac, .5); for (const x of [-.32, .32]) { g.beginPath(); g.arc(cx + aw * x, top + 40, 6, 0, 6.29); g.fill(); }
+    }
     if (L.cowl && !p.back) cowl(g, cx, bodyTop, tw, bw, L, prof ? sdir * sa : 0, lit);   // a medieval hooded capelet over the shoulders
     const hL = p.noArmL ? null : prof && sdir > 0 ? hFar : limb(g, shX(-1), sh, aL[0], aL[1], 120, 112, LIMB, -1);
     const hR = p.noArmR ? null : prof && sdir < 0 ? hFar : limb(g, shX(1), sh, aR[0], aR[1], 120, 112, LIMB, 1);
+    if (L.armor && !p.back) for (const s0 of [-1, 1]) { if (prof && s0 !== sdir) continue; const x = shX(s0), y = sh - 14;      // pauldrons over the shoulders
+      g.fillStyle = shade(L.armor, 1.05); g.strokeStyle = PLUM; g.lineWidth = 6; for (let k = 2; k >= 0; k--) { g.beginPath(); g.ellipse(x + s0 * (prof ? 0 : 10), y + k * 22, 62 - k * 6, 40 - k * 4, 0, Math.PI, 0); g.closePath(); g.fillStyle = shade(L.armor, 1.1 - k * .12); g.fill(); g.stroke(); } }
     g.restore();                                                              // end of the side squeeze (props + hands below are drawn at the squeezed spot)
     const sq = h => h && [cx + (h[0] - cx) * bsx, h[1]];
     for (const [h, prop, s] of [[sq(hL), p.propL, -1], [sq(hR), p.propR, 1]]) {
