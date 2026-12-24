@@ -632,29 +632,30 @@ export class Toon {
     g.translate(cx, SOLE); if (p.flip) g.scale(-1, 1); g.rotate((p.lean || 0) * D2R);
     if (p.squash) { const q = p.squash; g.scale(1 + .22 * q, 1 - .3 * q); }   // squash 0..1 = flattened, < 0 = stretched (from the soles)
     g.translate(-cx, -SOLE);
+    const TC = (1 - (L.torso ?? 1)) * 342, DL = (1 - (L.legs ?? 1)) * (SOLE - 670) + TC; g.save(); g.translate(0, DL);   // L.legs < 1: shorter legs, the rest moves down
     const hw = L.headW || 276, hh = L.headH || 258;     // 3.5 heads tall
     const bob = p.bob || 0;
     const sit = L.body === 'sit', robe = L.body === 'robe' || sit;
-    const bodyTop = 306 + bob, bodyBot = sit ? 820 : robe ? 965 : 648 + bob * .5;
+    const bodyTop = 306 + bob, bodyBot = sit ? 820 : robe ? 965 : 648 - TC + bob * .5;
     const bw = L.bodyW || 184;
     if (L.hat === 'wavy') { g.save(); g.translate(cx, 200 + bob); g.rotate((p.tilt || 0) * D2R); hat(g, 'wavy', hw, hh, L, lit); g.restore(); }   // long hair falls BEHIND the body
     const side = clamp(p.side || 0, -1, 1), sa = Math.abs(side), sdir = side < 0 ? -1 : 1, bsx = 1 - .24 * sa;
     g.save(); g.translate(cx, 0); g.scale(bsx, 1); g.translate(-cx, 0);   // seen from the side the body is narrower
     // legs
-    if (!robe) for (const s0 of [-1, 1]) { const s = sa > .5 ? sdir : s0, sx0 = s0;
+    if (!robe) for (const s0 of [-1, 1]) { const s = sa > .5 ? sdir : s0, sx0 = s0; g.save(); g.translate(0, -DL);
       g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round';
       // p.step (radians, a walk phase): the feet lift in turn, the knee bends outward
       const ph = p.step == null ? null : p.step + (s0 < 0 ? 0 : Math.PI), lift = ph == null ? 0 : Math.max(0, Math.sin(ph)) * 44;
       const fx = cx + sx0 * 40 + (ph == null ? 0 : Math.cos(ph) * 10 * s) + (sa > .5 ? (ph == null ? 0 : Math.cos(ph) * 30 * s) : 0), fy = SOLE - 14 - lift;
-      g.beginPath(); g.moveTo(cx + sx0 * 36, bodyBot - 20);
-      if (lift > 1) g.quadraticCurveTo(cx + sx0 * 36 + s * (12 + lift * .5), (bodyBot - 20 + fy) / 2, fx, fy); else g.lineTo(fx, fy);
+      g.beginPath(); g.moveTo(cx + sx0 * 36, bodyBot - 20 + DL);
+      if (lift > 1) g.quadraticCurveTo(cx + sx0 * 36 + s * (12 + lift * .5), (bodyBot - 20 + DL + fy) / 2, fx, fy); else g.lineTo(fx, fy);
       g.stroke(); g.save(); g.translate(0, -lift);
       if (L.boots) { g.fillStyle = L.boots; g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';
         g.beginPath(); g.moveTo(fx - 20, SOLE - 92); g.lineTo(fx + 20, SOLE - 92); g.lineTo(fx + 22, SOLE - 30); g.quadraticCurveTo(fx + s * 48 + (s > 0 ? 0 : 0), SOLE - 26, fx + s * 46, SOLE - 6);
         g.lineTo(fx - s * 22, SOLE - 4); g.closePath(); g.fill(); g.stroke();
         g.fillStyle = shade(L.boots, 1.25); g.beginPath(); g.roundRect(fx - 22, SOLE - 98, 44, 14, 5); g.fill(); g.stroke(); }
       else { g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13, SOLE - 12, 27, 13, 0, 0, 6.29); g.fill(); }
-      g.restore();
+      g.restore(); g.restore();
     } else if (!sit) for (const s of [-1, 1]) { g.fillStyle = PLUM; g.beginPath(); g.ellipse(cx + s * 50, SOLE - 12, 30, 14, 0, 0, 6.29); g.fill(); }
     // body: a pill (coat) or a bell (robe)
     const tw = bw * (robe ? .8 : .86), bwid = sit ? bw * 1.85 : robe ? bw * 1.3 : bw;
@@ -825,7 +826,7 @@ export class Toon {
     }
     if (p.sweat) { g.globalAlpha = Math.min(1, p.sweat); g.fillStyle = '#9fd4ff'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(hw * .44, -hh * .3); g.quadraticCurveTo(hw * .58, -hh * .08, hw * .47, -hh * .04); g.quadraticCurveTo(hw * .35, -hh * .08, hw * .44, -hh * .3); g.fill(); g.stroke(); g.globalAlpha = 1; }
     if (p.laughMarks) { g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round'; g.globalAlpha = p.laughMarks; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const a = (-40 + k * 25) * D2R; g.beginPath(); g.moveTo(s * (hw * .62 + 6), -hh * .1 + Math.sin(a) * 60); g.lineTo(s * (hw * .62 + 36), -hh * .1 + Math.sin(a) * 80); g.stroke(); } g.globalAlpha = 1; }
-    g.restore();
+    g.restore(); g.restore();
     this.tex.needsUpdate = true;
   }
 }

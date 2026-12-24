@@ -34,9 +34,9 @@ function drawMonster(k, hurt, mouth) {                                 // k = id
   const g = dyn.monG; g.clearRect(0, 0, 600, 600); g.save(); g.translate(300, 560);
   const sq = 1 + Math.sin(k) * .04; g.scale(1 / sq, sq);
   g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#120c20';
-  const body = hurt > 0 ? '#ffffff' : '#5ab84a';
+  const body = hurt > 0 ? '#ffffff' : '#7a8a52';
   g.fillStyle = body; g.beginPath(); g.moveTo(-200, 0); g.bezierCurveTo(-230, -260, -120, -420, 20, -400); g.bezierCurveTo(170, -380, 230, -240, 200, 0); g.closePath(); g.fill(); g.stroke();
-  for (const [x, h] of [[-120, 70], [-30, 90], [70, 80]]) { g.beginPath(); g.moveTo(x - 30, -390 + (x + 30) * .05); g.lineTo(x, -390 - h + Math.abs(x) * .1); g.lineTo(x + 30, -395); g.fillStyle = hurt > 0 ? '#fff' : '#3a8a3a'; g.fill(); g.stroke(); }   // spikes
+  for (const [x, h] of [[-120, 70], [-30, 90], [70, 80]]) { g.beginPath(); g.moveTo(x - 30, -390 + (x + 30) * .05); g.lineTo(x, -390 - h + Math.abs(x) * .1); g.lineTo(x + 30, -395); g.fillStyle = hurt > 0 ? '#fff' : '#5a6a3a'; g.fill(); g.stroke(); }   // spikes
   g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-90, -250, 52, 60, 0, 0, 6.29); g.fill(); g.stroke();                    // one big eye looking left
   g.fillStyle = '#120c20'; g.beginPath(); g.arc(-110, -245, 22, 0, 6.29); g.fill();
   g.lineWidth = 16; g.beginPath(); g.moveTo(-160, -330); g.lineTo(-30, -300); g.stroke();                                    // angry brow
@@ -44,23 +44,27 @@ function drawMonster(k, hurt, mouth) {                                 // k = id
   g.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { const x = -170 + i * 45; g.beginPath(); g.moveTo(x, -134 + i * -3); g.lineTo(x + 14, -100); g.lineTo(x + 28, -138 - i * 3); g.fill(); }
   g.restore(); dyn.monT.needsUpdate = true; }
 export async function setup(ctx) {
-  const { scene } = ctx; scene.background = new THREE.Color('#5a4c8a'); scene.add(new THREE.HemisphereLight('#ffffff', '#c8c0e0', 3.0));
+  const { scene } = ctx; scene.background = new THREE.Color('#c8ccc4'); scene.add(new THREE.HemisphereLight('#ffffff', '#c8c0e0', 3.0));
   const R = rnd(7);
-  layer(scene, -6, '#5a4c8a', (g, W, H) => { g.fillRect(0, 0, W, H); spikes(g, W, H, 26, true, H * .45, '#8676c4', R); spikes(g, W, H, 30, false, H * .3, '#7a6ab6', R);
-    g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 60; i++) g.fillRect(R() * W, R() * H * .6, 3, 3); }, 60, 16, 4);
-  layer(scene, -3, '#000', (g, W, H) => { spikes(g, W, H, 22, true, H * .35, '#a090d8', R); }, 60, 10, 5.0);
-  // the floor: a flat ledge with a light top line
-  const fl = canvasPlane(60, 1.6, 2400, (g, W, H) => { g.fillStyle = '#5a4c7e'; g.fillRect(0, 0, W, H); g.fillStyle = '#a898c8'; g.fillRect(0, 0, W, 10); g.fillStyle = '#5a4c7a'; g.fillRect(0, 34, W, 6); g.fillRect(0, 70, W, 4); }, { alpha: false });
+  // a muted, flat world: grey sky, beige mountains, olive hills with houses, a dusty road
+  layer(scene, -14, '#000', (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#b8c0c0'); gr.addColorStop(1, '#dcd8c8'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }, 120, 40, 6);
+  layer(scene, -11, '#000', (g, W, H) => { g.fillStyle = '#b4aa94'; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += W / 14) g.lineTo(x, H * (.35 + R() * .3)); g.lineTo(W, H); g.fill(); }, 100, 12, 3.5);
+  layer(scene, -7, '#000', (g, W, H) => { g.fillStyle = '#8e8e6c'; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 8) g.lineTo(x, H * (.42 + .12 * Math.sin(x / W * 9) + .05 * Math.sin(x / W * 23))); g.lineTo(W, H); g.fill();
+    for (let i = 0; i < 16; i++) { const x = W * (.04 + i * .062 + R() * .02), y = H * (.62 + .1 * Math.sin(i * 1.3)), w = 48, h = 40;
+      g.fillStyle = '#d8ccb4'; g.fillRect(x - w / 2, y - h, w, h); g.strokeStyle = '#3a3028'; g.lineWidth = 5; g.strokeRect(x - w / 2, y - h, w, h);
+      g.fillStyle = '#8a5a3e'; g.beginPath(); g.moveTo(x - w * .62, y - h); g.lineTo(x, y - h - 28); g.lineTo(x + w * .62, y - h); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#6a4630'; g.fillRect(x + 4, y - 24, 12, 24); g.fillRect(x - 17, y - 32, 10, 10); } }, 80, 8, 2.4);
+  const fl = canvasPlane(80, 1.6, 2400, (g, W, H) => { g.fillStyle = '#c4b494'; g.fillRect(0, 0, W, H); g.fillStyle = '#d8caa8'; g.fillRect(0, 0, W, 12); g.fillStyle = '#b4a484'; for (let i = 0; i < 120; i++) g.fillRect(R() * W, 20 + R() * (H - 30), 18, 4); }, { alpha: false });
   fl.position.set(0, -.8, -.3); scene.add(fl);
-  // the stone door on the right
-  const door = canvasPlane(2.8, 3.4, 900, (g, W, H) => { g.fillStyle = '#4a4466'; g.fillRect(0, 0, W, H); g.strokeStyle = '#2a2440'; g.lineWidth = 10;
-    for (let y = 0; y < H; y += 90) for (let x = (y / 90) % 2 * 70; x < W; x += 140) g.strokeRect(x, y, 140, 90);
-    g.fillStyle = '#2e2a44'; g.beginPath(); g.moveTo(W * .2, H); g.lineTo(W * .2, H * .4); g.arc(W * .5, H * .4, W * .3, Math.PI, 0); g.lineTo(W * .8, H); g.fill();
-    g.fillStyle = '#e8b830'; for (let a = Math.PI; a <= 2 * Math.PI + .01; a += .26) { g.beginPath(); g.arc(W * .5 + Math.cos(a) * W * .27, H * .4 + Math.sin(a) * W * .27, 8, 0, 6.29); g.fill(); } }, { alpha: false });
-  door.position.set(3.9, 1.0, -.6); scene.add(door);
+  const wg = canvasPlane(2.6, 1.9, 900, (g, W, H) => { g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#2a2018';
+    g.fillStyle = '#eee4cc'; g.beginPath(); g.moveTo(W * .08, H * .5); g.bezierCurveTo(W * .06, H * .02, W * .94, H * .02, W * .92, H * .5); g.closePath(); g.fill(); g.stroke();
+    for (const x of [.3, .5, .7]) { g.beginPath(); g.moveTo(W * x, H * .1); g.quadraticCurveTo(W * (x + .02), H * .3, W * x, H * .5); g.lineWidth = 4; g.stroke(); } g.lineWidth = 9;
+    g.fillStyle = '#9a5e34'; g.fillRect(W * .04, H * .5, W * .92, H * .26); g.strokeRect(W * .04, H * .5, W * .92, H * .26);
+    for (const x of [.22, .78]) { g.fillStyle = '#5a3a22'; g.beginPath(); g.arc(W * x, H * .8, H * .17, 0, 6.29); g.fill(); g.stroke(); g.fillStyle = '#9a5e34'; g.beginPath(); g.arc(W * x, H * .8, H * .05, 0, 6.29); g.fill(); g.stroke(); } });
+  wg.position.set(-4.6, .78, -.7); scene.add(wg);
   // characters
-  cast.you = new Toon({ hat: 'hair', hairColor: '#2a1a10', cloth: '#d8402a', clothDark: '#a02a1a', boots: '#3a2a20', height: 1.5, pocket: false }, scene);
-  cast.pal = new Toon({ hat: 'hood', hatBack: true, hatColor: '#3a3a6a', cloth: '#4a4a8a', clothDark: '#33336a', boots: '#2a2a3a', height: 1.3 }, scene);
+  cast.you = new Toon({ hat: 'hair', hairColor: '#2a1a10', cloth: '#c8502e', clothDark: '#98381e', boots: '#4a3626', height: 1.9, legs: .42, headW: 310, headH: 290, bodyW: 236, pocket: false }, scene);
+  cast.pal = new Toon({ hat: 'hood', hatBack: true, hatColor: '#4a6a5a', cloth: '#5a7a6a', clothDark: '#41584c', boots: '#3a2e24', height: 1.75, legs: .42, headW: 310, headH: 290, bodyW: 230 }, scene);
   dyn.mon = monsterCard(); scene.add(dyn.mon);
   // a canvas for the dropped item (drawn with items.js) + its shine
   const [ic, ig] = cv(512, 512); dyn.itC = ig; dyn.itT = new THREE.CanvasTexture(ic); dyn.itT.colorSpace = THREE.SRGBColorSpace;
@@ -75,7 +79,7 @@ export function frame(t, ctx) {
   const walkK = SM(lin(t, 0, 1.1)), dash = SM(lin(t, 1.35, 1.62)), toItem = SM(lin(t, 3.2, 3.9));
   const yx = -3.0 + 1.8 * walkK + 1.5 * dash + .5 * toItem;
   // the camera keeps zooming: in on a face or the item, out for the action (keys: t, x, y, distance; .3 s eased moves)
-  const Z = [[0, yx + 2.2, 1.3, 8.0], [.85, 1.6, 1.1, 5.2], [1.3, .7, 1.3, 7.6], [1.68, 1.0, 1.25, 6.4], [2.0, 1.0, 1.3, 7.8], [2.55, 1.6, .8, 4.6], [3.25, .5, 1.2, 4.8], [3.9, 0.3, 1.3, 7.4]];
+  const Z = [[0, yx + 2.2, 1.3, 9.0], [.85, 1.5, 1.0, 6.0], [1.3, .5, 1.3, 8.6], [1.68, .9, 1.2, 7.2], [2.0, .6, 1.3, 8.8], [2.55, 1.4, .8, 5.2], [3.25, .3, 1.0, 5.4], [3.9, -.3, 1.3, 8.6]];
   let zi = 0; while (zi < Z.length - 1 && t >= Z[zi + 1][0]) zi++;
   const A = zi > 0 ? Z[zi - 1] : Z[0], B = Z[zi], e = SM(lin(t, B[0], B[0] + .32)), mix = (i) => A[i] + (B[i] - A[i]) * e;
   let camX = mix(1), camY = mix(2), d = mix(3);
@@ -110,7 +114,7 @@ export function frame(t, ctx) {
     dyn.item.position.set(ix, iy + .1, .2); const s = 1 - .7 * fly; dyn.item.scale.setScalar(s);
     const g = dyn.itC; g.clearRect(0, 0, 512, 512); drawItem(g, 'sword', 256, 256, 330, { tier: 'purple', glow: .9 + .1 * Math.sin(t * 6), rot: k0 < 1 ? k0 * 9 : Math.sin(t * 2) * .08 }); dyn.itT.needsUpdate = true;
   }
-  return { captions: false, coc: 0, focus: d, bloom: .25, vignette: 0, sat: 1.05, lift: [0, 0, 0], tint: [1, 1, 1] };
+  return { captions: false, coc: 0, focus: d, bloom: .15, vignette: 0, sat: .92, lift: [0, 0, 0], tint: [1, 1, 1] };
 }
 // ---------------------------------------------------------------- overlay: the panel, title, counter, captions
 export function overlay(g, t, ctx) {
@@ -125,5 +129,5 @@ export function overlay(g, t, ctx) {
   const lk = lin(t, POOF + .75, POOF + .95), la = t > POOF + .75 && t < 3.95 ? Math.min(1, lk * 3) : 0;
   if (la > 0) { const sc = 1.4 - .4 * SM(lk); txt('EPIC SWORD', W / 2, H * .2, 72 * sc, `rgb(${TIERS.purple.glow.join(',')})`, la); }
   const cap = t < 1.3 ? 'IN THIS TOWN, MONSTERS RUN THE NIGHT.' : t < POOF + .3 ? 'BUT EVERY ONE I KILL…' : 'LEAVES SOMETHING BEHIND.';
-  txt(cap, W / 2, H * .9, 50);
+  txt(cap, W / 2, H * .89, 62, '#ffffff');
 }
