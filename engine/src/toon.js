@@ -105,6 +105,29 @@ function fist(g, x, y, s, glowCol) {       // a clenched fist (p.fistL / p.fistR
 
 // ---------- props held in a hand (drawn in design units around the hand point) ----------
 const PROPS = {
+  rusty(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // a cheap rusty, bent sword
+    g.fillStyle = '#a88a6a'; g.beginPath(); g.moveTo(-12, -60); g.lineTo(-16, -240); g.quadraticCurveTo(-30, -330, -6, -400); g.lineTo(6, -392); g.quadraticCurveTo(-10, -320, 12, -236); g.lineTo(12, -60); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#7a5a3a'; for (const [rx, ry, r] of [[-4, -120, 7], [2, -190, 9], [-10, -280, 6], [-6, -350, 5]]) { g.beginPath(); g.arc(rx, ry, r, 0, 6.29); g.fill(); }
+    g.fillStyle = '#8a7a6a'; g.beginPath(); g.roundRect(-46, -66, 92, 18, 6); g.fill(); g.stroke();
+    g.fillStyle = '#5a3a2a'; g.beginPath(); g.roundRect(-9, -48, 18, 66, 6); g.fill(); g.stroke(); g.restore(); },
+  shard(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // the snapped-off blade held by its broken end
+    g.fillStyle = '#a88a6a'; g.beginPath(); g.moveTo(-12, 30); g.lineTo(-14, -150); g.quadraticCurveTo(-28, -230, -6, -290); g.lineTo(6, -282); g.quadraticCurveTo(-10, -220, 12, -146); g.lineTo(12, 18); g.lineTo(2, 36); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#7a5a3a'; for (const [rx, ry, r] of [[-2, -60, 7], [-8, -170, 6], [-6, -240, 5]]) { g.beginPath(); g.arc(rx, ry, r, 0, 6.29); g.fill(); } g.restore(); },
+  hilt(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // the broken handle: a jagged stub of blade
+    g.fillStyle = '#a88a6a'; g.beginPath(); g.moveTo(-12, -60); g.lineTo(-13, -130); g.lineTo(-2, -112); g.lineTo(6, -146); g.lineTo(12, -118); g.lineTo(12, -60); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#8a7a6a'; g.beginPath(); g.roundRect(-46, -66, 92, 18, 6); g.fill(); g.stroke();
+    g.fillStyle = '#5a3a2a'; g.beginPath(); g.roundRect(-9, -48, 18, 66, 6); g.fill(); g.stroke(); g.restore(); },
+  wsword(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s);   // the dropped white sword, with a faint glow
+    const gl = g.createRadialGradient(0, -250, 10, 0, -250, 220); gl.addColorStop(0, 'rgba(255,255,255,.55)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(-220, -470, 440, 440);
+    g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';
+    g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(-15, -60); g.lineTo(-15, -420); g.lineTo(0, -476); g.lineTo(15, -420); g.lineTo(15, -60); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = '#c8ccd8'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -80); g.lineTo(0, -436); g.stroke(); g.strokeStyle = PLUM; g.lineWidth = 6;
+    g.fillStyle = '#e4e6ee'; g.beginPath(); g.roundRect(-62, -66, 124, 20, 8); g.fill(); g.stroke();
+    g.fillStyle = '#c8ccd8'; g.beginPath(); g.roundRect(-9, -46, 18, 70, 6); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 32, 14, 0, 6.29); g.fill(); g.stroke(); g.restore(); },
+  stoneR(g, x, y, s) { g.save(); g.translate(x, y - 30); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';   // the red healing stone held in the hand
+    const gl = g.createRadialGradient(0, 0, 4, 0, 0, 90); gl.addColorStop(0, 'rgba(255,120,100,.6)'); gl.addColorStop(1, 'rgba(255,80,60,0)'); g.fillStyle = gl; g.fillRect(-90, -90, 180, 180);
+    g.fillStyle = '#ff5a4a'; g.beginPath(); [[0, -40], [28, -22], [32, 10], [12, 40], [-16, 38], [-34, 8], [-26, -26]].forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...q)); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = 'rgba(255,240,220,.9)'; g.beginPath(); g.arc(-2, 2, 9, 0, 6.29); g.fill(); g.restore(); },
   torch(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.12 * s); g.strokeStyle = PLUM; g.lineWidth = 6;      // a burning torch held up: a wooden stick, a wrapped head, a flame
     g.fillStyle = '#7a5232'; g.beginPath(); g.roundRect(-9, -190, 18, 260, 7); g.fill(); g.stroke();
     g.fillStyle = '#4a3a2e'; g.beginPath(); g.roundRect(-16, -236, 32, 56, 8); g.fill(); g.stroke();

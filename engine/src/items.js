@@ -10,7 +10,7 @@ export const TIERS = {
   red:    { name: 'MYTHIC',    fill: '#ff5a4a', shade: '#d02a2a', deep: '#901818', line: '#2a0808', hole: '#4a0c0c', glow: [255, 80, 60], gloss: .7 },
   black:  { name: 'LEGENDARY', fill: '#1c1820', shade: '#2e2834', deep: '#e8b830', line: '#f0c040', hole: '#0a080c', glow: [255, 200, 70], gloss: .35 },
 };
-export const ITEMS = ['helmet', 'ring', 'chest', 'sword', 'bow', 'arrow', 'boots', 'belt', 'gloves', 'shield', 'amulet', 'axe', 'stone'];
+export const ITEMS = ['helmet', 'ring', 'chest', 'sword', 'bow', 'arrow', 'boots', 'belt', 'gloves', 'shield', 'amulet', 'axe', 'stone', 'pouch', 'coin'];
 
 export function drawItem(g, name, x, y, size = 200, o = {}) {
   const k = size / 200;
@@ -31,6 +31,15 @@ const rivet = (g, P, x, y, r = 5) => { g.beginPath(); g.arc(x, y, r, 0, 6.29); g
 const line = (g, pts, lw = 5) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = lw; g.stroke(); };
 
 const DRAW = {
+  pouch(g, P) {                                                     // a tied pouch of gold
+    shape(g, P, () => { g.moveTo(-30, -50); g.quadraticCurveTo(-96, 0, -78, 60); g.quadraticCurveTo(-60, 100, 0, 100); g.quadraticCurveTo(60, 100, 78, 60); g.quadraticCurveTo(96, 0, 30, -50); g.closePath(); }, '#c8a060');
+    shape(g, P, () => { g.moveTo(-34, -52); g.quadraticCurveTo(0, -40, 34, -52); g.lineTo(46, -86); g.quadraticCurveTo(0, -70, -46, -86); g.closePath(); }, '#b08a50');
+    shape(g, P, () => { g.roundRect(-38, -60, 76, 16, 6); }, '#7a5a30', 5);
+    shape(g, P, () => { g.arc(0, 30, 30, 0, 6.29); }, '#f0c040', 6); g.font = '900 34px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#8a6010'; g.fillText('G', 0, 32);
+    gloss(g, -46, 10, 12, 6, -1);
+  },
+  coin(g, P) { shape(g, P, () => { g.arc(0, 0, 80, 0, 6.29); }, '#f0c040'); shape(g, P, () => { g.arc(0, 0, 58, 0, 6.29); }, '#e0a828', 5);
+    g.font = '900 70px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#8a6010'; g.fillText('G', 0, 4); gloss(g, -34, -40, 14, 6, -.8); },
   stone(g, P) {                                                     // a healing stone: a faceted gem with a warm heart of light
     const pts = [[0, -96], [62, -54], [74, 20], [30, 92], [-36, 90], [-76, 18], [-58, -58]];
     shape(g, P, () => { pts.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...q)); g.closePath(); });
