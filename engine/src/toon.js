@@ -428,7 +428,8 @@ const EXPR = {
 function face(g, w, h, f, L) {
   const E = EXPR[f.expr] || EXPR.neutral;
   const turn = clamp(f.look || 0, -1, 1), tv = clamp(f.lookY || 0, -1, 1);
-  const fx = turn * w * .1, fy = tv * h * .045 + (L.hat ? h * .035 : 0);                              // the face slides on the head
+  const sd = clamp(f.side || 0, -1, 1), as = Math.abs(sd), dS = sd < 0 ? -1 : 1;          // f.side: -1..1 turns the head to a profile
+  const fx = turn * w * .1 + sd * w * .24, fy = tv * h * .045 + (L.hat ? h * .035 : 0);              // the face slides on the head
   const gx = (f.gazeX ?? turn) * w * .014, gy = (f.gazeY ?? tv) * w * .012;  // and the pupils a little more
   const lw = w * .038, ey = fy - h * .045, bk = f.blink || 0, shut = bk > .75, half = bk > .25 && !shut;   // a blink: half, shut, shut, half
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = PLUM; g.fillStyle = PLUM;
@@ -442,8 +443,9 @@ function face(g, w, h, f, L) {
     g.restore(); g.strokeStyle = PLUM; g.fillStyle = PLUM;
   }
   for (const s of [-1, 1]) {
-    const far = Math.max(0, s * turn), q = 1 - .2 * far;                     // the eye he turns toward is squeezed
-    const x = fx + s * w * (.14 - .02 * far);                               // eyes 0.28 head widths apart
+    if (as > .55 && s === -dS) continue;                                     // in profile the far eye and brow are hidden behind the head
+    const far = Math.max(0, s * turn), q = (1 - .2 * far) * (1 - .3 * as);  // the eye he turns toward is squeezed
+    const x = fx + s * w * (.14 - .02 * far) * (1 - .55 * as);              // eyes 0.28 head widths apart
     // brow: a tapered brush stroke
     const up = E.browUp && s === (turn < 0 ? -1 : 1) ? 1 : 0;
     const by = fy + h * (E.by - .06 * up) + (f.brow || 0) * h * -.04, bl = w * .09 * q, bt = E.bt * (up ? -.5 : 1);
@@ -486,15 +488,18 @@ function face(g, w, h, f, L) {
   if (L.glasses) {                                                            // round lenses with a pale glint, a bridge between them
     const r = w * .088;
     for (const s of [-1, 1]) {
-      const x = fx + s * w * .14 * (1 - .1 * Math.max(0, s * turn)), y = ey - w * .012;
+      if (as > .55 && s === -dS) continue;
+      const x = fx + s * w * .14 * (1 - .1 * Math.max(0, s * turn)) * (1 - .55 * as), y = ey - w * .012;
       g.fillStyle = 'rgba(200,225,255,.28)'; g.strokeStyle = PLUM; g.lineWidth = lw * .62;
       g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill(); g.stroke();
       g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = lw * .3; g.beginPath(); g.arc(x, y, r * .7, -2.4, -1.7); g.stroke();
     }
-    g.strokeStyle = PLUM; g.lineWidth = lw * .55; g.beginPath(); g.moveTo(fx - w * .052, ey - w * .02); g.quadraticCurveTo(fx, ey - w * .04, fx + w * .052, ey - w * .02); g.stroke();
+    if (as > .55) { g.strokeStyle = PLUM; g.lineWidth = lw * .55; g.beginPath(); g.moveTo(fx + dS * w * .11, ey - w * .02); g.lineTo(fx - dS * w * .2, ey - w * .03); g.stroke(); }
+    else { g.strokeStyle = PLUM; g.lineWidth = lw * .55; g.beginPath(); g.moveTo(fx - w * .052, ey - w * .02); g.quadraticCurveTo(fx, ey - w * .04, fx + w * .052, ey - w * .02); g.stroke(); }
   }
   // mouth
-  const mx = fx + turn * w * .03, my = fy + h * .2, m = clamp(f.mouth || 0, 0, 1), sg = turn < 0 ? -1 : 1;
+  const mx = fx + turn * w * .03 + sd * w * .05, my = fy + h * .2, m = clamp(f.mouth || 0, 0, 1), sg = turn < 0 ? -1 : 1;
+  g.save(); g.translate(mx, my); g.scale(1 - .45 * as, 1); g.translate(-mx, -my);                 // a profile mouth is narrower
   g.strokeStyle = PLUM; g.lineWidth = lw * .95;
   const kind = E.mouth;
   if (kind === 'grin') {
@@ -532,6 +537,7 @@ function face(g, w, h, f, L) {
       g.closePath(); g.fill(); g.stroke();
     }
   }
+  g.restore();
 }
 function beard(g, w, h, L, lit) {                                             // hugs the jaw, comes to a soft point under the chin
   const col = L.beard, len = L.beardLen ?? .8;
@@ -624,14 +630,16 @@ export class Toon {
     const bodyTop = 306 + bob, bodyBot = sit ? 820 : robe ? 965 : 648 + bob * .5;
     const bw = L.bodyW || 184;
     if (L.hat === 'wavy') { g.save(); g.translate(cx, 200 + bob); g.rotate((p.tilt || 0) * D2R); hat(g, 'wavy', hw, hh, L, lit); g.restore(); }   // long hair falls BEHIND the body
+    const side = clamp(p.side || 0, -1, 1), sa = Math.abs(side), sdir = side < 0 ? -1 : 1, bsx = 1 - .24 * sa;
+    g.save(); g.translate(cx, 0); g.scale(bsx, 1); g.translate(-cx, 0);   // seen from the side the body is narrower
     // legs
-    if (!robe) for (const s of [-1, 1]) {
+    if (!robe) for (const s0 of [-1, 1]) { const s = sa > .5 ? sdir : s0, sx0 = s0;
       g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round';
       // p.step (radians, a walk phase): the feet lift in turn, the knee bends outward
-      const ph = p.step == null ? null : p.step + (s < 0 ? 0 : Math.PI), lift = ph == null ? 0 : Math.max(0, Math.sin(ph)) * 44;
-      const fx = cx + s * 40 + (ph == null ? 0 : Math.cos(ph) * 10 * s), fy = SOLE - 14 - lift;
-      g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20);
-      if (lift > 1) g.quadraticCurveTo(cx + s * (48 + lift * .5), (bodyBot - 20 + fy) / 2, fx, fy); else g.lineTo(fx, fy);
+      const ph = p.step == null ? null : p.step + (s0 < 0 ? 0 : Math.PI), lift = ph == null ? 0 : Math.max(0, Math.sin(ph)) * 44;
+      const fx = cx + sx0 * 40 + (ph == null ? 0 : Math.cos(ph) * 10 * s) + (sa > .5 ? (ph == null ? 0 : Math.cos(ph) * 30 * s) : 0), fy = SOLE - 14 - lift;
+      g.beginPath(); g.moveTo(cx + sx0 * 36, bodyBot - 20);
+      if (lift > 1) g.quadraticCurveTo(cx + sx0 * 36 + s * (12 + lift * .5), (bodyBot - 20 + fy) / 2, fx, fy); else g.lineTo(fx, fy);
       g.stroke(); g.save(); g.translate(0, -lift);
       if (L.boots) { g.fillStyle = L.boots; g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';
         g.beginPath(); g.moveTo(fx - 20, SOLE - 92); g.lineTo(fx + 20, SOLE - 92); g.lineTo(fx + 22, SOLE - 30); g.quadraticCurveTo(fx + s * 48 + (s > 0 ? 0 : 0), SOLE - 26, fx + s * 46, SOLE - 6);
@@ -705,7 +713,9 @@ export class Toon {
     const aL = p.armL || [12, 8], aR = p.armR || [12, 8];
     const hL = p.noArmL ? null : limb(g, cx - bw * .36, sh, aL[0], aL[1], 120, 112, LIMB, -1);
     const hR = p.noArmR ? null : limb(g, cx + bw * .36, sh, aR[0], aR[1], 120, 112, LIMB, 1);
-    for (const [h, prop, s] of [[hL, p.propL, -1], [hR, p.propR, 1]]) {
+    g.restore();                                                              // end of the side squeeze (props + hands below are drawn at the squeezed spot)
+    const sq = h => h && [cx + (h[0] - cx) * bsx, h[1]];
+    for (const [h, prop, s] of [[sq(hL), p.propL, -1], [sq(hR), p.propR, 1]]) {
       if (!h) continue;
       if (prop && PROPS[prop]) PROPS[prop](g, h[0], h[1], s, p);
       if ((s < 0 ? p.fistL : p.fistR)) fist(g, h[0], h[1], s, s < 0 ? p.fistL : p.fistR); else mitten(g, h[0], h[1], s);
@@ -713,7 +723,7 @@ export class Toon {
       if (L.wounds) { g.strokeStyle = '#c8304a'; g.lineWidth = 5; g.lineCap = 'round'; for (const [a, b] of [[-12, -8], [-4, 6], [8, -2]]) { g.beginPath(); g.moveTo(h[0] + a - 7, h[1] + b - 6); g.lineTo(h[0] + a + 7, h[1] + b + 6); g.stroke(); }
         g.fillStyle = '#8a1e30'; g.beginPath(); g.arc(h[0] + 2, h[1] + 16, 5, 0, 6.29); g.fill(); }
     }
-    this.hands = { L: hL, R: hR }; this.shY = sh;
+    this.hands = { L: sq(hL), R: sq(hR) }; this.shY = sh;
     // head
     g.save(); g.translate(cx, 200 + bob); g.rotate((p.tilt || 0) * D2R);
     const asym = clamp(p.look || 0, -1, 1) * .08, hv = this.hv ||= variation(L);
@@ -731,6 +741,10 @@ export class Toon {
       g.save(); hp(); g.clip(); g.fillStyle = L.hair; g.strokeStyle = PLUM; g.lineWidth = 8;
       g.beginPath(); g.ellipse(sgn * hw * .56, -hh * .16, hw * .25, hh * .46, sgn * .12, 0, 6.29); g.fill(); g.stroke(); g.restore();
     }
+    if (sa > .2 && !p.back && (L.hairColor || L.hat === 'hair' || L.hat === 'long')) {   // turned: the back of the head is hair
+      const col = L.hairColor || '#3a2630', k = Math.min(1, (sa - .2) * 1.8);
+      g.save(); hp(); g.clip(); g.fillStyle = shade(col, 1.1); g.strokeStyle = PLUM; g.lineWidth = 8;
+      g.beginPath(); g.ellipse(-sdir * hw * .5, -hh * .14, hw * .42 * k, hh * .5, -sdir * .15, 0, 6.29); g.fill(); g.stroke(); g.restore(); }
     rimLight(g, hp, hb, p.rim, lit);
     if (p.soot) { g.save(); hp(); g.clip(); g.fillStyle = '#3a3048'; g.globalAlpha = .4 * p.soot; g.beginPath(); g.ellipse(hw * .22, hh * .14, 30, 18, .4, 0, 6.29); g.ellipse(-hw * .3, -hh * .2, 22, 12, -.3, 0, 6.29); g.fill(); g.restore(); }
     if (p.scales) {                                                           // p.scales 0..1: red dragon scales spread up from the jaw over the head
@@ -756,7 +770,16 @@ export class Toon {
       g.strokeStyle = shade(L.hairColor || '#3a2630', 1.6); g.lineWidth = 4; for (const x of [-.25, -.05, .15, .3]) { g.beginPath(); g.moveTo(hw * x, -hh * .5); g.quadraticCurveTo(hw * (x + .06), 0, hw * (x - .02), hh * .5); g.stroke(); }
       g.restore(); ink(g, hp);
       if (L.hat && !L.hatBack && L.hat !== 'long') hat(g, L.hat, hw, hh, L, lit);
-    } else face(g, hw, hh, p, L);                                              // after the hat: raised brows stay visible on its edge
+    } else {
+      if (sa > .25) {                                                          // turned: an ear in the middle of the head (no nose)
+        const k = Math.min(1, (sa - .25) / .3), fyh = L.hat ? hh * .035 : 0; g.save(); g.globalAlpha = k;
+        const ex = -sdir * hw * .1, ey = hh * .06 + fyh; g.fillStyle = '#f2eef8'; g.strokeStyle = PLUM; g.lineWidth = 7;
+        g.beginPath(); g.ellipse(ex, ey, hw * .06, hh * .085, 0, 0, 6.29); g.fill();
+        g.beginPath(); g.ellipse(ex, ey, hw * .06, hh * .085, 0, sdir > 0 ? Math.PI * .35 : -Math.PI * .65, sdir > 0 ? Math.PI * 1.65 : Math.PI * .65); g.stroke();
+        g.lineWidth = 5; g.beginPath(); g.arc(ex + sdir * hw * .01, ey, hw * .025, sdir > 0 ? Math.PI * .5 : -Math.PI * .5, sdir > 0 ? Math.PI * 1.5 : Math.PI * .5); g.stroke();
+        g.restore(); }
+      face(g, hw, hh, p, L);                                                   // after the hat: raised brows stay visible on its edge
+    }
     if (L.fbeard && !p.back) {                                                // a pharaoh's false beard: a narrow plaited block under the chin
       const fx2 = clamp(p.look || 0, -1, 1) * hw * .1, bw2 = hw * .085;
       g.fillStyle = '#2e56b0'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.roundRect(fx2 - bw2, hh * .44, bw2 * 2, hh * .36, 6); g.fill(); g.stroke();
