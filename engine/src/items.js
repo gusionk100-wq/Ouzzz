@@ -10,7 +10,7 @@ export const TIERS = {
   red:    { name: 'MYTHIC',    fill: '#ff5a4a', shade: '#d02a2a', deep: '#901818', line: '#2a0808', hole: '#4a0c0c', glow: [255, 80, 60], gloss: .7 },
   black:  { name: 'LEGENDARY', fill: '#1c1820', shade: '#2e2834', deep: '#e8b830', line: '#f0c040', hole: '#0a080c', glow: [255, 200, 70], gloss: .35 },
 };
-export const ITEMS = ['helmet', 'ring', 'chest', 'sword', 'bow', 'arrow', 'boots', 'belt', 'gloves', 'shield', 'amulet', 'axe'];
+export const ITEMS = ['helmet', 'ring', 'chest', 'sword', 'bow', 'arrow', 'boots', 'belt', 'gloves', 'shield', 'amulet', 'axe', 'stone'];
 
 export function drawItem(g, name, x, y, size = 200, o = {}) {
   const k = size / 200;
@@ -31,6 +31,16 @@ const rivet = (g, P, x, y, r = 5) => { g.beginPath(); g.arc(x, y, r, 0, 6.29); g
 const line = (g, pts, lw = 5) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = lw; g.stroke(); };
 
 const DRAW = {
+  stone(g, P) {                                                     // a healing stone: a faceted gem with a warm heart of light
+    const pts = [[0, -96], [62, -54], [74, 20], [30, 92], [-36, 90], [-76, 18], [-58, -58]];
+    shape(g, P, () => { pts.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...q)); g.closePath(); });
+    shape(g, P, () => { g.moveTo(0, -60); g.lineTo(36, -30); g.lineTo(40, 18); g.lineTo(14, 52); g.lineTo(-22, 50); g.lineTo(-44, 14); g.lineTo(-34, -34); g.closePath(); }, P.shade, 5);
+    for (const [a, b] of [[[0, -96], [0, -60]], [[62, -54], [36, -30]], [[74, 20], [40, 18]], [[30, 92], [14, 52]], [[-36, 90], [-22, 50]], [[-76, 18], [-44, 14]], [[-58, -58], [-34, -34]]]) line(g, [a, b], 4);
+    const hg = g.createRadialGradient(0, 4, 2, 0, 4, 40); hg.addColorStop(0, 'rgba(255,240,200,.95)'); hg.addColorStop(.5, 'rgba(255,150,120,.5)'); hg.addColorStop(1, 'rgba(255,120,100,0)');
+    g.fillStyle = hg; g.beginPath(); g.arc(0, 4, 40, 0, 6.29); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-26, 4, -22, -18, -8, -16); g.bezierCurveTo(-3, -15, 0, -10, 0, -6); g.bezierCurveTo(0, -10, 3, -15, 8, -16); g.bezierCurveTo(22, -18, 26, 4, 0, 22); g.fill();   // the heart
+    gloss(g, -34, -46, 12, 5, -.8);
+  },
   helmet(g, P) {
     shape(g, P, () => { g.moveTo(-70, 60); g.bezierCurveTo(-82, -40, -50, -88, 0, -90); g.bezierCurveTo(50, -88, 82, -40, 70, 60); g.lineTo(38, 60); g.lineTo(38, 10); g.lineTo(-38, 10); g.lineTo(-38, 60); g.closePath(); });
     shape(g, P, () => { g.moveTo(-38, 10); g.lineTo(38, 10); g.lineTo(38, 60); g.lineTo(-38, 60); g.closePath(); }, P.hole, 0);      // the face opening
