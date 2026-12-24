@@ -14,7 +14,7 @@ function plane(w, h, pw, draw) { const [c, g] = cv(pw, Math.round(pw * h / w)); 
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .05 })); m.userData.noShadow = true; return m; }
 export async function setup(ctx) {
   const { scene } = ctx; scene.background = new THREE.Color('#2a2418'); scene.add(new THREE.HemisphereLight('#ffffff', '#c8c0e0', 3.0)); scene.userData.alphaDepth = true;
-  const bg = plane(30, 14, 2400, (g, W, H) => { const gr = g.createRadialGradient(W / 2, H * .55, 20, W / 2, H * .55, W * .45); gr.addColorStop(0, '#fff4c8'); gr.addColorStop(.3, '#f0c050'); gr.addColorStop(.7, '#8a6428'); gr.addColorStop(1, '#3a3020'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const bg = plane(30, 14, 2400, (g, W, H) => { const gr = g.createRadialGradient(W / 2, H * .55, 20, W / 2, H * .55, W * .45); gr.addColorStop(0, '#fff4c8'); gr.addColorStop(.3, '#f0c050'); gr.addColorStop(.7, '#8a6428'); gr.addColorStop(1, '#3a3020'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, H * .55); for (let i = 0; i < 28; i++) { g.rotate(Math.PI * 2 / 28); g.fillStyle = i % 2 ? 'rgba(255,240,180,.28)' : 'rgba(120,70,10,.18)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, -W * .11); g.lineTo(W, W * .11); g.fill(); } g.restore();
     for (let i = 0; i < 26; i++) { const x = (i + .5) / 26 * W, h = H * (.35 + .25 * Math.abs(Math.sin(i * 2.3))), d = Math.abs(x - W / 2) / (W / 2); g.fillStyle = `rgba(40,46,30,${.35 + .55 * d})`;
       g.fillRect(x - 10, H * .78 - h * .5, 20, h * .5); for (let k = 0; k < 3; k++) { const w = h * (.5 - k * .12), y = H * .78 - h * .3 - k * h * .22; g.beginPath(); g.moveTo(x - w / 2, y); g.lineTo(x, y - h * .4); g.lineTo(x + w / 2, y); g.fill(); } } });
   bg.position.set(0, 2.6, -8); scene.add(bg);
@@ -29,19 +29,27 @@ export async function setup(ctx) {
 }
 export function frame(t, ctx) { const { cam } = ctx; cam.position.set(0, 1.55, 4.9); cam.lookAt(0, 1.45, 0); cam.fov = 40; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   const put = (n, x, z, f, p) => { const c = C[n]; c.show(); c.turnTo(f); c.place(x, 0, z, cam, [1, 1, 1], 1, 0); c.draw({ lit: -1, blink: 0, ...p }); };
-  put('you', 0, 1.0, 0, { expr: 'grin', propR: 'wsword', armR: [150, 20], armL: [70, 60] });
+  put('you', 0, 1.0, 0, { expr: 'surprised', mouth: 1, look: -0.5, propR: 'wsword', armR: [150, 20], armL: [95, 75], squash: -.06 });
   put('seller', -2.0, -.6, .5, { expr: 'surprised', armL: [120, 40], armR: [30, 20] });
   put('healer', -3.3, -1.0, .6, { expr: 'surprised', armR: [100, 60] });
-  put('mom', -1.15, -1.9, .3, { expr: 'surprised', armR: [110, 50] });
+  put('mom', 1.0, -2.6, -.3, { expr: 'surprised', armR: [110, 50] });
   put('pal', 2.1, -.6, -.5, { expr: 'surprised', propR: 'sword', armL: [120, 40] });
   put('kid', 3.3, -1.0, -.6, { expr: 'surprised', armL: [130, 30], armR: [130, 30] });
   return { captions: false, bloom: .35, vignette: .25, sat: 1.1 }; }
 export function overlay(g, t, ctx) { const { W, H } = ctx, s = H / 1080;
   // goblins in the corners, shocked
   for (const [x, f] of [[W * .06, 1], [W * .95, -1]]) { g.save(); g.translate(x, H * 1.02); g.scale(.75 * s * f, .75 * s); goblin(g, { pose: 'idle', t: 1 }); g.restore(); }
-  const items = [['sword', 'purple', .27, .3, 160, -.4], ['shield', 'red', .66, .56, 170, .3], ['amulet', 'black', .66, .78, 140, 0], ['boots', 'green', .38, .82, 140, -.2], ['chest', 'blue', .69, .38, 140, .2],
-    ['stone', 'red', .58, .84, 110, 0], ['ring', 'green', .6, .3, 100, .3], ['axe', 'blue', .4, .28, 110, -.3]];
+  const items = [['shield', 'red', .69, .38, 150, .3], ['amulet', 'black', .66, .78, 140, 0],
+    ['stone', 'red', .58, .84, 110, 0], ['ring', 'green', .6, .3, 100, .3]];
   for (const [n, tr, x, y, sz, r] of items) drawItem(g, n, W * x, H * y, sz * s, { tier: tr, glow: 1.2, rot: r });
   g.font = `900 ${110 * s}px Arial Black, Arial`; g.textAlign = 'center'; g.lineJoin = 'round';
   for (const [str, x, y, r] of [['?!', .2, .45, -.2], ['?!', .82, .45, .2], ['!!', .1, .36, -.1], ['??', .94, .55, .15]]) { g.save(); g.translate(W * x, H * y); g.rotate(r); g.lineWidth = 16 * s; g.strokeStyle = '#140c1c'; g.strokeText(str, 0, 0); g.fillStyle = '#ffffff'; g.fillText(str, 0, 0); g.restore(); }
+
+  // the hook: a giant LEGENDARY drop, a red arrow at it, the hero's Lv.1 sticker
+  { const x = W * 0.37, y = H * 0.62, r = 240 * s; const gl = g.createRadialGradient(x, y, 10, x, y, r * .8); gl.addColorStop(0, 'rgba(255,220,90,.8)'); gl.addColorStop(.5, 'rgba(255,170,30,.35)'); gl.addColorStop(1, 'rgba(255,150,0,0)'); g.fillStyle = gl; g.beginPath(); g.arc(x, y, r * .8, 0, 7); g.fill();
+    g.save(); g.translate(x, y); for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.fillStyle = 'rgba(255,236,150,.4)'; g.beginPath(); g.moveTo(0, -r * .2); g.lineTo(r * .05, -r * .78); g.lineTo(-r * .05, -r * .78); g.fill(); } g.restore();
+    drawItem(g, 'chest', x, y, r, { tier: 'black', glow: 1.5, rot: -.15 });
+    g.font = `900 ${46 * s}px Arial Black, Arial`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 12 * s; g.strokeStyle = '#000'; g.strokeText('LEGENDARY', x, y - r * .6); g.fillStyle = '#ffd040'; g.fillText('LEGENDARY', x, y - r * .6);
+    const sx = W * 0.5, sy = H * 0.35; g.save(); g.translate(sx, sy); g.rotate(-.12); g.scale(.8, .8); g.fillStyle = '#ff2a2a'; g.strokeStyle = '#140c1c'; g.lineWidth = 10 * s; g.beginPath(); g.roundRect(-95 * s, -42 * s, 190 * s, 84 * s, 18 * s); g.fill(); g.stroke();
+    g.font = `900 ${58 * s}px Arial Black, Arial`; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText('LV.1', 0, 4 * s); g.restore(); }
 }
