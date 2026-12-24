@@ -1,29 +1,39 @@
 // items.js: white loot items in the egg-head style (thick dark outline, white fill, soft grey shade, one gloss).
 // drawItem(g, name, x, y, size, o) draws an item centred at (x, y), `size` = its box in px (the drawings use -100..100).
 // o: { rot, glow (0..1, a soft halo), fill, shade, line, alpha }.  ITEMS lists the names.
+// tiers: the colour is the level. white < green < blue < purple < red < black (black with gold lines, the top tier).
+export const TIERS = {
+  white:  { name: 'COMMON',    fill: '#f7f7fa', shade: '#d4d6e0', deep: '#b4b8c8', line: '#120c20', hole: '#2a2436', glow: [255, 255, 255], gloss: .95 },
+  green:  { name: 'UNCOMMON',  fill: '#7ee07a', shade: '#46b04a', deep: '#2c8034', line: '#0c200e', hole: '#123a18', glow: [120, 255, 120], gloss: .8 },
+  blue:   { name: 'RARE',      fill: '#6ab8ff', shade: '#3a7ee0', deep: '#2454b0', line: '#0a1430', hole: '#0e2050', glow: [100, 180, 255], gloss: .8 },
+  purple: { name: 'EPIC',      fill: '#c07aff', shade: '#8a46e0', deep: '#5e28b0', line: '#1a0a30', hole: '#2a0e50', glow: [200, 120, 255], gloss: .75 },
+  red:    { name: 'MYTHIC',    fill: '#ff5a4a', shade: '#d02a2a', deep: '#901818', line: '#2a0808', hole: '#4a0c0c', glow: [255, 80, 60], gloss: .7 },
+  black:  { name: 'LEGENDARY', fill: '#1c1820', shade: '#2e2834', deep: '#e8b830', line: '#f0c040', hole: '#0a080c', glow: [255, 200, 70], gloss: .35 },
+};
 export const ITEMS = ['helmet', 'ring', 'chest', 'sword', 'bow', 'arrow', 'boots', 'belt', 'gloves', 'shield', 'amulet', 'axe'];
-const LINE = '#120c20', FILL = '#f7f7fa', SHADE = '#d4d6e0', DEEP = '#b4b8c8';
 
 export function drawItem(g, name, x, y, size = 200, o = {}) {
   const k = size / 200;
   g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(k, k); g.globalAlpha *= o.alpha ?? 1;
-  if (o.glow) { const gr = g.createRadialGradient(0, 0, 10, 0, 0, 120); gr.addColorStop(0, `rgba(255,255,255,${.55 * o.glow})`); gr.addColorStop(.5, `rgba(200,220,255,${.25 * o.glow})`); gr.addColorStop(1, 'rgba(200,220,255,0)');
+  if (o.glow) { const c = TIERS[o.tier || 'white'].glow.join(','), gr = g.createRadialGradient(0, 0, 10, 0, 0, 120); gr.addColorStop(0, `rgba(${c},${.6 * o.glow})`); gr.addColorStop(.5, `rgba(${c},${.25 * o.glow})`); gr.addColorStop(1, `rgba(${c},0)`);
     g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 120, 0, 6.29); g.fill(); }
-  const P = { fill: o.fill || FILL, shade: o.shade || SHADE, deep: DEEP, line: o.line || LINE };
+  const tr = TIERS[o.tier || 'white'];
+  const P = { ...tr, fill: o.fill || tr.fill, shade: o.shade || tr.shade, line: o.line || tr.line };
   g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = 7; g.strokeStyle = P.line;
-  (DRAW[name] || DRAW.ring)(g, P);
+  GL = P.gloss; (DRAW[name] || DRAW.ring)(g, P);
   g.restore();
 }
 // helpers: fill + stroke a path builder; a gloss streak
 const shape = (g, P, build, fill = P.fill, lw = 7) => { g.beginPath(); build(); g.fillStyle = fill; g.fill(); g.lineWidth = lw; g.stroke(); };
-const gloss = (g, x, y, w, h, rot = -.5) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.ellipse(0, 0, w, h, 0, 0, 6.29); g.fill(); g.restore(); };
+let GL = .95;
+const gloss = (g, x, y, w, h, rot = -.5) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = `rgba(255,255,255,${GL})`; g.beginPath(); g.ellipse(0, 0, w, h, 0, 0, 6.29); g.fill(); g.restore(); };
 const rivet = (g, P, x, y, r = 5) => { g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fillStyle = P.deep; g.fill(); g.lineWidth = 3; g.stroke(); };
 const line = (g, pts, lw = 5) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = lw; g.stroke(); };
 
 const DRAW = {
   helmet(g, P) {
     shape(g, P, () => { g.moveTo(-70, 60); g.bezierCurveTo(-82, -40, -50, -88, 0, -90); g.bezierCurveTo(50, -88, 82, -40, 70, 60); g.lineTo(38, 60); g.lineTo(38, 10); g.lineTo(-38, 10); g.lineTo(-38, 60); g.closePath(); });
-    shape(g, P, () => { g.moveTo(-38, 10); g.lineTo(38, 10); g.lineTo(38, 60); g.lineTo(-38, 60); g.closePath(); }, '#2a2436', 0);      // the face opening
+    shape(g, P, () => { g.moveTo(-38, 10); g.lineTo(38, 10); g.lineTo(38, 60); g.lineTo(-38, 60); g.closePath(); }, P.hole, 0);      // the face opening
     shape(g, P, () => { g.moveTo(-8, 10); g.lineTo(8, 10); g.lineTo(8, 58); g.lineTo(-8, 58); g.closePath(); }, P.shade, 5);           // nose guard
     shape(g, P, () => { g.moveTo(-72, -8); g.quadraticCurveTo(0, -24, 72, -8); g.lineTo(70, 8); g.quadraticCurveTo(0, -8, -70, 8); g.closePath(); }, P.shade, 5); // brow band
     shape(g, P, () => { g.moveTo(-6, -90); g.lineTo(-4, -112); g.quadraticCurveTo(0, -120, 4, -112); g.lineTo(6, -90); g.closePath(); }, P.shade, 5);  // crest
@@ -42,7 +52,7 @@ const DRAW = {
   chest(g, P) {
     shape(g, P, () => { g.moveTo(-40, -86); g.quadraticCurveTo(0, -70, 40, -86); g.lineTo(80, -66); g.lineTo(86, -20); g.lineTo(62, -10); g.lineTo(58, 72); g.quadraticCurveTo(0, 92, -58, 72);
       g.lineTo(-62, -10); g.lineTo(-86, -20); g.lineTo(-80, -66); g.closePath(); });
-    shape(g, P, () => { g.moveTo(-40, -86); g.quadraticCurveTo(0, -50, 40, -86); g.quadraticCurveTo(0, -70, -40, -86); }, '#2a2436', 5);  // the neck
+    shape(g, P, () => { g.moveTo(-40, -86); g.quadraticCurveTo(0, -50, 40, -86); g.quadraticCurveTo(0, -70, -40, -86); }, P.hole, 5);  // the neck
     shape(g, P, () => { g.moveTo(-80, -66); g.lineTo(-86, -20); g.lineTo(-62, -10); g.lineTo(-56, -58); g.closePath(); }, P.shade, 5);   // shoulder plates
     shape(g, P, () => { g.moveTo(80, -66); g.lineTo(86, -20); g.lineTo(62, -10); g.lineTo(56, -58); g.closePath(); }, P.shade, 5);
     line(g, [[0, -66], [0, 82]], 5);
@@ -89,7 +99,7 @@ const DRAW = {
     shape(g, P, () => { g.moveTo(-110, -20); g.quadraticCurveTo(0, 10, 110, -20); g.lineTo(110, 18); g.quadraticCurveTo(0, 48, -110, 18); g.closePath(); });   // strap
     g.setLineDash([8, 10]); g.beginPath(); g.moveTo(-100, -10); g.quadraticCurveTo(0, 20, 100, -10); g.moveTo(-100, 8); g.quadraticCurveTo(0, 38, 100, 8); g.lineWidth = 3; g.stroke(); g.setLineDash([]);
     shape(g, P, () => { g.roundRect(-34, -22, 68, 60, 12); }, P.shade);                                                                       // buckle
-    shape(g, P, () => { g.roundRect(-18, -8, 36, 32, 6); }, '#2a2436', 5);
+    shape(g, P, () => { g.roundRect(-18, -8, 36, 32, 6); }, P.hole, 5);
     line(g, [[-18, 8], [18, 8]], 6);
     for (const x of [62, 82]) rivet(g, P, x, x > 70 ? -2 : 2, 5);
     gloss(g, -20, -12, 8, 4, -.3);
