@@ -18,7 +18,10 @@ Goal: a Short nobody skips, that also turns views into likes, comments and follo
    (the viewer predicts them and swipes: `dusunce` lost viewers at 8-30 s that way); a small turn every 5-7 s; 30-40 s;
    the last line leads back into the first (loop). Mark weak lines and suggest replacements.
 2. **Voice:** ~3 words/s, pauses trimmed, check for repeated lines before rendering.
-3. **Picture:** the strongest, moving image in the first second; something changes every 1.5-2 s; no hard cuts (glides
+3. **Picture:** OPENING (user, Dec 24 2026, after calm wide openings lost viewers): frame 0 is a CLOSE shot of the hero's face
+   (head >= 40 % of the frame) inside the conflict at its loudest (flash-forward of the danger, never the twist), camera already
+   moving fast, big effects flying at the camera, a sound hit at 0, the counter and a 2-line title on frame 0; the first spoken
+   line states the conflict. Never open on a wide street with small characters. Then: the strongest, moving image in the first second; something changes every 1.5-2 s; no hard cuts (glides
    and whips); a counter or stamp that points at the ending ("NIGHT 4"); a sound effect on every turn; word captions.
 4. **Engagement overlays** from `engine/src/engage.js` (import into the story's overlay):
    - `drawBadge(g, W, H, 'WHAT IF #n')` on every frame: the series badge (keep a running number per series).
