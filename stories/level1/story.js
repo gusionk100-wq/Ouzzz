@@ -383,6 +383,8 @@ function buildDrops() {
   }; }
 function dropX(n, t) { const D = DROPS[n], p = dropPos(t, D, null); return p.x; }
 // ---------------------------------------------------------------- per frame
+const INAME = { helmet: 'HELMET', ring: 'RING', chest: 'CHESTPLATE', sword: 'SWORD', shield: 'SHIELD', stone: 'HEALING STONE', boots: 'BOOTS', amulet: 'AMULET', axe: 'AXE', pouch: 'GOLD POUCH' };
+let LABELS = [];
 let built = false, PLATES = [], HUD = { n: 0, bumpT: -9 }, CAMREF = null;
 function lieToon(c, x, y, z, cam, tint) { c.place(x, y, z, cam, tint, 1); c.mesh.rotation.set(0, 0, Math.PI / 2); c.caster.rotation.copy(c.mesh.rotation); c.shadow.visible = false; }
 function standToon(c) { c.mesh.rotation.z = 0; c.caster.rotation.z = 0; }
@@ -390,7 +392,8 @@ const seedOf = n => ({ you: 3.1, pal: 7.7, mom: 5.3, healer: 9.1, seller: 2.7 })
 export function frame(t, ctx) {
   const { cam } = ctx;
   if (!built) { built = true; buildTimeline(); buildDrops(); }
-  CAMREF = cam; PLATES = [];
+  CAMREF = cam; PLATES = []; LABELS = [];
+  const loot = (x, y, z, n, tier, a) => LABELS.push({ p: new THREE.Vector3(x, y, z), name: INAME[n] || n.toUpperCase(), tier, a });
   const sec = t < PH.house1 ? 'open' : t < PH.market ? 'house1' : t < PH.edge ? 'market' : t < PH.house2 ? 'edge' : t < PH.forest ? 'house2' : t < PH.house3 ? 'forest' : t < PH.front ? 'house3' : 'front';
   // camera: keyed glides, a slow breathing zoom on top, kicks on hits
   let [cx, cy, d] = camAt(t);
@@ -410,7 +413,7 @@ export function frame(t, ctx) {
     const sd = seedOf(name); c.draw({ lit: -1, ...alive(t, sd, { blink: 0, ...p }, talkBody(t, p.mouth || 0, sd), ...parts) }); return c; };
   const talk = (a, b, sp = 11) => t > a && t < b ? Math.max(0, Math.sin(t * sp)) * .7 : 0;
   const plate = (wx, wy, wz, level, name, hp = 1, a = 1, bump = -9, col) => PLATES.push({ p: new THREE.Vector3(wx, wy, wz), level, name, hp, a, bump, col });
-  const heroPlate = (x, y = 2.25) => plate(x, y, 0, 1, 'YOU', 1, 1, T(214), '#ffffff');
+  const heroPlate = (x, y = 2.25) => plate(x, y, 0, 1, 'ARKHAIN', 1, 1, T(214), '#ffffff');
   const hx = heroX(t);
   // -------------------------------------------- the opening flash-forward
   if (sec === 'open') {
@@ -420,7 +423,7 @@ export function frame(t, ctx) {
         if (t > k.t - .5) plate(x, 1.55, 0, 5, 'GOBLIN', t > k.t ? 0 : 1, 1); }
       const P = dyn.poofs[i % 4]; if (t > k.t + .1 && t < k.t + .8) poofAt(P, t, k.t + .1, OX + 1.1, .55, .1);
       const D = { x: OX + 1.1, y: .6, dx: -.35, up: .8, t0: k.t + .12, tf: k.t + .75 }, p = dropPos(t, D, [OX + .15, .95]);
-      if (t > D.t0 && !p.gone) putItem(dyn.items[i % 12], k.n, k.tier, p.x, p.y, .3, 1.35 * p.s, t, p.spin);
+      if (t > D.t0 && !p.gone) { putItem(dyn.items[i % 12], k.n, k.tier, p.x, p.y, .3, 1.35 * p.s, t, p.spin); const la = Math.min(1, (t - D.t0) * 6, (D.tf + .2 - t) * 6); if (la > 0) loot(p.x, p.y + .5, .3, k.n, k.tier, la); }
       if (t > D.tf + .35) n++;
       const sw = lin(t, k.t - .22, k.t + .12); if (sw > 0 && sw < 1) swing = Math.max(swing, Math.sin(sw * Math.PI));
       if (t > k.t - .06 && t < k.t + .12) { dyn.slash.m.visible = true; dyn.slash.m.position.set(OX + .8, 1.0, .25); dyn.slash.m.rotation.z = -.4; dyn.slash.m.material.opacity = 1 - lin(t, k.t - .06, k.t + .12); } });
@@ -432,7 +435,7 @@ export function frame(t, ctx) {
     poofAt(dyn.poofs[3], t, pt + .1, OX + 6.6, .55, 0);
     const smug = t > T(24) - .2;
     const OF = smug ? { expr: 'smug' } : fightFace(t, 'angry', swing, OPEN_KILLS.map(k => [k.t + .05, 'won']));
-    put('you', OX, 0, RIGHT, { ...OF, propR: 'wsword', armR: [40 + 130 * swing, 40 - 30 * swing], lean: swing * 6 }, [react(t, T(24), 'pop', .8)], {});
+    put('you', OX, 0, THUMB ? RIGHT * .55 : RIGHT, { ...(THUMB ? { expr: 'grin', blink: 0 } : OF), propR: 'wsword', armR: [40 + 130 * swing, 40 - 30 * swing], lean: swing * 6 }, [react(t, T(24), 'pop', .8)], {});
     if (t > T(26)) { const k = lin(t, T(26), PH.house1); tint = [1 - .1 * k, 1 - .05 * k, 1 - .25 * k]; sat = .94 - .6 * k; look.rewind = k; }
   }
   // -------------------------------------------- HOUSE: Mom, the healer
@@ -544,8 +547,10 @@ export function frame(t, ctx) {
     const st = T(406), fk = lin(t, st - .5, st);
     if (t > st - .5 && t < T(432) + .3) { const y = fk < 1 ? lerp(4.2, .62, fk * fk) : .62; putItem(dyn.items[0], 'sword', 'white', FX - 1.45, y, .32, 1.6, t, Math.PI * 1.25, 1);
       if (fk >= 1) dyn.sparkles.forEach((m, i) => { const ph = (t * .8 + i * .1) % 1; m.visible = t > T(414); m.position.set(FX - 1.45 + Math.cos(i * 2.4) * .35, .4 + ph * 1.0, .4); m.scale.setScalar(Math.sin(ph * Math.PI) * 1.4); }); }
+    if (t > st && t < T(425)) loot(FX - 1.45, 1.55, .32, 'sword', 'white', Math.min(1, (t - st) * 5, (T(425) - t) * 5));
     for (const n of ['boots', 'pouch', 'stone']) { const D = DROPS[n]; if (t < D.t0) continue; const p = dropPos(t, D, n === 'boots' ? [hx, 1.0] : null);
       if (n !== 'boots' && t > D.tf) continue; if (p.gone) continue; const pulse = n === 'stone' && t > T(464) ? 1 + .08 * Math.max(0, Math.sin(t * 7.5)) ** 8 : 1;
+      { const lt = { boots: [D.t0 + .3, T(451) - .2], pouch: [D.t0 + .3, T(461) - .3], stone: [D.t0 + .3, T(464) + .4] }[n]; if (t > lt[0] && t < lt[1]) loot(p.x, p.y + .55, .35, n, D.tier, Math.min(1, (t - lt[0]) * 5, (lt[1] - t) * 5)); }
       putItem(dyn.items[{ boots: 1, pouch: 2, stone: 3 }[n]], n, D.tier, p.x, p.y, .35, (n === 'stone' ? 1.0 : 1.2) * p.s * pulse, t, p.spin, n === 'stone' && t > T(464) ? 1.4 : 1); }
     HUD.label = 'DROPS'; HUD.n = (t > st) + (t > DROPS.boots.t0 + .3) + (t > DROPS.pouch.t0 + .3);
   }
@@ -595,7 +600,7 @@ export function overlay(g, t, ctx) {
   if (t > TU - .1 && t < TU + .4) { const k = lin(t, TU - .1, TU + .4); g.save(); g.strokeStyle = `rgba(255,240,200,${1 - k})`; g.lineWidth = 30 * s * (1 - k); g.beginPath(); g.arc(W / 2, H / 2, (1 - k) * W * .8, 0, 6.29); g.stroke(); g.restore(); }
   if (sec === 'house3' && t > T(503) && t < T(516)) { const k = SM(lin(t, T(503), T(505))) * (1 - SM(lin(t, T(511), T(516)))); g.save(); g.globalAlpha = .35 * k; const gr = g.createRadialGradient(W * .4, H * .5, 10, W * .4, H * .5, W * .8); gr.addColorStop(0, '#ff6a50'); gr.addColorStop(1, 'rgba(200,30,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
   // level plates over heads
-  for (const p of PLATES) { const v = p.p.clone().project(CAMREF); if (v.z > 1) continue; const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; const b = 1 + .4 * Math.max(0, 1 - (t - p.bump) * 4) * (t > p.bump ? 1 : 0);
+  if (!THUMB) for (const p of PLATES) { const v = p.p.clone().project(CAMREF); if (v.z > 1) continue; const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; const b = 1 + .4 * Math.max(0, 1 - (t - p.bump) * 4) * (t > p.bump ? 1 : 0);
     nameplate(g, x, y, s * 1.45 * b, { level: p.level, name: p.name, hp: p.hp, color: p.col }); }
   // the skill panel (the freeze) and its second-slot glow at the end
   const panelA = sec === 'forest' ? SM(lin(t, T(318), T(321))) * (1 - SM(lin(t, T(354) - .3, T(354)))) : sec === 'front' ? SM(lin(t, T(579), T(581))) * (1 - SM(lin(t, T(590) - .3, T(590) + .1))) : 0;
@@ -612,20 +617,22 @@ export function overlay(g, t, ctx) {
     [T(256), .9, '3 GOBLINS', H * .2, 80, '#9ad86a', -.03], [T(258), 1.1, '1 RUSTY SWORD', H * .2, 74, '#d8a070', .03], [T(261), 1.2, '0 CHANCES', H * .2, 88, '#ff5a4a', -.03],
     [T(277), 1.0, 'SNAP!', H * .22, 110, '#ffffff', -.08],
     [T(414), .7, 'WHITE', H * .2, 82, '#ffffff', -.03], [T(415), .8, 'CLEAN', H * .2, 82, '#ffffff', .03], [T(416), 1.0, 'SHINING', H * .2, 88, '#fff6c8', -.02],
-    [T(444) - .1, 2.2, 'UNCOMMON BOOTS', H * .2, 74, `rgb(${TIERS.green.glow})`, 0], [T(456), 1.6, 'GOLD POUCH', H * .2, 74, '#ffd23a', 0],
     [T(531), 1.2, 'NIGHT 1', H * .2, 80, '#c8d8ff', 0], [T(535), .9, '3 GOBLINS', H * .2, 80, '#9ad86a', -.03], [T(537), 1.0, '3 DROPS', H * .2, 88, '#ffd23a', .03], [T(539), 1.2, 'EVERY SINGLE ONE', H * .2, 74, '#ffffff', 0],
     [T(546), 2.6, 'STILL LEVEL 1?!', H * .2, 84, '#ff6a5a', -.03], [T(558), 2.6, 'RULE #1: NOBODY CAN KNOW', H * .2, 66, '#ffffff', 0],
     [T(565), 1.3, 'NEXT MORNING', H * .2, 80, '#ffd23a', 0], [T(576), .9, 'LOTS OF THEM', H * .2, 80, '#ff5a4a', .03],
   ];
   for (const [t0, dur, str, y, size, col, rot] of pops) { const p = P(t0, dur); if (p) txt(str, W / 2, y, size * p.sc, col, p.a, rot); }
-  { const p = P(T(406) + .2, T(425) - T(406)); if (p) { txt('WHITE SWORD', W * .5, H * .3, 60 * p.sc, '#ffffff', p.a); txt('COMMON', W * .5, H * .36, 36, '#c8c8c8', p.a); } }
+  // loot labels: the tier and the name in the tier's colour, over the item
+  for (const L of LABELS) { const v = L.p.clone().project(CAMREF); if (v.z > 1) continue; const x = (v.x * .5 + .5) * W, y = Math.max(H * .12, (-v.y * .5 + .5) * H), T0 = TIERS[L.tier];
+    const col = L.tier === 'black' ? '#f0c040' : `rgb(${T0.glow.join(',')})`, st = L.tier === 'black' ? '#000000' : '#140c1c';
+    txt(T0.name, x, y - 46 * s, 34, col, L.a, 0, st); txt(L.name, x, y, 58, col, L.a, 0, st); }
   { const p = P(T(21) + .4, 1.5); if (p) txt('NO DROP', W * .62, H * .3, 70 * p.sc, '#b8b8b8', p.a, .05); }
   // the HUD counter (top-left)
-  { const n = HUD.n || 0; if (HUD.last !== n) { HUD.last = n; HUD.bumpT = t; } const bump = 1 + .4 * Math.max(0, 1 - (t - HUD.bumpT) * 4);
+  if (!NOCAP) { const n = HUD.n || 0; if (HUD.last !== n) { HUD.last = n; HUD.bumpT = t; } const bump = 1 + .4 * Math.max(0, 1 - (t - HUD.bumpT) * 4);
     g.save(); g.translate(40 * s, 34 * s); g.fillStyle = 'rgba(12,10,18,.72)'; g.beginPath(); g.roundRect(0, 0, 330 * s, 80 * s, 22 * s); g.fill();
     drawItem(g, 'chest', 46 * s, 40 * s, 60 * s); g.font = `900 ${40 * s * bump}px ${FONT}`; g.fillStyle = n ? '#ffd23a' : '#fff'; g.textBaseline = 'middle'; g.fillText(`${HUD.label || 'DROPS'}: ${n}`, 88 * s, 42 * s); g.restore(); }
   // the EP badge (top-right)
-  { g.save(); g.translate(W - 40 * s, 34 * s); g.fillStyle = '#e8302a'; g.strokeStyle = '#140c1c'; g.lineWidth = 6 * s; g.beginPath(); g.roundRect(-170 * s, 0, 170 * s, 80 * s, 22 * s); g.fill(); g.stroke();
+  if (!NOCAP) { g.save(); g.translate(W - 40 * s, 34 * s); g.fillStyle = '#e8302a'; g.strokeStyle = '#140c1c'; g.lineWidth = 6 * s; g.beginPath(); g.roundRect(-170 * s, 0, 170 * s, 80 * s, 22 * s); g.fill(); g.stroke();
     g.font = `900 ${44 * s}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('EP. 1', -85 * s, 42 * s); g.restore(); }
   // the title on frame 0
   if (t < 2.9 && !NOCAP) { const a = Math.min(1, (2.9 - t) * 4), sc = 1 + .08 * Math.max(0, 1 - t * 3);
