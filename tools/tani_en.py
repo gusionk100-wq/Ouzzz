@@ -15,7 +15,8 @@ y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1'
 words = open(script, encoding='utf-8').read().split()
 PRON = {'allfather': 'AO L F AA DH ER', 'fenrir': 'F EH N R IH R', 'freki': 'F R EH K IY', 'huginn': 'HH UW G IH N',
         'jotunheim': 'Y OW T AH N HH EY M', 'mimir': 'M IY M IH R', 'muninn': 'M UW N IH N',
-        "odin's": 'OW D AH N Z', 'ragnarok': 'R AE G N AH R AA K', 'sleipnir': 'S L EY P N IH R', 'tyr': 'T IH R'}
+        "odin's": 'OW D AH N Z', 'ragnarok': 'R AE G N AH R AA K', 'sleipnir': 'S L EY P N IH R', 'tyr': 'T IH R',
+        '2001': 'T UW TH AW Z AH N D W AH N', 'misala': 'M IH S AA L AH', 'kamkwamba': 'K AA M K W AA M B AH', 'malawi': 'M AH L AA W IY'}
 def key(w): return w.lower().strip('"\'.,:;!?…').replace('’', "'")
 toks = [key(w) for w in words]
 
@@ -34,7 +35,9 @@ lines += ['', '\\end\\', '']
 lm = os.path.join(tempfile.mkdtemp(), 'script.arpa'); open(lm, 'w').write('\n'.join(lines))
 
 d = Decoder(samprate=SR, lm=lm, loglevel='FATAL')
-for w, p in PRON.items(): d.add_word(w, p, True)
+for w, p in PRON.items():
+    try: d.add_word(w, p, True)
+    except RuntimeError: pass                 # already in the dictionary
 
 hop = SR // 100
 fr = 20 * np.log10(np.sqrt(np.mean((y[:len(y) // hop * hop].astype(np.float32) / 32768).reshape(-1, hop) ** 2, 1) + 1e-12))
