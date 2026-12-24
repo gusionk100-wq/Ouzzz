@@ -16,9 +16,9 @@ export async function setup(ctx) {
   for (const k of ['you', 'mom', 'mail', 'teacher', 'sam']) cast.push(new Toon(LOOK[k], scene));
 }
 export function frame(t, ctx) {
-  const { cam } = ctx; cam.position.set(0, 1.45, 3.6); cam.lookAt(0, 1.25, 0); cam.fov = 40; cam.updateProjectionMatrix();
-  const sides = [-1, -.5, 0, .5, 1];
-  cast.forEach((c, i) => { c.show(); c.place(-2.0 + i * 1.0, 0, 0, cam); c.draw({ lit: -1, side: t < 3 ? sides[i] : -sides[i], expr: i === 2 ? 'smile' : 'neutral', mouth: t > 4 ? .5 : 0, step: t > 1.5 && t < 3 ? t * 9 : null }); });
+  const { cam } = ctx, ang = t / DUR * Math.PI * 2;                    // the camera orbits the group once
+  cam.position.set(Math.sin(ang) * 4.2, 1.6, Math.cos(ang) * 4.2); cam.lookAt(0, 1.1, 0); cam.fov = 40; cam.updateProjectionMatrix();
+  cast.forEach((c, i) => { c.show(); c.turnTo(0); c.place(-1.6 + i * .8, 0, (i % 2) * .3, cam); c.draw({ lit: -1, expr: 'neutral' }); });
   return { sat: 1.1 };
 }
 export function overlay() {}

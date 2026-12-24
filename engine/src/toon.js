@@ -590,7 +590,14 @@ export class Toon {
     this.shadow.position.set(x, y + .012, z); this.shadow.scale.set(scale, 1, scale * .5); this.shadow.rotation.y = this.mesh.rotation.y;
     this.mat.color.setRGB(...tint);
     this.caster.position.copy(this.mesh.position); this.caster.scale.copy(this.mesh.scale); this.caster.rotation.copy(this.mesh.rotation);
+    if (this.facing != null) {                                                // a 3D facing: the drawing turns with the camera's angle around the character
+      const fx = Math.sin(this.facing), fz = Math.cos(this.facing), cx = cam.position.x - x, cz = cam.position.z - z, n = Math.hypot(cx, cz) || 1;
+      const rel = Math.atan2((fx * cz - fz * cx) / n, (fx * cx + fz * cz) / n), a = Math.abs(rel), sg = rel < 0 ? -1 : 1;
+      this.view = a <= Math.PI / 2 ? { side: Math.sin(rel), back: false } : a < Math.PI * .72 ? { side: sg, back: false } : { side: 0, back: true };
+    } else this.view = null;
   }
+  // turnTo(yaw): the world direction the character faces (radians, 0 = +z, PI/2 = +x); null = always face the camera
+  turnTo(yaw) { this.facing = yaw; return this; }
   // Turn the shadow caster to face the key light (a Vector3 position, or a direction with isDir). A card seen edge-on
   // by the light would throw a sliver; facing the light it throws the whole silhouette.
   castFrom(light, isDir = false) {
@@ -616,6 +623,7 @@ export class Toon {
   //      watchL, watchR (a glowing wrist clock, the value = its screen colour),
 //      noArmL, noArmR (leave that arm out: it is drawn in 3D by an Arm3D so the hand can touch a 3D object) }
   draw(p = {}) {
+    if (this.view) p = { ...p, side: p.side ?? this.view.side, back: p.back ?? this.view.back };
     const key = JSON.stringify(p, (k, v) => typeof v === 'number' ? Math.round(v * 40) / 40 : v);
     if (key === this.key) return; this.key = key;
     const g = this.g, L = this.look;
@@ -692,14 +700,14 @@ export class Toon {
       g.strokeStyle = shade(L.sash, .6); g.lineWidth = 4; g.beginPath(); g.moveTo(cx - bwid, sy); g.lineTo(cx + bwid, sy); g.moveTo(cx - bwid, sy + 36); g.lineTo(cx + bwid, sy + 36); g.stroke();
       g.fillStyle = shade(L.sash, 1.18); g.beginPath(); g.ellipse(cx + 34, sy + 18, 17, 13, 0, 0, 6.29); g.fill(); g.stroke();       // the knot
     }
-    if (L.collar !== false) {                                                 // a V collar under the chin
+    if (L.collar !== false && !p.back) {                                                 // a V collar under the chin
       g.strokeStyle = shade(cloth, .5); g.lineWidth = 5; g.lineJoin = 'round';
       g.beginPath(); g.moveTo(cx - tw * .34, bodyTop + 2); g.lineTo(cx, bodyTop + 64); g.lineTo(cx + tw * .34, bodyTop + 2); g.stroke();
     }
     if (L.apron) { g.fillStyle = '#f7f3ea'; g.strokeStyle = shade('#f7f3ea', .7); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .34, bodyTop + 100, bw * .68, bodyBot - bodyTop - 112, 16); g.fill(); g.stroke();
       g.beginPath(); g.roundRect(cx - 26, bodyTop + 190, 52, 42, 8); g.stroke(); }
     if (L.buttons) { g.fillStyle = L.buttons; g.strokeStyle = shade(L.buttons, .55); g.lineWidth = 3; for (let y = bodyTop + 84; y < bodyBot - 50; y += 50) { g.beginPath(); g.arc(cx + 2, y, 8, 0, 6.29); g.fill(); g.stroke(); } }
-    if (L.pocket) { g.strokeStyle = shade(cloth, .55); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .32, bodyTop + 200, 44, 40, 6); g.stroke(); }
+    if (L.pocket && !p.back) { g.strokeStyle = shade(cloth, .55); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .32, bodyTop + 200, 44, 40, 6); g.stroke(); }
     if (p.soot) { g.fillStyle = '#2a2234'; g.globalAlpha = .35 * p.soot; for (let k = 0; k < 9; k++) { g.beginPath(); g.ellipse(cx - 70 + (k * 47) % 150, bodyTop + 80 + (k * 71) % 240, 24, 15, k, 0, 6.29); g.fill(); } g.globalAlpha = 1; }
     g.restore();
     rimLight(g, bodyPath, bb, p.rim, lit);
