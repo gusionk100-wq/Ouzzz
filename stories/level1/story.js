@@ -492,7 +492,7 @@ export function frame(t, ctx) {
   // -------------------------------------------- EDGE: the board, the sign
   if (sec === 'edge') {
     const go = t > T(149) - .2;
-    put('you', hx, .2, go ? RIGHT : LEFT, { expr: go ? 'angry' : t > T(142) ? 'worried' : 'focused', look: go ? .2 : -.3, propR: 'rusty' }, go ? [walk(t, 1.9, 3.1)] : [react(t, T(143), 'shake', 1)]);
+    put('you', hx, .2, go ? RIGHT : LEFT, { expr: go ? 'angry' : t > T(142) ? 'worried' : 'focused', look: go ? .2 : -.3, propR: 'rusty' }, go ? [walk(t, 1.9, 3.1)] : [(t < T(143) + 1 ? react(t, T(143), 'shake', 1) : {})]);
   }
   // -------------------------------------------- FOREST: the fight
   if (sec === 'forest') {
@@ -516,7 +516,7 @@ export function frame(t, ctx) {
     const FF = inFight ? fightFace(t, ex, swing, [[T(224), 'hit'], [sn, 'hit'], [T(369), 'hit'], [T(382) + .1, 'won'], [CHK[0] + .1, 'won'], [CHK[1] + .1, 'won']]) : { expr: ex };
     put('you', hx, 0, face, { ...FF, look: face === LEFT ? -.3 : .3, propR: prop, armR: [40 + 120 * Math.max(swing, block * .9), 40 - 30 * swing + 40 * block], lean: 6 * swing, squash: .55 * dk + (t > T(373) && t < T(375) ? .45 : 0),
       sweat: t > T(256) && t < T(361) ? 1 : 0, propL: t > T(480) ? 'stoneR' : undefined },
-      t < T(182) || running ? [t < T(182) ? walk(t, 1.9, 3.1) : run(t, 2.8, 3.1)] : [react(t, T(250), 'shake', 1.2), react(t, sn, 'shock', .8), react(t, T(404) + .3, 'shock', .8)]);
+      t < T(182) || running ? [t < T(182) ? walk(t, 1.9, 3.1) : run(t, 2.8, 3.1)] : [(t < T(250) + 1.2 ? react(t, T(250), 'shake', 1.2) : {}), react(t, sn, 'shock', .8), react(t, T(404) + .3, 'shock', .8)]);
     if (t > T(212) && t < T(250)) heroPlate(hx);
     // goblins
     const alive0 = t < CHK[1] + .12, alive1 = t < CHK[0] + .12, alive2 = t < T(386) + .5;
