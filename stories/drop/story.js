@@ -7,7 +7,7 @@ import { drawItem, TIERS } from '/engine/src/items.js';
 import { V, HDR, cv } from '/stories/misir/lib.js';
 export const NAME = 'drop';
 export const FPS = 30;
-export const SIZE = [1080, 1920];
+export const SIZE = [1920, 1080];
 export const CAPTION = { y: .72 };
 export let DUR = 5;
 export const CUES = [];
@@ -44,13 +44,13 @@ function drawMonster(k, hurt, mouth) {                                 // k = id
   g.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { const x = -170 + i * 45; g.beginPath(); g.moveTo(x, -134 + i * -3); g.lineTo(x + 14, -100); g.lineTo(x + 28, -138 - i * 3); g.fill(); }
   g.restore(); dyn.monT.needsUpdate = true; }
 export async function setup(ctx) {
-  const { scene } = ctx; scene.background = new THREE.Color('#3e3466'); scene.add(new THREE.HemisphereLight('#ffffff', '#c8c0e0', 3.0));
+  const { scene } = ctx; scene.background = new THREE.Color('#5a4c8a'); scene.add(new THREE.HemisphereLight('#ffffff', '#c8c0e0', 3.0));
   const R = rnd(7);
-  layer(scene, -6, '#3e3466', (g, W, H) => { g.fillRect(0, 0, W, H); spikes(g, W, H, 26, true, H * .45, '#6e5ea8', R); spikes(g, W, H, 30, false, H * .3, '#62549a', R);
+  layer(scene, -6, '#5a4c8a', (g, W, H) => { g.fillRect(0, 0, W, H); spikes(g, W, H, 26, true, H * .45, '#8676c4', R); spikes(g, W, H, 30, false, H * .3, '#7a6ab6', R);
     g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 60; i++) g.fillRect(R() * W, R() * H * .6, 3, 3); }, 60, 16, 4);
-  layer(scene, -3, '#000', (g, W, H) => { spikes(g, W, H, 18, true, H * .35, '#8a7abe', R); }, 40, 10, 4.6);
+  layer(scene, -3, '#000', (g, W, H) => { spikes(g, W, H, 22, true, H * .35, '#a090d8', R); }, 60, 10, 5.0);
   // the floor: a flat ledge with a light top line
-  const fl = canvasPlane(40, 1.6, 2400, (g, W, H) => { g.fillStyle = '#5a4c7e'; g.fillRect(0, 0, W, H); g.fillStyle = '#a898c8'; g.fillRect(0, 0, W, 10); g.fillStyle = '#5a4c7a'; g.fillRect(0, 34, W, 6); g.fillRect(0, 70, W, 4); }, { alpha: false });
+  const fl = canvasPlane(60, 1.6, 2400, (g, W, H) => { g.fillStyle = '#5a4c7e'; g.fillRect(0, 0, W, H); g.fillStyle = '#a898c8'; g.fillRect(0, 0, W, 10); g.fillStyle = '#5a4c7a'; g.fillRect(0, 34, W, 6); g.fillRect(0, 70, W, 4); }, { alpha: false });
   fl.position.set(0, -.8, -.3); scene.add(fl);
   // the stone door on the right
   const door = canvasPlane(2.8, 3.4, 900, (g, W, H) => { g.fillStyle = '#4a4466'; g.fillRect(0, 0, W, H); g.strokeStyle = '#2a2440'; g.lineWidth = 10;
@@ -75,14 +75,14 @@ export function frame(t, ctx) {
   const walkK = SM(lin(t, 0, 1.1)), dash = SM(lin(t, 1.35, 1.62)), toItem = SM(lin(t, 3.2, 3.9));
   const yx = -3.0 + 1.8 * walkK + 1.5 * dash + .5 * toItem;
   // the camera keeps zooming: in on a face or the item, out for the action (keys: t, x, y, distance; .3 s eased moves)
-  const Z = [[0, yx + 1.2, .85, 4.2], [.85, 2.1, .95, 2.0], [1.3, .6, .85, 4.0], [1.68, 1.3, .9, 3.0], [2.0, 1.4, .85, 4.1], [2.55, 1.7, .5, 1.7], [3.25, .45, 1.2, 1.9], [3.9, 0, .85, 3.8]];
+  const Z = [[0, yx + 2.2, 1.3, 8.0], [.85, 1.6, 1.1, 5.2], [1.3, .7, 1.3, 7.6], [1.68, 1.0, 1.25, 6.4], [2.0, 1.0, 1.3, 7.8], [2.55, 1.6, .8, 4.6], [3.25, .5, 1.2, 4.8], [3.9, 0.3, 1.3, 7.4]];
   let zi = 0; while (zi < Z.length - 1 && t >= Z[zi + 1][0]) zi++;
   const A = zi > 0 ? Z[zi - 1] : Z[0], B = Z[zi], e = SM(lin(t, B[0], B[0] + .32)), mix = (i) => A[i] + (B[i] - A[i]) * e;
   let camX = mix(1), camY = mix(2), d = mix(3);
-  if (zi === 0) camX = yx + 1.2;                                            // the opening shot follows you
+  if (zi === 0) camX = yx + 2.2;                                            // the opening shot follows you
   d *= 1 - .03 * Math.sin(t * 1.7);                                         // a slow breathing zoom on top
   const kick = t > HIT && t < HIT + .3 ? Math.sin((t - HIT) * 60) * .06 * (1 - (t - HIT) / .3) : 0;
-  cam.position.set(camX + kick, camY, d); cam.lookAt(camX + kick * .5, camY, 0); cam.fov = 65; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  cam.position.set(camX + kick, camY, d); cam.lookAt(camX + kick * .5, camY, 0); cam.fov = 36; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   // you
   const swing = t > 1.45 && t < 1.95 ? (t < HIT ? lin(t, 1.45, HIT) : 1 - lin(t, HIT, 1.95)) : 0;
   const c = cast.you; c.show(); c.turnTo(Math.PI / 2); c.place(yx, 0, 0, cam, [1, 1, 1], 1, 0);
@@ -110,24 +110,20 @@ export function frame(t, ctx) {
     dyn.item.position.set(ix, iy + .1, .2); const s = 1 - .7 * fly; dyn.item.scale.setScalar(s);
     const g = dyn.itC; g.clearRect(0, 0, 512, 512); drawItem(g, 'sword', 256, 256, 330, { tier: 'purple', glow: .9 + .1 * Math.sin(t * 6), rot: k0 < 1 ? k0 * 9 : Math.sin(t * 2) * .08 }); dyn.itT.needsUpdate = true;
   }
-  return { coc: 0, focus: d, bloom: .25, vignette: 0, sat: 1.05, lift: [0, 0, 0], tint: [1, 1, 1] };
+  return { captions: false, coc: 0, focus: d, bloom: .25, vignette: 0, sat: 1.05, lift: [0, 0, 0], tint: [1, 1, 1] };
 }
 // ---------------------------------------------------------------- overlay: the panel, title, counter, captions
 export function overlay(g, t, ctx) {
-  const { W, H } = ctx, s = W / 1080, y0 = H * PANEL[0], y1 = H * PANEL[1];
-  g.fillStyle = '#0c0a12'; g.fillRect(0, 0, W, y0); g.fillRect(0, y1, W, H - y1);
-  if (t > HIT && t < HIT + .08) { g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(0, y0, W, y1 - y0); }
+  const { W, H } = ctx, s = H / 1080;
+  if (t > HIT && t < HIT + .08) { g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(0, 0, W, H); }
   const txt = (str, x, y, size, col = '#fff6e0', a = 1) => { g.save(); g.globalAlpha = a; g.font = `900 ${size * s}px "Arial Black", Arial`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineJoin = 'round'; g.lineWidth = size * s * .22; g.strokeStyle = '#120c20'; g.strokeText(str, x, y); g.fillStyle = col; g.fillText(str, x, y); g.restore(); };
-  txt('EVERY MONSTER', W / 2, H * .14, 84); txt('DROPS AN ITEM', W / 2, H * .195, 84, '#ffd23a');
-  // the counter inside the panel, top-left like a game HUD
+  // the counter, top-left like a game HUD
   const n = t > 4.25 ? 1 : 0, bump = t > 4.25 ? 1 + .4 * Math.max(0, 1 - (t - 4.25) * 4) : 1;
-  g.save(); g.translate(30 * s, y0 + 30 * s); g.fillStyle = 'rgba(12,10,18,.75)'; g.beginPath(); g.roundRect(0, 0, 300 * s, 70 * s, 18 * s); g.fill();
-  drawItem(g, 'chest', 42 * s, 35 * s, 54 * s); g.font = `900 ${38 * s * bump}px "Arial Black", Arial`; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(`ITEMS: ${n}`, 80 * s, 37 * s); g.restore();
-  // the drop label
+  g.save(); g.translate(40 * s, 40 * s); g.fillStyle = 'rgba(12,10,18,.7)'; g.beginPath(); g.roundRect(0, 0, 300 * s, 76 * s, 20 * s); g.fill();
+  drawItem(g, 'chest', 44 * s, 38 * s, 58 * s); g.font = `900 ${40 * s * bump}px "Arial Black", Arial`; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(`ITEMS: ${n}`, 84 * s, 40 * s); g.restore();
   const lk = lin(t, POOF + .75, POOF + .95), la = t > POOF + .75 && t < 3.95 ? Math.min(1, lk * 3) : 0;
-  if (la > 0) { const sc = 1.4 - .4 * SM(lk); txt('EPIC SWORD', W / 2, y0 + (y1 - y0) * .22, 64 * sc, `rgb(${TIERS.purple.glow.join(',')})`, la); }
-  // captions in the panel's bottom band (word timings come later from the voice)
+  if (la > 0) { const sc = 1.4 - .4 * SM(lk); txt('EPIC SWORD', W / 2, H * .2, 72 * sc, `rgb(${TIERS.purple.glow.join(',')})`, la); }
   const cap = t < 1.3 ? 'IN THIS TOWN, MONSTERS RUN THE NIGHT.' : t < POOF + .3 ? 'BUT EVERY ONE I KILL…' : 'LEAVES SOMETHING BEHIND.';
-  g.fillStyle = 'rgba(12,10,18,.55)'; g.fillRect(0, y1 - 84 * s, W, 84 * s); txt(cap, W / 2, y1 - 42 * s, 40);
+  txt(cap, W / 2, H * .9, 50);
 }

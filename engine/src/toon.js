@@ -779,7 +779,7 @@ export class Toon {
       g.restore(); ink(g, hp);
       if (L.hat && !L.hatBack && L.hat !== 'long') hat(g, L.hat, hw, hh, L, lit);
     } else {
-      if (sa > .25) {                                                          // turned: an ear in the middle of the head (no nose)
+      if (L.ears && sa > .25) {                                                // turned: an ear in the middle of the head (off unless L.ears; the user wants no ears)
         const k = Math.min(1, (sa - .25) / .3), fyh = L.hat ? hh * .035 : 0; g.save(); g.globalAlpha = k;
         const ex = -sdir * hw * .1, ey = hh * .06 + fyh; g.fillStyle = '#f2eef8'; g.strokeStyle = PLUM; g.lineWidth = 7;
         g.beginPath(); g.ellipse(ex, ey, hw * .06, hh * .085, 0, 0, 6.29); g.fill();
