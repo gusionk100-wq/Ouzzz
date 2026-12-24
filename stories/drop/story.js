@@ -63,8 +63,8 @@ export async function setup(ctx) {
     for (const x of [.22, .78]) { g.fillStyle = '#5a3a22'; g.beginPath(); g.arc(W * x, H * .8, H * .17, 0, 6.29); g.fill(); g.stroke(); g.fillStyle = '#9a5e34'; g.beginPath(); g.arc(W * x, H * .8, H * .05, 0, 6.29); g.fill(); g.stroke(); } });
   wg.position.set(-4.6, .78, -.7); scene.add(wg);
   // characters
-  cast.you = new Toon({ hat: 'hair', hairColor: '#2a1a10', cloth: '#c8502e', clothDark: '#98381e', boots: '#4a3626', height: 1.9, legs: .42, headW: 310, headH: 290, bodyW: 236, pocket: false }, scene);
-  cast.pal = new Toon({ hat: 'hood', hatBack: true, hatColor: '#4a6a5a', cloth: '#5a7a6a', clothDark: '#41584c', boots: '#3a2e24', height: 1.75, legs: .42, headW: 310, headH: 290, bodyW: 230 }, scene);
+  cast.you = new Toon({ hat: 'hair', hairColor: '#2a1a10', cloth: '#c8502e', clothDark: '#98381e', boots: '#4a3626', height: 1.9, legs: .42, ears: false, headW: 310, headH: 290, bodyW: 236, pocket: false }, scene);
+  cast.pal = new Toon({ hat: 'hood', hatBack: true, hatColor: '#4a6a5a', cloth: '#5a7a6a', clothDark: '#41584c', boots: '#3a2e24', height: 1.75, legs: .42, ears: false, headW: 310, headH: 290, bodyW: 230 }, scene);
   dyn.mon = monsterCard(); scene.add(dyn.mon);
   // a canvas for the dropped item (drawn with items.js) + its shine
   const [ic, ig] = cv(512, 512); dyn.itC = ig; dyn.itT = new THREE.CanvasTexture(ic); dyn.itT.colorSpace = THREE.SRGBColorSpace;
