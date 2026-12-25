@@ -7,3 +7,24 @@ ref/
 *.mp4
 !ornek/is-odasi.mp4
 __pycache__/
+
+# blocky-studio: the pack author's own sounds, not redistributed (repo is public)
+.claude/skills/blocky-3d-story-video/template/sfx/*.wav
+blocky-studio/sfx/bell_pop.wav
+blocky-studio/sfx/camera_shutter.wav
+blocky-studio/sfx/click.wav
+blocky-studio/sfx/clock_tick.wav
+blocky-studio/sfx/loading_anim.wav
+blocky-studio/sfx/loading_soft.wav
+blocky-studio/sfx/money.wav
+blocky-studio/sfx/pop_b.wav
+blocky-studio/sfx/pop_c.wav
+blocky-studio/sfx/pop_soft.wav
+blocky-studio/sfx/pop_soft_in.wav
+blocky-studio/sfx/riser.wav
+blocky-studio/sfx/riser_burst.wav
+blocky-studio/sfx/riser_fear.wav
+blocky-studio/sfx/transition.wav
+blocky-studio/sfx/whoosh_air.wav
+blocky-studio/sfx/whoosh_quick.wav
+blocky-studio/sfx/whoosh_short.wav
