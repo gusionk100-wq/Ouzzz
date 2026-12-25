@@ -1,0 +1,60 @@
+{
+ "words": [
+  {
+   "word": "Comment",
+   "start": 0.0,
+   "end": 0.37
+  },
+  {
+   "word": "\"part",
+   "start": 0.37,
+   "end": 0.8
+  },
+  {
+   "word": "2\"",
+   "start": 0.8,
+   "end": 1.17
+  },
+  {
+   "word": "if",
+   "start": 1.17,
+   "end": 1.33
+  },
+  {
+   "word": "you",
+   "start": 1.33,
+   "end": 1.44
+  },
+  {
+   "word": "want",
+   "start": 1.44,
+   "end": 1.61
+  },
+  {
+   "word": "to",
+   "start": 1.61,
+   "end": 1.67
+  },
+  {
+   "word": "know",
+   "start": 1.67,
+   "end": 1.81
+  },
+  {
+   "word": "what",
+   "start": 1.81,
+   "end": 1.97
+  },
+  {
+   "word": "it",
+   "start": 1.97,
+   "end": 2.1
+  },
+  {
+   "word": "unlocked.",
+   "start": 2.1,
+   "end": 2.64
+  }
+ ],
+ "duration": 2.647
+}

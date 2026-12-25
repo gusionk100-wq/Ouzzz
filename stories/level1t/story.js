@@ -12,6 +12,8 @@ export let DUR = 43;
 export const CUES = [];
 
 // framing: k = distance factor on level1's camera, dx/dy = shift of the aim (m), fov
+// the Instagram version (stories/level1ti) ends on a comment call instead of the channel
+const INSTA = new URLSearchParams(location.search).get('story') === 'level1ti';
 const SLOT = [.042, .148, .216, .144];
 const F0 = { k: 1.0, dx: 0, dy: -.2, fov: 50 };
 let SEGS = [];
@@ -96,6 +98,7 @@ export function overlay(g, t, ctx) {
     g.save(); g.translate(W / 2, H * .42); g.scale(pop, pop); g.translate(-W / 2, -H * .42);
     txt('WHAT DID IT', W / 2, H * .34, 100, '#ffffff', a); txt('UNLOCK?', W / 2, H * .41, 140, '#ffd23a', a);
     const e1 = T(131) - .1;
-    if (t > e1) { const b = Math.min(1, (t - e1) * 4); txt('FULL EPISODE', W / 2, H * .5, 90, '#ffffff', b); txt('ON MY CHANNEL', W / 2, H * .555, 80, '#ffffff', b); txt('▶ EP. 1', W / 2, H * .625, 84, '#ff5a4a', b); }
+    if (t > e1 && INSTA) { const b = Math.min(1, (t - e1) * 4), p2 = 1 + .12 * Math.sin(t * 7); txt('COMMENT', W / 2, H * .51, 96, '#ffffff', b); txt('"PART 2" 👇', W / 2, H * .585, 120 * p2, '#ff5a4a', b); }
+    else if (t > e1) { const b = Math.min(1, (t - e1) * 4); txt('FULL EPISODE', W / 2, H * .5, 90, '#ffffff', b); txt('ON MY CHANNEL', W / 2, H * .555, 80, '#ffffff', b); txt('▶ EP. 1', W / 2, H * .625, 84, '#ff5a4a', b); }
     g.restore(); }
 }
