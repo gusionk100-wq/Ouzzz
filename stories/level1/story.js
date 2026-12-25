@@ -17,6 +17,8 @@ export const CAPTION = { y: .885, size: 64 };
 export let DUR = 192;
 export const CUES = [];
 export const WORDS = 'voice/words_caps.json';
+// flags for cut-down videos that import this story (level1s): opening title, end overlays, a camera hook after the camera is set
+export const OPT = { title: true, end: true, camHook: null };
 const Q = new URLSearchParams(location.search), NOCAP = Q.has('nocap'), THUMB = Q.has('thumb');
 const lin = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const SM = k => k * k * (3 - 2 * k);
@@ -400,7 +402,7 @@ export function frame(t, ctx) {
   d *= 1 - .025 * Math.sin(t * 1.7);
   let kick = 0; for (const h of HITS()) { const k = t - h; if (k > 0 && k < .3) kick += Math.sin(k * 60) * .07 * (1 - k / .3); }
   if (THUMB) { cx = OX + .55; cy = 1.3; d = 4.2; }
-  cam.position.set(cx + kick, cy + kick * .4, d); cam.lookAt(cx + kick * .5, cy, 0); cam.fov = 36; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  cam.position.set(cx + kick, cy + kick * .4, d); cam.lookAt(cx + kick * .5, cy, 0); cam.fov = 36; if (OPT.camHook) OPT.camHook(t, cam, [cx, cy, d]); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   for (const k in SETS) SETS[k].g.visible = Math.abs(cam.position.x - SETS[k].x0) < 50;
   for (const k in cast) cast[k].hide(); dyn.gobs.forEach(hideGob); dyn.items.forEach(d => d.m.visible = false); dyn.poofs.forEach(hidePoof);
   dyn.coins.forEach(d => d.m.visible = false); dyn.shards.forEach(m => m.visible = false); dyn.sparkles.forEach(m => m.visible = false);
@@ -586,7 +588,7 @@ function HITS() { if (_hits) return _hits; CHK = [T(442) + .1, T(451) + .1]; _hi
 // ---------------------------------------------------------------- overlay
 const FONT = '"Arial Black", "Segoe UI Black", sans-serif';
 export function overlay(g, t, ctx) {
-  const { W, H } = ctx, s = H / 1080;
+  const { W, H } = ctx, s = Math.min(W, H) / 1080;
   if (!built) return;
   const P = (t0, dur, fade = .25) => { const k = t - t0; if (k < 0 || k > dur) return null; return { a: Math.min(1, k / .12, (dur - k) / fade), sc: 1 + .35 * Math.max(0, 1 - k * 6), k }; };
   const txt = (str, x, y, size, col = '#ffffff', a = 1, rot = 0, stroke = '#140c1c') => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.font = `900 ${size * s}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -628,17 +630,17 @@ export function overlay(g, t, ctx) {
     txt(T0.name, x, y - 46 * s, 34, col, L.a, 0, st); txt(L.name, x, y, 58, col, L.a, 0, st); }
   { const p = P(T(21) + .4, 1.5); if (p) txt('NO DROP', W * .62, H * .3, 70 * p.sc, '#b8b8b8', p.a, .05); }
   // the HUD counter (top-left)
-  if (!NOCAP) { const n = HUD.n || 0; if (HUD.last !== n) { HUD.last = n; HUD.bumpT = t; } const bump = 1 + .4 * Math.max(0, 1 - (t - HUD.bumpT) * 4);
+  if (!NOCAP) { const n = HUD.n || 0; if (HUD.last !== n) { HUD.last = n; HUD.bumpT = t; } const bump = 1 + .4 * Math.max(0, Math.min(1, 1 - (t - HUD.bumpT) * 4));
     g.save(); g.translate(40 * s, 34 * s); g.fillStyle = 'rgba(12,10,18,.72)'; g.beginPath(); g.roundRect(0, 0, 330 * s, 80 * s, 22 * s); g.fill();
     drawItem(g, 'chest', 46 * s, 40 * s, 60 * s); g.font = `900 ${40 * s * bump}px ${FONT}`; g.fillStyle = n ? '#ffd23a' : '#fff'; g.textBaseline = 'middle'; g.fillText(`${HUD.label || 'DROPS'}: ${n}`, 88 * s, 42 * s); g.restore(); }
   // the EP badge (top-right)
   if (!NOCAP) { g.save(); g.translate(W - 40 * s, 34 * s); g.fillStyle = '#e8302a'; g.strokeStyle = '#140c1c'; g.lineWidth = 6 * s; g.beginPath(); g.roundRect(-170 * s, 0, 170 * s, 80 * s, 22 * s); g.fill(); g.stroke();
     g.font = `900 ${44 * s}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('EP. 1', -85 * s, 42 * s); g.restore(); }
   // the title on frame 0
-  if (t < 2.9 && !NOCAP) { const a = Math.min(1, (2.9 - t) * 4), sc = 1 + .08 * Math.max(0, 1 - t * 3);
+  if (t < 2.9 && !NOCAP && OPT.title) { const a = Math.min(1, (2.9 - t) * 4), sc = 1 + .08 * Math.max(0, 1 - t * 3);
     txt('EVERY KILL', W * .5, H * .16, 104 * sc, '#ffd23a', a, -.02); txt('DROPS LOOT', W * .5, H * .29, 120 * sc, '#ff8a2a', a, .02); }
   // the end: what happens next / comment for part 2, then LIKE + SUBSCRIBE
-  if (t > T(590) - .1) { const k = Math.min(1, (t - T(590) + .1) * 5), b = 1 + .3 * Math.max(0, 1 - (t - T(590)) * 4);
+  if (OPT.end && t > T(590) - .1) { const k = Math.min(1, (t - T(590) + .1) * 5), b = 1 + .3 * Math.max(0, 1 - (t - T(590)) * 4);
     g.save(); g.globalAlpha = .45 * k; g.fillStyle = '#0c0a14'; g.fillRect(0, 0, W, H); g.restore();
     txt('WHAT HAPPENS NEXT?', W * .5, H * .3, 96 * b, '#ffd23a', k, -.02);
     if (t > T(593) - .1) { const k2 = Math.min(1, (t - T(593) + .1) * 5), b2 = 1 + .3 * Math.max(0, 1 - (t - T(593)) * 4), bob = Math.sin(t * 4) * 6 * s;
